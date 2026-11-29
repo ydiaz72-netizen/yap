@@ -1,0 +1,1236 @@
+{
+"v": 1,
+"lang": "es",
+"stories": [
+{
+"id": "es-a1-mercado",
+"lv": "A1",
+"pal": "pia",
+"title": {
+"es": "Pía en el mercado",
+"en": "Pía at the market",
+"de": "Pía auf dem Markt"
+},
+"s": [
+{
+"es": "Es sábado y Pía va al mercado.",
+"tr": {
+"en": "It's Saturday and Pía goes to the market.",
+"de": "Es ist Samstag und Pía geht auf den Markt."
+}
+},
+{
+"es": "Quiere comprar fruta y verduras.",
+"tr": {
+"en": "She wants to buy fruit and vegetables.",
+"de": "Sie möchte Obst und Gemüse kaufen."
+}
+},
+{
+"es": "Las naranjas son muy baratas hoy.",
+"tr": {
+"en": "The oranges are very cheap today.",
+"de": "Die Orangen sind heute sehr billig."
+}
+},
+{
+"es": "Pía compra un kilo de naranjas y dos tomates.",
+"tr": {
+"en": "Pía buys a kilo of oranges and two tomatoes.",
+"de": "Pía kauft ein Kilo Orangen und zwei Tomaten."
+}
+},
+{
+"es": "El vendedor es simpático y habla mucho.",
+"tr": {
+"en": "The seller is nice and talks a lot.",
+"de": "Der Verkäufer ist nett und redet viel."
+}
+},
+{
+"es": "«¿Algo más?», pregunta él.",
+"tr": {
+"en": "\"Anything else?\" he asks.",
+"de": "„Sonst noch etwas?“, fragt er."
+}
+},
+{
+"es": "«No, gracias. ¿Cuánto es?»",
+"tr": {
+"en": "\"No, thanks. How much is it?\"",
+"de": "„Nein, danke. Wie viel macht das?“"
+}
+},
+{
+"es": "Son cuatro euros. Pía paga y vuelve a casa contenta.",
+"tr": {
+"en": "It's four euros. Pía pays and goes home happy.",
+"de": "Das macht vier Euro. Pía bezahlt und geht zufrieden nach Hause."
+}
+}
+],
+"q": [
+{
+"es": "Pía va al mercado el domingo.",
+"tr": {
+"en": "Pía goes to the market on Sunday.",
+"de": "Pía geht am Sonntag auf den Markt."
+},
+"ok": false
+},
+{
+"es": "Las naranjas son baratas.",
+"tr": {
+"en": "The oranges are cheap.",
+"de": "Die Orangen sind billig."
+},
+"ok": true
+},
+{
+"es": "Pía compra tres tomates.",
+"tr": {
+"en": "Pía buys three tomatoes.",
+"de": "Pía kauft drei Tomaten."
+},
+"ok": false
+},
+{
+"es": "Pía paga cuatro euros.",
+"tr": {
+"en": "Pía pays four euros.",
+"de": "Pía bezahlt vier Euro."
+},
+"ok": true
+}
+],
+"kw": [
+{
+"w": "el mercado",
+"tr": {
+"en": "market",
+"de": "Markt"
+}
+},
+{
+"w": "barato",
+"tr": {
+"en": "cheap",
+"de": "billig"
+}
+},
+{
+"w": "el vendedor",
+"tr": {
+"en": "seller",
+"de": "Verkäufer"
+}
+},
+{
+"w": "¿Cuánto es?",
+"tr": {
+"en": "How much is it?",
+"de": "Wie viel macht das?"
+}
+},
+{
+"w": "volver a casa",
+"tr": {
+"en": "to go back home",
+"de": "nach Hause gehen"
+}
+}
+]
+},
+{
+"id": "es-a1-familia",
+"lv": "A1",
+"pal": "bruno",
+"title": {
+"es": "La familia de Bruno",
+"en": "Bruno's family",
+"de": "Brunos Familie"
+},
+"s": [
+{
+"es": "Bruno vive en Sevilla con su familia.",
+"tr": {
+"en": "Bruno lives in Seville with his family.",
+"de": "Bruno wohnt mit seiner Familie in Sevilla."
+}
+},
+{
+"es": "Su madre se llama Carmen y es profesora.",
+"tr": {
+"en": "His mother is called Carmen and she's a teacher.",
+"de": "Seine Mutter heißt Carmen und ist Lehrerin."
+}
+},
+{
+"es": "Su padre trabaja en un restaurante.",
+"tr": {
+"en": "His father works in a restaurant.",
+"de": "Sein Vater arbeitet in einem Restaurant."
+}
+},
+{
+"es": "Bruno tiene una hermana pequeña, Lucía.",
+"tr": {
+"en": "Bruno has a little sister, Lucía.",
+"de": "Bruno hat eine kleine Schwester, Lucía."
+}
+},
+{
+"es": "Lucía tiene seis años y le gusta mucho cantar.",
+"tr": {
+"en": "Lucía is six and really likes singing.",
+"de": "Lucía ist sechs Jahre alt und singt sehr gern."
+}
+},
+{
+"es": "Los domingos comen todos juntos en casa de la abuela.",
+"tr": {
+"en": "On Sundays they all eat together at Grandma's house.",
+"de": "Sonntags essen alle zusammen bei der Oma."
+}
+},
+{
+"es": "La abuela cocina paella. ¡Es la mejor de Sevilla!",
+"tr": {
+"en": "Grandma cooks paella. It's the best in Seville!",
+"de": "Die Oma kocht Paella. Sie ist die beste in Sevilla!"
+}
+}
+],
+"q": [
+{
+"es": "La madre de Bruno es profesora.",
+"tr": {
+"en": "Bruno's mother is a teacher.",
+"de": "Brunos Mutter ist Lehrerin."
+},
+"ok": true
+},
+{
+"es": "Bruno tiene un hermano mayor.",
+"tr": {
+"en": "Bruno has an older brother.",
+"de": "Bruno hat einen älteren Bruder."
+},
+"ok": false
+},
+{
+"es": "Lucía tiene seis años.",
+"tr": {
+"en": "Lucía is six years old.",
+"de": "Lucía ist sechs Jahre alt."
+},
+"ok": true
+},
+{
+"es": "Los sábados comen en casa de la abuela.",
+"tr": {
+"en": "On Saturdays they eat at Grandma's house.",
+"de": "Samstags essen sie bei der Oma."
+},
+"ok": false
+}
+],
+"kw": [
+{
+"w": "llamarse",
+"tr": {
+"en": "to be called",
+"de": "heißen"
+}
+},
+{
+"w": "la profesora",
+"tr": {
+"en": "teacher (woman)",
+"de": "Lehrerin"
+}
+},
+{
+"w": "la hermana pequeña",
+"tr": {
+"en": "little sister",
+"de": "kleine Schwester"
+}
+},
+{
+"w": "juntos",
+"tr": {
+"en": "together",
+"de": "zusammen"
+}
+},
+{
+"w": "cocinar",
+"tr": {
+"en": "to cook",
+"de": "kochen"
+}
+}
+]
+},
+{
+"id": "es-a1-sanjuan",
+"lv": "A1",
+"pal": "kiko",
+"title": {
+"es": "Un día en San Juan",
+"en": "A day in San Juan",
+"de": "Ein Tag in San Juan"
+},
+"s": [
+{
+"es": "Kiko es un coquí de Puerto Rico.",
+"tr": {
+"en": "Kiko is a coquí, a little frog from Puerto Rico.",
+"de": "Kiko ist ein Coquí, ein kleiner Frosch aus Puerto Rico."
+}
+},
+{
+"es": "Hoy hace sol y mucho calor en San Juan.",
+"tr": {
+"en": "Today it's sunny and very hot in San Juan.",
+"de": "Heute ist es sonnig und sehr heiß in San Juan."
+}
+},
+{
+"es": "Por la mañana, Kiko pasea por el Viejo San Juan.",
+"tr": {
+"en": "In the morning, Kiko walks around Old San Juan.",
+"de": "Am Morgen spaziert Kiko durch die Altstadt von San Juan."
+}
+},
+{
+"es": "Las casas son de muchos colores: azules, rosas y amarillas.",
+"tr": {
+"en": "The houses are many colours: blue, pink and yellow.",
+"de": "Die Häuser sind bunt: blau, rosa und gelb."
+}
+},
+{
+"es": "A mediodía, come arroz con habichuelas.",
+"tr": {
+"en": "At midday, he eats rice and beans.",
+"de": "Mittags isst er Reis mit Bohnen."
+}
+},
+{
+"es": "Por la tarde, va a la playa con sus amigos.",
+"tr": {
+"en": "In the afternoon, he goes to the beach with his friends.",
+"de": "Am Nachmittag geht er mit seinen Freunden an den Strand."
+}
+},
+{
+"es": "Por la noche, Kiko canta: «¡Co-quí, co-quí!»",
+"tr": {
+"en": "At night, Kiko sings: \"Co-kee, co-kee!\"",
+"de": "Nachts singt Kiko: „Ko-kí, ko-kí!“"
+}
+}
+],
+"q": [
+{
+"es": "Hoy hace frío en San Juan.",
+"tr": {
+"en": "Today it's cold in San Juan.",
+"de": "Heute ist es kalt in San Juan."
+},
+"ok": false
+},
+{
+"es": "Las casas son de muchos colores.",
+"tr": {
+"en": "The houses are many colours.",
+"de": "Die Häuser sind bunt."
+},
+"ok": true
+},
+{
+"es": "Kiko come pizza a mediodía.",
+"tr": {
+"en": "Kiko eats pizza at midday.",
+"de": "Kiko isst mittags Pizza."
+},
+"ok": false
+},
+{
+"es": "Por la noche, Kiko canta.",
+"tr": {
+"en": "At night, Kiko sings.",
+"de": "Nachts singt Kiko."
+},
+"ok": true
+}
+],
+"kw": [
+{
+"w": "hace sol",
+"tr": {
+"en": "it's sunny",
+"de": "es ist sonnig"
+}
+},
+{
+"w": "el calor",
+"tr": {
+"en": "heat",
+"de": "die Hitze"
+}
+},
+{
+"w": "pasear",
+"tr": {
+"en": "to stroll",
+"de": "spazieren gehen"
+}
+},
+{
+"w": "las habichuelas",
+"tr": {
+"en": "beans (Puerto Rico)",
+"de": "Bohnen (Puerto Rico)"
+}
+},
+{
+"w": "por la tarde",
+"tr": {
+"en": "in the afternoon",
+"de": "am Nachmittag"
+}
+}
+]
+},
+{
+"id": "es-a2-tren",
+"lv": "A2",
+"pal": "tomo",
+"title": {
+"es": "El tren llega tarde",
+"en": "The train is late",
+"de": "Der Zug kommt zu spät"
+},
+"s": [
+{
+"es": "Ayer Tomo fue de Madrid a Barcelona en tren.",
+"tr": {
+"en": "Yesterday Tomo went from Madrid to Barcelona by train.",
+"de": "Gestern ist Tomo mit dem Zug von Madrid nach Barcelona gefahren."
+}
+},
+{
+"es": "Llegó a la estación temprano, a las ocho.",
+"tr": {
+"en": "He got to the station early, at eight.",
+"de": "Er kam früh am Bahnhof an, um acht."
+}
+},
+{
+"es": "Pero el tren no salió a su hora.",
+"tr": {
+"en": "But the train didn't leave on time.",
+"de": "Aber der Zug fuhr nicht pünktlich ab."
+}
+},
+{
+"es": "Hubo un problema técnico y esperó una hora.",
+"tr": {
+"en": "There was a technical problem and he waited an hour.",
+"de": "Es gab ein technisches Problem und er wartete eine Stunde."
+}
+},
+{
+"es": "Tomo no se enfadó: es una tortuga muy paciente.",
+"tr": {
+"en": "Tomo didn't get angry: he's a very patient turtle.",
+"de": "Tomo ärgerte sich nicht: Er ist eine sehr geduldige Schildkröte."
+}
+},
+{
+"es": "Leyó un libro y tomó un café.",
+"tr": {
+"en": "He read a book and had a coffee.",
+"de": "Er las ein Buch und trank einen Kaffee."
+}
+},
+{
+"es": "Al final, llegó a Barcelona por la tarde.",
+"tr": {
+"en": "In the end, he arrived in Barcelona in the afternoon.",
+"de": "Am Ende kam er am Nachmittag in Barcelona an."
+}
+},
+{
+"es": "Su amiga Ola lo esperaba con una sonrisa.",
+"tr": {
+"en": "His friend Ola was waiting for him with a smile.",
+"de": "Seine Freundin Ola wartete mit einem Lächeln auf ihn."
+}
+}
+],
+"q": [
+{
+"es": "El tren salió a las ocho.",
+"tr": {
+"en": "The train left at eight.",
+"de": "Der Zug fuhr um acht ab."
+},
+"ok": false
+},
+{
+"es": "Tomo esperó una hora.",
+"tr": {
+"en": "Tomo waited an hour.",
+"de": "Tomo wartete eine Stunde."
+},
+"ok": true
+},
+{
+"es": "Tomo se enfadó mucho.",
+"tr": {
+"en": "Tomo got very angry.",
+"de": "Tomo ärgerte sich sehr."
+},
+"ok": false
+},
+{
+"es": "Ola esperaba a Tomo en Barcelona.",
+"tr": {
+"en": "Ola was waiting for Tomo in Barcelona.",
+"de": "Ola wartete in Barcelona auf Tomo."
+},
+"ok": true
+}
+],
+"kw": [
+{
+"w": "temprano",
+"tr": {
+"en": "early",
+"de": "früh"
+}
+},
+{
+"w": "a su hora",
+"tr": {
+"en": "on time",
+"de": "pünktlich"
+}
+},
+{
+"w": "esperar",
+"tr": {
+"en": "to wait",
+"de": "warten"
+}
+},
+{
+"w": "enfadarse",
+"tr": {
+"en": "to get angry",
+"de": "sich ärgern"
+}
+},
+{
+"w": "al final",
+"tr": {
+"en": "in the end",
+"de": "am Ende"
+}
+}
+]
+},
+{
+"id": "es-a2-medico",
+"lv": "A2",
+"pal": "fina",
+"title": {
+"es": "Fina va al médico",
+"en": "Fina goes to the doctor",
+"de": "Fina geht zum Arzt"
+},
+"s": [
+{
+"es": "Esta mañana Fina se despertó con dolor de garganta.",
+"tr": {
+"en": "This morning Fina woke up with a sore throat.",
+"de": "Heute Morgen ist Fina mit Halsschmerzen aufgewacht."
+}
+},
+{
+"es": "También tenía un poco de fiebre.",
+"tr": {
+"en": "She also had a bit of a fever.",
+"de": "Sie hatte auch ein bisschen Fieber."
+}
+},
+{
+"es": "Llamó al centro de salud y pidió una cita.",
+"tr": {
+"en": "She called the health centre and asked for an appointment.",
+"de": "Sie rief beim Gesundheitszentrum an und bat um einen Termin."
+}
+},
+{
+"es": "La médica la vio a las once.",
+"tr": {
+"en": "The doctor saw her at eleven.",
+"de": "Die Ärztin hat sie um elf untersucht."
+}
+},
+{
+"es": "«Abra la boca, por favor», le dijo.",
+"tr": {
+"en": "\"Open your mouth, please,\" she told her.",
+"de": "„Öffnen Sie bitte den Mund“, sagte sie."
+}
+},
+{
+"es": "No era nada grave, solo un resfriado.",
+"tr": {
+"en": "It was nothing serious, just a cold.",
+"de": "Es war nichts Schlimmes, nur eine Erkältung."
+}
+},
+{
+"es": "La médica le recomendó descansar y beber mucha agua.",
+"tr": {
+"en": "The doctor told her to rest and drink lots of water.",
+"de": "Die Ärztin empfahl ihr, sich auszuruhen und viel Wasser zu trinken."
+}
+},
+{
+"es": "Fina se quedó en casa y vio una serie en el sofá.",
+"tr": {
+"en": "Fina stayed at home and watched a series on the sofa.",
+"de": "Fina blieb zu Hause und schaute auf dem Sofa eine Serie."
+}
+}
+],
+"q": [
+{
+"es": "Fina tenía dolor de garganta.",
+"tr": {
+"en": "Fina had a sore throat.",
+"de": "Fina hatte Halsschmerzen."
+},
+"ok": true
+},
+{
+"es": "Fina fue al médico sin cita.",
+"tr": {
+"en": "Fina went to the doctor without an appointment.",
+"de": "Fina ging ohne Termin zum Arzt."
+},
+"ok": false
+},
+{
+"es": "Fina tenía algo muy grave.",
+"tr": {
+"en": "Fina had something very serious.",
+"de": "Fina hatte etwas sehr Schlimmes."
+},
+"ok": false
+},
+{
+"es": "Fina descansó en casa.",
+"tr": {
+"en": "Fina rested at home.",
+"de": "Fina ruhte sich zu Hause aus."
+},
+"ok": true
+}
+],
+"kw": [
+{
+"w": "el dolor de garganta",
+"tr": {
+"en": "sore throat",
+"de": "Halsschmerzen"
+}
+},
+{
+"w": "la fiebre",
+"tr": {
+"en": "fever",
+"de": "Fieber"
+}
+},
+{
+"w": "la cita",
+"tr": {
+"en": "appointment",
+"de": "Termin"
+}
+},
+{
+"w": "grave",
+"tr": {
+"en": "serious",
+"de": "schlimm"
+}
+},
+{
+"w": "el resfriado",
+"tr": {
+"en": "cold",
+"de": "Erkältung"
+}
+}
+]
+},
+{
+"id": "es-a2-piso",
+"lv": "A2",
+"pal": "lula",
+"title": {
+"es": "Buscando piso",
+"en": "Flat hunting",
+"de": "Auf Wohnungssuche"
+},
+"s": [
+{
+"es": "Lula quiere mudarse a un piso nuevo en Valencia.",
+"tr": {
+"en": "Lula wants to move to a new flat in Valencia.",
+"de": "Lula möchte in eine neue Wohnung in Valencia ziehen."
+}
+},
+{
+"es": "Su piso actual es pequeño y no tiene balcón.",
+"tr": {
+"en": "Her flat now is small and has no balcony.",
+"de": "Ihre jetzige Wohnung ist klein und hat keinen Balkon."
+}
+},
+{
+"es": "El lunes visitó un piso cerca de la playa.",
+"tr": {
+"en": "On Monday she viewed a flat near the beach.",
+"de": "Am Montag hat sie eine Wohnung in der Nähe vom Strand besichtigt."
+}
+},
+{
+"es": "Era bonito, pero el alquiler era muy caro.",
+"tr": {
+"en": "It was nice, but the rent was very expensive.",
+"de": "Sie war schön, aber die Miete war sehr teuer."
+}
+},
+{
+"es": "El miércoles vio otro en el centro.",
+"tr": {
+"en": "On Wednesday she saw another one in the centre.",
+"de": "Am Mittwoch sah sie eine andere im Zentrum."
+}
+},
+{
+"es": "Tenía dos habitaciones, mucha luz y un balcón pequeño.",
+"tr": {
+"en": "It had two rooms, lots of light and a small balcony.",
+"de": "Sie hatte zwei Zimmer, viel Licht und einen kleinen Balkon."
+}
+},
+{
+"es": "Lula firmó el contrato ese mismo día.",
+"tr": {
+"en": "Lula signed the contract that same day.",
+"de": "Lula hat den Vertrag noch am selben Tag unterschrieben."
+}
+}
+],
+"q": [
+{
+"es": "El piso actual de Lula tiene balcón.",
+"tr": {
+"en": "Lula's flat now has a balcony.",
+"de": "Lulas jetzige Wohnung hat einen Balkon."
+},
+"ok": false
+},
+{
+"es": "El piso cerca de la playa era caro.",
+"tr": {
+"en": "The flat near the beach was expensive.",
+"de": "Die Wohnung in der Nähe vom Strand war teuer."
+},
+"ok": true
+},
+{
+"es": "El piso del centro tiene tres habitaciones.",
+"tr": {
+"en": "The flat in the centre has three rooms.",
+"de": "Die Wohnung im Zentrum hat drei Zimmer."
+},
+"ok": false
+},
+{
+"es": "Lula firmó el contrato.",
+"tr": {
+"en": "Lula signed the contract.",
+"de": "Lula hat den Vertrag unterschrieben."
+},
+"ok": true
+}
+],
+"kw": [
+{
+"w": "mudarse",
+"tr": {
+"en": "to move (house)",
+"de": "umziehen"
+}
+},
+{
+"w": "el piso",
+"tr": {
+"en": "flat",
+"de": "Wohnung"
+}
+},
+{
+"w": "el alquiler",
+"tr": {
+"en": "rent",
+"de": "Miete"
+}
+},
+{
+"w": "cerca de",
+"tr": {
+"en": "near",
+"de": "in der Nähe von"
+}
+},
+{
+"w": "firmar",
+"tr": {
+"en": "to sign",
+"de": "unterschreiben"
+}
+}
+]
+},
+{
+"id": "es-b1-entrevista",
+"lv": "B1",
+"pal": "otto",
+"title": {
+"es": "La entrevista de Otto",
+"en": "Otto's job interview",
+"de": "Ottos Vorstellungsgespräch"
+},
+"s": [
+{
+"es": "Otto lleva meses buscando trabajo como cocinero.",
+"tr": {
+"en": "Otto has been looking for work as a cook for months.",
+"de": "Otto sucht seit Monaten Arbeit als Koch."
+}
+},
+{
+"es": "La semana pasada, por fin, lo llamaron para una entrevista.",
+"tr": {
+"en": "Last week, at last, they called him for an interview.",
+"de": "Letzte Woche wurde er endlich zu einem Vorstellungsgespräch eingeladen."
+}
+},
+{
+"es": "Estaba tan nervioso que casi no durmió la noche anterior.",
+"tr": {
+"en": "He was so nervous that he hardly slept the night before.",
+"de": "Er war so nervös, dass er in der Nacht davor kaum geschlafen hat."
+}
+},
+{
+"es": "La jefa le preguntó por qué quería trabajar allí.",
+"tr": {
+"en": "The boss asked him why he wanted to work there.",
+"de": "Die Chefin fragte ihn, warum er dort arbeiten wollte."
+}
+},
+{
+"es": "Otto le contestó que le encantaba la cocina mexicana.",
+"tr": {
+"en": "Otto answered that he loved Mexican food.",
+"de": "Otto antwortete, dass er die mexikanische Küche liebe."
+}
+},
+{
+"es": "Además, con ocho brazos, puede preparar varios platos a la vez.",
+"tr": {
+"en": "Besides, with eight arms, he can make several dishes at once.",
+"de": "Außerdem kann er mit acht Armen mehrere Gerichte gleichzeitig zubereiten."
+}
+},
+{
+"es": "La jefa se rio y le pidió que cocinara algo.",
+"tr": {
+"en": "The boss laughed and asked him to cook something.",
+"de": "Die Chefin lachte und bat ihn, etwas zu kochen."
+}
+},
+{
+"es": "Dos días después, Otto recibió un correo: ¡había conseguido el puesto!",
+"tr": {
+"en": "Two days later, Otto got an email: he had got the job!",
+"de": "Zwei Tage später bekam Otto eine E-Mail: Er hatte die Stelle bekommen!"
+}
+}
+],
+"q": [
+{
+"es": "Otto durmió muy bien antes de la entrevista.",
+"tr": {
+"en": "Otto slept very well before the interview.",
+"de": "Otto hat vor dem Gespräch sehr gut geschlafen."
+},
+"ok": false
+},
+{
+"es": "A Otto le encanta la cocina mexicana.",
+"tr": {
+"en": "Otto loves Mexican food.",
+"de": "Otto liebt die mexikanische Küche."
+},
+"ok": true
+},
+{
+"es": "La jefa le pidió que cocinara algo.",
+"tr": {
+"en": "The boss asked him to cook something.",
+"de": "Die Chefin bat ihn, etwas zu kochen."
+},
+"ok": true
+},
+{
+"es": "Otto no consiguió el puesto.",
+"tr": {
+"en": "Otto didn't get the job.",
+"de": "Otto hat die Stelle nicht bekommen."
+},
+"ok": false
+}
+],
+"kw": [
+{
+"w": "llevar meses + -ando",
+"tr": {
+"en": "to have been doing … for months",
+"de": "seit Monaten … tun"
+}
+},
+{
+"w": "por fin",
+"tr": {
+"en": "at last",
+"de": "endlich"
+}
+},
+{
+"w": "casi no",
+"tr": {
+"en": "hardly",
+"de": "kaum"
+}
+},
+{
+"w": "a la vez",
+"tr": {
+"en": "at once",
+"de": "gleichzeitig"
+}
+},
+{
+"w": "el puesto",
+"tr": {
+"en": "job, position",
+"de": "die Stelle"
+}
+}
+]
+},
+{
+"id": "es-b1-reciclaje",
+"lv": "B1",
+"pal": "zuzu",
+"title": {
+"es": "Zuzu y el reciclaje",
+"en": "Zuzu and the recycling",
+"de": "Zuzu und das Recycling"
+},
+"s": [
+{
+"es": "En el edificio de Zuzu, nadie separaba la basura.",
+"tr": {
+"en": "In Zuzu's building, nobody separated their rubbish.",
+"de": "In Zuzus Haus hat niemand den Müll getrennt."
+}
+},
+{
+"es": "Los contenedores siempre estaban llenos y olía fatal.",
+"tr": {
+"en": "The bins were always full and it smelled awful.",
+"de": "Die Tonnen waren immer voll und es roch furchtbar."
+}
+},
+{
+"es": "Zuzu decidió que tenía que hacer algo.",
+"tr": {
+"en": "Zuzu decided she had to do something.",
+"de": "Zuzu beschloss, dass sie etwas tun musste."
+}
+},
+{
+"es": "Organizó una reunión con todos los vecinos.",
+"tr": {
+"en": "She organised a meeting with all the neighbours.",
+"de": "Sie organisierte ein Treffen mit allen Nachbarn."
+}
+},
+{
+"es": "Les explicó que el plástico va al contenedor amarillo y el papel al azul.",
+"tr": {
+"en": "She explained that plastic goes in the yellow bin and paper in the blue one.",
+"de": "Sie erklärte, dass Plastik in die gelbe Tonne kommt und Papier in die blaue."
+}
+},
+{
+"es": "Al principio, algunos vecinos se quejaron.",
+"tr": {
+"en": "At first, some neighbours complained.",
+"de": "Am Anfang haben sich einige Nachbarn beschwert."
+}
+},
+{
+"es": "Pero poco a poco todos empezaron a reciclar.",
+"tr": {
+"en": "But little by little, everyone started recycling.",
+"de": "Aber nach und nach fingen alle an zu recyceln."
+}
+},
+{
+"es": "Ahora el patio está limpio y los vecinos se saludan más.",
+"tr": {
+"en": "Now the courtyard is clean and the neighbours say hello to each other more.",
+"de": "Jetzt ist der Hof sauber und die Nachbarn grüßen sich öfter."
+}
+}
+],
+"q": [
+{
+"es": "Al principio, todos separaban la basura.",
+"tr": {
+"en": "At first, everyone separated their rubbish.",
+"de": "Am Anfang haben alle den Müll getrennt."
+},
+"ok": false
+},
+{
+"es": "El papel va al contenedor azul.",
+"tr": {
+"en": "Paper goes in the blue bin.",
+"de": "Papier kommt in die blaue Tonne."
+},
+"ok": true
+},
+{
+"es": "Ningún vecino se quejó.",
+"tr": {
+"en": "No neighbour complained.",
+"de": "Kein Nachbar hat sich beschwert."
+},
+"ok": false
+},
+{
+"es": "Ahora el patio está limpio.",
+"tr": {
+"en": "Now the courtyard is clean.",
+"de": "Jetzt ist der Hof sauber."
+},
+"ok": true
+}
+],
+"kw": [
+{
+"w": "separar",
+"tr": {
+"en": "to separate",
+"de": "trennen"
+}
+},
+{
+"w": "el contenedor",
+"tr": {
+"en": "bin",
+"de": "die Tonne"
+}
+},
+{
+"w": "los vecinos",
+"tr": {
+"en": "neighbours",
+"de": "die Nachbarn"
+}
+},
+{
+"w": "quejarse",
+"tr": {
+"en": "to complain",
+"de": "sich beschweren"
+}
+},
+{
+"w": "poco a poco",
+"tr": {
+"en": "little by little",
+"de": "nach und nach"
+}
+}
+]
+},
+{
+"id": "es-b1-abuela",
+"lv": "B1",
+"pal": "rosa",
+"title": {
+"es": "Las recetas de la abuela",
+"en": "Grandma's recipes",
+"de": "Omas Rezepte"
+},
+"s": [
+{
+"es": "Cuando Rosa era pequeña, pasaba los veranos en casa de su abuela en Ponce.",
+"tr": {
+"en": "When Rosa was little, she spent the summers at her grandmother's house in Ponce.",
+"de": "Als Rosa klein war, verbrachte sie die Sommer bei ihrer Oma in Ponce."
+}
+},
+{
+"es": "Su abuela cocinaba sin recetas: todo lo hacía «a ojo».",
+"tr": {
+"en": "Her grandmother cooked without recipes: she did everything \"by eye\".",
+"de": "Ihre Oma kochte ohne Rezepte: Sie machte alles „nach Gefühl“."
+}
+},
+{
+"es": "Ahora Rosa vive en Alemania y echa de menos esos sabores.",
+"tr": {
+"en": "Now Rosa lives in Germany and misses those flavours.",
+"de": "Jetzt lebt Rosa in Deutschland und vermisst diese Geschmäcker."
+}
+},
+{
+"es": "Por eso, la llama todos los domingos y le pide que le explique un plato.",
+"tr": {
+"en": "That's why she calls her every Sunday and asks her to explain a dish.",
+"de": "Deshalb ruft sie sie jeden Sonntag an und bittet sie, ihr ein Gericht zu erklären."
+}
+},
+{
+"es": "La abuela se ríe: «Si no estás aquí, ¿cómo te lo enseño?»",
+"tr": {
+"en": "Grandma laughs: \"If you're not here, how can I teach you?\"",
+"de": "Die Oma lacht: „Wenn du nicht hier bist, wie soll ich es dir beibringen?“"
+}
+},
+{
+"es": "Aun así, Rosa apunta cada detalle en un cuaderno.",
+"tr": {
+"en": "Even so, Rosa writes down every detail in a notebook.",
+"de": "Trotzdem schreibt Rosa jedes Detail in ein Heft."
+}
+},
+{
+"es": "Ya ha aprendido a hacer arroz con gandules y tembleque.",
+"tr": {
+"en": "She has already learned to make rice with pigeon peas and tembleque (coconut pudding).",
+"de": "Sie hat schon gelernt, Reis mit Straucherbsen und Tembleque (Kokospudding) zu machen."
+}
+},
+{
+"es": "Ojalá algún día pueda cocinar para su abuela.",
+"tr": {
+"en": "She hopes that one day she can cook for her grandmother.",
+"de": "Hoffentlich kann sie eines Tages für ihre Oma kochen."
+}
+}
+],
+"q": [
+{
+"es": "Rosa pasaba los inviernos en Ponce.",
+"tr": {
+"en": "Rosa spent the winters in Ponce.",
+"de": "Rosa verbrachte die Winter in Ponce."
+},
+"ok": false
+},
+{
+"es": "La abuela cocinaba sin recetas.",
+"tr": {
+"en": "Grandma cooked without recipes.",
+"de": "Die Oma kochte ohne Rezepte."
+},
+"ok": true
+},
+{
+"es": "Rosa llama a su abuela todos los domingos.",
+"tr": {
+"en": "Rosa calls her grandmother every Sunday.",
+"de": "Rosa ruft ihre Oma jeden Sonntag an."
+},
+"ok": true
+},
+{
+"es": "Rosa todavía no ha aprendido ningún plato.",
+"tr": {
+"en": "Rosa hasn't learned any dishes yet.",
+"de": "Rosa hat noch kein Gericht gelernt."
+},
+"ok": false
+}
+],
+"kw": [
+{
+"w": "echar de menos",
+"tr": {
+"en": "to miss",
+"de": "vermissen"
+}
+},
+{
+"w": "a ojo",
+"tr": {
+"en": "by eye",
+"de": "nach Gefühl"
+}
+},
+{
+"w": "apuntar",
+"tr": {
+"en": "to write down",
+"de": "aufschreiben"
+}
+},
+{
+"w": "aun así",
+"tr": {
+"en": "even so",
+"de": "trotzdem"
+}
+},
+{
+"w": "ojalá",
+"tr": {
+"en": "hopefully",
+"de": "hoffentlich"
+}
+}
+]
+}
+]
+}
