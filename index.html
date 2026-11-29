@@ -1150,7 +1150,7 @@
 <script>/* Extra interface languages live in /i18n/<code>.js (English text → translation). Load the chosen one before the app starts. */
 (function(){ try{ var X=["tr","uk","fa","ur"], v=localStorage.getItem("pt_ui");
   if(!v){ var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase(); if(X.indexOf(n)>-1) v=n; }
-  if(X.indexOf(v)>-1) document.write('<script src="/i18n/'+v+'.js?v=63"><\/script>'); }catch(e){} })();</script>
+  if(X.indexOf(v)>-1) document.write('<script src="/i18n/'+v+'.js?v=64"><\/script>'); }catch(e){} })();</script>
 
 <script>
 /* ===================== CONTENT ===================== */
@@ -1580,7 +1580,7 @@ function bi(en,de,es){ if(es!==undefined) return tr(en,de,es); return `${en} <sp
 function uiSet(l){
   if(!UI_CODES.includes(l)) return;
   if(UI_EXTRA.includes(l) && !I18N_DATA[l]){
-    const sc=document.createElement("script"); sc.src="/i18n/"+l+".js?v=63";
+    const sc=document.createElement("script"); sc.src="/i18n/"+l+".js?v=64";
     sc.onload=()=>uiSet(l); sc.onerror=()=>bToast(offlineMsg()); document.head.appendChild(sc); return;
   }
   UI=l; I18N_T=null; I18N_M.clear();
@@ -13635,8 +13635,54 @@ function sxNext(){ if(SX.i<SX.ch.st.length-1){ SX.i++; sxReset(); } else { SX.i=
 function sxMode(m){ SX.mode=m; SX.res=null; SX.pick=[]; xr(); }
 function sxAlso(s,except){ const L=SX.lang, alts=s.a.filter(a=>sxNorm(a.t)!==sxNorm(except)), warn=s.x.filter(x=>x[2]);
   if(!alts.length&&!warn.length) return "";
-  return `<div class="card sxalso"><div class="sblab">🔀 ${tr("You can also say","Du kannst auch sagen","También puedes decir")}</div>${alts.map(a=>`<div class="sxalt"><b lang="${L}">${esc(a.t)}</b><span class="note">${esc(tr(...(SX_NOTE[a.c||"="]||SX_NOTE["="])))}</span></div>`).join("")}
+  return `<div class="card sxalso"><div class="sblab">🔀 ${tr("You can also say","Du kannst auch sagen","También puedes decir")}</div>${alts.map(a=>`<div class="sxalt"><b lang="${L}">${(m=>m?(a.t.startsWith("¿")?"¿":"")+sxColor(m)+(/\?$/.test(a.t)?"?":"."):esc(a.t))(sxMatch(a.t,sxPx(SX.ch.id,SX.i+1)))}</b><span class="note">${esc(tr(...(SX_NOTE[a.c||"="]||SX_NOTE["="])))}</span></div>`).join("")}
     ${warn.map(x=>`<div class="sxalt sxwarn"><b lang="${L}">⚠️ ${esc(x[0])}</b><span class="note">${esc(tr(...x[1]))}</span></div>`).join("")}</div>`; }
+/* 🧩 Structure for the 🇪🇸 / 🇬🇧 Sentence Builder: the main answer of every step in parts ("text:Role").
+   [start, step 1, step 2, step 3, step 4]. Alternatives are matched to the same parts automatically. */
+const SX_PX={
+ "es-a1-cafe":["Tomo:V|café:O","Por la mañana:T|tomo:V|café:O","Por la mañana:T|no:Ng|tomo:V|café:O","Por la mañana:T|no:Ng|tomo:V|café:O|en casa:P","Por la mañana:T|mi hermana:S|no:Ng|toma:V|café:O|en casa:P"],
+ "es-a1-perro":["El perro:S|duerme:V","El perro:S|duerme:V|en el sofá:P","Hoy:T|el perro:S|duerme:V|en el sofá:P","Hoy:T|el perro:S|no:Ng|duerme:V|en el sofá:P","Hoy:T|la gata:S|no:Ng|duerme:V|en el sofá:P"],
+ "es-a1-cine":["Vamos:V|al cine:Dn","El sábado:T|vamos:V|al cine:Dn","El sábado:T|vamos:V|al cine:Dn|con Lena:W","El sábado:T|queremos:M|ir:I|al cine:Dn|con Lena:W","Quieres:M|ir:I|al cine:Dn|con Lena:W|el sábado:T"],
+ "es-a2-libro":["Compré:V|un libro:O","Ayer:T|compré:V|un libro:O","Ayer:T|lo:Pr|compré:V","El libro:Tp|lo:Pr|compré:V|ayer:T","El libro:Tp|no:Ng|lo:Pr|compré:V|ayer:T"],
+ "es-a2-amigo":["Tengo:V|un:Ar|amigo:N","Tengo:V|un:Ar|amigo:N|simpático:Ad","Tengo:V|un:Ar|amigo:N|simpático:Ad|en Madrid:P","Tengo:V|un:Ar|gran:Ad|amigo:N|en Madrid:P","Tengo:V|un:Ar|viejo:Ad|amigo:N|en Madrid:P"],
+ "es-a2-llegar":["Marta:S|llega:V","Marta:S|llega:V|mañana:T","Marta:S|llega:V|a Berlín:Dn|mañana:T","Marta y su hermano:S|llegan:V|a Berlín:Dn|mañana:T","Cuándo:Wh|llegan:V|Marta y su hermano:S|a Berlín:Dn"],
+ "es-b1-regalo":["Le:Pi|doy:V|el regalo:O|a Lena:D","Se:Pi|lo:Pr|doy:V|a Lena:D","Mañana:T|se:Pi|lo:Pr|doy:V|a Lena:D","Mañana:T|quiero:M|dárselo:I|a Lena:D","Mañana:T|no:Ng|quiero:M|dárselo:I|a Lena:D"],
+ "es-b1-lluvia":["Nos quedamos:V|en casa:P","Nos quedamos:V|en casa:P|porque:C|llueve:V2","Cuando:C|llueve:V2|nos quedamos:V|en casa:P","Cuando:C|llueve:V2|siempre:F|nos quedamos:V|en casa:P","Cuando:C|llueva:V2|nos quedaremos:V|en casa:P"],
+ "es-b1-fiesta":["Vienes:V|a la fiesta:Dn","Vienes:V|a la fiesta:Dn","Quiero:V|que:Qu|vengas:V2|a la fiesta:Dn","Quiero:V|que:Qu|vengas:V2|a la fiesta:Dn|el viernes:T","Espero:V|que:Qu|vengas:V2|a la fiesta:Dn|el viernes:T"],
+ "en-a1-coffee":["I:S|drink:V|coffee:O","I:S|drink:V|coffee:O|in the morning:T","I:S|always:F|drink:V|coffee:O|in the morning:T","I:S|always:F|drink:V|coffee:O|at home:P|in the morning:T","My sister:S|always:F|drinks:V|coffee:O|at home:P|in the morning:T"],
+ "en-a1-cinema":["We:S|went:V|to the cinema:Dn","Yesterday:T|we:S|went:V|to the cinema:Dn","Yesterday:T|we:S|went:V|to the cinema:Dn|with Lena:W","Yesterday:T|we:S|didn't:H|go:Pa|to the cinema:Dn|with Lena:W","Why:Wh|didn't:H|we:S|go:Pa|to the cinema:Dn|with Lena:W|yesterday:T"],
+ "en-a1-football":["Lena:S|plays:V|football:O","Lena:S|plays:V|football:O|on Sundays:T","Lena:S|often:F|plays:V|football:O|on Sundays:T","Lena:S|often:F|plays:V|football:O|in the park:P|on Sundays:T","Does:H|Lena:S|often:F|play:Pa|football:O|in the park:P|on Sundays:T"],
+ "en-a2-light":["Turn:V|off:X|the light:O","Turn:V|it:Pr|off:X","Please:Pl|turn:V|it:Pr|off:X","Please:Pl|turn:V|it:Pr|off:X|now:T","Can:H|you:S|turn:Pa|it:Pr|off:X|now:T|please:Pl"],
+ "en-a2-give":["I:S|gave:V|Lena:D|a book:O","I:S|gave:V|a book:O|to Lena:D","I:S|gave:V|Lena:D|a book:O|for her birthday:T","I:S|gave:V|it:Pr|to Lena:D|for her birthday:T","I:S|gave:V|it:Pr|to her:D|for her birthday:T"],
+ "en-a2-speak":["She:S|speaks:V|English:O","She:S|speaks:V|English:O|well:Mn","She:S|speaks:V|English:O|very well:Mn","She:S|speaks:V|English:O|very well:Mn|now:T","She:S|already:F|speaks:V|English:O|very well:Mn"],
+ "en-b1-spain":["I:S|have:H|been:Pa|to Spain:Dn","I:S|have:H|never:F|been:Pa|to Spain:Dn","My parents:S|have:H|never:F|been:Pa|to Spain:Dn","Have:H|your parents:S|ever:F|been:Pa|to Spain:Dn","Did:H|your parents:S|go:Pa|to Spain:Dn|last year:T"],
+ "en-b1-rain":["We:S|stay:V|at home:P","We:S|stay:V|at home:P|because:C|it's raining:V2","If:C|it rains:V2|we:S|will:H|stay:Pa|at home:P","If:C|it rains:V2|tomorrow:T|we:S|will:H|stay:Pa|at home:P","If:C|it rains:V2|tomorrow:T|we:S|won't:H|go out:Pa"],
+ "en-b1-city":["Berlin:S|is:V|big:Ad","Berlin:S|is:V|bigger:Cp|than Erfurt:Th","Berlin:S|is:V|much:Ex|bigger:Cp|than Erfurt:Th","Berlin:S|is:V|much:Ex|more interesting:Cp|than Erfurt:Th","Erfurt:S|is:V|not:Ng|as big:Cp|as Berlin:Th"] };
+const SX_ROLE={ S:["#2F4B7C",["Subject","Subjekt","Sujeto"],["who?","wer?","¿quién?"]], V:["#F25C3B",["Verb","Verb","Verbo"],["conjugated","konjugiert","conjugado"]],
+  M:["#D9481F",["Verb","Verb","Verbo"],["want, can…","wollen, können …","querer, poder…"]], I:["#C2401F",["Infinitive","Infinitiv","Infinitivo"],["right after it","direkt danach","justo después"]],
+  O:["#2A8C82",["Object","Objekt","Objeto"],["what?","was?","¿qué?"]], T:["#E8A21A",["Time","Zeit","Tiempo"],["when?","wann?","¿cuándo?"]], P:["#7B5BC4",["Place","Ort","Lugar"],["where?","wo?","¿dónde?"]],
+  Dn:["#7B5BC4",["Direction","Richtung","Dirección"],["where to?","wohin?","¿adónde?"]], Ng:["#C0392B",["Negation","Verneinung","Negación"],["no / not","nein / nicht","no / not"]],
+  F:["#8A6D3B",["Adverb","Adverb","Adverbio"],["how often?","wie oft?","¿con qué frecuencia?"]], W:["#3C7DBF",["With","Mit","Con"],["with whom?","mit wem?","¿con quién?"]],
+  Wh:["#2A8C82",["Question word","Fragewort","Interrogativo"],["what, when…","was, wann …","qué, cuándo…"]], H:["#D9481F",["Helper verb","Hilfsverb","Auxiliar"],["do, have, will…","do, have, will …","do, have, will…"]],
+  Pa:["#B23A1C",["Main verb","Hauptverb","Verbo principal"],["after the helper","nach dem Hilfsverb","tras el auxiliar"]], Pr:["#8A3FA0",["Pronoun","Pronomen","Pronombre"],["it, lo, la","es, ihn, sie","lo, la, it"]],
+  Pi:["#B0286A",["Pronoun","Pronomen","Pronombre"],["to whom?","wem?","¿a quién?"]], D:["#B0286A",["To whom","Wem","A quién"],["to whom?","wem?","¿a quién?"]],
+  X:["#6B7A8F",["Particle","Partikel","Partícula"],["off, on, up…","off, on, up …","off, on, up…"]], Tp:["#2A8C82",["Topic","Thema","Tema"],["what we talk about","worum es geht","de qué hablamos"]],
+  Ad:["#13806B",["Adjective","Adjektiv","Adjetivo"],["what is it like?","wie ist es?","¿cómo es?"]], Ar:["#2F4B7C",["Article","Artikel","Artículo"],["a, un","ein","un, a"]], N:["#2F4B7C",["Noun","Nomen","Sustantivo"],["thing / person","Ding / Person","cosa / persona"]],
+  C:["#1E8E5A",["Connector","Verbinder","Conector"],["because, when, if","weil, wenn","porque, cuando, si"]], V2:["#E06A3B",["2nd verb","2. Verb","2.º verbo"],["second part","zweiter Teil","segunda parte"]],
+  Qu:["#1E8E5A",["que","que","que"],["joins two verbs","verbindet zwei Verben","une dos verbos"]], Mn:["#2A8C82",["Manner","Art und Weise","Modo"],["how?","wie?","¿cómo?"]],
+  Cp:["#C2781A",["Compare","Vergleich","Comparativo"],["-er / more","-er / mehr","-er / more"]], Th:["#1E8E5A",["than / as","als / wie","que / como"],["compared with","im Vergleich zu","comparado con"]],
+  Pl:["#5B6474",["Polite","Höflich","Cortesía"],["please","bitte","por favor"]], Ex:["#5B6474",["Extra","Extra","Extra"],["makes it stronger","verstärkt","refuerza"]] };
+function sxPx(id,k){ const a=SX_PX[id]; if(!a||!a[k]) return null; return a[k].split("|").map(x=>{ const i=x.lastIndexOf(":"); return { t:x.slice(0,i), r:x.slice(i+1) }; }); }
+/* put the parts in the order the learner used (null if it isn't a reordering of the same parts) */
+function sxMatch(text,parts){ if(!parts) return null; const toks=sxNorm(text).split(" "), used=new Set(), out=[]; let i=0;
+  while(i<toks.length){ let best=-1, len=0; parts.forEach((p,k)=>{ if(used.has(k)) return; const pt=sxNorm(p.t).split(" "); if(pt.length>len&&pt.every((w,j)=>toks[i+j]===w)){ best=k; len=pt.length; } });
+    if(best<0) return null; used.add(best); const raw=text.replace(/[¿?¡!.,]/g,"").split(/\s+/).filter(Boolean).slice(i,i+len).join(" "); out.push({ ...parts[best], t:raw||parts[best].t }); i+=len; }
+  return used.size===parts.length?out:null; }
+function sxStruct(parts,prev){ if(!parts) return ""; const old=new Set((prev||[]).map(p=>sxNorm(p.t)+"|"+p.r));
+  return `<div class="bbwrow sbrow" dir="ltr">${parts.map(p=>{ const R=SX_ROLE[p.r]||SX_ROLE.Ex, nw=prev&&!old.has(sxNorm(p.t)+"|"+p.r);
+    return `<div class="bbwp${nw?" sbnew":""}" style="--c:${R[0]}"><b lang="${SX.lang}">${esc(p.t)}</b><i></i><span>${esc(tr(...R[1]))}</span><small>${esc(tr(...R[2]))}</small></div>`; }).join("")}</div>`; }
+function sxColor(parts){ return parts?parts.map(p=>`<span style="color:${(SX_ROLE[p.r]||SX_ROLE.Ex)[0]};font-weight:800">${esc(p.t)}</span>`).join(" "):""; }
+
 VIEWS.sxb = function(){ if(!SX.ch) return ""; const L=SX.lang, c=SX.ch, n=c.st.length, lvc=l=>`<button class="chip ${SX.lv===l?"on":""}" onclick="sxOpen(SX.lang,'${l}')">${l}</button>`;
   const head=`<div class="topline"><button class="chip" onclick="go('games')">${uiBack()} ${tr("Games","Spiele","Juegos")}</button>${sxLangBar(L)}</div>
    <h2 style="margin:4px 0 8px">🧱 ${tr("Sentence Builder","Satzbauer","Constructor de frases")} · ${PT_FLAG[L]}</h2>
@@ -13645,11 +13691,11 @@ VIEWS.sxb = function(){ if(!SX.ch) return ""; const L=SX.lang, c=SX.ch, n=c.st.l
   if(SX.i>=n){ const last=sxAns(c.st[n-1])[0].t, good=SX.first.filter(Boolean).length;
     return head+`<div class="card center"><div style="font-size:46px">🏆</div><h3 style="margin:4px 0">${tr("Sentence built!","Satz gebaut!","¡Frase construida!")}</h3><p class="note" style="margin:0">${tr(`${good} of ${n} steps right first time`,`${good} von ${n} Schritten gleich richtig`,`${good} de ${n} pasos bien a la primera`)}</p></div>
      <div class="card"><div class="sblab">${tr("Where you started","Dein Anfang","Donde empezaste")}</div><p lang="${L}" style="margin:0 0 12px;font-size:17px">${esc(c.s)}</p>
-      <div class="sblab">${tr("Where you ended","Dein Ziel","Donde terminaste")}</div><p lang="${L}" style="margin:0;font-size:17px;font-weight:800">${esc(last)}</p>${sxMean(c.st[n-1][3])?`<p class="note" style="margin:4px 0 0">${esc(sxMean(c.st[n-1][3]))}</p>`:""}</div>
+      <div class="sblab">${tr("Where you ended","Dein Ziel","Donde terminaste")}</div><p lang="${L}" style="margin:0;font-size:17px;font-weight:800">${esc(last)}</p>${sxMean(c.st[n-1][3])?`<p class="note" style="margin:4px 0 0">${esc(sxMean(c.st[n-1][3]))}</p>`:""}${sxStruct(sxPx(c.id,n),sxPx(c.id,0))}</div>
      <div class="card"><div class="sblab">${tr("You practised","Du hast geübt","Has practicado")}</div>${c.st.map((x,i)=>`<div class="sbdone">${SX_KIND[x[0]][1]} ${esc(tr(...SX_KIND[x[0]][2]))} · <span lang="${L}">${esc(x[1])}</span> <b>${SX.first[i]?"✓":"✗ → ✓"}</b></div>`).join("")}</div>
      <div class="row" style="gap:8px"><button class="btn secondary" onclick="go('games')">${tr("Done","Fertig","Listo")}</button><button class="btn primary" onclick="sxOpen(SX.lang)">🧱 ${tr("New sentence","Neuer Satz","Nueva frase")}</button></div>`; }
   const cur=sxCur(), s=sxStep(), K=SX_KIND[s.k], R=SX.res, ans=s.a[0].t, tip=(SX_TIP[L]||{})[s.k];
-  let body=`<div class="card"><div class="sblab">${tr("Your sentence","Dein Satz","Tu frase")} · ${SX.lv}</div><div class="sbnow" lang="${L}">${esc(cur.t)}</div>${sxMean(cur.m)?`<p class="note" style="margin:2px 0 0">${esc(sxMean(cur.m))}</p>`:""}</div>
+  let body=`<div class="card"><div class="sblab">${tr("Your sentence","Dein Satz","Tu frase")} · ${SX.lv}</div><div class="sbnow" lang="${L}">${esc(cur.t)}</div>${sxMean(cur.m)?`<p class="note" style="margin:2px 0 0">${esc(sxMean(cur.m))}</p>`:""}${R?"":(px=>px?`<details class="sbdet" open><summary>🧩 ${tr("Structure","Satzbau","Estructura")}</summary>${sxStruct(px)}</details>`:"")(sxPx(c.id,SX.i))}</div>
     <div class="sbtask"><div class="sblab">${tr(`Step ${SX.i+1} of ${n}`,`Schritt ${SX.i+1} von ${n}`,`Paso ${SX.i+1} de ${n}`)} · ${K[1]} ${esc(tr(...K[2]))}</div><div style="font-size:17px;font-weight:700">${esc(K[0](s.c))}</div></div>`;
   if(!R){ body+=`<div class="row" style="gap:6px;margin:0 0 8px"><button class="chip ${SX.mode==="tiles"?"on":""}" onclick="sxMode('tiles')">🧩 ${tr("Tiles","Kacheln","Fichas")}</button><button class="chip ${SX.mode==="type"?"on":""}" onclick="sxMode('type')">⌨️ ${tr("Type","Tippen","Escribir")}</button></div>`;
     if(SX.mode==="tiles") body+=`<div class="sbslot">${SX.pick.map(i=>`<button class="sbtile in" lang="${L}" onclick="sxTap(${i})">${esc(SX.pool.find(o=>o.i===i).t)}</button>`).join("")||`<span class="note">${tr("Tap the words in order","Tippe die Wörter der Reihe nach an","Toca las palabras en orden")}</span>`}</div>
@@ -13661,6 +13707,7 @@ VIEWS.sxb = function(){ if(!SX.ch) return ""; const L=SX.lang, c=SX.ch, n=c.st.l
     body+=`<div class="card" style="${R.ok?"border-color:#9FD3C9":"border-color:#F2B4A4"}">${R.ok?`<div class="sblab" style="color:#1E6B63">✅ ${tr("Right!","Richtig!","¡Correcto!")}</div><p class="sbnow" lang="${L}" style="margin:0">${esc(show)}</p>${R.acc?`<p class="note" style="margin:6px 0 0">✍️ ${tr("Watch the accents:","Achte auf die Akzente:","Ojo con los acentos:")} <b lang="${L}">${esc(show)}</b></p>`:""}`
       :`<div class="sblab" style="color:#B8371C">❌ ${tr("Almost!","Fast!","¡Casi!")}</div><p class="sbs" lang="${L}">${d.u}</p><p class="sbs" lang="${L}" style="margin:0">${d.a}</p>${R.xh?`<p style="margin:8px 0 0;font-weight:700">💡 ${esc(tr(...R.xh[1]))}</p>`:""}`}
       ${sxMean(s.m)?`<p class="note" style="margin:6px 0 0">${esc(sxMean(s.m))}</p>`:""}</div>
+     ${(()=>{ const px=sxPx(c.id,SX.i+1), mine=sxMatch(show,px)||px; return px?`<div class="card"><div class="sblab">🧩 ${tr("Structure","Satzbau","Estructura")}</div>${sxStruct(mine,sxPx(c.id,SX.i))}<p class="note" style="margin:6px 0 0">${tr("Highlighted = new in this step","Markiert = neu in diesem Schritt","Resaltado = nuevo en este paso")}</p></div>`:""; })()}
      ${R.ok?sxAlso(s,show):""}
      ${tip?`<div class="card sbtip" style="margin-top:0">💡 ${esc(tr(...tip))}</div>`:""}
      <div class="row" style="gap:8px">${R.ok?"":`<button class="btn secondary" onclick="sxAgain()">🔁 ${tr("Try again","Nochmal","Otra vez")}</button>`}<button class="btn primary" onclick="sxNext()">${SX.i<n-1?tr("Next step →","Nächster Schritt →","Siguiente paso →"):tr("Finish 🏆","Fertig 🏆","Terminar 🏆")}</button></div>`; }
