@@ -1150,7 +1150,7 @@
 <script>/* Extra interface languages live in /i18n/<code>.js (English text → translation). Load the chosen one before the app starts. */
 (function(){ try{ var X=["tr","uk","fa","ur"], v=localStorage.getItem("pt_ui");
   if(!v){ var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase(); if(X.indexOf(n)>-1) v=n; }
-  if(X.indexOf(v)>-1) document.write('<script src="/i18n/'+v+'.js?v=60"><\/script>'); }catch(e){} })();</script>
+  if(X.indexOf(v)>-1) document.write('<script src="/i18n/'+v+'.js?v=61"><\/script>'); }catch(e){} })();</script>
 
 <script>
 /* ===================== CONTENT ===================== */
@@ -1580,7 +1580,7 @@ function bi(en,de,es){ if(es!==undefined) return tr(en,de,es); return `${en} <sp
 function uiSet(l){
   if(!UI_CODES.includes(l)) return;
   if(UI_EXTRA.includes(l) && !I18N_DATA[l]){
-    const sc=document.createElement("script"); sc.src="/i18n/"+l+".js?v=60";
+    const sc=document.createElement("script"); sc.src="/i18n/"+l+".js?v=61";
     sc.onload=()=>uiSet(l); sc.onerror=()=>bToast(offlineMsg()); document.head.appendChild(sc); return;
   }
   UI=l; I18N_T=null; I18N_M.clear();
@@ -12436,7 +12436,7 @@ async function dtSSave(){
 
 /* ---- 📖 Lesen: short stories by level, one sentence at a time ---- */
 const RD={ lang:null, dd:{}, d:null, s:null, cur:null, i:0, show:false, q:null, done:null, loading:false };
-const RD_V="2026-11-24c", RD_LV=["A1","A2","B1","B2","C1"];
+const RD_V="2026-11-29a", RD_LV=["A1","A2","B1","B2","C1"];
 function rdLoad(){ if(!RD.lang){ let l=null; try{ l=localStorage.getItem("pt_rd_lang"); }catch(e){} const L=typeof ptLearning==="function"?ptLearning():[]; if(!l||!L.includes(l)){ const f=L.includes(ptFocus())?ptFocus():"de"; l=["de","es","en"].includes(f)?f:"de"; } RD.lang=l; RD.d=RD.dd[l]||null; }
   if(RD.s) return; try{ RD.s=JSON.parse(localStorage.getItem("pt_read")||"{}"); }catch(e){} RD.s=RD.s||{}; RD.s.done=RD.s.done||{}; RD.s.days=RD.s.days||[]; RD.s.lvs=RD.s.lvs||{}; }
 function rdT(o){ return (o&&o[RD.lang])||""; }

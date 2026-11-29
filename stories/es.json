@@ -13,10 +13,10 @@
 },
 "s": [
 {
-"es": "Es sábado y Pía va al mercado.",
+"es": "Es sábado. Pía va al mercado.",
 "tr": {
-"en": "It's Saturday and Pía goes to the market.",
-"de": "Es ist Samstag und Pía geht auf den Markt."
+"en": "It's Saturday. Pía goes to the market.",
+"de": "Es ist Samstag. Pía geht auf den Markt."
 }
 },
 {
@@ -576,10 +576,10 @@
 }
 },
 {
-"es": "La médica la vio a las once.",
+"es": "La doctora la atendió a las once.",
 "tr": {
 "en": "The doctor saw her at eleven.",
-"de": "Die Ärztin hat sie um elf untersucht."
+"de": "Die Ärztin hat sie um elf drangenommen."
 }
 },
 {
@@ -597,7 +597,7 @@
 }
 },
 {
-"es": "La médica le recomendó descansar y beber mucha agua.",
+"es": "La doctora le recomendó descansar y beber mucha agua.",
 "tr": {
 "en": "The doctor told her to rest and drink lots of water.",
 "de": "Die Ärztin empfahl ihr, sich auszuruhen und viel Wasser zu trinken."
