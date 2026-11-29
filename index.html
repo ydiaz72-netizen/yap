@@ -767,6 +767,23 @@
   .ptsw{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 10px}.ptsw button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}.ptsw button.on{background:#1B2A41;border-color:#1B2A41;color:#fff}.ptsw-rec{margin:6px 0 8px}
   .bblang{display:flex;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}.bblang button{border:none;background:none;border-radius:999px;padding:5px 11px;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}.bblang button.on{background:var(--navy,#1B2A41);color:#fff}
   .esmean{margin-top:8px;padding:8px 10px;background:rgba(255,255,255,.6);border-radius:10px;font-size:15px;line-height:1.4}.esmean span{display:block;color:var(--muted);font-size:14px}
+  @media(max-width:1023px){.dkgrid2.lv .dkside{order:0}}
+  .dklcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 14px}
+  .dklc{text-align:start;background:#fff;border:1.5px solid #ECE7DF;border-radius:18px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:7px;transition:border-color .15s,box-shadow .15s}
+  .dklc:hover{box-shadow:0 6px 16px rgba(27,42,65,.08)}.dklc.on{border-color:#1B2A41;box-shadow:0 0 0 2px #1B2A41 inset}.dklc.warn .dkls{color:#C0392B}
+  .dklc.all{background:linear-gradient(135deg,#2F4B7C,#2A8C82);color:#fff;border:none}.dklc.all .dkls{color:rgba(255,255,255,.85)}.dklc.all.on{box-shadow:0 0 0 3px #F25C3B inset}
+  .dklt{display:flex;align-items:center;gap:8px}.dklt b{font-size:16px}.dklf{font-size:22px}
+  .dklv{font-style:normal;background:#F2B544;color:#1B2A41;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin-inline-start:auto}
+  h3 .dklv{margin-inline-start:6px;vertical-align:middle}
+  .dklbar{height:7px;border-radius:99px;background:#F1EDE6;overflow:hidden}.dklbar i{display:block;height:100%;background:linear-gradient(90deg,#F2B544,#F25C3B);border-radius:99px}
+  .dklm{display:flex;gap:10px;font-size:12.5px;color:var(--muted);font-weight:600}.dkls{font-size:12.5px;font-weight:700;color:#2F4B7C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dkbridge{background:#F6F3EE;border-radius:14px;padding:6px 8px 0}.dkbridge .brsvg{width:100%;height:auto;display:block}
+  .dkkpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.dkkpis div{background:#F6F3EE;border-radius:12px;padding:10px;display:flex;flex-direction:column}
+  .dkkpis b{font-size:22px;font-weight:700;letter-spacing:-.02em}.dkkpis span{font-size:11.5px;color:var(--muted);font-weight:600}.dkkpis em{font-style:normal;font-size:11px;margin-inline-start:4px;font-weight:700}.dkkpis em.up{color:#2A8C82}.dkkpis em.dn{color:#C0392B}
+  @media(max-width:560px){.dkkpis{grid-template-columns:repeat(2,1fr)}}
+  .dkrule{display:block;width:100%;text-align:start;border:none;background:#F6F3EE;border-radius:12px;padding:9px 11px;margin-top:6px;font:inherit;color:var(--ink);cursor:pointer}.dkrule:hover{background:#EFEBE4}
+  .dkrl{font-weight:600;font-size:14px}.dkrp{float:right;font-weight:800;font-size:13px}.dkrule .dkbt{height:6px;margin-top:7px}
+  .dkcoming{display:flex;gap:14px;align-items:flex-start}.dkcoming h3{margin:0 0 4px}
   .dkx{position:absolute;top:6px;right:6px;background:none;border:none;cursor:pointer;font-size:14px;opacity:.6}
   .dktb{display:flex;gap:2px;align-items:center;flex-wrap:nowrap;overflow-x:auto;background:#F6F3EE;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:5px;margin-top:10px;scrollbar-width:none}.dktb::-webkit-scrollbar{display:none}
   .dktb button{flex:none;min-width:34px;height:32px;padding:0 8px;border:none;background:none;border-radius:8px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}.dktb button:hover{background:#fff}.dktb button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);color:var(--plum)}
@@ -8666,7 +8683,7 @@ function nwUnseen(){ const l=nwLatest(); return !!l&&l>nwSeen(); }
 /* 🗂️ Student Desk: your own notes in folders, the words you saved, and PonteShop guides you pinned (sql/desk.sql). Private to you. */
 const DK={ f:null, n:null, pins:null, sw:null, err:"", tab:"home", lang:"", folder:"all", q:"", wq:"", ed:null, busy:false, fEd:null };
 const DK_COL={ teal:"#2A8C82", plum:"#2F4B7C", sun:"#E0A12E", coral:"#F25C3B", sky:"#3B8FD9", leaf:"#5A9E3A" };
-function dkOpen(){ DK.ed=null; DK.fEd=null; DK.tab="home"; go("desk"); dkLoad(); if(SH.list===null||SH.list===undefined) shLoad(); }
+function dkOpen(){ DK.ed=null; DK.fEd=null; DK.tab="home"; const L=ptLearning(); DK.lang=L.length>1?"":L[0]; go("desk"); dkLoad(); if(SH.list===null||SH.list===undefined) shLoad(); }
 async function dkLoad(){
   if(!(A.user&&A.sb)) return; DK.err="";
   try{
@@ -8703,7 +8720,7 @@ VIEWS.desk = function(){
   return top+`<div class="dkp">
     <h1 class="dkwel"><span>${tr("Welcome back,","Willkommen zurück,","Bienvenido/a,")}</span> ${esc(name||tr("friend","Freund","amigo"))}!</h1>
     ${DK.err?`<div class="card" style="background:var(--coral-soft);padding:10px 14px">${esc(DK.err)}</div>`:""}
-    ${dkLangTabs()}
+    ${dkLangCards()}
     <div class="dktabs2" role="tablist">${tb("home",tr("Overview","Übersicht","Resumen"))}${tb("notes",tr("Notes","Notizen","Notas"),dkNotesF().length)}${tb("words",tr("Words","Wörter","Palabras"),nW)}${tb("guides",tr("Guides","Materialien","Guías"),dkGuidesF().length)}</div>
     ${DK.tab==="home"?dkDash():DK.tab==="words"?dkWordsHtml():DK.tab==="guides"?dkGuidesHtml():dkNotesHtml()}</div>`;
 };
@@ -8714,6 +8731,56 @@ function dkDue(){ const now=Date.now(); let n=0; for(const id in VC.p){ const x=
 function dkWeekNotes(){ const t=Date.now()-7*864e5; return (DK.n||[]).filter(n=>new Date(n.updated_at).getTime()>=t).length; }
 function dkWotd(){ const W=dkWords(); if(!W.length) return null; const d=new Date(); let h=d.getFullYear()*400+d.getMonth()*31+d.getDate()+(DK.wShift||0); return W[((h%W.length)+W.length)%W.length]; }
 function dkGender(w){ const m=/^(der|die|das)\s/i.exec(w||""); return m?m[1].toLowerCase():""; }
+/* 🌍 Desk = my languages HQ: one card per language I learn, tap one to see everything for it (same switch as Home + Bridge Report) */
+function dkLangDays(l){ const D=new Set();
+  if(l==="de"){ for(const k in (VC.days||{})) if((VC.days[k].n||0)>0) D.add(k); try{ bbLoad(); (BB.s.days||[]).forEach(d=>D.add(d)); }catch(e){} try{ rdLoad(); (RD.s.days||[]).forEach(d=>D.add(d)); }catch(e){} }
+  else if(l==="es"){ try{ esLoad(); (ES.s.days||[]).forEach(d=>D.add(d)); }catch(e){} }
+  return D; }
+function dkStreakOf(D){ const d=new Date(); if(!D.has(bbDs(d))) d.setDate(d.getDate()-1); let n=0; while(D.has(bbDs(d))){ n++; d.setDate(d.getDate()-1); } return n; }
+function dkWeekOf(D){ const d=new Date(), dow=(d.getDay()+6)%7, out=[];
+  for(let i=0;i<7;i++){ const x=new Date(d); x.setDate(d.getDate()-dow+i); out.push({ l:x.toLocaleDateString(UI==="de"?"de-DE":UI==="es"?"es-ES":"en-GB",{weekday:"narrow"}), done:D.has(bbDs(x)), today:i===dow, future:i>dow }); }
+  return out; }
+function dkPlankOf(l){ if(l==="es") return esPlank(); if(l==="en") return null; const keep=BR.lang; BR.lang="de"; let P=null; try{ P=brPlank(); }catch(e){} BR.lang=keep; return P; }
+function dkRules(l){ let D={}, M={}; if(l==="es"){ esLoad(); D=ES.s.dna||{}; M=ES_DNA; } else if(l==="de"){ try{ D=recDna(); }catch(e){} M=BB_DNA; }
+  return Object.keys(D).filter(k=>M[k]).map(k=>{ const [o,b]=D[k]; return { k, o, n:o+b, pct:o+b?o/(o+b):0, l:tr(...M[k][0]), go:l==="es"?`ES.th='${M[k][2]}';bbOpen('es')`:`bbChStart(${M[k][2]})` }; }).filter(x=>x.n>=3); }
+function dkRep(l){ if(l==="en"||!(A.user&&A.sb)) return null; if(BR.dl[l]) return BR.dl[l]; DK.rq=DK.rq||{}; if(DK.rq[l]) return null; DK.rq[l]=1;
+  (async()=>{ try{ await llFlush(); let tz="Europe/Berlin"; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz; }catch(e){}
+    let { data, error }=await A.sb.rpc("pt_bridge_report",{ p_tz:tz, p_lang:l }); if(error&&l==="de") ({ data, error }=await A.sb.rpc("pt_bridge_report",{ p_tz:tz }));
+    if(!error&&data){ BR.dl[l]=data; if(S.screen==="desk") xr(); } }catch(e){} })();
+  return null; }
+function dkPick(l){ DK.lang=l; DK.tab="home"; if(l) ptSetFocus(l); else xr(); }
+function dkLangCards(){ const L=ptLearning(); if(!L.length) return "";
+  const card=l=>{ const P=dkPlankOf(l), D=dkLangDays(l), st=dkStreakOf(D), wk=dkWeekOf(D).filter(d=>d.done).length, weak=dkRules(l).filter(r=>r.pct<.8).sort((a,b)=>a.pct-b.pct)[0];
+    const last=[...D].sort().pop(), idle=last?Math.floor((Date.now()-new Date(last+"T12:00").getTime())/864e5):null;
+    const status=l==="en"?`🎁 ${tr("Games coming soon","Spiele kommen bald","Juegos pronto")}`:!last?`🌱 ${tr("Not started yet","Noch nicht begonnen","Aún sin empezar")}`:idle>=3?`⚠️ ${tr(`No practice for ${idle} days`,`${idle} Tage nicht geübt`,`${idle} días sin practicar`)}`:weak?`🎯 ${esc(weak.l)}`:`✓ ${tr("On track","Auf Kurs","Vas bien")}`;
+    return `<button class="dklc ${DK.lang===l?"on":""} ${idle>=3?"warn":""}" onclick="dkPick('${l}')" aria-pressed="${DK.lang===l}">
+      <div class="dklt"><span class="dklf">${PT_FLAG[l]}</span><b>${ptLname(l)}</b>${P?`<i class="dklv">${P.lv}${P.plus?"+":""}</i>`:""}</div>
+      <div class="dklbar"><i style="width:${P?Math.round(Math.min(11,P.pos+0.3)/11*100):0}%"></i></div>
+      <div class="dklm"><span>${P?tr(`Plank ${P.plank}/11`,`Brett ${P.plank}/11`,`Tabla ${P.plank}/11`):"–"}</span><span>🔥 ${st}</span><span>📅 ${wk}/7</span></div>
+      <div class="dkls">${status}</div></button>`; };
+  return `<div class="dklcs">${L.length>1?`<button class="dklc all ${!DK.lang?"on":""}" onclick="dkPick('')" aria-pressed="${!DK.lang}"><div class="dklt"><span class="dklf">🌍</span><b>${tr("All","Alle","Todos")}</b></div><div class="dkls">${tr(`${L.length} languages`,`${L.length} Sprachen`,`${L.length} idiomas`)}</div></button>`:""}${L.map(card).join("")}</div>`; }
+/* the big picture for one language */
+function dkLangView(l){ const P=dkPlankOf(l), D=dkLangDays(l), st=dkStreakOf(D), wk=dkWeekOf(D), rep=dkRep(l), c=rep&&rep.cur||{}, pv=rep&&rep.prev||{};
+  if(l==="en") return `<div class="dkc dkwide dkcoming"><div style="font-size:40px">🇬🇧</div><div><h3>${tr("English games are coming","Englisch-Spiele kommen","Llegan juegos en inglés")}</h3><p class="dksub">${tr("Until then: practise with real people. Your notes and guides for English are below.","Bis dahin: üb mit echten Menschen. Deine Notizen und Materialien für Englisch findest du unten.","Mientras tanto: practica con gente real. Tus notas y guías de inglés están abajo.")}</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="dkpill" onclick="luOpen()">💬 ${tr("English lounge","Englisch-Lounge","Sala de inglés")}</button><button class="dkpill" onclick="go('sessions')">📅 ${tr("Sessions","Sessions","Sesiones")}</button><button class="dkpill" onclick="nwOpen('soon')">🎁 ${tr("Vote for a game","Spiel wählen","Vota un juego")}</button></div></div></div>`;
+  const nextLv=P.li<4?BR_LV[P.li+1]:P.li===4?"C2":null, toNext=Math.max(0,(P.li+1)*2+1-P.plank), mins=Math.round((c.secs||0)/60), pmins=Math.round((pv.secs||0)/60);
+  const trend=(a,b)=>b?`<em class="${a>=b?"up":"dn"}">${a>=b?"▲":"▼"} ${Math.abs(a-b)}</em>`:"";
+  const progress=`<div class="dkc dkwide"><div class="dkch"><h3>${PT_FLAG[l]} ${ptLname(l)} <span class="dklv">${P.lv}${P.plus?"+":""}</span></h3><button class="dkpill" onclick="brOpen()">🌉 ${tr("Full report","Ganzer Bericht","Informe completo")}</button></div>
+    <div class="dkbridge">${brBridge(null,P.plank,false)}</div>
+    <p class="dksub" style="margin:4px 0 12px">${tr(`Plank ${P.plank} of 11`,`Brett ${P.plank} von 11`,`Tabla ${P.plank} de 11`)}${nextLv&&toNext?` · ${tr(`${toNext} to ${nextLv}`,`noch ${toNext} bis ${nextLv}`,`${toNext} hasta ${nextLv}`)}`:""} · ${l==="es"?tr("built from the Spanish rules you master","aus den spanischen Regeln, die du sicher kannst","según las reglas de español que dominas"):tr("built from the words you really know","aus den Wörtern, die du wirklich kannst","según las palabras que de verdad sabes")}</p>
+    <div class="dkkpis"><div><b>${c.days||0}${trend(c.days||0,pv.days||0)}</b><span>${tr("active days","aktive Tage","días activos")}</span></div><div><b>${mins}${trend(mins,pmins)}</b><span>${tr("minutes","Minuten","minutos")}</span></div><div><b>${c.n?Math.round((c.ok||0)/c.n*100)+"%":"–"}</b><span>${tr("right","richtig","bien")}</span></div><div><b>${l==="es"?(P.rules||0):(c.sent||0)}</b><span>${l==="es"?tr("rules mastered","Regeln sicher","reglas dominadas"):tr("sentences","Sätze","frases")}</span></div></div>
+    <p class="dksub" style="margin:8px 0 0;font-size:12px">${tr("Last 7 days, compared with the week before.","Letzte 7 Tage, verglichen mit der Woche davor.","Últimos 7 días, comparados con la semana anterior.")}</p></div>`;
+  const R=dkRules(l), strong=R.filter(r=>r.pct>=.8&&r.n>=5).sort((a,b)=>b.pct-a.pct||b.n-a.n).slice(0,2), weak=R.filter(r=>r.pct<.8).sort((a,b)=>a.pct-b.pct).slice(0,2);
+  const rr=(r,col)=>`<button class="dkrule" onclick="${r.go}"><span class="dkrl">${esc(r.l)}</span><span class="dkrp" style="color:${col}">${r.o}/${r.n}</span><div class="dkbt" style="background:${col}22"><div class="dkbf" style="width:${Math.round(r.pct*100)}%;background:${col}"></div></div></button>`;
+  const rules=`<div class="dkc"><div class="dkch"><h3>${tr("Grammar","Grammatik","Gramática")}</h3><span class="dkover">🧬</span></div>
+    ${weak.length?`<div class="dkover" style="margin:0 0 4px">🎯 ${tr("Practise next","Als Nächstes üben","Practica ahora")}</div>${weak.map(r=>rr(r,"#F25C3B")).join("")}`:""}
+    ${strong.length?`<div class="dkover" style="margin:10px 0 4px">💪 ${tr("Strong","Sicher","Fuerte")}</div>${strong.map(r=>rr(r,"#2A8C82")).join("")}`:""}
+    ${!weak.length&&!strong.length?`<p class="dksub">${tr("Build a few sentences and your strong and weak rules show up here.","Bau ein paar Sätze, dann erscheinen hier deine starken und schwachen Regeln.","Construye unas frases y aquí verás tus reglas fuertes y débiles.")}</p><button class="dkpill" onclick="bbOpen('${l}')">🌉 ${tr("Bridge Builder","Brückenbauer","Constructor de puentes")}</button>`:""}</div>`;
+  return progress+rules; }
+function dkTodayCard(){ let st=null; try{ st=recState(); }catch(e){} if(!st||!st.tips.length) return "";
+  const done=st.tips.map(t=>recIsDone(st,t)), nd=done.filter(Boolean).length;
+  return `<div class="dkc"><div class="dkch"><h3>${tr("Today","Heute","Hoy")} ${PT_FLAG[ptFocus()]}</h3><span class="dkover">${nd}/${st.tips.length} ✅</span></div>
+    ${st.tips.slice(0,4).map((t,i)=>`<button class="dktask" onclick="${t.go}"><span class="dkti2 ${done[i]?"done":""}">${done[i]?"✓":t.e}</span><span class="dktl">${esc(recTitle(t))}<small>${done[i]?tr("Done today 🎉","Heute erledigt 🎉","Hecho hoy 🎉"):esc(recTx(t.why))}</small></span></button>`).join("")}</div>`; }
 function dkLangTabs(){ const L=dkLangs(); if(L.length<2) return "";
   const b=(k,l)=>`<button class="${DK.lang===k?"on":""}" onclick="DK.lang='${k}';xr()">${l}</button>`;
   return `<div class="dklang">${b("",tr("All languages","Alle Sprachen","Todos los idiomas"))}${L.map(k=>b(k,`${T[k].flag} ${esc(lname(k))}`)).join("")}</div>`; }
@@ -8724,8 +8791,8 @@ function dkWeek(){ const d=new Date(), dow=(d.getDay()+6)%7, out=[];
     out.push({ l:x.toLocaleDateString(UI==="de"?"de-DE":UI==="es"?"es-ES":"en-GB",{weekday:"narrow"}), done:!!((VC.days||{})[k]||{}).n, today:i===dow, future:i>dow }); }
   return out; }
 function dkWordStats(){ const now=Date.now(); let learning=0, mastered=0, due=0; for(const id in VC.p){ const x=VC.p[id]; if(!x||!x.r) continue; if(x.i>=21) mastered++; else learning++; if(x.d<=now) due++; } return { learning, mastered, due, total:learning+mastered }; }
-function dkDash(){
-  const st=typeof vcStreak==="function"?vcStreak():0, wk=dkWeek(), ws=dkWordStats(), today=(VC.days||{})[vcToday()]||{};
+function dkDash(){ const LG=DK.lang, Dset=LG?dkLangDays(LG):new Set([...dkLangDays("de"),...dkLangDays("es")]);
+  const st=dkStreakOf(Dset), wk=dkWeekOf(Dset), ws=dkWordStats(), today=(VC.days||{})[vcToday()]||{};
   const goal=VC.goal||10, newLeft=Math.max(0,goal-(today.w||0)), notesToday=(DK.n||[]).filter(n=>new Date(n.updated_at).toDateString()===new Date().toDateString()).length;
   const N=dkNotesF().slice().sort((a,b)=>(b.pinned-a.pinned)||(b.updated_at>a.updated_at?1:-1)), first=N[0], rest=N.slice(1,3);
   const ic=n=>{ const f=dkFolder(n.folder_id); return `<span class="dkic" style="background:${f?DK_COL[f.color]:"var(--plum)"}1F;color:${f?DK_COL[f.color]:"var(--plum)"}">${n.pinned?"📌":"📝"}</span>`; };
@@ -8738,8 +8805,10 @@ function dkDash(){
      :`<p class="dksub">${tr("Start with a template:","Starte mit einer Vorlage:","Empieza con una plantilla:")}</p>${dkTpls().slice(0,3).map(t=>`<button class="dkrowi" onclick="dkNew('${t[0]}')"><span class="dkic c-${t[3]}">${t[1]}</span><span class="dkrt">${t[2]}</span><span class="dkplus">＋</span></button>`).join("")}`}
   </div>`;
   const bar=(label,n,max,col,soft,click)=>`<button class="dkbarc" ${click?`onclick="${click}"`:"disabled"}><div class="dkbl">${label}</div><div class="dkbt" style="background:${soft}"><div class="dkbf" style="width:${max?Math.max(n?8:0,Math.round(100*n/max)):0}%;background:${col}">${n}</div></div></button>`;
-  const max=Math.max(ws.total,ws.due,1);
-  const wordsCard=`<div class="dkc"><div class="dkch"><h3>${tr("My words","Meine Wörter","Mis palabras")}</h3><button class="dkpill" onclick="vcOpen()">▷ ${tr("Practise","Üben","Practicar")}</button></div>
+  const max=Math.max(ws.total,ws.due,1), nW=dkWords().length;
+  const wordsCard=LG&&LG!=="de"?`<div class="dkc"><div class="dkch"><h3>${tr("My words","Meine Wörter","Mis palabras")} ${PT_FLAG[LG]}</h3><button class="dkpill" onclick="DK.tab='words';xr()">${tr("See all","Alle","Ver todas")} →</button></div>
+    <div class="dkbig">${nW}<span>${tr(`${ptLname(LG)} words<br>you saved`,`${ptLname(LG)}-Wörter,<br>die du gespeichert hast`,`palabras de ${ptLname(LG).toLowerCase()}<br>guardadas`)}</span></div>
+    <p class="dksub">${tr("Save words in your sessions and lounges and they show up here. Flashcards for this language are coming.","Speichere Wörter in Sessions und Lounges, dann erscheinen sie hier. Karteikarten für diese Sprache kommen.","Guarda palabras en sesiones y salas y aparecerán aquí. Pronto habrá tarjetas para este idioma.")}</p></div>`:`<div class="dkc"><div class="dkch"><h3>${tr("My words","Meine Wörter","Mis palabras")}</h3><button class="dkpill" onclick="vcOpen()">▷ ${tr("Practise","Üben","Practicar")}</button></div>
     <div class="dkbig">${ws.total}<span>${tr("words in your<br>flashcards","Wörter in deinen<br>Karteikarten","palabras en tus<br>tarjetas")}</span></div>
     <div class="dkbars">${bar(tr("Due today","Heute fällig","Para hoy"),ws.due,max,"#F25C3B","#FCE6DF","vcOpen()")}${bar(tr("Learning","Am Lernen","Aprendiendo"),ws.learning,max,"#2F4B7C","#DDE5F4","vcOpen()")}${bar(tr("Mastered","Gemeistert","Dominadas"),ws.mastered,max,"#2A8C82","#D3EFEA","")}
       <button class="dkbarc soon" onclick="DK.tab='words';xr()"><div class="dkbl">${tr("Your saved words","Deine gespeicherten Wörter","Tus palabras guardadas")}</div><div class="dkbn">${dkWords().length} →</div></button></div>
@@ -8751,7 +8820,7 @@ function dkDash(){
       ${dkGuidesF().length>4?`<button class="linkbtn" style="margin-top:8px" onclick="DK.tab='guides';xr()">${tr("See all","Alle ansehen","Ver todas")} (${dkGuidesF().length}) →</button>`:""}`
      :`<p class="dksub">${tr("Pin free guides from PonteShop with 📌 and they show up here.","Hefte kostenlose Materialien aus PonteShop mit 📌 an, dann erscheinen sie hier.","Fija guías gratis de PonteShop con 📌 y aparecerán aquí.")}</p><button class="dkpill" onclick="shOpen()">📘 PonteShop</button>`}
   </div>`;
-  const actCard=`<div class="dkc"><div class="dkch"><h3>${tr("Activity","Aktivität","Actividad")}</h3><button class="dkround" aria-label="${tr("Flashcards","Karteikarten","Tarjetas")}" onclick="vcOpen()">📅</button></div>
+  const actCard=`<div class="dkc"><div class="dkch"><h3>${tr("Activity","Aktivität","Actividad")}${LG?" "+PT_FLAG[LG]:""}</h3><button class="dkround" aria-label="${tr("Flashcards","Karteikarten","Tarjetas")}" onclick="vcOpen()">📅</button></div>
     <div class="dkbig">${st}<span>${tr("days<br>in a row","Tage<br>am Stück","días<br>seguidos")}</span></div>
     <div class="dkweek">${wk.map(d=>`<span class="${d.done?"on":d.today?"now":""}" title="${d.l}">${d.done?"⚡":d.l}</span>`).join("")}</div></div>`;
   const task=(ic,n,label,mins,done,click)=>`<button class="dktask" onclick="${click}"><span class="dkti2 ${done?"done":""}">${done?"✓":ic}</span><span class="dktl"><small>${n}</small>${label}</span><span class="dkmin">${done?"✓":mins+"<small>m</small>"}</span></button>`;
@@ -8763,7 +8832,8 @@ function dkDash(){
   const w=dkWotd();
   const wotdCard=w?`<div class="dkc dkwotd2" onclick="DK.wFlip=!DK.wFlip;xr()" role="button" tabindex="0"><div class="dkch"><small class="dkover">${tr("Word of the day","Wort des Tages","Palabra del día")}</small><button class="dkround" aria-label="${tr("Another word","Anderes Wort","Otra palabra")}" onclick="event.stopPropagation();DK.wShift=(DK.wShift||0)+1;DK.wFlip=false;xr()">›</button></div>
     <div class="dkwd g-${DK.wFlip?"":dkGender(w.word)}">${esc(DK.wFlip?w.meaning:w.word)}</div><div class="dksub" style="margin:2px 0 0">${DK.wFlip?esc(w.ex||w.word):tr("Tap to see the meaning","Tippen für die Bedeutung","Toca para ver el significado")}</div></div>`:"";
-  return `<div class="dkgrid2"><div class="dkmain"><div class="dkpair">${notesCard}${wordsCard}</div>${guidesCard}</div><aside class="dkside">${actCard}${tasksCard}${wotdCard}</aside></div>`;
+  const todayCard=dkTodayCard();
+  return `<div class="dkgrid2 ${LG?"lv":""}"><div class="dkmain">${LG?dkLangView(LG):""}<div class="dkpair">${notesCard}${LG==="en"?"":wordsCard}</div>${guidesCard}</div><aside class="dkside">${actCard}${todayCard||tasksCard}${LG&&LG!=="de"?"":wotdCard}</aside></div>`;
 }
 /* 🧩 Note templates: never start from a blank page */
 function dkTpls(){ return [
@@ -8932,7 +9002,7 @@ async function dkFolderDel(id){ const f=dkFolder(id); if(!f) return;
 function dkWords(){ const out=[], seen=new Set();
   for(const w of MW.list||[]){ const k=w.word.toLowerCase(); if(seen.has(k)) continue; seen.add(k); out.push({ id:w.id, word:w.word, meaning:w.meaning, ex:w.example, src:w.src, own:1 }); }
   for(const w of DK.sw||[]){ const k=w.word.toLowerCase(); if(seen.has(k)) continue; seen.add(k); out.push({ word:w.word, meaning:w.meaning, ex:w.example, src:w.title, lang:w.lang, sess:1 }); }
-  return out; }
+  return DK.lang?out.filter(w=>DK.lang==="de"?(!w.lang||w.lang==="de"):w.lang===DK.lang):out; }
 function dkWordsHtml(){ const all=dkWords(), q=DK.wq.trim().toLowerCase(), L=q?all.filter(w=>(w.word+" "+w.meaning).toLowerCase().includes(q)):all, F=DK.flip||(DK.flip={});
   const flipped=Object.keys(F).filter(k=>F[k]).length;
   return `<div class="card dkadd"><b>＋ ${tr("Add a word","Wort hinzufügen","Añadir una palabra")}</b>
