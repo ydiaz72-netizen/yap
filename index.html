@@ -1150,7 +1150,7 @@
 <script>/* Extra interface languages live in /i18n/<code>.js (English text → translation). Load the chosen one before the app starts. */
 (function(){ try{ var X=["tr","uk","fa","ur"], v=localStorage.getItem("pt_ui");
   if(!v){ var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase(); if(X.indexOf(n)>-1) v=n; }
-  if(X.indexOf(v)>-1) document.write('<script src="/i18n/'+v+'.js?v=58"><\/script>'); }catch(e){} })();</script>
+  if(X.indexOf(v)>-1) document.write('<script src="/i18n/'+v+'.js?v=59"><\/script>'); }catch(e){} })();</script>
 
 <script>
 /* ===================== CONTENT ===================== */
@@ -1580,7 +1580,7 @@ function bi(en,de,es){ if(es!==undefined) return tr(en,de,es); return `${en} <sp
 function uiSet(l){
   if(!UI_CODES.includes(l)) return;
   if(UI_EXTRA.includes(l) && !I18N_DATA[l]){
-    const sc=document.createElement("script"); sc.src="/i18n/"+l+".js?v=58";
+    const sc=document.createElement("script"); sc.src="/i18n/"+l+".js?v=59";
     sc.onload=()=>uiSet(l); sc.onerror=()=>bToast(offlineMsg()); document.head.appendChild(sc); return;
   }
   UI=l; I18N_T=null; I18N_M.clear();
@@ -12730,7 +12730,7 @@ VIEWS.conj = function(){
 };
 
 /* ---------- 🌉 Save the Pal: word guessing on a bridge. Each wrong letter drops a plank; 6 and the Pal falls in the water. Words come from the flashcard decks. ---------- */
-const HM={ s:null, lv:null, th:"", w:null, pal:"kiko", got:[], bad:[], hint:0, end:null, anim:"" };
+const HM={ lang:"de", lvs:{}, s:null, lv:null, th:"", w:null, pal:"kiko", got:[], bad:[], hint:0, end:null, anim:"" };
 const HM_MAX=6, HM_ORDER=[0,5,1,4,2,3], HM_KEYS=["QWERTZUIOPÜ","ASDFGHJKLÖÄ","YXCVBNMß"];
 function hmLoad(){ if(HM.s) return; try{ HM.s=JSON.parse(localStorage.getItem("pt_hm")||"{}"); }catch(e){} HM.s=Object.assign({ win:0, lose:0, st:0, best:0, days:[] },HM.s||{}); }
 function hmSave(){ try{ localStorage.setItem("pt_hm",JSON.stringify(HM.s)); }catch(e){} }
@@ -13602,20 +13602,25 @@ function sbWordSheet(){ const W=SB.word; if(!W) return "";
     <button class="chip" onclick="SB.word=null;xr()">✕</button></div>
     <p style="font-size:18px;margin:12px 0 4px">💬 ${esc(W.mean)}</p>${W.form?`<p class="note" style="margin:0">${esc(W.form)}</p>`:""}
     ${W.ok&&!W.have?`<button class="btn secondary" style="margin-top:14px" onclick="sbWordSave()">➕ ${tr("Add to my flashcards","Zu meinen Karteikarten","Añadir a mis tarjetas")}</button>`:W.deck?`<p class="note" style="margin:12px 0 0">✅ ${tr("Already in the PonteTalk flashcards","Schon in den PonteTalk-Karteikarten","Ya está en las tarjetas de PonteTalk")}</p>`:""}</div></div>`; }
-async function hmOpen(){ hmLoad(); HM.lv=HM.lv||VC.level||"A1"; if(!VC.d){ go("hangman"); try{ await vcLoadData(); }catch(e){} } hmNew(); Promise.all([DT.man===undefined?dtLoadManifest():null, MW.list===null?mwLoad():null]).then(()=>{ if(S.screen==="hangman") xr(); }).catch(()=>{}); }
-function hmNew(){ if(!VC.d){ go("hangman"); return; }
+async function hmOpen(l){ hmLoad(); if(!l){ try{ l=localStorage.getItem("pt_hm_lang"); }catch(e){} const L=typeof ptLearning==="function"?ptLearning():[]; if(!l||!L.includes(l)) l=L.includes(ptFocus())?ptFocus():"de"; if(!["de","es","en"].includes(l)) l="de"; }
+  if(HM.lang!==l){ HM.lvs[HM.lang]=HM.lv; HM.lv=HM.lvs[l]||null; HM.th=""; HM.w=null; } HM.lang=l; try{ localStorage.setItem("pt_hm_lang",l); }catch(e){}
+  if(l!=="de"){ if(!HM_LV.includes(HM.lv)) HM.lv="A1"; hmNew(); window.scrollTo(0,0); return; }
+  HM.lv=VC_LEVELS.includes(HM.lv)?HM.lv:VC.level||"A1"; if(!VC.d){ go("hangman"); try{ await vcLoadData(); }catch(e){} } hmNew(); Promise.all([DT.man===undefined?dtLoadManifest():null, MW.list===null?mwLoad():null]).then(()=>{ if(S.screen==="hangman") xr(); }).catch(()=>{}); }
+function hmNew(){ if(HM.lang!=="de"){ const pool=hmWords(HM.lang).filter(w=>w.lv===HM.lv&&(!HM.th||w.t===HM.th)&&(!HM.w||w.id!==HM.w.id));
+    if(!pool.length&&HM.th){ HM.th=""; return hmNew(); } const ks=Object.keys(PALS); Object.assign(HM,{ w:pool[Math.floor(Math.random()*pool.length)], pal:ks[Math.floor(Math.random()*ks.length)], got:[], bad:[], hint:0, end:null, anim:"" }); go("hangman"); return; }
+  if(!VC.d){ go("hangman"); return; }
   const pool=VC.d.words.filter(w=>w.lv===HM.lv&&(!HM.th||w.t===HM.th)&&hmOk(w)&&(!HM.w||w.id!==HM.w.id));
   if(!pool.length){ HM.th=""; return hmNew(); }
   const ks=Object.keys(PALS); Object.assign(HM,{ w:pool[Math.floor(Math.random()*pool.length)], pal:ks[Math.floor(Math.random()*ks.length)], got:[], bad:[], hint:0, end:null, anim:"" }); go("hangman"); }
-function hmLetters(){ return [...hmBase(HM.w)].map(hmUp); }
-function hmGuess(c){ if(HM.end||HM.got.includes(c)||HM.bad.includes(c)) return; const L=hmLetters();
+function hmLetters(){ return HM.lang!=="de"?[...HM.w.b].map(c=>c.toUpperCase()):[...hmBase(HM.w)].map(hmUp); }
+function hmGuess(c){ if(HM.end||HM.got.includes(c)||HM.bad.includes(c)) return; const L=hmLetters().map(hmFold);
   if(L.includes(c)){ HM.got.push(c); HM.anim=""; } else { HM.bad.push(c); HM.anim="drop"; }
   hmCheck(); xr(); }
-function hmHint(){ if(HM.end||HM.bad.length>=HM_MAX-1) return; const left=[...new Set(hmLetters())].filter(c=>!HM.got.includes(c)); if(!left.length) return;
+function hmHint(){ if(HM.end||HM.bad.length>=HM_MAX-1) return; const left=[...new Set(hmLetters().map(hmFold))].filter(c=>!HM.got.includes(c)); if(!left.length) return;
   HM.got.push(left[Math.floor(Math.random()*left.length)]); HM.bad.push("💡"); HM.hint++; HM.anim="drop"; hmCheck(); xr(); }
-function hmCheck(){ const L=hmLetters(), won=L.every(c=>HM.got.includes(c)), lost=HM.bad.length>=HM_MAX;
+function hmCheck(){ const L=hmLetters().map(hmFold), won=L.every(c=>HM.got.includes(c)), lost=HM.bad.length>=HM_MAX;
   if(!won&&!lost) return; hmLoad(); HM.end=won?"win":"lose"; HM.anim=won?"win":"fall";
-  llAdd("hangman","spelling",won,HM.w&&(HM.w.w||HM.w.word)||hmLetters().join(""),null,null);
+  llAdd("hangman","spelling",won,HM.w&&(HM.w.w||HM.w.word)||hmLetters().join(""),null,null,HM.lang);
   if(won){ HM.s.win++; HM.s.st++; HM.s.best=Math.max(HM.s.best,HM.s.st); } else { HM.s.lose++; HM.s.st=0; }
   const t=bbDs(new Date()); if(!HM.s.days.includes(t)) HM.s.days=HM.s.days.concat([t]).slice(-60); hmSave(); recCount("hm",3); }
 function hmMine(){ const w=HM.w; vcStudy(w.id); bToast("🃏 "+tr("Added to your flashcard reviews ✅","Zu deinen Karteikarten-Wiederholungen hinzugefügt ✅","Añadida a tus repasos de tarjetas ✅")); xr(); }
@@ -13636,14 +13641,355 @@ function hmBridge(){ const gone=HM.bad.length, removed=new Set(HM_ORDER.slice(0,
     <g class="${palCls}" transform="translate(132 ${palY})"><svg width="60" height="60" viewBox="0 0 100 100" aria-hidden="true">${PALS[HM.pal].s.replace(/'/g,'"')}</svg></g>
     <text x="300" y="24" text-anchor="end" font-size="14" font-weight="800" fill="${gone>=4?"#C0392B":"#1B2A41"}">${"🪵".repeat(6-gone)}</text>
   </svg>`; }
-VIEWS.hangman = function(){ hmLoad();
+/* ---------- 🌉 Save the Pal in 🇪🇸 Spanish and 🇬🇧 English ----------
+   "word|emoji|meaning|meaning|theme"  · 🇪🇸 meanings = English, German · 🇬🇧 meanings = German, Spanish */
+const HM_SRC={ es:{
+A1:`la manzana|🍎|apple|Apfel|food
+el pan|🍞|bread|Brot|food
+el queso|🧀|cheese|Käse|food
+la leche|🥛|milk|Milch|food
+el café|☕|coffee|Kaffee|food
+la naranja|🍊|orange|Orange|food
+el huevo|🥚|egg|Ei|food
+el arroz|🍚|rice|Reis|food
+el pollo|🍗|chicken|Hähnchen|food
+la sopa|🍲|soup|Suppe|food
+el pescado|🐟|fish (to eat)|Fisch (zum Essen)|food
+la casa|🏠|house|Haus|home
+la mesa|🍽️|table|Tisch|home
+la silla|🪑|chair|Stuhl|home
+la cama|🛏️|bed|Bett|home
+la puerta|🚪|door|Tür|home
+la ventana|🪟|window|Fenster|home
+la cocina|🍳|kitchen|Küche|home
+la llave|🔑|key|Schlüssel|home
+la madre|👩|mother|Mutter|people
+el padre|👨|father|Vater|people
+el hermano|👦|brother|Bruder|people
+la hermana|👧|sister|Schwester|people
+el amigo|🧑|friend|Freund|people
+la abuela|👵|grandmother|Oma|people
+el perro|🐶|dog|Hund|animals
+el gato|🐱|cat|Katze|animals
+el pájaro|🐦|bird|Vogel|animals
+el caballo|🐴|horse|Pferd|animals
+la calle|🛣️|street|Straße|city
+la tienda|🏪|shop|Laden|city
+el tren|🚆|train|Zug|city
+el coche|🚗|car|Auto|city
+la playa|🏖️|beach|Strand|city
+el parque|🌳|park|Park|city
+el lunes|📅|Monday|Montag|time
+la noche|🌙|night|Nacht|time
+la semana|🗓️|week|Woche|time
+hoy|📆|today|heute|time
+rojo|🔴|red|rot|describe
+azul|🔵|blue|blau|describe
+verde|🟢|green|grün|describe
+grande|🐘|big|groß|describe
+pequeño|🐭|small|klein|describe
+comer|🍽️|to eat|essen|verbs
+beber|🥤|to drink|trinken|verbs
+dormir|😴|to sleep|schlafen|verbs
+hablar|🗣️|to speak|sprechen|verbs
+leer|📖|to read|lesen|verbs
+vivir|🏡|to live|wohnen|verbs`,
+A2:`el viaje|🧭|trip|Reise|travel
+el avión|✈️|plane|Flugzeug|travel
+la maleta|🧳|suitcase|Koffer|travel
+el billete|🎫|ticket|Fahrkarte|travel
+el hotel|🏨|hotel|Hotel|travel
+la estación|🚉|station|Bahnhof|travel
+el mapa|🗺️|map|Landkarte|travel
+la frontera|🛂|border|Grenze|travel
+la cabeza|🙂|head|Kopf|body
+la mano|✋|hand|Hand|body
+el pie|🦶|foot|Fuß|body
+el ojo|👁️|eye|Auge|body
+la boca|👄|mouth|Mund|body
+el médico|🩺|doctor|Arzt|body
+la farmacia|💊|pharmacy|Apotheke|body
+el dolor|🤕|pain|Schmerz|body
+la camisa|👔|shirt|Hemd|clothes
+el zapato|👞|shoe|Schuh|clothes
+el vestido|👗|dress|Kleid|clothes
+la chaqueta|🧥|jacket|Jacke|clothes
+el sombrero|👒|hat|Hut|clothes
+la lluvia|🌧️|rain|Regen|nature
+la nieve|❄️|snow|Schnee|nature
+el sol|☀️|sun|Sonne|nature
+el viento|🌬️|wind|Wind|nature
+la montaña|⛰️|mountain|Berg|nature
+el río|🏞️|river|Fluss|nature
+el árbol|🌳|tree|Baum|nature
+la flor|🌸|flower|Blume|nature
+el trabajo|💼|work|Arbeit|work
+la oficina|🏢|office|Büro|work
+el jefe|🧑‍💼|boss|Chef|work
+la reunión|🤝|meeting|Besprechung|work
+el examen|📝|exam|Prüfung|work
+el libro|📚|book|Buch|work
+el jardín|🌷|garden|Garten|home
+la nevera|🧊|fridge|Kühlschrank|home
+el espejo|🪞|mirror|Spiegel|home
+cansado|😴|tired|müde|feelings
+feliz|😊|happy|glücklich|feelings
+triste|😢|sad|traurig|feelings
+enfadado|😠|angry|wütend|feelings
+nervioso|😬|nervous|nervös|feelings
+barato|💸|cheap|billig|describe
+caro|💰|expensive|teuer|describe
+viajar|🧳|to travel|reisen|verbs
+comprar|🛍️|to buy|kaufen|verbs
+cocinar|🍳|to cook|kochen|verbs
+nadar|🏊|to swim|schwimmen|verbs
+bailar|💃|to dance|tanzen|verbs
+esperar|⏳|to wait|warten|verbs`,
+B1:`el sueldo|💶|salary|Gehalt|work
+la empresa|🏭|company|Firma|work
+el contrato|📄|contract|Vertrag|work
+la entrevista|🎤|interview|Vorstellungsgespräch|work
+el horario|🕘|timetable|Zeitplan|work
+la jubilación|👴|retirement|Rente|work
+la basura|🗑️|rubbish|Müll|nature
+el reciclaje|♻️|recycling|Recycling|nature
+la energía|⚡|energy|Energie|nature
+el clima|🌍|climate|Klima|nature
+la sequía|🏜️|drought|Dürre|nature
+el bosque|🌲|forest|Wald|nature
+la pantalla|📱|screen|Bildschirm|media
+la noticia|📰|piece of news|Nachricht|media
+el periódico|🗞️|newspaper|Zeitung|media
+la contraseña|🔐|password|Passwort|media
+el anuncio|📢|advert|Anzeige|media
+la esperanza|🌈|hope|Hoffnung|feelings
+el miedo|😨|fear|Angst|feelings
+la confianza|🤝|trust|Vertrauen|feelings
+el orgullo|🦚|pride|Stolz|feelings
+la culpa|😔|guilt|Schuld|feelings
+el éxito|🏆|success|Erfolg|feelings
+el fracaso|📉|failure|Misserfolg|feelings
+la sorpresa|🎁|surprise|Überraschung|feelings
+la enfermedad|🤒|illness|Krankheit|body
+la receta|📋|prescription|Rezept|body
+la cita|📅|appointment|Termin|body
+el seguro|🛡️|insurance|Versicherung|admin
+el alquiler|🏠|rent|Miete|admin
+el vecino|🏘️|neighbour|Nachbar|admin
+el impuesto|💸|tax|Steuer|admin
+la multa|🚫|fine (to pay)|Bußgeld|admin
+conseguir|🎯|to achieve|erreichen|verbs
+mejorar|📈|to improve|verbessern|verbs
+ahorrar|🐷|to save (money)|sparen|verbs
+olvidar|🤔|to forget|vergessen|verbs
+elegir|☑️|to choose|wählen|verbs
+desarrollar|🌱|to develop|entwickeln|verbs
+sugerir|💡|to suggest|vorschlagen|verbs
+prometer|🤞|to promise|versprechen|verbs
+amable|😊|kind|freundlich|describe
+orgulloso|🦚|proud|stolz|describe
+agotado|🥵|exhausted|erschöpft|describe
+sencillo|🙂|simple|einfach|describe
+peligroso|⚠️|dangerous|gefährlich|describe
+disponible|✅|available|verfügbar|describe` },
+en:{
+A1:`apple|🍎|Apfel|manzana|food
+bread|🍞|Brot|pan|food
+cheese|🧀|Käse|queso|food
+milk|🥛|Milch|leche|food
+coffee|☕|Kaffee|café|food
+orange|🍊|Orange|naranja|food
+egg|🥚|Ei|huevo|food
+rice|🍚|Reis|arroz|food
+chicken|🍗|Hähnchen|pollo|food
+soup|🍲|Suppe|sopa|food
+fish|🐟|Fisch|pescado|food
+house|🏠|Haus|casa|home
+table|🍽️|Tisch|mesa|home
+chair|🪑|Stuhl|silla|home
+bed|🛏️|Bett|cama|home
+door|🚪|Tür|puerta|home
+window|🪟|Fenster|ventana|home
+kitchen|🍳|Küche|cocina|home
+key|🔑|Schlüssel|llave|home
+mother|👩|Mutter|madre|people
+father|👨|Vater|padre|people
+brother|👦|Bruder|hermano|people
+sister|👧|Schwester|hermana|people
+friend|🧑|Freund|amigo|people
+grandmother|👵|Oma|abuela|people
+dog|🐶|Hund|perro|animals
+cat|🐱|Katze|gato|animals
+bird|🐦|Vogel|pájaro|animals
+horse|🐴|Pferd|caballo|animals
+street|🛣️|Straße|calle|city
+shop|🏪|Laden|tienda|city
+train|🚆|Zug|tren|city
+car|🚗|Auto|coche|city
+beach|🏖️|Strand|playa|city
+park|🌳|Park|parque|city
+Monday|📅|Montag|lunes|time
+night|🌙|Nacht|noche|time
+week|🗓️|Woche|semana|time
+today|📆|heute|hoy|time
+red|🔴|rot|rojo|describe
+blue|🔵|blau|azul|describe
+green|🟢|grün|verde|describe
+big|🐘|groß|grande|describe
+small|🐭|klein|pequeño|describe
+eat|🍽️|essen|comer|verbs
+drink|🥤|trinken|beber|verbs
+sleep|😴|schlafen|dormir|verbs
+speak|🗣️|sprechen|hablar|verbs
+read|📖|lesen|leer|verbs
+live|🏡|wohnen|vivir|verbs`,
+A2:`journey|🧭|Reise|viaje|travel
+plane|✈️|Flugzeug|avión|travel
+suitcase|🧳|Koffer|maleta|travel
+ticket|🎫|Fahrkarte|billete|travel
+hotel|🏨|Hotel|hotel|travel
+station|🚉|Bahnhof|estación|travel
+map|🗺️|Landkarte|mapa|travel
+border|🛂|Grenze|frontera|travel
+head|🙂|Kopf|cabeza|body
+hand|✋|Hand|mano|body
+foot|🦶|Fuß|pie|body
+eye|👁️|Auge|ojo|body
+mouth|👄|Mund|boca|body
+doctor|🩺|Arzt|médico|body
+pharmacy|💊|Apotheke|farmacia|body
+pain|🤕|Schmerz|dolor|body
+shirt|👔|Hemd|camisa|clothes
+shoe|👞|Schuh|zapato|clothes
+dress|👗|Kleid|vestido|clothes
+jacket|🧥|Jacke|chaqueta|clothes
+hat|👒|Hut|sombrero|clothes
+rain|🌧️|Regen|lluvia|nature
+snow|❄️|Schnee|nieve|nature
+sun|☀️|Sonne|sol|nature
+wind|🌬️|Wind|viento|nature
+mountain|⛰️|Berg|montaña|nature
+river|🏞️|Fluss|río|nature
+tree|🌳|Baum|árbol|nature
+flower|🌸|Blume|flor|nature
+work|💼|Arbeit|trabajo|work
+office|🏢|Büro|oficina|work
+boss|🧑‍💼|Chef|jefe|work
+meeting|🤝|Besprechung|reunión|work
+exam|📝|Prüfung|examen|work
+book|📚|Buch|libro|work
+garden|🌷|Garten|jardín|home
+fridge|🧊|Kühlschrank|nevera|home
+mirror|🪞|Spiegel|espejo|home
+tired|😴|müde|cansado|feelings
+happy|😊|glücklich|feliz|feelings
+sad|😢|traurig|triste|feelings
+angry|😠|wütend|enfadado|feelings
+nervous|😬|nervös|nervioso|feelings
+cheap|💸|billig|barato|describe
+expensive|💰|teuer|caro|describe
+travel|🧳|reisen|viajar|verbs
+buy|🛍️|kaufen|comprar|verbs
+cook|🍳|kochen|cocinar|verbs
+swim|🏊|schwimmen|nadar|verbs
+dance|💃|tanzen|bailar|verbs
+wait|⏳|warten|esperar|verbs`,
+B1:`salary|💶|Gehalt|sueldo|work
+company|🏭|Firma|empresa|work
+contract|📄|Vertrag|contrato|work
+interview|🎤|Vorstellungsgespräch|entrevista|work
+timetable|🕘|Zeitplan|horario|work
+retirement|👴|Rente|jubilación|work
+rubbish|🗑️|Müll|basura|nature
+recycling|♻️|Recycling|reciclaje|nature
+energy|⚡|Energie|energía|nature
+climate|🌍|Klima|clima|nature
+drought|🏜️|Dürre|sequía|nature
+forest|🌲|Wald|bosque|nature
+screen|📱|Bildschirm|pantalla|media
+headline|📰|Schlagzeile|titular|media
+newspaper|🗞️|Zeitung|periódico|media
+password|🔐|Passwort|contraseña|media
+advert|📢|Anzeige|anuncio|media
+hope|🌈|Hoffnung|esperanza|feelings
+fear|😨|Angst|miedo|feelings
+trust|🤝|Vertrauen|confianza|feelings
+pride|🦚|Stolz|orgullo|feelings
+guilt|😔|Schuld|culpa|feelings
+success|🏆|Erfolg|éxito|feelings
+failure|📉|Misserfolg|fracaso|feelings
+surprise|🎁|Überraschung|sorpresa|feelings
+illness|🤒|Krankheit|enfermedad|body
+prescription|📋|Rezept|receta|body
+appointment|📅|Termin|cita|body
+insurance|🛡️|Versicherung|seguro|admin
+rent|🏠|Miete|alquiler|admin
+neighbour|🏘️|Nachbar|vecino|admin
+tax|💸|Steuer|impuesto|admin
+queue|🚶|Schlange (anstehen)|cola (fila)|admin
+achieve|🎯|erreichen|conseguir|verbs
+improve|📈|verbessern|mejorar|verbs
+save|🐷|sparen|ahorrar|verbs
+forget|🤔|vergessen|olvidar|verbs
+choose|☑️|wählen|elegir|verbs
+develop|🌱|entwickeln|desarrollar|verbs
+suggest|💡|vorschlagen|sugerir|verbs
+promise|🤞|versprechen|prometer|verbs
+complain|😤|sich beschweren|quejarse|verbs
+kind|😊|freundlich|amable|describe
+proud|🦚|stolz|orgulloso|describe
+exhausted|🥵|erschöpft|agotado|describe
+simple|🙂|einfach|sencillo|describe
+dangerous|⚠️|gefährlich|peligroso|describe
+available|✅|verfügbar|disponible|describe
+reliable|🤝|zuverlässig|fiable|describe` } };
+const HM_TH={ food:["🍎","Food","Essen","Comida"], home:["🏠","Home","Zuhause","Casa"], people:["👪","People","Menschen","Personas"], animals:["🐾","Animals","Tiere","Animales"], city:["🏙️","Town","Stadt","Ciudad"],
+  time:["⏰","Time","Zeit","Tiempo"], describe:["🎨","Describing","Beschreiben","Describir"], verbs:["🏃","Verbs","Verben","Verbos"], travel:["✈️","Travel","Reisen","Viajes"], body:["🩺","Body & health","Körper & Gesundheit","Cuerpo y salud"],
+  clothes:["👕","Clothes","Kleidung","Ropa"], nature:["🌿","Nature & weather","Natur & Wetter","Naturaleza y tiempo"], work:["💼","Work & school","Arbeit & Schule","Trabajo y escuela"], feelings:["💛","Feelings","Gefühle","Sentimientos"],
+  media:["📱","Media","Medien","Medios"], admin:["🏛️","Money & paperwork","Geld & Ämter","Dinero y trámites"] };
+const HM_LV=["A1","A2","B1"], HM_KB={ es:["QWERTYUIOP","ASDFGHJKLÑ","ZXCVBNM"], en:["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"] };
+const HM_W={};
+function hmWords(l){ if(HM_W[l]) return HM_W[l]; const out=[];
+  for(const lv of HM_LV) for(const row of HM_SRC[l][lv].split("\n")){ const [w,e,m1,m2,t]=row.split("|"), am=l==="es"&&w.match(/^(el|la) (.+)$/);
+    out.push({ id:l+":"+w, w, b:am?am[2]:w, art:am?am[1]:"", e, m:[m1,m2], t, lv }); }
+  return HM_W[l]=out; }
+function hmFold(c){ return HM.lang==="es"&&c!=="Ñ"?c.normalize("NFD").replace(/[̀-ͯ]/g,""):c; }
+function hmMeanX(w){ return HM.lang==="es"?(UI==="de"?w.m[1]:w.m[0]):(UI==="de"?w.m[0]:UI==="es"?w.m[1]:""); }
+function hmSay(){ try{ const w=HM.w, u=new SpeechSynthesisUtterance(HM.lang==="es"?w.w:w.b); u.lang=HM.lang==="es"?"es-ES":"en-GB"; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} }
+function hmLangBar(){ return `<div class="bblang" role="tablist" aria-label="${tr("Language","Sprache","Idioma")}">${[["de","🇩🇪","Deutsch"],["es","🇪🇸","Español"],["en","🇬🇧","English"]].map(([k,f,n])=>`<button class="${(HM.lang||"de")===k?"on":""}" onclick="hmOpen('${k}')" title="${n}">${f}<span class="bbln"> ${n}</span></button>`).join("")}</div>`; }
+function hmViewX(){ const w=HM.w, L=hmLetters(), P=PALS[HM.pal], lg=HM.lang, mean=hmMeanX(w), th=HM_TH[w.t], lab=t=>tr(t[1],t[2],t[3]);
+  const slots=L.map(c=>{ const g=HM.got.includes(hmFold(c)); return `<span class="hmslot ${g?"on":""} ${HM.end==="lose"&&!g?"miss":""}">${g||HM.end?c:""}</span>`; }).join("");
+  const keys=HM_KB[lg].map(r=>`<div class="hmrow">${[...r].map(c=>{ const st=HM.got.includes(c)?"ok":HM.bad.includes(c)?"no":""; return `<button class="hmkey ${st}" ${st||HM.end?"disabled":""} onclick="hmGuess('${c}')" aria-label="${c}">${c}</button>`; }).join("")}</div>`).join("");
+  const themes=Object.keys(HM_TH).filter(k=>hmWords(lg).some(x=>x.lv===HM.lv&&x.t===k));
+  return `<div class="topline"><button class="chip" onclick="go('games')">${uiBack()} ${tr("Games","Spiele","Juegos")}</button>${hmLangBar()}</div>
+  <h2 style="margin:4px 0 2px">🌉 ${tr("Save the Pal","Rette den Pal","Salva al Pal")} · ${PT_FLAG[lg]}</h2>
+  <p class="note" style="margin:0 0 8px">${tr(`Guess the word before ${P.n} falls in the water. Each wrong letter drops a plank.`,`Errate das Wort, bevor ${P.n} ins Wasser fällt. Jeder falsche Buchstabe kostet ein Brett.`,`Adivina la palabra antes de que ${P.n} caiga al agua. Cada letra incorrecta quita una tabla.`)}${lg==="es"?" "+tr("Accents fill in by themselves: A also gives Á.","Akzente kommen von selbst: A gibt auch Á.","Las tildes salen solas: la A también da Á."):""}</p>
+  <div class="hmopts"><div class="hmlv">${HM_LV.map(l=>`<button class="chip ${l===HM.lv?"on":""}" onclick="HM.lv='${l}';HM.th='';hmNew()">${l}</button>`).join("")}</div>
+    <select class="input" aria-label="${tr("Topic","Thema","Tema")}" onchange="HM.th=this.value;hmNew()"><option value="">${tr("All topics","Alle Themen","Todos los temas")}</option>${themes.map(k=>`<option value="${k}" ${k===HM.th?"selected":""}>${HM_TH[k][0]} ${esc(lab(HM_TH[k]))}</option>`).join("")}</select></div>
+  <div class="card" style="margin:8px 0;padding:12px">${hmBridge()}
+    <div class="hmhint">💡 <span style="font-size:20px">${w.e}</span> ${mean?`<b>${esc(mean)}</b> · `:""}${th?`${esc(lab(th))} · `:""}${w.art?`<b>${w.art}</b> · `:""}${L.length} ${tr("letters","Buchstaben","letras")}</div>
+    <div class="hmword" lang="${lg}">${slots}</div>
+    ${HM.bad.filter(x=>x!=="💡").length?`<div class="note center" style="margin:4px 0 0">${tr("Wrong","Falsch","Incorrectas")}: <b style="color:#C0392B;letter-spacing:2px">${HM.bad.filter(x=>x!=="💡").join(" ")}</b></div>`:""}
+  </div>
+  ${HM.end?`<div class="card hmend ${HM.end}">
+    <h3 style="margin:0 0 4px">${HM.end==="win"?`🎉 ${tr(`${P.n} is safe!`,`${P.n} ist gerettet!`,`¡${P.n} está a salvo!`)}`:`💦 ${tr(`Splash! ${P.n} fell in.`,`Platsch! ${P.n} ist ins Wasser gefallen.`,`¡Plaf! ${P.n} cayó al agua.`)}`}</h3>
+    <div style="font-size:22px;font-weight:800" lang="${lg}">${w.e} ${esc(w.w)}</div>
+    ${mean?`<div style="color:var(--teal,#2A8C82);font-weight:700">${esc(mean)}</div>`:""}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${"speechSynthesis" in window?`<button class="chip" onclick="hmSay()">🔊 ${tr("Listen","Anhören","Escuchar")}</button>`:""}</div>
+    <button class="btn primary" style="width:100%;margin-top:12px" onclick="hmNew()">${tr("Next word","Nächstes Wort","Siguiente palabra")} →</button></div>`
+  :`<div class="hmkeys">${keys}</div>
+    <div class="hmact"><button class="chip" ${HM.bad.length>=HM_MAX-1?"disabled":""} onclick="hmHint()">💡 ${tr("Show a letter · −1 plank","Buchstabe zeigen · −1 Brett","Mostrar una letra · −1 tabla")}</button>
+    <button class="chip" onclick="hmNew()">⏭ ${tr("Skip","Überspringen","Saltar")}</button></div>`}
+  <p class="note center" style="margin-top:10px">${tr(`Best streak: ${HM.s.best} · Saved: ${HM.s.win} · Fell: ${HM.s.lose}`,`Beste Serie: ${HM.s.best} · Gerettet: ${HM.s.win} · Gefallen: ${HM.s.lose}`,`Mejor racha: ${HM.s.best} · Salvados: ${HM.s.win} · Caídas: ${HM.s.lose}`)}</p>`; }
+
+VIEWS.hangman = function(){ hmLoad(); if(HM.lang!=="de"&&HM.w) return hmViewX();
   if(!VC.d) return `<p class="note center">…</p>`;
   const w=HM.w, L=hmLetters(), P=PALS[HM.pal], m=(w.w||"").match(/^(der|die|das) /), lab=t=>{ const l=vcLang(); return l==="es"?t[2]:l==="ar"?t[3]:l==="fa"?t[4]:t[1]; };
   const slots=L.map(c=>`<span class="hmslot ${HM.got.includes(c)?"on":""} ${HM.end==="lose"&&!HM.got.includes(c)?"miss":""}">${HM.got.includes(c)||HM.end?c:""}</span>`).join("");
   const keys=HM_KEYS.map(r=>`<div class="hmrow">${[...r].map(c=>{ const st=HM.got.includes(c)?"ok":HM.bad.includes(c)?"no":""; return `<button class="hmkey ${st}" ${st||HM.end?"disabled":""} onclick="hmGuess('${c}')" aria-label="${c}">${c}</button>`; }).join("")}</div>`).join("");
   const themes=Object.entries(VC.d.themes).filter(([k])=>VC.d.words.some(x=>x.lv===HM.lv&&x.t===k&&hmOk(x)));
-  return `<div class="topline"><button class="chip" onclick="go('games')">${uiBack()} ${tr("Games","Spiele","Juegos")}</button><span>🔥 ${HM.s.st} · ✅ ${HM.s.win}</span></div>
-  <h2 style="margin:4px 0 2px">🌉 ${tr("Save the Pal","Rette den Pal","Salva al Pal")}</h2>
+  return `<div class="topline"><button class="chip" onclick="go('games')">${uiBack()} ${tr("Games","Spiele","Juegos")}</button>${hmLangBar()}</div>
+  <h2 style="margin:4px 0 2px">🌉 ${tr("Save the Pal","Rette den Pal","Salva al Pal")} · 🇩🇪</h2>
   <p class="note" style="margin:0 0 8px">${tr(`Guess the word before ${P.n} falls in the water. Each wrong letter drops a plank.`,`Errate das Wort, bevor ${P.n} ins Wasser fällt. Jeder falsche Buchstabe kostet ein Brett.`,`Adivina la palabra antes de que ${P.n} caiga al agua. Cada letra incorrecta quita una tabla.`)}</p>
   <div class="hmopts"><div class="hmlv">${VC_LEVELS.map(l=>`<button class="chip ${l===HM.lv?"on":""}" onclick="HM.lv='${l}';HM.th='';hmNew()">${l}</button>`).join("")}</div>
     <select class="input" aria-label="${tr("Topic","Thema","Tema")}" onchange="HM.th=this.value;hmNew()"><option value="">${tr("All topics","Alle Themen","Todos los temas")}</option>${themes.map(([k,t])=>`<option value="${k}" ${k===HM.th?"selected":""}>${t[0]} ${esc(lab(t))}</option>`).join("")}</select></div>
@@ -13683,7 +14029,7 @@ VIEWS.games = function(){
     <button class="btn primary" onclick="kjOpen()">${playLbl()}</button></div>
   <div class="card"><h3>🧱 ${tr("Sentence Builder","Satzbauer","Constructor de frases")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New: Spanish & English","Neu: Spanisch & Englisch","Nuevo: español e inglés")}</span></h3><p class="note">${tr("One sentence that grows step by step: Dativ, Akkusativ, bei, auf, weil… or the same sentence in past, present and future. With the sentence structure after every step.","Ein Satz, der Schritt für Schritt wächst: Dativ, Akkusativ, bei, auf, weil … oder derselbe Satz in Vergangenheit, Gegenwart und Zukunft. Mit Satzbau nach jedem Schritt.","Una frase que crece paso a paso: dativo, acusativo, bei, auf, weil… o la misma frase en pasado, presente y futuro. Con la estructura después de cada paso.")}</p>
     <button class="btn primary" onclick="sxGo()">${playLbl()}</button></div>
-  <div class="card"><h3>🌉 ${tr("Save the Pal","Rette den Pal","Salva al Pal")} <span class="note" style="font-weight:600">· 🇩🇪 A1–C1</span></h3><p class="note">${tr("Guess the German word letter by letter. Wrong letters drop planks from the bridge!","Errate das deutsche Wort Buchstabe für Buchstabe. Falsche Buchstaben lassen Bretter fallen!","Adivina la palabra alemana letra por letra. ¡Las letras incorrectas quitan tablas del puente!")}</p>
+  <div class="card"><h3>🌉 ${tr("Save the Pal","Rette den Pal","Salva al Pal")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New: Spanish & English","Neu: Spanisch & Englisch","Nuevo: español e inglés")}</span></h3><p class="note">${tr("Guess the word letter by letter in German, Spanish or English. Wrong letters drop planks from the bridge!","Errate das Wort Buchstabe für Buchstabe, auf Deutsch, Spanisch oder Englisch. Falsche Buchstaben lassen Bretter fallen!","Adivina la palabra letra por letra en alemán, español o inglés. ¡Las letras incorrectas quitan tablas del puente!")}</p>
     <button class="btn primary" onclick="hmOpen()">${playLbl()}</button></div>
   <div class="card"><h3>📖 ${tr("Easy reads","Lesen","Lecturas fáciles")} <span class="note" style="font-weight:600">· 🇩🇪 A1–C1</span></h3><p class="note">${tr("Short stories with Pía, Bruno and friends. One sentence at a time, with the meaning and sentence parts.","Kurze Geschichten mit Pía, Bruno und Freunden. Satz für Satz, mit Bedeutung und Satzteilen.","Historias cortas con Pía, Bruno y sus amigos. Frase a frase, con significado y partes de la frase.")}</p>
     <button class="btn primary" onclick="rdOpen()">${tr("Read","Lesen","Leer")}</button></div>
