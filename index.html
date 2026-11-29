@@ -1128,7 +1128,7 @@
 <script>/* Extra interface languages live in /i18n/<code>.js (English text → translation). Load the chosen one before the app starts. */
 (function(){ try{ var X=["tr","uk","fa","ur"], v=localStorage.getItem("pt_ui");
   if(!v){ var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase(); if(X.indexOf(n)>-1) v=n; }
-  if(X.indexOf(v)>-1) document.write('<script src="/i18n/'+v+'.js?v=53"><\/script>'); }catch(e){} })();</script>
+  if(X.indexOf(v)>-1) document.write('<script src="/i18n/'+v+'.js?v=54"><\/script>'); }catch(e){} })();</script>
 
 <script>
 /* ===================== CONTENT ===================== */
@@ -1558,7 +1558,7 @@ function bi(en,de,es){ if(es!==undefined) return tr(en,de,es); return `${en} <sp
 function uiSet(l){
   if(!UI_CODES.includes(l)) return;
   if(UI_EXTRA.includes(l) && !I18N_DATA[l]){
-    const sc=document.createElement("script"); sc.src="/i18n/"+l+".js?v=53";
+    const sc=document.createElement("script"); sc.src="/i18n/"+l+".js?v=54";
     sc.onload=()=>uiSet(l); sc.onerror=()=>bToast(offlineMsg()); document.head.appendChild(sc); return;
   }
   UI=l; I18N_T=null; I18N_M.clear();
@@ -10017,13 +10017,14 @@ async function bbShareImg(){ const S2=BB.share||{}, W=1080, H=1350, c=document.c
   lines.forEach((ln,li)=>{ const tot=ln.reduce((a,x)=>a+x[2],0)+14*(ln.length-1); let x=W/2-tot/2; const y=ry+30+li*92;
     ln.forEach(([t,r,tw])=>{ g.fillStyle=BB_COL[r]||"#2F4B7C"; rr(x,y,tw,76,18); g.fill(); g.fillStyle="#fff"; g.fillText(t,x+tw/2,y+40); x+=tw+14; }); });
   /* stats */
-  const sy=ry+rh+40, cw=(W-120-40)/3, st=[["⚡",S2.xp||0,tr("points","Punkte","puntos")],["🔥",S2.streak||0,tr("days in a row","Tage in Folge","días seguidos")],["🏅",(S2.rank||"").replace(/^\S+\s/,""),tr("level","Level","nivel")]];
+  const sy=ry+rh+40, cw=(W-120-40)/3, st=[["⚡",S2.xp||0,tr("points","Punkte","puntos")],["🔥",S2.streak||0,tr("days in a row","Tage in Folge","días seguidos")],["🇩🇪",S2.cf||"A1",tr("level","Level","nivel")]];
   st.forEach(([e,v,l],i)=>{ const x=60+i*(cw+20); g.fillStyle="#fff"; rr(x,sy,cw,180,28); g.fill(); g.strokeStyle="#ECE6DC"; g.lineWidth=3; g.stroke();
     g.fillStyle="#1B2A41"; g.font=F(400,48); g.fillText(e,x+cw/2,sy+45); g.font=F(800,String(v).length>9?34:50); g.fillText(String(v),x+cw/2,sy+102); g.fillStyle="#5B6474"; g.font=F(600,28); g.fillText(l,x+cw/2,sy+150); });
   /* footer */
-  g.fillStyle="#F25C3B"; rr(60,H-180,W-120,130,36); g.fill(); g.fillStyle="#fff"; g.font=F(800,44); g.fillText(tr("Can you beat me? Play free:","Schaffst du mehr? Gratis spielen:","¿Me superas? Juega gratis:"),W/2,H-138); g.font=F(700,38); g.fillText("pontetalk.setzio.com",W/2,H-88);
+  g.fillStyle="#F25C3B"; rr(60,H-180,W-120,130,36); g.fill(); g.fillStyle="#fff"; const q=tr("How far can you get in German?","Wie weit kommst du auf Deutsch?","¿Hasta dónde llegas en alemán?"); g.font=F(800,44); while(g.measureText(q).width>W-180&&parseInt(g.font)>28) g.font=F(800,parseInt(g.font)-2); g.fillText(q,W/2,H-138); g.font=F(700,36); g.fillText(tr("Play free:","Gratis spielen:","Juega gratis:")+" pontetalk.setzio.com",W/2,H-88);
   return await new Promise(res=>c.toBlob(res,"image/png")); }
-async function bbShare(){ const text=tr("I just built German sentences on PonteTalk 🌉 Can you beat my score?","Ich habe gerade auf PonteTalk deutsche Sätze gebaut 🌉 Schaffst du mehr Punkte?","Acabo de construir frases en alemán en PonteTalk 🌉 ¿Puedes superar mi puntuación?");
+async function bbShare(){ const S2=BB.share||{}, pts=S2.xp||0, cf=S2.cf||"A1";
+  const text=tr(`I scored ${pts} points building German sentences (${cf}) on PonteTalk 🌉 How far can you get?`,`Ich habe auf PonteTalk ${pts} Punkte mit deutschen Sätzen geholt (${cf}) 🌉 Wie weit kommst du?`,`Conseguí ${pts} puntos construyendo frases en alemán (${cf}) en PonteTalk 🌉 ¿Hasta dónde llegas tú?`);
   bToast(tr("Making your picture…","Bild wird erstellt…","Creando tu imagen…"));
   let blob=null; try{ blob=await bbShareImg(); }catch(e){}
   const file=blob?new File([blob],"pontetalk-bridge.png",{ type:"image/png" }):null;
@@ -10103,7 +10104,7 @@ function bbQCard(){ const q=bbQs(), done=q.ids.filter(id=>(q.p[id]||0)>=BB_Q[id]
     <div class="bbqr ${q.chest?"ok":""}"><div style="flex:1;font-weight:700">${tr("All 3 quests: bonus","Alle 3 Quests: Bonus","Las 3 misiones: bonus")}</div><b style="font-size:22px">${q.chest?"🎉":"🎁"}</b><b>+20</b></div>
     <p class="note" style="margin:8px 0 0">⏱ ${tr("New quests every day.","Jeden Tag neue Quests.","Misiones nuevas cada día.")}</p></div>`; }
 function bbDone(o){ /* lesson-complete screen */
-  BB.share={ title:o.title, xp:o.xp, stars:o.stars||0, best:o.best||null, streak:bbDayStreak(), rank:bbRank(bbLevel()) };
+  BB.share={ title:o.title, xp:o.xp, stars:o.stars||0, best:o.best||null, streak:bbDayStreak(), rank:bbRank(bbLevel()), cf:((BB_THEMES[BB.th]||{}).cf)||"A1" };
   const acc=o.tries?Math.round(o.ok/o.tries*100):100, ds=bbDayStreak();
   return `<div class="card center bbdone"><div class="bbdonebig">${o.stars?"⭐".repeat(o.stars):"🌉"}</div>
     <h2 style="margin:4px 0">${o.title}</h2><p class="note" style="margin:0 0 12px">${o.sub}</p>
