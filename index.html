@@ -1150,7 +1150,7 @@
 <script>/* Extra interface languages live in /i18n/<code>.js (English text → translation). Load the chosen one before the app starts. */
 (function(){ try{ var X=["tr","uk","fa","ur"], v=localStorage.getItem("pt_ui");
   if(!v){ var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase(); if(X.indexOf(n)>-1) v=n; }
-  if(X.indexOf(v)>-1) document.write('<script src="/i18n/'+v+'.js?v=59"><\/script>'); }catch(e){} })();</script>
+  if(X.indexOf(v)>-1) document.write('<script src="/i18n/'+v+'.js?v=60"><\/script>'); }catch(e){} })();</script>
 
 <script>
 /* ===================== CONTENT ===================== */
@@ -1580,7 +1580,7 @@ function bi(en,de,es){ if(es!==undefined) return tr(en,de,es); return `${en} <sp
 function uiSet(l){
   if(!UI_CODES.includes(l)) return;
   if(UI_EXTRA.includes(l) && !I18N_DATA[l]){
-    const sc=document.createElement("script"); sc.src="/i18n/"+l+".js?v=59";
+    const sc=document.createElement("script"); sc.src="/i18n/"+l+".js?v=60";
     sc.onload=()=>uiSet(l); sc.onerror=()=>bToast(offlineMsg()); document.head.appendChild(sc); return;
   }
   UI=l; I18N_T=null; I18N_M.clear();
@@ -8289,7 +8289,7 @@ function recList(){ const F=ptFocus(); if(F==="es") return recListEs(); if(F==="
   /* always-available extras, so "One more tip" never comes back empty */
   try{ const D=recDna(), w=recWeak(D), ks=Object.keys(D).filter(k=>k!==w&&BB_DNA[k]&&D[k][1]).sort((a,b)=>D[a][0]/(D[a][0]+D[a][1])-D[b][0]/(D[b][0]+D[b][1])), k2=ks[0];
     if(k2){ const [o,b]=D[k2], pct=Math.round(o/(o+b)*100); if(pct<90) R.push({ k:"bb2", sk:k2, p:14, e:"🧬", t:L(`Practise: ${tr(...BB_DNA[k2][0])} (${pct}%)`,`Übe: ${BB_DNA[k2][0][1]} (${pct}%)`,`Practica: ${BB_DNA[k2][0][2]} (${pct}%)`), why:tr(...BB_DNA[k2][1]), go:`bbChStart(${BB_DNA[k2][2]})` }); } }catch(e){}
-  try{ rdLoad(); if(!(RD.s.days||[]).includes(bbDs(new Date()))){ const st=rdOfDay(); R.push({ k:"story", p:13, e:"📖", t:st?L(`Story of the day: ${st.title.de}`,`Geschichte des Tages: ${st.title.de}`,`Historia del día: ${st.title.de}`):L("Read a short story","Lies eine kurze Geschichte","Lee una historia corta"),
+  try{ rdLoad(); if(!(RD.s.days||[]).includes(bbDs(new Date()))){ const st=RD.lang==="de"?rdOfDay():null; R.push({ k:"story", p:13, e:"📖", t:st?L(`Story of the day: ${st.title.de}`,`Geschichte des Tages: ${st.title.de}`,`Historia del día: ${st.title.de}`):L("Read a short story","Lies eine kurze Geschichte","Lee una historia corta"),
     why:L("A few minutes of reading at your level.","Ein paar Minuten Lesen auf deinem Niveau.","Unos minutos de lectura a tu nivel."), go:st?`rdOpen('${st.id}')`:"rdOpen()" }); } }catch(e){}
   R.push({ k:"gender", p:12, e:"🔵", t:L("Play der · die · das (20 nouns)","der · die · das spielen (20 Nomen)","Juega der · die · das (20 sustantivos)"), why:L(`Guess the article of ${VC.level} nouns.`,`Rate den Artikel von ${VC.level}-Nomen.`,`Adivina el artículo de sustantivos de ${VC.level}.`), go:"recVc('gender')" });
   if(learned) R.push({ k:"extra", p:11, e:"➕", t:L("Learn 5 extra words","5 Wörter extra lernen","Aprende 5 palabras extra"), why:L("Your daily goal is done. These are a bonus.","Dein Tagesziel ist geschafft. Das ist ein Bonus.","Tu meta diaria está hecha. Estas son extra."), go:"recExtra()" });
@@ -12435,29 +12435,38 @@ async function dtSSave(){
 /* ===================== GAMES ===================== */
 
 /* ---- 📖 Lesen: short stories by level, one sentence at a time ---- */
-const RD={ d:null, s:null, cur:null, i:0, show:false, q:null, done:null, loading:false };
+const RD={ lang:null, dd:{}, d:null, s:null, cur:null, i:0, show:false, q:null, done:null, loading:false };
 const RD_V="2026-11-24c", RD_LV=["A1","A2","B1","B2","C1"];
-function rdLoad(){ if(RD.s) return; try{ RD.s=JSON.parse(localStorage.getItem("pt_read")||"{}"); }catch(e){} RD.s=RD.s||{}; RD.s.done=RD.s.done||{}; RD.s.days=RD.s.days||[]; }
+function rdLoad(){ if(!RD.lang){ let l=null; try{ l=localStorage.getItem("pt_rd_lang"); }catch(e){} const L=typeof ptLearning==="function"?ptLearning():[]; if(!l||!L.includes(l)){ const f=L.includes(ptFocus())?ptFocus():"de"; l=["de","es","en"].includes(f)?f:"de"; } RD.lang=l; RD.d=RD.dd[l]||null; }
+  if(RD.s) return; try{ RD.s=JSON.parse(localStorage.getItem("pt_read")||"{}"); }catch(e){} RD.s=RD.s||{}; RD.s.done=RD.s.done||{}; RD.s.days=RD.s.days||[]; RD.s.lvs=RD.s.lvs||{}; }
+function rdT(o){ return (o&&o[RD.lang])||""; }
+function rdLvs(){ return RD.lang==="de"?RD_LV:["A1","A2","B1"]; }
+function rdLv(){ const v=RD.lang==="de"?RD.s.lv:RD.s.lvs[RD.lang]; return rdLvs().includes(v)?v:"A1"; }
+function rdSetLv(l){ if(RD.lang==="de") RD.s.lv=l; else RD.s.lvs[RD.lang]=l; rdSave(); xr(); }
+function rdSetLang(l){ RD.lang=l; RD.d=RD.dd[l]||null; RD.cur=null; try{ localStorage.setItem("pt_rd_lang",l); }catch(e){} rdData(); go("read"); window.scrollTo(0,0); }
+function rdLangBar(){ return `<div class="bblang" role="tablist" aria-label="${tr("Language","Sprache","Idioma")}">${[["de","🇩🇪","Deutsch"],["es","🇪🇸","Español"],["en","🇬🇧","English"]].map(([k,f,n])=>`<button class="${RD.lang===k?"on":""}" onclick="rdSetLang('${k}')" title="${n}">${f}<span class="bbln"> ${n}</span></button>`).join("")}</div>`; }
+function rdTF(v){ return ({ de:["Richtig","Falsch"], es:["Verdadero","Falso"], en:["True","False"] })[RD.lang][v?0:1]; }
+function rdSay(key,text){ if(RD.lang==="de"){ exSay(key,text); return; } exHush(); try{ const u=new SpeechSynthesisUtterance(text.replace(/[«»“”„"]/g,"")); u.lang=RD.lang==="es"?"es-ES":"en-GB"; u.rate=.9; speechSynthesis.speak(u); }catch(e){} }
 function rdSave(){ try{ localStorage.setItem("pt_read",JSON.stringify(RD.s)); }catch(e){} }
-function rdData(){ if(RD.d||RD.loading) return; RD.loading=true; fetch("stories/de.json?v="+RD_V).then(r=>r.json()).then(d=>{ RD.d=d; }).catch(()=>{ RD.d={ stories:[] }; }).finally(()=>{ RD.loading=false; xr(); }); }
-function rdTr(o){ const l=vcLang(); return (o&&(o[l]||o.en))||""; }
+function rdData(){ rdLoad(); if(RD.d||RD.loading) return; const l=RD.lang; RD.loading=true; fetch(`stories/${l}.json?v=`+RD_V).then(r=>r.json()).then(d=>{ RD.dd[l]=d; }).catch(()=>{ RD.dd[l]={ stories:[] }; }).finally(()=>{ RD.loading=false; if(RD.lang===l) RD.d=RD.dd[l]; else rdData(); xr(); }); }
+function rdTr(o){ if(!o) return ""; if(RD.lang==="es") return (UI==="de"?o.de:o.en)||o.en||""; if(RD.lang==="en") return (UI==="es"?o.es:o.de)||o.de||""; const l=vcLang(); return o[l]||o.en||""; }
 function rdOpen(id){ rdLoad(); if(id&&RD.d){ rdStart(id); return; } RD.cur=null; go("read"); }
 function rdStart(id){ const st=RD.d&&RD.d.stories.find(x=>x.id===id); if(!st) return; RD.cur=st; RD.i=0; RD.show=false; RD.q=null; RD.done=null; exHush(); go("story"); }
 function rdStreak(){ const D=new Set(RD.s.days), d=new Date(); if(!D.has(bbDs(d))) d.setDate(d.getDate()-1); let n=0; while(D.has(bbDs(d))){ n++; d.setDate(d.getDate()-1); } return n; }
-function rdOfDay(){ if(!RD.d||!RD.d.stories.length) return null; rdLoad(); const all=RD.d.stories, lv=RD.s.lv||"A1", day=Math.floor(Date.now()/864e5);
+function rdOfDay(){ if(!RD.d||!RD.d.stories.length) return null; rdLoad(); const all=RD.d.stories, lv=rdLv(), day=Math.floor(Date.now()/864e5);
   const pool=all.filter(x=>x.lv===lv&&!RD.s.done[x.id]); const list=pool.length?pool:all.filter(x=>!RD.s.done[x.id]); const L=list.length?list:all; return L[day%L.length]; }
 function rdDayCard(){ rdLoad(); if(!RD.d){ rdData(); return ""; } const st=rdOfDay(); if(!st) return "";
   return `<div class="card" style="margin:0"><div class="ecmeta">📖 ${tr("Story of the day","Geschichte des Tages","Historia del día")} · ${st.lv}</div>
-    <div class="rdrow" style="margin:8px 0 10px">${palArt(st.pal,48)}<div><b lang="de">${esc(st.title.de)}</b><div class="note" style="margin:0">${esc(rdTr(st.title))}</div></div></div>
+    <div class="rdrow" style="margin:8px 0 10px">${palArt(st.pal,48)}<div><b lang="${RD.lang}">${RD.lang!=="de"?PT_FLAG[RD.lang]+" ":""}${esc(rdT(st.title))}</b><div class="note" style="margin:0">${esc(rdTr(st.title))}</div></div></div>
     <button class="btn primary" onclick="rdOpen('${st.id}')">${tr("Read","Lesen","Leer")} →</button></div>`; }
 VIEWS.read = function(){
   rdLoad(); if(!RD.d){ rdData(); return `<p class="note center">…</p>`; }
-  const lv=RD.s.lv||"A1", list=RD.d.stories.filter(x=>x.lv===lv), st=rdStreak();
-  return `<div class="topline"><button class="chip" onclick="go('games')">${uiBack()} ${tr("Games","Spiele","Juegos")}</button><span>🇩🇪 ${tr("German only","Nur Deutsch","Solo alemán")}</span></div>
-  <h2 style="margin:4px 0">📖 ${tr("Easy reads","Lesen","Lecturas fáciles")}</h2>
+  const lv=rdLv(), list=RD.d.stories.filter(x=>x.lv===lv), st=rdStreak();
+  return `<div class="topline"><button class="chip" onclick="go('games')">${uiBack()} ${tr("Games","Spiele","Juegos")}</button>${rdLangBar()}</div>
+  <h2 style="margin:4px 0">📖 ${tr("Easy reads","Lesen","Lecturas fáciles")} · ${PT_FLAG[RD.lang]||"🇩🇪"}</h2>
   <p class="sub" style="margin:0 0 10px">${tr("Short stories, one sentence at a time. Try to understand first, then tap to check.","Kurze Geschichten, Satz für Satz. Erst selbst verstehen, dann nachsehen.","Historias cortas, frase a frase. Intenta entender primero y luego comprueba.")}${st?` · 🔥 ${st}`:""}</p>
-  <div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 12px">${RD_LV.map(l=>`<button class="chip ${l===lv?"on":""}" onclick="RD.s.lv='${l}';rdSave();xr()">${l}</button>`).join("")}</div>
-  ${list.length?list.map(x=>{ const sc=RD.s.done[x.id]; return `<button class="card rdcard" onclick="rdStart('${x.id}')">${palArt(x.pal,52)}<div style="flex:1;min-width:0;text-align:start"><b lang="de">${esc(x.title.de)}</b><div class="note" style="margin:0">${esc(rdTr(x.title))} · ${x.s.length} ${tr("sentences","Sätze","frases")}</div></div><span>${sc!=null?`✅ ${sc}/${x.q.length}`:"▶️"}</span></button>`; }).join("")
+  <div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 12px">${rdLvs().map(l=>`<button class="chip ${l===lv?"on":""}" onclick="rdSetLv('${l}')">${l}</button>`).join("")}</div>
+  ${list.length?list.map(x=>{ const sc=RD.s.done[x.id]; return `<button class="card rdcard" onclick="rdStart('${x.id}')">${palArt(x.pal,52)}<div style="flex:1;min-width:0;text-align:start"><b lang="${RD.lang}">${esc(rdT(x.title))}</b><div class="note" style="margin:0">${esc(rdTr(x.title))} · ${x.s.length} ${tr("sentences","Sätze","frases")}</div></div><span>${sc!=null?`✅ ${sc}/${x.q.length}`:"▶️"}</span></button>`; }).join("")
     :`<div class="card center"><p class="note" style="margin:0">✨ ${tr("New stories for this level are coming soon.","Neue Geschichten für dieses Level kommen bald.","Pronto habrá historias para este nivel.")}</p></div>`}`;
 };
 VIEWS.story = function(){
@@ -12469,20 +12478,20 @@ VIEWS.story = function(){
       ${nx?`<button class="btn primary" onclick="rdStart('${nx.id}')">${tr("Next story","Nächste Geschichte","Siguiente historia")} →</button>`:""}
       <button class="btn secondary" style="margin-top:8px" onclick="RD.cur=null;go('read')">${tr("All stories","Alle Geschichten","Todas las historias")}</button></div>${rdWords(st)}`; }
   if(RD.q){ const q=st.q[RD.q.i], a=RD.q.ans;
-    return top+`<div class="rdrow" style="margin:0 0 10px">${palArt(st.pal,40)}<b lang="de">${esc(st.title.de)}</b></div>
+    return top+`<div class="rdrow" style="margin:0 0 10px">${palArt(st.pal,40)}<b lang="${RD.lang}">${esc(rdT(st.title))}</b></div>
       <div class="card"><div class="ecmeta">❓ ${tr("Right or wrong?","Richtig oder falsch?","¿Verdadero o falso?")} · ${RD.q.i+1} / ${st.q.length}</div>
-        <div class="rdsent" lang="de">${esc(q.de)}</div>
+        <div class="rdsent" lang="${RD.lang}">${esc(rdT(q))}</div>
         ${RD.show?`<div class="rdmean" dir="${dir}">${esc(rdTr(q.tr))}</div>`:`<button class="linkbtn" onclick="RD.show=true;xr()">👁 ${tr("Show meaning","Bedeutung zeigen","Ver significado")}</button>`}
-        ${a==null?`<div class="rdq"><button class="btn primary" onclick="rdAns(true)">✅ Richtig</button><button class="btn secondary" onclick="rdAns(false)">❌ Falsch</button></div>`
-          :`<div class="rdfb ${a===q.ok?"ok":"no"}">${a===q.ok?tr("Correct!","Richtig!","¡Correcto!"):tr("Not quite.","Nicht ganz.","No exactamente.")} ${tr("The answer is","Die Antwort ist","La respuesta es")} <b>${q.ok?"Richtig":"Falsch"}</b>.</div>
+        ${a==null?`<div class="rdq"><button class="btn primary" onclick="rdAns(true)">✅ ${rdTF(true)}</button><button class="btn secondary" onclick="rdAns(false)">❌ ${rdTF(false)}</button></div>`
+          :`<div class="rdfb ${a===q.ok?"ok":"no"}">${a===q.ok?tr("Correct!","Richtig!","¡Correcto!"):tr("Not quite.","Nicht ganz.","No exactamente.")} ${tr("The answer is","Die Antwort ist","La respuesta es")} <b>${rdTF(q.ok)}</b>.</div>
             <button class="btn primary" onclick="rdQNext()">${RD.q.i+1<st.q.length?tr("Next","Weiter","Siguiente")+" →":tr("Finish","Fertig","Terminar")}</button>`}</div>`; }
   const e=st.s[RD.i], last=RD.i===st.s.length-1;
-  return top+`<div class="rdrow" style="margin:0 0 6px">${palArt(st.pal,44)}<div><b lang="de">${esc(st.title.de)}</b><div class="note" style="margin:0">${esc(rdTr(st.title))}</div></div></div>
+  return top+`<div class="rdrow" style="margin:0 0 6px">${palArt(st.pal,44)}<div><b lang="${RD.lang}">${esc(rdT(st.title))}</b><div class="note" style="margin:0">${esc(rdTr(st.title))}</div></div></div>
     <div class="rddots">${st.s.map((x,k)=>`<i class="${k<RD.i?"on":k===RD.i?"cur":""}"></i>`).join("")}</div>
-    ${RD.i?`<p class="rdsofar" lang="de">${st.s.slice(0,RD.i).map(x=>esc(x.de)).join(" ")}</p>`:""}
-    <div class="card"><div class="rdsent" lang="de">${esc(e.de)}</div>
+    ${RD.i?`<p class="rdsofar" lang="${RD.lang}">${st.s.slice(0,RD.i).map(x=>esc(rdT(x))).join(" ")}</p>`:""}
+    <div class="card"><div class="rdsent" lang="${RD.lang}">${esc(rdT(e))}</div>
       <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px">
-        <button class="chip" onclick="exSay('RD-${st.id}-${RD.i}',RD.cur.s[${RD.i}].de)">🔊 ${tr("Listen","Anhören","Escuchar")}</button>
+        <button class="chip" onclick="rdSay('RD-${st.id}-${RD.i}',rdT(RD.cur.s[${RD.i}]))">🔊 ${tr("Listen","Anhören","Escuchar")}</button>
         <button class="chip ${RD.show?"on":""}" onclick="RD.show=!RD.show;xr()">👁 ${tr("Meaning","Bedeutung","Significado")}</button></div>
       ${RD.show?`<div class="rdmean" dir="${dir}">${esc(rdTr(e.tr))}</div>`:`<p class="note center" style="margin:6px 0 0">💭 ${tr("Try to understand it first.","Versuch es erst selbst zu verstehen.","Intenta entenderla primero.")}</p>`}
       ${pxHtml(e.px)}</div>
@@ -12518,7 +12527,8 @@ async function mwSave(){ const g=id=>(document.getElementById(id)||{}).value||""
   const dw=vcDeckWord(word); if(dw){ vcStudy(dw.id); MW.form=null; vcDeckToast(dw); xr(); return; }
   if(await mwAdd(word,meaning,example,null)){ MW.form=null; bToast("✅ "+tr("Saved! It will come up in your flashcards.","Gespeichert! Es kommt in deinen Karteikarten.","¡Guardada! Saldrá en tus tarjetas.")); xr(); } }
 /* 📚 words from a story → my words */
-function rdWords(st){ if(!st.kw||!st.kw.length) return ""; if(MW.list===null){ mwLoad().then(()=>xr()); }
+function rdWords(st){ if(!st.kw||!st.kw.length) return "";
+  if(RD.lang!=="de") return `<div class="card" style="text-align:start"><h3 style="margin:0 0 6px">📚 ${tr("Words from this story","Wörter aus der Geschichte","Palabras de esta historia")}</h3>${st.kw.map(k=>`<div class="mwrow"><div style="flex:1;min-width:0"><b lang="${RD.lang}">${esc(k.w)}</b> <span class="note" dir="auto">· ${esc(rdTr(k.tr))}</span></div><button class="chip" aria-label="${tr("Listen","Anhören","Escuchar")}" onclick="rdSay('',this.dataset.w)" data-w="${esc(k.w)}">🔊</button></div>`).join("")}</div>`; if(MW.list===null){ mwLoad().then(()=>xr()); }
   const known=w=>mwHas(w)||vcStudying(vcDeckWord(w)), all=st.kw.every(k=>known(k.w));
   return `<div class="card" style="text-align:start"><h3 style="margin:0 0 6px">📚 ${tr("Words from this story","Wörter aus der Geschichte","Palabras de esta historia")}</h3>
     ${st.kw.map((k,i)=>`<div class="mwrow"><div style="flex:1;min-width:0"><b lang="de">${esc(k.w)}</b> <span class="note" dir="auto">· ${esc(rdTr(k.tr))}</span></div>${known(k.w)?`<span class="note">✓</span>`:`<button class="chip" onclick="rdSaveWord(${i})">➕</button>`}</div>`).join("")}
@@ -14031,7 +14041,7 @@ VIEWS.games = function(){
     <button class="btn primary" onclick="sxGo()">${playLbl()}</button></div>
   <div class="card"><h3>🌉 ${tr("Save the Pal","Rette den Pal","Salva al Pal")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New: Spanish & English","Neu: Spanisch & Englisch","Nuevo: español e inglés")}</span></h3><p class="note">${tr("Guess the word letter by letter in German, Spanish or English. Wrong letters drop planks from the bridge!","Errate das Wort Buchstabe für Buchstabe, auf Deutsch, Spanisch oder Englisch. Falsche Buchstaben lassen Bretter fallen!","Adivina la palabra letra por letra en alemán, español o inglés. ¡Las letras incorrectas quitan tablas del puente!")}</p>
     <button class="btn primary" onclick="hmOpen()">${playLbl()}</button></div>
-  <div class="card"><h3>📖 ${tr("Easy reads","Lesen","Lecturas fáciles")} <span class="note" style="font-weight:600">· 🇩🇪 A1–C1</span></h3><p class="note">${tr("Short stories with Pía, Bruno and friends. One sentence at a time, with the meaning and sentence parts.","Kurze Geschichten mit Pía, Bruno und Freunden. Satz für Satz, mit Bedeutung und Satzteilen.","Historias cortas con Pía, Bruno y sus amigos. Frase a frase, con significado y partes de la frase.")}</p>
+  <div class="card"><h3>📖 ${tr("Easy reads","Lesen","Lecturas fáciles")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New: Spanish & English","Neu: Spanisch & Englisch","Nuevo: español e inglés")}</span></h3><p class="note">${tr("Short stories with Pía, Bruno and friends. One sentence at a time, with the meaning and sentence parts.","Kurze Geschichten mit Pía, Bruno und Freunden. Satz für Satz, mit Bedeutung und Satzteilen.","Historias cortas con Pía, Bruno y sus amigos. Frase a frase, con significado y partes de la frase.")}</p>
     <button class="btn primary" onclick="rdOpen()">${tr("Read","Lesen","Leer")}</button></div>
   <div class="card"><h3>📅 ${tr("Game nights","Spieleabende","Noches de juegos")}</h3><p class="note">${tr("Join a scheduled game session with people from around the world.","Mach bei einem geplanten Spieleabend mit Leuten aus aller Welt mit.","Únete a una sesión de juego programada con gente de todo el mundo.")}</p>
     <button class="btn secondary" onclick="bOpen()">${tr("See sessions","Sessions ansehen","Ver sesiones")}</button></div>
