@@ -764,6 +764,7 @@
   .dktile:hover{background:#FBFAF7}.dktile.on{color:var(--ink);background:#F2F8F7;border-color:#BFE0DA}
   .dktile.g-der{border-left:4px solid #2F6FD1}.dktile.g-die{border-left:4px solid #D9466A}.dktile.g-das{border-left:4px solid #2A8C82}
   .dkt1{font-size:17px;font-weight:700;text-align:center}.dkt2{font-weight:700;font-size:15px}
+  .ptsw{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 10px}.ptsw button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}.ptsw button.on{background:#1B2A41;border-color:#1B2A41;color:#fff}.ptsw-rec{margin:6px 0 8px}
   .bblang{display:flex;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}.bblang button{border:none;background:none;border-radius:999px;padding:5px 11px;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}.bblang button.on{background:var(--navy,#1B2A41);color:#fff}
   .esmean{margin-top:8px;padding:8px 10px;background:rgba(255,255,255,.6);border-radius:10px;font-size:15px;line-height:1.4}.esmean span{display:block;color:var(--muted);font-size:14px}
   .dkx{position:absolute;top:6px;right:6px;background:none;border:none;cursor:pointer;font-size:14px;opacity:.6}
@@ -8213,8 +8214,19 @@ function homeDash(){
   </div>
   ${legalLinks()}`;
 }
+/* 🌍 Which language am I practising right now? German, Spanish or English (English games are coming). From the exchange profile + what you've played. */
+const PT_LL=["de","es","en"], PT_FLAG={ de:"🇩🇪", es:"🇪🇸", en:"🇬🇧" };
+function ptLname(l){ return { de:tr("German","Deutsch","Alemán"), es:tr("Spanish","Spanisch","Español"), en:tr("English","Englisch","Inglés") }[l]||l; }
+function ptLearning(){ const L=((typeof R!=="undefined"&&R.mine)||[]).filter(m=>m.role==="learning").map(m=>m.code).filter(c=>PT_LL.includes(c));
+  try{ if(!L.includes("de")&&(Object.keys(VC.p||{}).length||(bbLoad(),BB.s.pts))) L.push("de"); }catch(e){}
+  try{ esLoad(); if(!L.includes("es")&&ES.s.pts) L.push("es"); }catch(e){}
+  if(!L.length) L.push("de"); return [...new Set(L)]; }
+function ptFocus(){ const L=ptLearning(); let f=null; try{ f=localStorage.getItem("pt_focus"); }catch(e){} return L.includes(f)?f:L[0]; }
+function ptSetFocus(l){ try{ localStorage.setItem("pt_focus",l); }catch(e){} if(typeof BR!=="undefined"){ BR.lang=l; BR.d=(BR.dl||{})[l]||null; if(S.screen==="report"||S.screen==="home") brLoad(true); } xr(); }
+function ptSwitch(cls){ const L=ptLearning(); if(L.length<2) return ""; const f=ptFocus();
+  return `<div class="ptsw ${cls||""}" role="tablist" aria-label="${tr("Language","Sprache","Idioma")}">${L.map(l=>`<button class="${l===f?"on":""}" aria-pressed="${l===f}" onclick="event.stopPropagation();ptSetFocus('${l}')">${PT_FLAG[l]} ${ptLname(l)}</button>`).join("")}</div>`; }
 /* ---------- 🎯 "Your next practice": 3 tips from this person's own stats (flashcards, Bridge Builder grammar, exam mistakes, reading, streak) ---------- */
-function recDays(){ const D=new Set(Object.keys(VC.days||{}).filter(k=>(VC.days[k].n||0)>0)); try{ bbLoad(); (BB.s.days||[]).forEach(d=>D.add(d)); rdLoad(); (RD.s.days||[]).forEach(d=>D.add(d)); }catch(e){} return D; }
+function recDays(){ const D=new Set(Object.keys(VC.days||{}).filter(k=>(VC.days[k].n||0)>0)); try{ esLoad(); (ES.s.days||[]).forEach(d=>D.add(d)); }catch(e){} try{ bbLoad(); (BB.s.days||[]).forEach(d=>D.add(d)); rdLoad(); (RD.s.days||[]).forEach(d=>D.add(d)); }catch(e){} return D; }
 function recStreak(){ const D=recDays(), d=new Date(), today=D.has(bbDs(d)); if(!today) d.setDate(d.getDate()-1); let n=0; while(D.has(bbDs(d))){ n++; d.setDate(d.getDate()-1); } return { n, today }; }
 function recWrong(hist){ const m={}; for(const a of (hist&&hist.ans)||[]){ if(!(a.n in m)) m[a.n]=a.ok; } const v=Object.values(m); return { wrong:v.filter(x=>x===false).length, seen:v.length, ok:v.filter(Boolean).length }; }
 /* grammar skills: Bridge Builder + Sentence Builder together, live */
@@ -8223,11 +8235,11 @@ function sbSkAdd(kind,ok){ const k=SB_DNA_MAP[kind]; if(!k) return; let D={}; tr
 function recDna(){ let S={}; try{ bbLoad(); }catch(e){} try{ S=JSON.parse(localStorage.getItem("pt_sbsk")||"{}"); }catch(e){} const D={}, B=(typeof BB!=="undefined"&&BB.s&&BB.s.dna)||{};
   for(const src of [B,S]) for(const k in src){ D[k]=D[k]||[0,0]; D[k][0]+=src[k][0]||0; D[k][1]+=src[k][1]||0; } return D; }
 function recWeak(D){ let w=null, wp=2; for(const k in D){ const [o,b]=D[k]; if(!b) continue; const p=o/(o+b); if(p<wp||(p===wp&&b>D[w][1])){ wp=p; w=k; } } return w; }
-function recTitle(r){ let k=r.sk; if(!k&&(r.k==="bb"||r.k==="bb2")){ const t=recTx(r.t); k=Object.keys(BB_DNA).find(x=>BB_DNA[x][0].some(n=>t.includes(n))); }
+function recTitle(r){ if((r.k==="esw"||r.k==="esw2")&&r.sk) return esSkLabel(r.sk); let k=r.sk; if(!k&&(r.k==="bb"||r.k==="bb2")){ const t=recTx(r.t); k=Object.keys(BB_DNA).find(x=>BB_DNA[x][0].some(n=>t.includes(n))); }
   return k&&BB_DNA[k]?recSkLabel(k):recTx(r.t); }
 function recSkLabel(k){ const D=recDna(), x=D[k]||[0,0], n=x[0]+x[1], nm=BB_DNA[k]?tr(...BB_DNA[k][0]):k;
   return n<3?tr(`Practise: ${nm}`,`Übe: ${nm}`,`Practica: ${nm}`):tr(`Practise: ${nm} · ${x[0]} of ${n} right`,`Übe: ${nm} · ${x[0]} von ${n} richtig`,`Practica: ${nm} · ${x[0]} de ${n} bien`); }
-function recList(){
+function recList(){ const F=ptFocus(); if(F==="es") return recListEs(); if(F==="en") return recListEn();
   const R=[], now=Date.now(), P=VC.p||{}, L=tr;
   let due=0, learned=0, shaky=0; for(const id in P){ const x=P[id]; if(!x||!x.r) continue; learned++; if(x.d<=now) due++; if((x.l||0)>=2) shaky++; }
   const today=(VC.days||{})[vcToday()]||{ n:0, w:0 };
@@ -8265,21 +8277,41 @@ function recList(){
   R.push({ k:"hm", p:8, e:"🌉", t:L("Save the Pal: guess 3 words","Rette den Pal: 3 Wörter erraten","Salva al Pal: adivina 3 palabras"), why:L("Word guessing with your flashcard words.","Wörterraten mit deinen Karteikarten-Wörtern.","Adivina palabras de tus tarjetas."), go:"hmOpen()" });
   if(lid.seen) R.push({ k:"mock", p:9, e:"🇩🇪", t:L("Leben in Deutschland mock test","Probetest Leben in Deutschland","Simulacro de Leben in Deutschland"), why:L(`33 questions like the real test (${Math.round(lid.ok/lid.seen*100)}% right so far).`,`33 Fragen wie im echten Test (bisher ${Math.round(lid.ok/lid.seen*100)}% richtig).`,`33 preguntas como en el examen real (${Math.round(lid.ok/lid.seen*100)}% bien hasta ahora).`), go:"exOpen().then(()=>exStart('mock'))" });
   return R.sort((a,b)=>b.p-a.p); }
+/* 🇪🇸 tips for Spanish learners: weak rules from the Spanish bridge, new themes, real people */
+function recListEs(){ const R=[], L=tr; esLoad(); const D=ES.s.dna||{}, goTh=th=>`ES.th='${th}';bbOpen('es')`;
+  const ks=Object.keys(D).filter(k=>ES_DNA[k]&&D[k][1]).sort((a,b)=>D[a][0]/(D[a][0]+D[a][1])-D[b][0]/(D[b][0]+D[b][1]));
+  const tip=(k,key,p,max)=>{ const [o,b]=D[k], pct=Math.round(o/(o+b)*100), N=ES_DNA[k][0]; if(o+b>=3&&pct<max) R.push({ k:key, sk:k, p:p(pct), e:"🧬", t:L(`Practise: ${N[0]} (${pct}%)`,`Übe: ${N[1]} (${pct}%)`,`Practica: ${N[2]} (${pct}%)`), why:L(...ES_DNA[k][1]), go:goTh(ES_DNA[k][2]) }); };
+  if(ks[0]) tip(ks[0],"esw",pct=>85-pct/5,75);
+  if(!ES.s.pts) R.push({ k:"estry", p:70, e:"🌉", t:L("Build your first Spanish sentences","Bau deine ersten spanischen Sätze","Construye tus primeras frases en español"), why:L("Bridge Builder in Spanish: tap the tiles, get a tip for every mistake.","Brückenbauer auf Spanisch: Kärtchen tippen, zu jedem Fehler ein Tipp.","El Constructor de puentes en español: toca las fichas y recibe un consejo por cada error."), go:"bbOpen('es')" });
+  else { const nx=Object.keys(ES_TH).find(k=>esThOpen(k)&&!(ES.s.thp||{})[k]); if(nx){ const T=ES_TH[nx]; R.push({ k:"esnew", sk:nx, p:45, e:T.e, t:T.lv?L(`New theme unlocked: ${T.en}`,`Neues Thema freigeschaltet: ${T.de}`,`Tema nuevo desbloqueado: ${T.es}`):L(`Try the theme: ${T.en}`,`Probier das Thema: ${T.de}`,`Prueba el tema: ${T.es}`), why:T.lv?L("Build one sentence to try it.","Bau einen Satz, um es auszuprobieren.","Construye una frase para probarlo."):L("New words and a new rule to practise.","Neue Wörter und eine neue Regel zum Üben.","Palabras nuevas y una regla nueva para practicar."), go:goTh(nx) }); }
+    R.push({ k:"esfree", p:30, e:"🌉", t:L("Build a Spanish bridge (5 sentences)","Bau eine spanische Brücke (5 Sätze)","Construye un puente en español (5 frases)"), why:L("A few minutes a day keeps the grammar fresh.","Ein paar Minuten am Tag halten die Grammatik frisch.","Unos minutos al día mantienen fresca la gramática."), go:"bbOpen('es')" }); }
+  if(ks[1]) tip(ks[1],"esw2",()=>14,90);
+  R.push({ k:"eslounge", p:12, e:"💬", t:L("Chat in a Spanish lounge","Im Spanisch-Lounge chatten","Chatea en una sala de español"), why:L("Real people, real Spanish. Say hola or ask a question.","Echte Menschen, echtes Spanisch. Sag hola oder stell eine Frage.","Gente real, español real. Di hola o haz una pregunta."), go:"recMark('eslounge');luOpen()" });
+  R.push({ k:"essess", p:11, e:"📅", t:L("Find a Spanish session","Finde eine Spanisch-Session","Busca una sesión de español"), why:L("Half the time in Spanish, half in your language. You help, they help.","Halb auf Spanisch, halb in deiner Sprache. Du hilfst, sie helfen.","Mitad en español, mitad en tu idioma."), go:"recMark('essess');go('sessions')" });
+  return R.sort((a,b)=>b.p-a.p); }
+/* 🇬🇧 tips for English learners: English games are coming, so for now: real people */
+function recListEn(){ const L=tr; return [
+  { k:"enlounge", p:40, e:"💬", t:L("Chat in an English lounge","Im Englisch-Lounge chatten","Chatea en una sala de inglés"), why:L("Real people, real English. Say hi or ask a question.","Echte Menschen, echtes Englisch. Sag hi oder stell eine Frage.","Gente real, inglés real. Saluda o haz una pregunta."), go:"recMark('enlounge');luOpen()" },
+  { k:"ensess", p:35, e:"📅", t:L("Find an English session","Finde eine Englisch-Session","Busca una sesión de inglés"), why:L("Half the time in English, half in your language. You help, they help.","Halb auf Englisch, halb in deiner Sprache. Du hilfst, sie helfen.","Mitad en inglés, mitad en tu idioma."), go:"recMark('ensess');go('sessions')" },
+  { k:"envote", p:30, e:"🎁", t:L("English games are coming: vote!","Englisch-Spiele kommen: abstimmen!","Llegan juegos en inglés: ¡vota!"), why:L("Tell us which English game you want first.","Sag uns, welches Englisch-Spiel du zuerst willst.","Dinos qué juego en inglés quieres primero."), go:"recMark('envote');nwOpen('soon')" },
+  { k:"enpartner", p:20, e:"🤝", t:L("Find an English partner","Finde einen Englisch-Partner","Busca un compañero de inglés"), why:L("Someone who speaks English and wants your language.","Jemand, der Englisch spricht und deine Sprache lernen will.","Alguien que habla inglés y quiere aprender tu idioma."), go:"recMark('enpartner');xOpen()" } ]; }
 async function recExtra(){ await vcOpen(); if(!VC.d) return; const W=VC.d.words.filter(w=>w.lv===VC.level&&!(VC.p[w.id]&&VC.p[w.id].r)).slice(0,5);
   if(!W.length){ vcStart("all"); return; } VC.run={ list:W.map(w=>({ id:w.id, type:"new" })), i:0, show:false, pick:null, ok:0, n:0, mode:"extra", seen:{} }; go("vocabq"); }
 async function recVc(m){ await vcOpen(); if(VC.d) vcStart(m||"all"); }
 /* today's tips stay the same all day; each gets ✅ when it's done (by finishing that practice, or when the stats show it) */
 /* tips keep their text in en/de/es, so the card follows the app language; tr/uk/fa/ur translate the English */
 function recTri(){ const u=UI, out={}; try{ for(const l of ["en","de","es"]){ UI=l; out[l]=recList(); } } finally{ UI=u; }
-  return out.en.map(r=>{ const g=l=>out[l].find(x=>x.k===r.k)||r; return { k:r.k, e:r.e, go:r.go, t:{ en:r.t, de:g("de").t, es:g("es").t }, why:{ en:r.why, de:g("de").why, es:g("es").why } }; }); }
+  return out.en.map(r=>{ const g=l=>out[l].find(x=>x.k===r.k)||r; return { k:r.k, sk:r.sk, e:r.e, go:r.go, t:{ en:r.t, de:g("de").t, es:g("es").t }, why:{ en:r.why, de:g("de").why, es:g("es").why } }; }); }
 function recTx(v){ return (v&&typeof v==="object")?tr(v.en,v.de,v.es):(v||""); }
-function recState(){ let st=null; try{ st=JSON.parse(localStorage.getItem("pt_rec")||"null"); }catch(e){}
+function recKey(){ const l=ptFocus(); return l==="de"?"pt_rec":"pt_rec_"+l; }
+function recState(){ let st=null; try{ st=JSON.parse(localStorage.getItem(recKey())||"null"); }catch(e){}
   const day=vcToday(); if(!st||st.day!==day){ st={ day, lv:VC.level, tips:recTri().slice(0,3), done:{} }; recSave(st); }
   else if(st.tips.some(t=>typeof t.t==="string")){ const F=recTri(); st.tips=st.tips.map(t=>typeof t.t==="string"?(F.find(x=>x.k===t.k)||t):t); recSave(st); }
   return st; }
-function recSave(st){ try{ localStorage.setItem("pt_rec",JSON.stringify(st)); }catch(e){} }
-function recMark(k){ let st=null; try{ st=JSON.parse(localStorage.getItem("pt_rec")||"null"); }catch(e){} if(!st||st.day!==vcToday()||!st.tips.some(t=>t.k===k)) return; st.done[k]=1; recSave(st); }
-function recCount(k,n){ let st=null; try{ st=JSON.parse(localStorage.getItem("pt_rec")||"null"); }catch(e){} if(!st||st.day!==vcToday()||!st.tips.some(t=>t.k===k)) return; st.cnt=st.cnt||{}; st.cnt[k]=(st.cnt[k]||0)+1; if(st.cnt[k]>=n) st.done[k]=1; recSave(st); }
+function recSave(st){ try{ localStorage.setItem(recKey(),JSON.stringify(st)); }catch(e){} }
+function recMark(k){ let st=null; try{ st=JSON.parse(localStorage.getItem(recKey())||"null"); }catch(e){} if(!st||st.day!==vcToday()||!st.tips.some(t=>t.k===k)) return; st.done[k]=1; recSave(st); }
+function recCountIf(k,n,fn){ let st=null; try{ st=JSON.parse(localStorage.getItem(recKey())||"null"); }catch(e){} const t=st&&st.day===vcToday()&&st.tips.find(x=>x.k===k); if(t&&fn(t)) recCount(k,n); }
+function recCount(k,n){ let st=null; try{ st=JSON.parse(localStorage.getItem(recKey())||"null"); }catch(e){} if(!st||st.day!==vcToday()||!st.tips.some(t=>t.k===k)) return; st.cnt=st.cnt||{}; st.cnt[k]=(st.cnt[k]||0)+1; if(st.cnt[k]>=n) st.done[k]=1; recSave(st); }
 function recIsDone(st,t){ if(st.done[t.k]) return true; const now=Date.now(), P=VC.p||{}, today=(VC.days||{})[vcToday()]||{};
   if(t.k==="vc") return !Object.values(P).some(x=>x&&x.r&&x.d<=now);
   if(t.k==="first") return Object.values(P).some(x=>x&&x.r);
@@ -8287,6 +8319,8 @@ function recIsDone(st,t){ if(st.done[t.k]) return true; const now=Date.now(), P=
   if(t.k==="level") return VC.level!==st.lv;
   if(t.k==="story") { try{ rdLoad(); return (RD.s.days||[]).includes(bbDs(new Date())); }catch(e){ return false; } }
   if(t.k==="bbtry") { try{ bbLoad(); return BB.s.pts>0; }catch(e){ return false; } }
+  if(t.k==="estry") { try{ esLoad(); return ES.s.pts>0; }catch(e){ return false; } }
+  if(t.k==="esnew") { try{ esLoad(); return !!(ES.s.thp||{})[t.sk]; }catch(e){ return false; } }
   return false; }
 function recMore(){ const st=recState(), have=new Set(st.tips.map(t=>t.k)), nx=recTri().find(t=>!have.has(t.k)); if(!nx){ bToast(tr("No more tips right now 🎉","Gerade keine weiteren Tipps 🎉","No hay más sugerencias ahora 🎉")); return; }
   st.tips.push(nx); recSave(st); xr(); }
@@ -8295,8 +8329,8 @@ function recCard(){ const st=recState(); if(!st.tips.length) return ""; const s=
   const head=all?`🎉 ${tr("All done for today. Great work!","Für heute alles geschafft. Super!","¡Todo hecho por hoy! ¡Buen trabajo!")}${s.n>=2?` 🔥 ${s.n}`:""}`
     :s.n>=2?(s.today?`🔥 ${tr(`${s.n}-day streak. Nice!`,`${s.n} Tage am Stück. Super!`,`¡${s.n} días seguidos!`)}`:`🔥 ${tr(`Practise today to keep your ${s.n}-day streak`,`Üb heute, um deine ${s.n}-Tage-Serie zu halten`,`Practica hoy para no perder tu racha de ${s.n} días`)}`)
     :tr("Picked from your own progress.","Ausgewählt nach deinem Fortschritt.","Elegido según tu progreso.");
-  return `<div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3 style="margin:0 0 2px">🎯 ${tr("Your next practice","Dein nächstes Training","Tu próxima práctica")}</h3><span class="note" style="margin:0;font-weight:700">${nd}/${st.tips.length} ✅</span></div>
-    <div class="recbar"><i style="width:${Math.round(nd/st.tips.length*100)}%"></i></div>
+  return `<div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3 style="margin:0 0 2px">🎯 ${tr("Your next practice","Dein nächstes Training","Tu próxima práctica")}${ptLearning().length>1?"":" "+PT_FLAG[ptFocus()]}</h3><span class="note" style="margin:0;font-weight:700">${nd}/${st.tips.length} ✅</span></div>
+    ${ptSwitch("ptsw-rec")}<div class="recbar"><i style="width:${Math.round(nd/st.tips.length*100)}%"></i></div>
     <p class="note" style="margin:0 0 8px">${head}</p>
     ${st.tips.map((r,i)=>`<button class="recrow ${done[i]?"done":""}" onclick="${r.go}"><span class="recn">${done[i]?"✓":i+1}</span><span style="flex:1;min-width:0"><b>${r.e} ${esc(recTitle(r))}</b><small>${done[i]?tr("Done today 🎉","Heute erledigt 🎉","Hecho hoy 🎉"):esc(recTx(r.why))}</small></span><span class="recgo">›</span></button>`).join("")}
     ${all?`<button class="btn secondary" style="margin-top:10px;width:100%" onclick="recMore()">➕ ${tr("One more tip","Noch ein Tipp","Una sugerencia más")}</button>`:""}
@@ -10768,25 +10802,42 @@ function esIdx(ws,r){ return ws.map((w,i)=>w.r===r?i:-1).filter(i=>i>=0); }
 function esForm(th,v,p,tn){ const t=ES_TH[th].tiles.find(x=>x[1]!=="I"&&x[2]&&x[2].v===v&&x[2].p===p&&(!tn||!x[2].tn||x[2].tn===tn||x[2].tn==="both")); return t?t[0]:""; }
 
 /* ---- the grammar check: {ok, bad:[i], msg} or {ok:true, pts, why, funny} ---- */
+/* 🧬 Spanish grammar tracker: right/wrong per rule, like the German one. [label, how it works, theme to practise, level] */
+let ES_K="other";
+const ES_DNA={ agree:[["Verb endings","Verbendungen","Terminaciones del verbo"],["yo tomo · tú tomas · Lena toma · nosotros tomamos","yo tomo · tú tomas · Lena toma · nosotros tomamos","yo tomo · tú tomas · Lena toma · nosotros tomamos"],"cafe","A1"],
+  subj:[["Subject before the verb","Subjekt vor dem Verb","Sujeto antes del verbo"],["Lena toma un café, or just: Toma un café (the ending shows who)","Lena toma un café, oder einfach: Toma un café (die Endung zeigt, wer)","Lena toma un café, o solo: Toma un café"],"cafe","A1"],
+  neg:[["no before the verb","no vor dem Verb","no antes del verbo"],["No tomo café · No me gusta el té","No tomo café · No me gusta el té","No tomo café · No me gusta el té"],"cafe","A1"],
+  modal:[["quiero + infinitive","quiero + Infinitiv","quiero + infinitivo"],["Quiero tomar un café: the infinitive comes right after quiero","Quiero tomar un café: der Infinitiv kommt direkt nach quiero","Quiero tomar un café: el infinitivo va justo después"],"cafe","A1"],
+  order:[["Word order","Satzstellung","Orden de las palabras"],["Verb, then what, then where: Tomo un café en casa","Verb, dann was, dann wo: Tomo un café en casa","Verbo, qué, dónde: Tomo un café en casa"],"cafe","A1"],
+  ir:[["ir / jugar + al, a la","ir / jugar + al, a la","ir / jugar + al, a la"],["Voy al cine · Juego al fútbol (al = a + el)","Voy al cine · Juego al fútbol (al = a + el)","Voy al cine · Juego al fútbol (al = a + el)"],"week","A1"],
+  gus:[["me gusta (not yo gusto)","me gusta (nicht yo gusto)","me gusta (no yo gusto)"],["Me gusta el café · A Lena le gusta bailar","Me gusta el café · A Lena le gusta bailar","Me gusta el café · A Lena le gusta bailar"],"gus","A1"],
+  gusnum:[["gusta or gustan","gusta oder gustan","gusta o gustan"],["me gusta el café · me gustan los libros","me gusta el café · me gustan los libros","me gusta el café · me gustan los libros"],"gus","A1"],
+  ser:[["ser or estar","ser oder estar","ser o estar"],["Soy alta (what I'm like) · Estoy cansada (how I am now)","Soy alta (wie ich bin) · Estoy cansada (wie es mir gerade geht)","Soy alta (cómo soy) · Estoy cansada (cómo estoy)"],"ser","A2"],
+  agr:[["Endings -o / -a / -os","Endungen -o / -a / -os","Terminaciones -o / -a / -os"],["Tom es alto · Lena es alta · Somos altos","Tom es alto · Lena es alta · Somos altos","Tom es alto · Lena es alta · Somos altos"],"ser","A2"],
+  past:[["Past tense","Vergangenheit","Pasado"],["Ayer tomé, comí, fui · Anoche fuimos al cine","Ayer tomé, comí, fui · Anoche fuimos al cine","Ayer tomé, comí, fui · Anoche fuimos al cine"],"past","A2"] };
+function esDnaAdd(r){ const D=ES.s.dna=ES.s.dna||{}; if(r.ok){ for(const k of r.used||[]){ D[k]=D[k]||[0,0]; D[k][0]++; } } else if(r.k&&ES_DNA[r.k]){ D[r.k]=D[r.k]||[0,0]; D[r.k][1]++; } }
+function esSkLabel(k){ esLoad(); const x=(ES.s.dna||{})[k]||[0,0], n=x[0]+x[1], nm=ES_DNA[k]?tr(...ES_DNA[k][0]):k;
+  return n<3?tr(`Practise: ${nm}`,`Übe: ${nm}`,`Practica: ${nm}`):tr(`Practise: ${nm} · ${x[0]} of ${n} right`,`Übe: ${nm} · ${x[0]} von ${n} richtig`,`Practica: ${nm} · ${x[0]} de ${n} bien`); }
 function esCheck(ws, th){
-  const T=ES_TH[th], err=(i,m)=>({ ok:false, bad:[].concat(i), msg:m });
+  const T=ES_TH[th], err=(i,m)=>({ ok:false, bad:[].concat(i), msg:m, k:ES_K }); ES_K="other";
   if(ws.length<2) return err([], tr("Use at least 2 tiles.","Nimm mindestens 2 Kärtchen.","Usa al menos 2 fichas."));
   const cnt=r=>ws.filter(w=>w.r===r).length;
   for(const r of ["S","O","T","P","Dn","Ng","Q","Ap","Ad","Cl","Gu"]) if(cnt(r)>1){ const ix=esIdx(ws,r); return err(ix.slice(1), r==="S"?tr("Only one subject per sentence.","Nur ein Subjekt pro Satz.","Solo un sujeto por frase."):r==="Ng"?tr("One “no” is enough.","Ein „no“ reicht.","Basta un «no»."):tr("One of these is enough here.","Eins davon reicht hier.","Aquí basta con una de estas.")); }
   if(T.kind==="gus") return esCheckGus(ws, th, err);
+  ES_K="agree";
   /* svo + ser: one conjugated verb */
   const fin=ws.map((w,i)=>w.r==="V"||w.r==="M"?i:-1).filter(i=>i>=0);
   if(!fin.length) return err(esIdx(ws,"I"), esIdx(ws,"I").length?tr(`“${ws[esIdx(ws,"I")[0]].t}” is the infinitive. Use a form like tomo, tomas… or put quiero in front.`,`„${ws[esIdx(ws,"I")[0]].t}“ ist der Infinitiv. Nimm eine Form wie tomo, tomas … oder setz quiero davor.`,`«${ws[esIdx(ws,"I")[0]].t}» es el infinitivo. Usa una forma como tomo, tomas… o pon quiero delante.`)
     :tr("Every sentence needs a verb: tomo, voy, soy…","Jeder Satz braucht ein Verb: tomo, voy, soy …","Cada frase necesita un verbo: tomo, voy, soy…"));
-  if(fin.length>1) return err(fin.slice(1), tr("Only one conjugated verb. For two verbs: quiero + infinitive (quiero tomar).","Nur ein konjugiertes Verb. Für zwei Verben: quiero + Infinitiv (quiero tomar).","Solo un verbo conjugado. Para dos verbos: quiero + infinitivo (quiero tomar)."));
+  ES_K="modal"; if(fin.length>1) return err(fin.slice(1), tr("Only one conjugated verb. For two verbs: quiero + infinitive (quiero tomar).","Nur ein konjugiertes Verb. Für zwei Verben: quiero + Infinitiv (quiero tomar).","Solo un verbo conjugado. Para dos verbos: quiero + infinitivo (quiero tomar)."));
   const f=fin[0], vw=ws[f], s=esIdx(ws,"S")[0], sw=s!=null?ws[s]:null, ng=esIdx(ws,"Ng")[0];
-  if(sw&&sw.p!==vw.p){ const ok=esForm(th,vw.v,sw.p,vw.tn); return err(f, tr(`The verb must match “${sw.t}”${ok?`: ${sw.t} ${ok}`:""}.`,`Das Verb muss zu „${sw.t}“ passen${ok?`: ${sw.t} ${ok}`:""}.`,`El verbo debe concordar con «${sw.t}»${ok?`: ${sw.t} ${ok}`:""}.`)); }
-  if(ng!=null&&ng!==f-1) return err(ng, tr(`“no” goes right before the verb: no ${vw.t}.`,`„no“ steht direkt vor dem Verb: no ${vw.t}.`,`«no» va justo antes del verbo: no ${vw.t}.`));
+  ES_K="agree"; if(sw&&sw.p!==vw.p){ const ok=esForm(th,vw.v,sw.p,vw.tn); return err(f, tr(`The verb must match “${sw.t}”${ok?`: ${sw.t} ${ok}`:""}.`,`Das Verb muss zu „${sw.t}“ passen${ok?`: ${sw.t} ${ok}`:""}.`,`El verbo debe concordar con «${sw.t}»${ok?`: ${sw.t} ${ok}`:""}.`)); }
+  ES_K="neg"; if(ng!=null&&ng!==f-1) return err(ng, tr(`“no” goes right before the verb: no ${vw.t}.`,`„no“ steht direkt vor dem Verb: no ${vw.t}.`,`«no» va justo antes del verbo: no ${vw.t}.`));
   const vstart=ng!=null?ng:f;   /* where the verb group starts */
-  if(sw){ if(s>vstart) return err(s, tr(`The subject comes before the verb: ${sw.t} ${ng!=null?"no ":""}${vw.t} … (or leave it out: the ending already shows who).`,`Das Subjekt steht vor dem Verb: ${sw.t} ${ng!=null?"no ":""}${vw.t} … (oder lass es weg: die Endung zeigt schon, wer).`,`El sujeto va antes del verbo: ${sw.t} ${ng!=null?"no ":""}${vw.t}…`));
+  ES_K="subj"; if(sw){ if(s>vstart) return err(s, tr(`The subject comes before the verb: ${sw.t} ${ng!=null?"no ":""}${vw.t} … (or leave it out: the ending already shows who).`,`Das Subjekt steht vor dem Verb: ${sw.t} ${ng!=null?"no ":""}${vw.t} … (oder lass es weg: die Endung zeigt schon, wer).`,`El sujeto va antes del verbo: ${sw.t} ${ng!=null?"no ":""}${vw.t}…`));
     const mid=ws.slice(s+1,vstart).filter(w=>w.r!=="T"); if(mid.length) return err(s+1, tr(`Keep the subject next to the verb: ${sw.t} ${vw.t} …`,`Lass das Subjekt beim Verb: ${sw.t} ${vw.t} …`,`Deja el sujeto junto al verbo: ${sw.t} ${vw.t}…`)); }
   /* modal + infinitive */
-  const inf=esIdx(ws,"I"); let vend=f;
+  ES_K="modal"; const inf=esIdx(ws,"I"); let vend=f;
   if(vw.r==="M"){ if(!inf.length) return err(f, tr(`“${vw.t}” needs a second verb in the infinitive right after it: ${vw.t} tomar, ${vw.t} ir…`,`„${vw.t}“ braucht direkt danach ein zweites Verb im Infinitiv: ${vw.t} tomar, ${vw.t} ir …`,`«${vw.t}» necesita justo después un verbo en infinitivo: ${vw.t} tomar, ${vw.t} ir…`));
     if(inf.length>1) return err(inf.slice(1), tr("One infinitive is enough.","Ein Infinitiv reicht.","Basta un infinitivo."));
     if(inf[0]!==f+1) return err(inf[0], tr(`The infinitive comes right after ${vw.t}: ${vw.t} ${ws[inf[0]].t} … (not at the end like in German!)`,`Der Infinitiv kommt direkt nach ${vw.t}: ${vw.t} ${ws[inf[0]].t} … (nicht ans Ende wie im Deutschen!)`,`El infinitivo va justo después de ${vw.t}: ${vw.t} ${ws[inf[0]].t}…`));
@@ -10795,18 +10846,18 @@ function esCheck(ws, th){
   const verb=vw.r==="M"?ws[inf[0]].v:vw.v;
   /* time: start, end, or between subject and verb */
   const ti=esIdx(ws,"T")[0], tw=ti!=null?ws[ti]:null;
-  if(tw&&ti>vstart&&ti<=vend) return err(ti, tr(`Keep the verb group together: ${ng!=null?"no ":""}${vw.t}${vw.r==="M"?" "+ws[vend].t:""} … ${tw.t}.`,`Lass die Verbgruppe zusammen: ${ng!=null?"no ":""}${vw.t}${vw.r==="M"?" "+ws[vend].t:""} … ${tw.t}.`,`Deja juntos los verbos: ${ng!=null?"no ":""}${vw.t}${vw.r==="M"?" "+ws[vend].t:""} … ${tw.t}.`));
+  ES_K="order"; if(tw&&ti>vstart&&ti<=vend) return err(ti, tr(`Keep the verb group together: ${ng!=null?"no ":""}${vw.t}${vw.r==="M"?" "+ws[vend].t:""} … ${tw.t}.`,`Lass die Verbgruppe zusammen: ${ng!=null?"no ":""}${vw.t}${vw.r==="M"?" "+ws[vend].t:""} … ${tw.t}.`,`Deja juntos los verbos: ${ng!=null?"no ":""}${vw.t}${vw.r==="M"?" "+ws[vend].t:""} … ${tw.t}.`));
   if(T.kind==="ser") return esCheckSer(ws, th, err, { f, vw, s, sw, ng, vend, ti });
   /* tense (Ayer theme): past words need a past verb */
-  if(tw&&tw.past&&vw.tn==="pres") return err(f, tr(`“${tw.t}” is in the past, so use the past: ${esForm(th,vw.v,vw.p,"past")||"tomé"}.`,`„${tw.t}“ ist Vergangenheit, also Vergangenheitsform: ${esForm(th,vw.v,vw.p,"past")||"tomé"}.`,`«${tw.t}» es pasado: usa ${esForm(th,vw.v,vw.p,"past")||"tomé"}.`));
+  ES_K="past"; if(tw&&tw.past&&vw.tn==="pres") return err(f, tr(`“${tw.t}” is in the past, so use the past: ${esForm(th,vw.v,vw.p,"past")||"tomé"}.`,`„${tw.t}“ ist Vergangenheit, also Vergangenheitsform: ${esForm(th,vw.v,vw.p,"past")||"tomé"}.`,`«${tw.t}» es pasado: usa ${esForm(th,vw.v,vw.p,"past")||"tomé"}.`));
   if(tw&&tw.fut&&vw.tn==="past") return err(f, tr(`“${tw.t}” is in the future: use the present (tomo) here.`,`„${tw.t}“ ist Zukunft: nimm hier das Präsens (tomo).`,`«${tw.t}» es futuro: usa el presente (tomo).`));
   /* objects, destinations, places: after the verb group */
   const oi=esIdx(ws,"O")[0], di=esIdx(ws,"Dn")[0], pi=esIdx(ws,"P")[0];
-  if(oi!=null&&oi<vend) return err(oi, tr(`The “what” comes after the verb: ${vw.t}${vw.r==="M"?" "+ws[vend].t:""} ${ws[oi].t}.`,`Das „Was“ kommt nach dem Verb: ${vw.t}${vw.r==="M"?" "+ws[vend].t:""} ${ws[oi].t}.`,`El «qué» va después del verbo: ${vw.t}${vw.r==="M"?" "+ws[vend].t:""} ${ws[oi].t}.`));
+  ES_K="order"; if(oi!=null&&oi<vend) return err(oi, tr(`The “what” comes after the verb: ${vw.t}${vw.r==="M"?" "+ws[vend].t:""} ${ws[oi].t}.`,`Das „Was“ kommt nach dem Verb: ${vw.t}${vw.r==="M"?" "+ws[vend].t:""} ${ws[oi].t}.`,`El «qué» va después del verbo: ${vw.t}${vw.r==="M"?" "+ws[vend].t:""} ${ws[oi].t}.`));
   if(di!=null&&di<vend) return err(di, tr(`“${ws[di].t}” comes after the verb: ${vw.t}${vw.r==="M"?" "+ws[vend].t:""} ${ws[di].t}.`,`„${ws[di].t}“ kommt nach dem Verb: ${vw.t}${vw.r==="M"?" "+ws[vend].t:""} ${ws[di].t}.`,`«${ws[di].t}» va después del verbo.`));
   if(pi!=null&&pi!==0&&pi<vend) return err(pi, tr(`Put “${ws[pi].t}” at the start or after the verb: ${vw.t} … ${ws[pi].t}.`,`„${ws[pi].t}“ kommt an den Anfang oder nach das Verb: ${vw.t} … ${ws[pi].t}.`,`Pon «${ws[pi].t}» al principio o después del verbo.`));
   if(pi!=null&&pi>0&&oi!=null&&pi<oi) return err(pi, tr(`First what, then where: ${ws[oi].t} ${ws[pi].t}.`,`Erst was, dann wo: ${ws[oi].t} ${ws[pi].t}.`,`Primero qué, luego dónde: ${ws[oi].t} ${ws[pi].t}.`));
-  if(verb==="ir"){ const kv={ game:"jugar", read:"leer", food:"comer", drink:"tomar" }[ws[oi!=null?oi:0].k]||"tomar";
+  ES_K="ir"; if(verb==="ir"){ const kv={ game:"jugar", read:"leer", food:"comer", drink:"tomar" }[ws[oi!=null?oi:0].k]||"tomar";
     if(oi!=null) return err(oi, tr(`ir goes with a place: ${vw.t} al cine, ${vw.t} a la playa. “${ws[oi].t}” goes with ${kv}.`,`ir geht mit einem Ort: ${vw.t} al cine, ${vw.t} a la playa. „${ws[oi].t}“ passt zu ${kv}.`,`ir va con un lugar: ${vw.t} al cine. «${ws[oi].t}» va con ${kv}.`));
     if(di==null) return err(f, tr(`Where to? ir needs a place: ${vw.t}${vw.r==="M"?" ir":""} al cine, … a la playa.`,`Wohin? ir braucht ein Ziel: ${vw.t}${vw.r==="M"?" ir":""} al cine, … a la playa.`,`¿Adónde? ir necesita un lugar: ${vw.t}${vw.r==="M"?" ir":""} al cine.`)); }
   else if(di!=null) return err(di, tr(`“${ws[di].t}” means “to …”, so it goes with ir: voy ${ws[di].t}.`,`„${ws[di].t}“ heißt „zu/in …“, passt also zu ir: voy ${ws[di].t}.`,`«${ws[di].t}» va con ir: voy ${ws[di].t}.`));
@@ -10822,17 +10873,18 @@ function esCheck(ws, th){
   if(tw&&(pi!=null||di!=null)){ pts+=2; why.push([tr("When + where","Wann + wo","Cuándo + dónde"),2]); }
   if((di!=null&&ws[di].al)||(oi!=null&&ws[oi].al)){ pts+=2; why.push(["al = a + el",2]); }
   const fit=(T.fit||{})[verb], funny=!!(oi!=null&&fit&&!fit.includes(ws[oi].k));
-  return { ok:true, pts, why, funny };
+  const used=["agree"]; used.push(vw.r==="M"?"modal":"subj"); if(ng!=null) used.push("neg"); if(vw.tn==="past"||(vw.tn==="both"&&tw&&tw.past)) used.push("past"); if(verb==="ir"||verb==="jugar"||di!=null) used.push("ir"); if(oi!=null||pi!=null||di!=null) used.push("order");
+  return { ok:true, pts, why, funny, used };
 }
-function esCheckSer(ws, th, err, c){ const { f, vw, s, sw, ng, vend, ti }=c, qi=esIdx(ws,"Q")[0];
+function esCheckSer(ws, th, err, c){ const { f, vw, s, sw, ng, vend, ti }=c, qi=esIdx(ws,"Q")[0]; ES_K="ser";
   if(qi==null) return err(f, tr(`How, where, where from? Add something after “${vw.t}”: cansado, alto, en casa, de México…`,`Wie, wo, woher? Ergänze etwas nach „${vw.t}“: cansado, alto, en casa, de México …`,`Añade algo después de «${vw.t}»: cansado, alto, en casa, de México…`));
-  if(qi<vend) return err(qi, tr(`It comes after the verb: ${vw.t} ${ws[qi].t}.`,`Das kommt nach dem Verb: ${vw.t} ${ws[qi].t}.`,`Va después del verbo: ${vw.t} ${ws[qi].t}.`));
+  ES_K="order"; if(qi<vend) return err(qi, tr(`It comes after the verb: ${vw.t} ${ws[qi].t}.`,`Das kommt nach dem Verb: ${vw.t} ${ws[qi].t}.`,`Va después del verbo: ${vw.t} ${ws[qi].t}.`));
   if(qi!==vend+1&&!(ws[vend+1]&&ws[vend+1].r==="T"&&qi===vend+2)) return err(qi, tr(`Put it right after the verb: ${vw.t} ${ws[qi].t}.`,`Direkt nach das Verb: ${vw.t} ${ws[qi].t}.`,`Justo después del verbo: ${vw.t} ${ws[qi].t}.`));
-  const q=ws[qi], want=q.q, other=esForm(th,want,vw.p);
+  ES_K="ser"; const q=ws[qi], want=q.q, other=esForm(th,want,vw.p);
   if(vw.v!==want){ const why={ state:tr("how someone feels right now","wie es jemandem gerade geht","cómo está alguien ahora"), loc:tr("where someone is","wo jemand ist","dónde está alguien"), trait:tr("what someone is like","wie jemand ist (Eigenschaft)","cómo es alguien"), origin:tr("where someone is from","woher jemand kommt","de dónde es alguien") }[q.k];
     return err(f, tr(`“${q.t}” is ${why}, so use ${want}: ${other} ${q.t}.`,`„${q.t}“ ist ${why}, also ${want}: ${other} ${q.t}.`,`«${q.t}» es ${why}: usa ${want}, ${other} ${q.t}.`)); }
   /* agreement: who are we talking about? */
-  const plural=vw.p===4, g=sw&&sw.g?sw.g:null;
+  ES_K="agr"; const plural=vw.p===4, g=sw&&sw.g?sw.g:null;
   if(q.n){ const fix=(n,gg)=>{ const t=ES_TH[th].tiles.find(x=>x[1]==="Q"&&x[2].b===q.b&&x[2].n===n&&(!gg||x[2].g===gg)); return t?t[0]:""; };
     if(plural&&q.n!=="p") return err(qi, tr(`${sw?sw.t:"nosotros"} = more than one person: ${fix("p")}.`,`${sw?sw.t:"nosotros"} = mehrere Personen: ${fix("p")}.`,`${sw?sw.t:"nosotros"} son varias personas: ${fix("p")}.`));
     if(!plural&&q.n==="p") return err(qi, tr(`One person: ${fix("s","m")} / ${fix("s","f")}.`,`Eine Person: ${fix("s","m")} / ${fix("s","f")}.`,`Una persona: ${fix("s","m")} / ${fix("s","f")}.`));
@@ -10843,33 +10895,35 @@ function esCheckSer(ws, th, err, c){ const { f, vw, s, sw, ng, vend, ti }=c, qi=
   if(q.n==="p"){ pts+=3; why.push([tr("Plural ending -os","Plural-Endung -os","Plural -os"),3]); }
   if(ng!=null){ pts+=3; why.push([tr("no before the verb","no vor dem Verb","no antes del verbo"),3]); }
   if(!sw){ pts+=1; why.push([tr("No subject needed: the verb ending shows who","Kein Subjekt nötig: die Endung zeigt, wer","Sin sujeto: la terminación dice quién"),1]); }
-  return { ok:true, pts, why, funny:false };
+  const used=["ser","agree"]; if(q.n) used.push("agr"); if(ng!=null) used.push("neg");
+  return { ok:true, pts, why, funny:false, used };
 }
 function esCheckGus(ws, th, err){
-  const si=esIdx(ws,"S")[0];
+  ES_K="gus"; const si=esIdx(ws,"S")[0];
   if(si!=null) return err(si, tr("With gustar the thing you like is the subject. Say me gusta, not yo gusto.","Bei gustar ist das, was gefällt, das Subjekt. Sag me gusta, nicht yo gusto.","Con gustar se dice me gusta, no yo gusto."));
   const ci=esIdx(ws,"Cl")[0], gi=esIdx(ws,"Gu")[0], ai=esIdx(ws,"Ap")[0], ni=esIdx(ws,"Ng")[0], oi=esIdx(ws,"O")[0], mi=esIdx(ws,"Ad")[0];
   if(gi==null) return err([], tr("Add gusta or gustan.","Nimm gusta oder gustan.","Añade gusta o gustan."));
   if(ci==null) return err(gi, tr("Who likes it? Put me, te, le or nos right before gusta.","Wem gefällt es? Setz me, te, le oder nos direkt vor gusta.","¿A quién? Pon me, te, le o nos justo antes de gusta."));
-  if(ni!=null&&ni>ci&&ni<gi) return err(ni, tr(`“no” goes before ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`,`„no“ steht vor ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`,`«no» va antes de ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`));
-  if(mi!=null&&mi<gi) return err(mi, tr(`“mucho” goes after ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t} mucho …`,`„mucho“ steht nach ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t} mucho …`,`«mucho» va después de ${ws[gi].t}.`));
-  if(ci!==gi-1) return err(ci, tr(`${ws[ci].t} goes right before ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t}.`,`${ws[ci].t} steht direkt vor ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t}.`,`${ws[ci].t} va justo antes de ${ws[gi].t}.`));
-  if(ni!=null&&ni!==ci-1) return err(ni, tr(`“no” goes before ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`,`„no“ steht vor ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`,`«no» va antes de ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`));
-  if(ai!=null){ if(ai!==0) return err(ai, tr(`“${ws[ai].t}” goes at the very start: ${ws[ai].t.charAt(0).toUpperCase()+ws[ai].t.slice(1)} ${ws[ci].t} ${ws[gi].t} …`,`„${ws[ai].t}“ kommt ganz nach vorne: ${ws[ai].t.charAt(0).toUpperCase()+ws[ai].t.slice(1)} ${ws[ci].t} ${ws[gi].t} …`,`«${ws[ai].t}» va al principio.`));
+  ES_K="neg"; if(ni!=null&&ni>ci&&ni<gi) return err(ni, tr(`“no” goes before ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`,`„no“ steht vor ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`,`«no» va antes de ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`));
+  ES_K="order"; if(mi!=null&&mi<gi) return err(mi, tr(`“mucho” goes after ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t} mucho …`,`„mucho“ steht nach ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t} mucho …`,`«mucho» va después de ${ws[gi].t}.`));
+  ES_K="gus"; if(ci!==gi-1) return err(ci, tr(`${ws[ci].t} goes right before ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t}.`,`${ws[ci].t} steht direkt vor ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t}.`,`${ws[ci].t} va justo antes de ${ws[gi].t}.`));
+  ES_K="neg"; if(ni!=null&&ni!==ci-1) return err(ni, tr(`“no” goes before ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`,`„no“ steht vor ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`,`«no» va antes de ${ws[ci].t}: no ${ws[ci].t} ${ws[gi].t}.`));
+  ES_K="gus"; if(ai!=null){ if(ai!==0) return err(ai, tr(`“${ws[ai].t}” goes at the very start: ${ws[ai].t.charAt(0).toUpperCase()+ws[ai].t.slice(1)} ${ws[ci].t} ${ws[gi].t} …`,`„${ws[ai].t}“ kommt ganz nach vorne: ${ws[ai].t.charAt(0).toUpperCase()+ws[ai].t.slice(1)} ${ws[ci].t} ${ws[gi].t} …`,`«${ws[ai].t}» va al principio.`));
     if(ws[ai].p!==ws[ci].p){ const cl={1:"me",2:"te",3:"le",4:"nos"}[ws[ai].p]; return err(ci, tr(`“${ws[ai].t}” goes with ${cl}: ${ws[ai].t} ${cl} ${ws[gi].t} …`,`„${ws[ai].t}“ gehört zu ${cl}: ${ws[ai].t} ${cl} ${ws[gi].t} …`,`«${ws[ai].t}» va con ${cl}: ${ws[ai].t} ${cl} ${ws[gi].t}…`)); } }
   if(oi==null) return err(gi, tr("What do you like? Add it after gusta: me gusta el café, me gustan los libros.","Was gefällt dir? Ergänze es nach gusta: me gusta el café, me gustan los libros.","¿Qué te gusta? Añádelo después: me gusta el café."));
-  if(oi<gi) return err(oi, tr(`The thing comes after ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t} ${ws[oi].t}.`,`Das, was gefällt, kommt nach ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t} ${ws[oi].t}.`,`Va después de ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t} ${ws[oi].t}.`));
-  const o=ws[oi], g=ws[gi];
+  ES_K="order"; if(oi<gi) return err(oi, tr(`The thing comes after ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t} ${ws[oi].t}.`,`Das, was gefällt, kommt nach ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t} ${ws[oi].t}.`,`Va después de ${ws[gi].t}: ${ws[ci].t} ${ws[gi].t} ${ws[oi].t}.`));
+  ES_K="gusnum"; const o=ws[oi], g=ws[gi];
   if(o.n==="p"&&g.n!=="p") return err(gi, tr(`“${o.t}” is more than one thing, so gustan: ${ws[ci].t} gustan ${o.t}.`,`„${o.t}“ ist Plural, also gustan: ${ws[ci].t} gustan ${o.t}.`,`«${o.t}» es plural: ${ws[ci].t} gustan ${o.t}.`));
   if(o.n==="s"&&g.n==="p") return err(gi, o.inf?tr(`A verb counts as one thing: ${ws[ci].t} gusta ${o.t}.`,`Ein Verb zählt als eine Sache: ${ws[ci].t} gusta ${o.t}.`,`Un verbo cuenta como una cosa: ${ws[ci].t} gusta ${o.t}.`):tr(`“${o.t}” is one thing, so gusta: ${ws[ci].t} gusta ${o.t}.`,`„${o.t}“ ist eine Sache, also gusta: ${ws[ci].t} gusta ${o.t}.`,`«${o.t}» es singular: ${ws[ci].t} gusta ${o.t}.`));
-  if(mi!=null&&mi<gi) return err(mi, tr(`“mucho” goes after ${g.t}: ${ws[ci].t} ${g.t} mucho …`,`„mucho“ steht nach ${g.t}: ${ws[ci].t} ${g.t} mucho …`,`«mucho» va después de ${g.t}.`));
+  ES_K="order"; if(mi!=null&&mi<gi) return err(mi, tr(`“mucho” goes after ${g.t}: ${ws[ci].t} ${g.t} mucho …`,`„mucho“ steht nach ${g.t}: ${ws[ci].t} ${g.t} mucho …`,`«mucho» va después de ${g.t}.`));
   const why=[]; let pts=ws.length; why.push([tr(`${ws.length} words`,`${ws.length} Wörter`,`${ws.length} palabras`),ws.length]);
   pts+=4; why.push([tr("gustar: the thing is the subject","gustar: die Sache ist das Subjekt","gustar: la cosa es el sujeto"),4]);
   if(g.n==="p"){ pts+=3; why.push([tr("gustan for more than one","gustan für mehrere","gustan en plural"),3]); }
   if(ai!=null){ pts+=3; why.push([tr("a mí / a Lena … for emphasis","a mí / a Lena … zur Betonung","a mí / a Lena… para enfatizar"),3]); }
   if(ni!=null){ pts+=3; why.push([tr("no before me / te …","no vor me / te …","no antes de me / te…"),3]); }
   if(mi!=null){ pts+=2; why.push(["mucho",2]); }
-  return { ok:true, pts, why, funny:false };
+  const used=["gus","gusnum"]; if(ni!=null) used.push("neg"); if(mi!=null) used.push("order");
+  return { ok:true, pts, why, funny:false, used };
 }
 
 /* ---- meaning: English (or German if the app is in German) ---- */
@@ -10929,9 +10983,10 @@ function esGo(){ const tiles=esTiles(), ws=ES.row.map(id=>tiles.find(t=>t.id===i
     if(ES.s.made[key]){ r.repeat=true; r.pts=0; }
     else { ES.s.streak++; if(ES.s.streak>=3){ const b=Math.round(r.pts*0.5); r.pts+=b; ES.rd.combo+=b; r.why.push([`🔥 ${tr("Streak","Serie","Racha")} ×1.5`,b]); }
       ES.rd.ok++; ES.rd.n++; ES.rd.xp+=r.pts; esDay(); if(!ES.rd.best||ws.length>ES.rd.best.length) ES.rd.best=ws.map(w=>({ t:w.t, r:w.r })); if(ES.rd.n>=BB_ROUND) r.round=true;
-      ES.s.made[key]=1; ES.s.pts+=r.pts; ES.s.n++; ES.s.best=Math.max(ES.s.best,r.pts); }
-    r.up=esLevel()>lv0; }
-  else ES.s.streak=0;
+      ES.s.made[key]=1; ES.s.pts+=r.pts; ES.s.n++; ES.s.best=Math.max(ES.s.best,r.pts); ES.s.thp=ES.s.thp||{}; ES.s.thp[ES.th]=1;
+      recCount("esfree",5); recMark("estry"); recCountIf("esnew",1,t=>t.sk===ES.th); recCountIf("esw",3,t=>(r.used||[]).includes(t.sk)); recCountIf("esw2",3,t=>(r.used||[]).includes(t.sk)); }
+    r.up=esLevel()>lv0; esDnaAdd(r); }
+  else { ES.s.streak=0; esDnaAdd(r); }
   esSave(); xr(); }
 function esTile(w,used,k){ return `<button class="bbt" style="--c:${esCol(w.r)}" ${used?"disabled":""} onclick="${k==null?`esAdd(${w.id})`:`esDel(${k})`}" lang="es">${esc(w.t)}${k==null?`<small>${esRole(w.r)}</small>`:""}</button>`; }
 function bbLangBar(){ return `<div class="bblang" role="tablist" aria-label="${tr("Language","Sprache","Idioma")}"><button class="${BB.lang!=="es"?"on":""}" onclick="bbSetLang('de')">🇩🇪 Deutsch</button><button class="${BB.lang==="es"?"on":""}" onclick="bbSetLang('es')">🇪🇸 Español</button></div>`; }
@@ -12070,7 +12125,10 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
 setInterval(llFlush,60000);
 setTimeout(()=>{ try{ nwLoad(); }catch(e){} },2500); setInterval(()=>{ try{ nwLoad(); }catch(e){} },30*60000);
 /* ---------- 🌉 Bridge Report: last 7 days, by skill ---------- */
-const BR={ d:null, busy:false, at:0 };
+const BR={ d:null, busy:false, at:0, lang:null, dl:{} };
+function brLang(){ return BR.lang||(BR.lang=ptFocus()); }
+const BR_BN={ de:["German bridge","Deutsch-Brücke","puente de alemán"], es:["Spanish bridge","Spanisch-Brücke","puente de español"], en:["English bridge","Englisch-Brücke","puente de inglés"] };
+function brBn(){ return tr(...BR_BN[brLang()]); }
 const BR_SB={ dat:["Dativ (wem?)","Dativ (wem?)","Dativo (wem?)"], akk:["Akkusativ (was?)","Akkusativ (was?)","Acusativo (was?)"], wo:["wo? → Dativ","wo? → Dativ","wo? → dativo"],
   wohin:["wohin? → Akkusativ","wohin? → Akkusativ","wohin? → acusativo"], pd:["Prepositions + Dativ","Präpositionen + Dativ","Preposiciones + dativo"], pa:["Prepositions + Akkusativ","Präpositionen + Akkusativ","Preposiciones + acusativo"],
   po:["Verb + preposition","Verb + Präposition","Verbo + preposición"], pg:["Genitiv","Genitiv","Genitivo"], time:["Verb in slot 2","Verb auf Platz 2","Verbo en posición 2"], mo:["Verb in slot 2","Verb auf Platz 2","Verbo en posición 2"],
@@ -12084,7 +12142,8 @@ function brSkill(s){ const L=a=>tr(a[0],a[1],a[2]);
   if(s==="vocab") return { k:"vocab", l:tr("Words","Wortschatz","Vocabulario"), go:"recVc()" };
   if(s==="gender") return { k:"gender", l:"der / die / das", go:"recVc('gender')" };
   if(s.startsWith("case:")){ const c=s.slice(5); return { k:s, l:tr(`Cases: ${c}`,`Fälle: ${c}`,`Casos: ${c}`), go:`vcOpen().then(()=>csStart('${c}'))` }; }
-  if(s.startsWith("bb:")) return { k:"bb", l:tr("Word order","Satzbau","Orden de las palabras"), go:"bbOpen()" };
+  if(s.startsWith("bb:")) return { k:"bb", l:tr("Word order","Satzbau","Orden de las palabras"), go:"bbOpen('de')" };
+  if(s.startsWith("bbes:")){ const th=s.slice(5), T=ES_TH[th]; if(!T) return null; const L={ cafe:["Verbs & word order","Verben & Satzstellung","Verbos y orden"], week:["ir / jugar + al","ir / jugar + al","ir / jugar + al"], gus:["me gusta / gustan","me gusta / gustan","me gusta / gustan"], ser:["ser or estar","ser oder estar","ser o estar"], past:["Past tense","Vergangenheit","Pasado"] }[th]; return { k:"es:"+th, l:tr(...L), go:`ES.th='${th}';bbOpen('es')` }; }
   if(s==="split") return { k:"split", l:tr("Separable verbs","Trennbare Verben","Verbos separables"), go:"ssOpen()" };
   if(s==="conj"||s==="question") return { k:"conj", l:tr("Verb forms","Verbformen","Formas verbales"), go:"kjOpen()" };
   if(s==="spelling") return { k:"spell", l:tr("Spelling","Rechtschreibung","Ortografía"), go:"hmOpen()" };
@@ -12092,19 +12151,25 @@ function brSkill(s){ const L=a=>tr(a[0],a[1],a[2]);
 function brGroups(w){ const m={}; for(const x of (BR.d&&BR.d.skills)||[]){ if(x.w!==w) continue; const g=brSkill(x.s); if(!g) continue; const o=m[g.k]||(m[g.k]={ ...g, n:0, ok:0, raw:[] }); o.n+=x.n; o.ok+=x.ok; o.raw.push(x.s); } return Object.values(m); }
 /* honest bridge: built from the words you really know at every level (not the level you picked) */
 const BR_LV=["A1","A2","B1","B2","C1"];
-function brPlank(){ let pos=0;
+function esPlank(){ esLoad(); const D=ES.s.dna||{}, m=ks=>ks.filter(k=>{ const x=D[k]||[0,0]; return x[0]>=5&&x[0]/(x[0]+x[1])>=0.8; }).length;
+  const A1=Object.keys(ES_DNA).filter(k=>ES_DNA[k][3]==="A1"), A2=Object.keys(ES_DNA).filter(k=>ES_DNA[k][3]==="A2");
+  let pos=2*Math.min(1,m(A1)/(0.8*A1.length)); if(pos>=2) pos+=2*Math.min(1,m(A2)/(0.8*A2.length)); pos=Math.min(10.99,pos);
+  const plank=Math.floor(pos)+1, li=Math.min(5,Math.floor((plank-1)/2)); return { pos, plank, lv:BR_LV[li]||"C2", li, plus:plank%2===0, rules:m(A1)+m(A2) }; }
+function brPlank(){ const L=brLang(); if(L==="es") return esPlank(); if(L==="en") return { pos:0, plank:1, lv:"A1", li:0, plus:false }; let pos=0;
   for(const lv of BR_LV){ let st={ total:0 }; try{ st=vcStats(vcLv(lv)); }catch(e){} if(!st.total) continue;
     const known=st.mastered+0.4*(st.learned-st.mastered); pos+=2*Math.min(1,known/(0.8*st.total)); }
   pos=Math.min(10.99,pos); const plank=Math.floor(pos)+1, li=Math.min(5,Math.floor((plank-1)/2)), lv=li<5?BR_LV[li]:"C2";
   return { pos, plank, lv, li, plus:li<5&&plank%2===0 }; }
-function brHist(cur){ let h={}; try{ h=JSON.parse(localStorage.getItem("pt_bridge2")||"{}"); }catch(e){}
+function brHist(cur){ const HK="pt_bridge2"+(brLang()==="de"?"":"_"+brLang()); let h={}; try{ h=JSON.parse(localStorage.getItem(HK)||"{}"); }catch(e){}
   const wk=x=>{ const d=new Date(x); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.toISOString().slice(0,10); };
-  const now=wk(Date.now()), last=wk(Date.now()-7*864e5); if(!h[now]||h[now]<cur){ h[now]=cur; try{ localStorage.setItem("pt_bridge2",JSON.stringify(h)); }catch(e){} }
+  const now=wk(Date.now()), last=wk(Date.now()-7*864e5); if(!h[now]||h[now]<cur){ h[now]=cur; try{ localStorage.setItem(HK,JSON.stringify(h)); }catch(e){} }
   return h[last]!=null?h[last]:null; }
 async function brLoad(force){ if(!(A.user&&A.sb)||BR.busy) return; if(!force&&BR.d&&Date.now()-BR.at<5*60000) return; BR.busy=true;
   try{ await llFlush(); if(!VC.d){ try{ await vcLoadData(); }catch(e){} } let tz="Europe/Berlin"; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz; }catch(e){}
-    const { data, error }=await A.sb.rpc("pt_bridge_report",{ p_tz:tz }); if(error) throw error; BR.d=data||{}; BR.at=Date.now(); }catch(e){ BR.err=e; } BR.busy=false; if(["home","report"].includes(S.screen)) xr(); }
-function brOpen(){ go("report"); brLoad(true); }
+    const L=brLang(); let { data, error }=await A.sb.rpc("pt_bridge_report",{ p_tz:tz, p_lang:L });
+    if(error&&/pt_bridge_report|p_lang|function/i.test(error.message||"")){ if(L==="de") ({ data, error }=await A.sb.rpc("pt_bridge_report",{ p_tz:tz })); else { data={ total:0 }; error=null; } }
+    if(error) throw error; BR.d=data||{}; BR.dl[L]=BR.d; BR.at=Date.now(); }catch(e){ BR.err=e; } BR.busy=false; if(["home","report"].includes(S.screen)) xr(); }
+function brOpen(){ const f=ptFocus(); if(BR.lang!==f){ BR.lang=f; BR.d=BR.dl[f]||null; } go("report"); brLoad(true); }
 function sbFocus(k){ const all=[...SB_CH.map(c=>({ c, set:"build" })),...SB_TN.map(c=>({ c, set:"tense" }))], lv=sbPickLv();
   const has=o=>o.c.st.findIndex(x=>(BR_ALIAS[x[0]]||x[0])===k);
   let pool=all.filter(o=>o.c.lv===lv&&has(o)>=0); if(!pool.length) pool=all.filter(o=>has(o)>=0); if(!pool.length){ sbOpen(); return; }
@@ -12131,44 +12196,46 @@ function brCalc(){ const d=BR.d||{}, cur=d.cur||{}, prev=d.prev||{}, G=brGroups(
 function brEx(g){ const m=((BR.d&&BR.d.mist)||[]).find(x=>g.raw.includes(x.s)&&x.w&&x.r); return m; }
 VIEWS.report = function(){ const back=`<div class="topline"><button class="chip" onclick="go('home')">${uiBack()} ${tr("Home","Start","Inicio")}</button><span>🌉 ${tr("Bridge Report","Brücken-Bericht","Informe del puente")}</span></div>`;
   if(!(A.user&&A.status==="in")) return back+`<div class="card center"><p>${tr("Sign in to see your report.","Melde dich an, um deinen Bericht zu sehen.","Inicia sesión para ver tu informe.")}</p><button class="btn primary" onclick="go('account')">${tr("Sign in","Anmelden","Iniciar sesión")}</button></div>`;
-  if(!BR.d) return back+`<p class="note center">${tr("Loading…","Lädt…","Cargando…")}</p>`;
+  const sw=ptSwitch("ptsw-br"), LG=brLang();
+  if(!BR.d) return back+sw+`<p class="note center">${tr("Loading…","Lädt…","Cargando…")}</p>`;
+  if(LG==="en") return back+sw+`<div class="card center"><div style="font-size:42px">🇬🇧</div><h3>${tr("English games are coming soon","Englisch-Spiele kommen bald","Pronto llegan juegos en inglés")}</h3><p class="note">${tr("Your English report fills up as soon as you can play them. Until then: chat in an English lounge or join a session.","Dein Englisch-Bericht füllt sich, sobald du sie spielen kannst. Bis dahin: chatte im Englisch-Lounge oder mach bei einer Session mit.","Tu informe de inglés se llenará en cuanto puedas jugarlos. Mientras tanto: chatea en una sala de inglés o únete a una sesión.")}</p><button class="btn primary" onclick="nwOpen('soon')">🎁 ${tr("Vote for the first English game","Stimm fürs erste Englisch-Spiel ab","Vota por el primer juego en inglés")}</button></div>`;
   const R=brCalc(), c=R.cur, LVN=`${R.P.lv}${R.P.plus?"+":""}`;
-  if(!R.d.total) return back+`<div class="card center"><div style="font-size:42px">🌉</div><h3>${tr("Your first report is on its way","Dein erster Bericht kommt bald","Tu primer informe está en camino")}</h3><p class="note">${tr("Play a few rounds (flashcards, Sentence Builder…) and your report fills up.","Spiel ein paar Runden (Karteikarten, Satzbauer …), dann füllt sich dein Bericht.","Juega unas rondas (tarjetas, Constructor de frases…) y tu informe se irá llenando.")}</p><button class="btn primary" onclick="sbOpen()">🧱 ${tr("Sentence Builder","Satzbauer","Constructor de frases")}</button></div>`;
+  if(!R.d.total) return back+sw+(LG==="es"?`<div class="card center"><div style="font-size:42px">🇪🇸</div><h3>${tr("Your Spanish report is on its way","Dein Spanisch-Bericht kommt bald","Tu informe de español está en camino")}</h3><p class="note">${tr("Build a few Spanish sentences in Bridge Builder and your report fills up.","Bau ein paar spanische Sätze im Brückenbauer, dann füllt sich dein Bericht.","Construye unas frases en español en el Constructor de puentes y tu informe se llenará.")}</p><button class="btn primary" onclick="bbOpen('es')">🌉 ${tr("Build Spanish sentences","Spanische Sätze bauen","Construir frases en español")}</button></div>`:"")+(LG==="es"?"":`<div class="card center"><div style="font-size:42px">🌉</div><h3>${tr("Your first report is on its way","Dein erster Bericht kommt bald","Tu primer informe está en camino")}</h3><p class="note">${tr("Play a few rounds (flashcards, Sentence Builder…) and your report fills up.","Spiel ein paar Runden (Karteikarten, Satzbauer …), dann füllt sich dein Bericht.","Juega unas rondas (tarjetas, Constructor de frases…) y tu informe se irá llenando.")}</p><button class="btn primary" onclick="sbOpen()">🧱 ${tr("Sentence Builder","Satzbauer","Constructor de frases")}</button></div>`);
   const diff=R.last!=null?R.P.plank-R.last:null, toNext=Math.max(0,(R.P.li+1)*2+1-R.P.plank), nextLv=R.P.li<4?BR_LV[R.P.li+1]:R.P.li===4?"C2":null;
   const bar=(g,col)=>`<div class="brrow"><b>${esc(g.l)}</b><span class="note">${g.ok} / ${g.n}</span></div><div class="brbar"><i style="width:${Math.round(g.ok/g.n*100)}%;background:${col}"></i></div>`;
   const mist=((R.d.mist)||[]).slice(0,6);
-  return brShSheet()+back+`<p class="sub" style="margin:0 0 10px">${tr("Last 7 days · German","Letzte 7 Tage · Deutsch","Últimos 7 días · Alemán")}</p>
+  return brShSheet()+back+sw+`<p class="sub" style="margin:0 0 10px">${tr("Last 7 days","Letzte 7 Tage","Últimos 7 días")} · ${PT_FLAG[LG]} ${ptLname(LG)}</p>
   <div class="brhero"><div class="brhl">${tr("Where you are","Wo du stehst","Dónde estás")}</div>
     <div class="brbig">${tr(`Plank <b>${R.P.plank}</b> of 11`,`Brett <b>${R.P.plank}</b> von 11`,`Tabla <b>${R.P.plank}</b> de 11`)} <span class="brlv">${LVN}</span></div>
     ${brBridge(R.last,R.P.plank,true)}
     <div class="brmsg">${diff==null?tr("🌱 Your first week on the bridge. Next week you'll see how far you got.","🌱 Deine erste Woche auf der Brücke. Nächste Woche siehst du, wie weit du gekommen bist.","🌱 Tu primera semana en el puente. La semana que viene verás cuánto avanzaste."):diff>0?tr(`🎉 +${diff} plank${diff>1?"s":""} since last week!`,`🎉 +${diff} Brett${diff>1?"er":""} seit letzter Woche!`,`🎉 ¡+${diff} tabla${diff>1?"s":""} desde la semana pasada!`):tr("💪 Same plank as last week. Keep going!","💪 Gleiches Brett wie letzte Woche. Weiter so!","💪 La misma tabla que la semana pasada. ¡Sigue!")}
       ${nextLv&&toNext?`<span class="brnext">${tr(`${toNext} to ${nextLv}`,`noch ${toNext} bis ${nextLv}`,`${toNext} hasta ${nextLv}`)}</span>`:""}</div>
     <div class="brdays">${brDays(c.dayset)}</div>
-    <p class="brwhy">ℹ️ ${tr("Your plank is built from the words you really know at every level (A1 → C1), not from the level you practise at. Every 2 planks = one level.","Dein Brett zählt die Wörter, die du auf jedem Niveau (A1 → C1) wirklich kannst, nicht das Niveau, auf dem du übst. Je 2 Bretter = ein Niveau.","Tu tabla se basa en las palabras que de verdad sabes en cada nivel (A1 → C1), no en el nivel en que practicas. Cada 2 tablas = un nivel.")}</p>
+    <p class="brwhy">ℹ️ ${LG==="es"?tr("Your Spanish plank is built from the grammar rules you really master (5+ right, 80%+): first the A1 rules, then A2. Every 2 planks = one level.","Dein Spanisch-Brett zählt die Grammatikregeln, die du wirklich sicher kannst (5+ richtig, 80 %+): erst A1, dann A2. Je 2 Bretter = ein Niveau.","Tu tabla de español se basa en las reglas que de verdad dominas (5+ bien, 80 %+): primero A1, luego A2. Cada 2 tablas = un nivel."):tr("Your plank is built from the words you really know at every level (A1 → C1), not from the level you practise at. Every 2 planks = one level.","Dein Brett zählt die Wörter, die du auf jedem Niveau (A1 → C1) wirklich kannst, nicht das Niveau, auf dem du übst. Je 2 Bretter = ein Niveau.","Tu tabla se basa en las palabras que de verdad sabes en cada nivel (A1 → C1), no en el nivel en que practicas. Cada 2 tablas = un nivel.")}</p>
     <button class="brshare" onclick="brShare()">📤 ${tr("Share","Teilen","Compartir")}</button></div>
-  <div class="brstats"><div><i style="background:#FDE7E1">🔥</i><b>${c.days||0}</b><span>${tr("active days","aktive Tage","días activos")}</span></div><div><i style="background:#E7EDF6">⏱️</i><b>${R.mins}</b><span>${tr("minutes","Minuten","minutos")}</span></div><div><i style="background:#FDF2D8">🃏</i><b>${c.words||0}</b><span>${tr("words right","Wörter richtig","palabras bien")}</span></div><div><i style="background:#DDEFEC">🧱</i><b>${c.sent||0}</b><span>${tr("sentences","Sätze","frases")}</span></div></div>
+  <div class="brstats"><div><i style="background:#FDE7E1">🔥</i><b>${c.days||0}</b><span>${tr("active days","aktive Tage","días activos")}</span></div><div><i style="background:#E7EDF6">⏱️</i><b>${R.mins}</b><span>${tr("minutes","Minuten","minutos")}</span></div>${LG==="es"?`<div><i style="background:#FDF2D8">🧬</i><b>${R.P.rules||0}</b><span>${tr("rules mastered","Regeln sicher","reglas dominadas")}</span></div>`:`<div><i style="background:#FDF2D8">🃏</i><b>${c.words||0}</b><span>${tr("words right","Wörter richtig","palabras bien")}</span></div>`}<div><i style="background:#DDEFEC">🧱</i><b>${c.sent||0}</b><span>${tr("sentences","Sätze","frases")}</span></div></div>
   ${(c.n||0)<15?`<p class="note center" style="margin:8px 0 0;font-size:13px">ℹ️ ${tr(`${c.n||0} answers so far. After about 15, your tips get sharper.`,`Bisher ${c.n||0} Antworten. Ab etwa 15 werden deine Tipps genauer.`,`${c.n||0} respuestas hasta ahora. Con unas 15, tus consejos serán más precisos.`)}</p>`:""}
   ${R.good.length?`<div class="brsec">💪 ${tr("Going well","Läuft gut","Va bien")}</div><div class="card">${R.good.map(g=>bar(g,"#2A8C82")).join('<div style="height:10px"></div>')}</div>`:""}
   <div class="brsec">🎯 ${R.focus.length?tr(`Focus on ${R.focus.length===1?"this":"these 2"}`,`Darauf achten`,`Céntrate en ${R.focus.length===1?"esto":"estos 2"}`):tr("Focus","Fokus","Enfoque")}</div>
-  ${R.focus.length?R.focus.map((g,i)=>{ const m=brEx(g); return `<div class="card brfx" style="${i?"border-left-color:#F2B544":""}"><h4>${i+1} · ${esc(g.l)}</h4><p class="note" style="margin:0">${tr(`${g.ok} of ${g.n} right.`,`${g.ok} von ${g.n} richtig.`,`${g.ok} de ${g.n} bien.`)}${m?` ${tr("You wrote","Du hast geschrieben","Escribiste")} <s lang="de">${esc(m.w)}</s> → <b lang="de">${esc(m.r)}</b>`:""}</p><button class="brgo" onclick="${g.go}">▶ ${tr("Practise now · 5 min","Jetzt üben · 5 Min.","Practicar ahora · 5 min")}</button></div>`; }).join("")
+  ${R.focus.length?R.focus.map((g,i)=>{ const m=brEx(g); return `<div class="card brfx" style="${i?"border-left-color:#F2B544":""}"><h4>${i+1} · ${esc(g.l)}</h4><p class="note" style="margin:0">${tr(`${g.ok} of ${g.n} right.`,`${g.ok} von ${g.n} richtig.`,`${g.ok} de ${g.n} bien.`)}${m?` ${tr("You wrote","Du hast geschrieben","Escribiste")} <s lang="${LG}">${esc(m.w)}</s> → <b lang="${LG}">${esc(m.r)}</b>`:""}</p><button class="brgo" onclick="${g.go}">▶ ${tr("Practise now · 5 min","Jetzt üben · 5 Min.","Practicar ahora · 5 min")}</button></div>`; }).join("")
     :`<div class="card brok"><div style="font-size:30px">🎉</div><div><b>${tr("Nothing to fix this week!","Diese Woche nichts zu verbessern!","¡Nada que corregir esta semana!")}</b><p class="note" style="margin:2px 0 8px">${tr("Everything you practised went well. Ready for a new challenge?","Alles, was du geübt hast, lief gut. Bereit für eine neue Herausforderung?","Todo lo que practicaste salió bien. ¿Lista para un nuevo reto?")}</p><button class="brgo" style="margin:0" onclick="sbOpen(${nextLv?`'${["C1","B2"].includes(nextLv)?"C1":nextLv}'`:"undefined"})">🧱 ${tr("Try a harder sentence","Schwierigeren Satz probieren","Probar una frase más difícil")}</button></div></div>`}
-  ${mist.length?`<div class="brsec">🔁 ${tr("Your mistakes this week","Deine Fehler diese Woche","Tus errores esta semana")}</div><div class="card">${mist.map(m=>`<div class="brmis" lang="de">${m.w&&m.r?`<s>${esc(m.w)}</s> → <b>${esc(m.r)}</b>`:`✗ <b>${esc(m.i||"")}</b>`}</div>`).join("")}</div>`:""}
+  ${mist.length?`<div class="brsec">🔁 ${tr("Your mistakes this week","Deine Fehler diese Woche","Tus errores esta semana")}</div><div class="card">${mist.map(m=>`<div class="brmis" lang="${LG}">${m.w&&m.r?`<s>${esc(m.w)}</s> → <b>${esc(m.r)}</b>`:`✗ <b>${esc(m.i||"")}</b>`}</div>`).join("")}</div>`:""}
   <div class="brsec">📅 ${tr("Next week's mini plan","Mini-Plan für nächste Woche","Mini plan para la semana que viene")}</div>
-  <div class="card brplan">${(R.focus[0]?[`☐ 3 × ${esc(R.focus[0].l)}`]:[]).concat([tr("☐ 10 flashcards a day","☐ 10 Karteikarten am Tag","☐ 10 tarjetas al día"),tr("☐ 1 session or lounge chat","☐ 1 Session oder Lounge-Chat","☐ 1 sesión o chat en la sala")]).map(x=>`<div>${x}</div>`).join("")}</div>
+  <div class="card brplan">${(R.focus[0]?[`☐ 3 × ${esc(R.focus[0].l)}`]:[]).concat([(LG==="es"?tr("☐ 1 Spanish bridge a day (5 sentences)","☐ 1 spanische Brücke am Tag (5 Sätze)","☐ 1 puente en español al día (5 frases)"):tr("☐ 10 flashcards a day","☐ 10 Karteikarten am Tag","☐ 10 tarjetas al día")),tr("☐ 1 session or lounge chat","☐ 1 Session oder Lounge-Chat","☐ 1 sesión o chat en la sala")]).map(x=>`<div>${x}</div>`).join("")}</div>
   <div class="row" style="gap:8px"><button class="btn primary" onclick="brShare()">📤 ${tr("Share my progress","Fortschritt teilen","Compartir mi progreso")}</button><button class="btn secondary" onclick="brPdf()">📄 ${tr("Download PDF","PDF herunterladen","Descargar PDF")}</button></div>
   <p class="note center" style="margin:8px 0 0">${tr("Save it or send it to your teacher.","Speichern oder an deine Lehrkraft schicken.","Guárdalo o envíaselo a tu profe.")}</p>`; };
-function brCard(){ if(!(A.user&&A.status==="in")) return ""; if(!BR.d){ brLoad(); return ""; } if(!BR.d.total) return "";
+function brCard(){ if(!(A.user&&A.status==="in")) return ""; const fl=ptFocus(); if(BR.lang!==fl){ BR.lang=fl; BR.d=BR.dl[fl]||null; } if(fl==="en") return ""; if(!BR.d){ brLoad(); return ""; } if(!BR.d.total) return "";
   const R=brCalc(), f=R.focus[0];
-  return `<div class="card brcard" style="margin:0" onclick="brOpen()"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">🌉 ${tr("My Bridge Report","Mein Brücken-Bericht","Mi informe del puente")}</h3><span class="chip">${tr("Open","Öffnen","Abrir")} →</span></div>
+  return `<div class="card brcard" style="margin:0" onclick="brOpen()"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">🌉 ${tr("My Bridge Report","Mein Brücken-Bericht","Mi informe del puente")} ${PT_FLAG[brLang()]}</h3><span class="chip">${tr("Open","Öffnen","Abrir")} →</span></div>
     <p class="note" style="margin:6px 0 0">${tr("Plank","Brett","Tabla")} ${R.P.plank} · ${R.P.lv}${R.P.plus?"+":""} · ${R.cur.days||0}🔥 · ${R.mins} min${f?` · 🎯 ${esc(f.l)}`:""}</p></div>`; }
 async function brShare(){ const R=brCalc(), c=R.cur, LVN=`${R.P.lv}${R.P.plus?"+":""}`, url="https://pontetalk.setzio.com", F=R.focus[0];
-  const txt=tr(`🌉 I'm on plank ${R.P.plank} of 11 (${LVN}) on my German bridge with PonteTalk! This week: ${c.days||0} active days, ${R.mins} minutes, ${c.sent||0} sentences built.`,
-    `🌉 Ich bin auf Brett ${R.P.plank} von 11 (${LVN}) meiner Deutsch-Brücke mit PonteTalk! Diese Woche: ${c.days||0} aktive Tage, ${R.mins} Minuten, ${c.sent||0} Sätze gebaut.`,
-    `🌉 ¡Voy por la tabla ${R.P.plank} de 11 (${LVN}) de mi puente de alemán con PonteTalk! Esta semana: ${c.days||0} días activos, ${R.mins} minutos, ${c.sent||0} frases construidas.`)
+  const txt=tr(`🌉 I'm on plank ${R.P.plank} of 11 (${LVN}) on my ${brBn()} with PonteTalk! This week: ${c.days||0} active days, ${R.mins} minutes, ${c.sent||0} sentences built.`,
+    `🌉 Ich bin auf Brett ${R.P.plank} von 11 (${LVN}) meiner ${brBn()} mit PonteTalk! Diese Woche: ${c.days||0} aktive Tage, ${R.mins} Minuten, ${c.sent||0} Sätze gebaut.`,
+    `🌉 ¡Voy por la tabla ${R.P.plank} de 11 (${LVN}) de mi ${brBn()} con PonteTalk! Esta semana: ${c.days||0} días activos, ${R.mins} minutos, ${c.sent||0} frases construidas.`)
     +" "+tr("🎯 Every week it tells me exactly what to practise next.","🎯 Jede Woche sagt es mir genau, was ich als Nächstes üben soll.","🎯 Cada semana me dice exactamente qué practicar.");
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 600 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2A41"/><stop offset="1" stop-color="#2F4B7C"/></linearGradient></defs>
     <rect width="600" height="600" fill="url(#g)"/><text x="40" y="70" font-family="Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#fff">Ponte<tspan fill="#F25C3B">Talk</tspan></text>
-    <text x="40" y="150" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="800" fill="#F2B544" letter-spacing="1">${esc(tr("MY GERMAN BRIDGE","MEINE DEUTSCH-BRÜCKE","MI PUENTE DE ALEMÁN"))}</text>
+    <text x="40" y="150" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="800" fill="#F2B544" letter-spacing="1">${esc((tr("MY ","MEINE ","MI ")+brBn()).toUpperCase())}</text>
     <text x="40" y="210" font-family="Helvetica,Arial,sans-serif" font-size="48" font-weight="800" fill="#fff">${esc(tr(`Plank ${R.P.plank} of 11`,`Brett ${R.P.plank} von 11`,`Tabla ${R.P.plank} de 11`))}</text>
     <rect x="40" y="228" width="${30+LVN.length*14}" height="34" rx="17" fill="#F2B544"/><text x="${55}" y="252" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="800" fill="#1B2A41">${LVN}</text>
     <g transform="translate(0,270)">${brBridge(R.last,R.P.plank,true).replace(/<svg class="brsvg"[^>]*>/,'<svg x="0" y="0" width="600" height="168" viewBox="0 0 600 168">')}</g>
@@ -12187,7 +12254,7 @@ function brShTo(k){ const h=BR.sh; if(!h) return; const t=h.txt+" "+h.url, E=enc
   else if(k==="fb") open("https://www.facebook.com/sharer/sharer.php?u="+E(h.url)+"&quote="+E(h.txt));
   else if(k==="x") open("https://twitter.com/intent/tweet?text="+E(h.txt)+"&url="+E(h.url));
   else if(k==="li") open("https://www.linkedin.com/sharing/share-offsite/?url="+E(h.url));
-  else if(k==="mail") location.href="mailto:?subject="+E(tr("My German bridge 🌉","Meine Deutsch-Brücke 🌉","Mi puente de alemán 🌉"))+"&body="+E(t);
+  else if(k==="mail") location.href="mailto:?subject="+E(tr("My ","Meine ","Mi ")+brBn()+" 🌉")+"&body="+E(t);
   else if(k==="copy"){ try{ navigator.clipboard.writeText(t).then(()=>bToast(tr("📋 Copied! Paste it anywhere","📋 Kopiert! Füge es überall ein","📋 ¡Copiado! Pégalo donde quieras")),()=>prompt("",t)); }catch(e){ prompt("",t); } }
   else if(k==="save"&&h.img){ const a=document.createElement("a"); a.href=h.img; a.download="pontetalk-bridge.png"; document.body.appendChild(a); a.click(); a.remove(); bToast(tr("🖼️ Picture saved. Add it to your post!","🖼️ Bild gespeichert. Häng es an deinen Beitrag!","🖼️ Imagen guardada. ¡Añádela a tu publicación!")); }
   else if(k==="more"){ (async()=>{ try{ if(h.file&&navigator.canShare&&navigator.canShare({ files:[h.file] })) await navigator.share({ files:[h.file], text:t }); else await navigator.share({ text:h.txt, url:h.url }); }catch(e){} })(); } }
@@ -12220,7 +12287,7 @@ function brPdf(){ const R=brCalc(), c=R.cur, name=meName()||"", d=new Date(), fr
   .brpl{position:absolute;top:70px;width:7.4%;height:9px;border-radius:3px;background:#E6E0D7} .brpl.on{background:#F2B544} .brpl.new{background:#2A8C82} .brlab{position:absolute;top:94px;font-size:11px;color:#5B6474;transform:translateX(-50%)}
   .brpal{position:absolute;top:14px;width:50px;height:50px;transform:translateX(-50%);display:block} .brpal svg{width:100%;height:100%} .brghost{position:absolute;top:44px;transform:translateX(-50%);font-size:10px;font-weight:800;color:#8A919E;border:1px dashed #C9C0B3;border-radius:99px;padding:1px 6px;background:#fff;white-space:nowrap}
   </style></head><body>
-  <div class="hd"><div><div class="k">BRIDGE REPORT · ${fmt(from)} – ${fmt(d)} ${d.getFullYear()}</div><h1>${name?esc(name)+" · ":""}${tr("German","Deutsch","Alemán")}</h1><div class="n">${tr("Level","Niveau","Nivel")} ${R.P.lv}${R.P.plus?"+":""} · ${tr("plank","Brett","tabla")} ${R.P.plank} / 11</div></div><div style="font-weight:800;font-size:20px">Ponte<span style="color:#F25C3B">Talk</span></div></div>
+  <div class="hd"><div><div class="k">BRIDGE REPORT · ${fmt(from)} – ${fmt(d)} ${d.getFullYear()}</div><h1>${name?esc(name)+" · ":""}${ptLname(brLang())}</h1><div class="n">${tr("Level","Niveau","Nivel")} ${R.P.lv}${R.P.plus?"+":""} · ${tr("plank","Brett","tabla")} ${R.P.plank} / 11</div></div><div style="font-weight:800;font-size:20px">Ponte<span style="color:#F25C3B">Talk</span></div></div>
   ${brBridge(R.last,R.P.plank,false)}
   <div class="two"><div class="card"><h3>📈 ${tr("This week","Diese Woche","Esta semana")}</h3><div class="n" style="line-height:22px">${tr("Active days","Aktive Tage","Días activos")}: <b>${c.days||0} / 7</b><br>${tr("Practice time","Übungszeit","Tiempo de práctica")}: <b>${R.mins} min</b><br>${tr("Answers","Antworten","Respuestas")}: <b>${c.n||0}</b> (${c.n?Math.round(c.ok/c.n*100):0}% ${tr("right","richtig","bien")})<br>${tr("Words right","Wörter richtig","Palabras bien")}: <b>${c.words||0}</b> · ${tr("Sentences","Sätze","Frases")}: <b>${c.sent||0}</b></div></div>
    <div class="card"><h3>🧩 ${tr("Skills","Fähigkeiten","Habilidades")}</h3>${R.G.slice().sort((a,b)=>b.n-a.n).slice(0,6).map(bar).join("")||`<div class="n">—</div>`}</div></div>
