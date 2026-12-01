@@ -10394,6 +10394,7 @@ function nbText(n){
     case "tutor_task":   return "📝 "+tr(`${who} gave you practice${d.label?": "+d.label:""}. Tap to start.`,`${who} hat dir eine Übung gegeben${d.label?": "+d.label:""}. Tippe zum Starten.`,`${who} te dio práctica${d.label?": "+d.label:""}. Toca para empezar.`);
     case "tutor_nudge":  return "👋 "+tr(`${who}: time for a little practice? Your tutor is cheering for you!`,`${who}: Zeit für ein bisschen Übung? Deine Lehrkraft drückt dir die Daumen!`,`${who}: ¿un poco de práctica? ¡Tu profe te anima!`);
     case "tutor_post":   return "📣 "+`${who}: ${d.text||""}`;
+    case "board_live":   return "🔴 "+tr(`${who} opened the lesson board “${d.title||""}”. It's live now, tap to join.`,`${who} hat das Unterrichts-Board „${d.title||""}“ geöffnet. Es ist jetzt live, tippe zum Beitreten.`,`${who} abrió la pizarra de clase «${d.title||""}». Está en vivo, toca para entrar.`);
     case "battle_new":   return "⚔️ "+tr(`${who} started a battle: “${d.title||""}”. Play for your team!`,`${who} hat ein Duell gestartet: „${d.title||""}“. Spiel für dein Team!`,`${who} empezó una batalla: «${d.title||""}». ¡Juega por tu equipo!`);
     case "tutor_apply":  return "🎓 "+tr(`New tutor application: ${who}`,`Neue Lehrkraft-Bewerbung: ${who}`,`Nueva solicitud de profe: ${who}`);
     case "tutor_decided": return d.yes?"🎉 "+tr("You're approved! Tutor Studio is ready for you.","Du bist freigeschaltet! Tutor Studio ist bereit.","¡Estás aprobado! Tutor Studio está listo."):tr("Your Tutor Studio application wasn't approved this time. Tap for details.","Deine Tutor-Studio-Bewerbung wurde diesmal nicht freigeschaltet. Tippe für Details.","Tu solicitud de Tutor Studio no fue aprobada esta vez. Toca para ver detalles.");
@@ -10452,7 +10453,7 @@ async function nbTap(id){
   if(n.kind==="tutor_invite"||(n.kind==="tutor_yes"&&d0(n).role==="tutor")){ tuMine(); return; }
   if(n.kind==="tutor_request"||n.kind==="tutor_yes"||n.kind==="tutor_decided"){ tuOpen(); return; }
   if(n.kind==="tutor_apply"){ taaOpen(); return; }
-  if(n.kind==="board_new"&&d0(n).board){ lbOpen(d0(n).board); return; }
+  if((n.kind==="board_new"||n.kind==="board_live")&&d0(n).board){ lbOpen(d0(n).board); return; }
   if(n.kind==="tutor_task"||n.kind==="tutor_post"||n.kind==="tutor_nudge"||n.kind==="battle_new"){ nkOpen(); return; }
   if(n.kind==="ref_joined"){ RF.d=null; go("invite"); return; }
   if(n.kind==="shop_new"&&d0(n).item){ SH.one=null; SH.oneId=d0(n).item; go("shopitem"); shOneLoad(SH.oneId); return; }
