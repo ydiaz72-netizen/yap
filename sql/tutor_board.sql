@@ -1,6 +1,7 @@
 -- =====================================================================
 -- PonteTalk · 🎓 Tutor Studio, step 2: Teacher Board (Track)
 -- Run once in Supabase → SQL Editor, AFTER tutor_connect.sql. Safe to run again.
+-- (Updated 2026-12-01: adds answers per day (14 days) and last week's totals for the charts. Run it again.)
 --
 -- What a tutor gets, only for ACTIVE students who AGREED (consent_at set):
 --   per student, last 7 days: practice days, answers, % right, minutes,
@@ -22,9 +23,11 @@ begin
         from tutor_students t
        where t.tutor = me and t.status = 'active' and t.consent_at is not null
          and not pt_blocked_between(me, t.student)),
-    l as (
+    l14 as (
       select g.* from learn_log g join st on st.student = g.user_id
-       where g.at > now() - interval '7 days' and (lg is null or coalesce(g.lang,'de') = lg))
+       where g.at > now() - interval '14 days' and (lg is null or coalesce(g.lang,'de') = lg)),
+    l as (select * from l14 where l14.at > now() - interval '7 days'),
+    lp as (select * from l14 where l14.at <= now() - interval '7 days')
     select pt_tutor_card(st.student) || jsonb_build_object(
         'id', st.id, 'group', st.group_label, 'since', coalesce(st.answered_at, st.created_at),
         'last_at', (select max(x.at) from learn_log x where x.user_id = st.student and (lg is null or coalesce(x.lang,'de') = lg)),
@@ -32,6 +35,10 @@ begin
         'ok',   (select count(*) from l where l.user_id = st.student and l.ok),
         'secs', (select coalesce(sum(l.secs),0) from l where l.user_id = st.student),
         'days', (select coalesce(jsonb_agg(distinct to_char(l.at at time zone tz,'YYYY-MM-DD')),'[]'::jsonb) from l where l.user_id = st.student),
+        'perday',(select coalesce(jsonb_object_agg(d.day, d.n),'{}'::jsonb)
+                    from (select to_char(x.at at time zone tz,'YYYY-MM-DD') as day, count(*) n from l14 x where x.user_id = st.student group by 1) d),
+        'prev', (select jsonb_build_object('n', count(*), 'ok', count(*) filter (where lp.ok), 'secs', coalesce(sum(lp.secs),0),
+                        'days', count(distinct (lp.at at time zone tz)::date)) from lp where lp.user_id = st.student),
         'langs',(select coalesce(jsonb_agg(distinct coalesce(l.lang,'de')),'[]'::jsonb) from l where l.user_id = st.student),
         'skills', (select coalesce(jsonb_agg(jsonb_build_object('s', s.skill, 'lang', s.lang, 'n', s.n, 'ok', s.k)),'[]'::jsonb)
                      from (select l.skill, coalesce(l.lang,'de') lang, count(*) n, count(*) filter (where l.ok) k

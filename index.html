@@ -128,6 +128,25 @@
     .bgrid>.card{margin:0}
   }
   @media (min-width:1400px){ body.wide.xl .wrap, body.wide.xl #bnav{max-width:1000px} }
+  /* 🎓 Tutor Studio (desktop shell + responsive grid) */
+  .tsx-side{margin:0 0 14px}.tsx-brand{display:none}.tsx-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .tsx-ni{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+  .tsx-ni.on{background:var(--coral-soft);border-color:var(--coral);color:#A93412}.tsx-ni i{font-style:normal;margin-inline-start:auto;font-size:12px;font-weight:800;background:var(--bg);border-radius:999px;padding:1px 8px;color:var(--muted)}
+  .tsx-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin:0 0 16px}.tsx-head h1{margin:0;font-size:28px;letter-spacing:-.02em}
+  .tsx-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tsx-sel{min-height:42px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:#fff}
+  .tsx-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0}.tsx-card h3{margin:0 0 2px;font-size:17px}.tsx-card .tsx-sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
+  .tsx-k4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}.tsx-g2,.tsx-g3{display:grid;grid-template-columns:1fr;gap:16px;margin:0 0 16px}
+  .tsx-kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;min-width:0}.tsx-kpi span{font-size:13px;font-weight:700;color:var(--muted)}.tsx-kpi b{display:block;font-size:28px;letter-spacing:-.02em;margin:4px 0 2px}
+  .tsx-up{color:#1E6B63;font-size:12px;font-weight:800}.tsx-dn{color:#B8371C;font-size:12px;font-weight:800}.tsx-eq{color:var(--muted);font-size:12px;font-weight:700}
+  .tsx-li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.tsx-li:first-of-type{border-top:0}
+  .tsx-lnk{border:0;background:none;color:#A93412;font:inherit;font-size:14px;font-weight:800;cursor:pointer;padding:6px 0;min-height:32px}
+  @media (min-width:1024px){
+    body.wide.studio .wrap, body.wide.studio #bnav{max-width:min(94vw,1240px)}
+    .tsx{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+    .tsx-side{position:sticky;top:16px;margin:0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 12px}
+    .tsx-brand{display:block;padding:0 8px 14px}.tsx-nav{flex-direction:column;overflow:visible}.tsx-ni{border-color:transparent;background:none}.tsx-ni.on{background:var(--coral-soft);border-color:transparent}
+    .tsx-k4{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.tsx-g2{grid-template-columns:repeat(2,minmax(0,1fr))}.tsx-g3{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  }
   body.scr-home .hero, body.scr-home .big-cta, body.scr-home .big-cta2, body.scr-home .peek{max-width:560px;margin-inline-start:auto;margin-inline-end:auto}
   #tnav{display:none}
   @media (min-width:900px){
@@ -7435,7 +7454,7 @@ function navSync(){
   const tab=NAV_TAB[S.screen], w=WIDE[S.screen], cl=document.body.classList;
   [...cl].filter(c=>c.startsWith("scr-")).forEach(c=>cl.remove(c));
   cl.add("scr-"+S.screen);
-  cl.toggle("wide", !!w); cl.toggle("xl", w==="xl");
+  cl.toggle("wide", !!w); cl.toggle("xl", w==="xl"); cl.toggle("studio", w==="studio");
   try{ if(S.screen!=="session" && /[?&]s=/.test(location.search)) history.replaceState(null,"",location.pathname);
        if(S.screen==="lounge" && LU.id && new URLSearchParams(location.search).get("lounge")!==LU.id) history.replaceState(null,"",location.pathname+"?lounge="+encodeURIComponent(LU.id));
        else if(S.screen!=="lounge" && S.screen!=="account" && /[?&]lounge=/.test(location.search)) history.replaceState(null,"",location.pathname);
@@ -8582,7 +8601,7 @@ AFTER.room = function(){ if(!RM.chan) rmStart(); else rmPaint(); };
 /* ===================== 🎓 TUTOR STUDIO · step 1: Connect ===================== */
 // Tutors invite people from their own sessions (only those who opted in); students can also ask for lessons.
 // A link only becomes active once the student has agreed. No payments here. SQL: sql/tutor_connect.sql
-const TU={ me:null, links:null, pros:null, hosts:null, board:null, berr:"", blang:"", grp:"", sel:null, tab:"board", busy:false, err:"" };
+const TU={ me:null, links:null, pros:null, hosts:null, board:null, berr:"", blang:"", grp:"", sel:null, tab:"home", sess:null, busy:false, err:"" };
 const TU_ERR={
   tutor_off:["Turn on Tutor Studio first","Schalte zuerst das Tutor Studio ein","Activa primero el Tutor Studio"],
   tutor_not_prospect:["This person can't be invited (they need to have joined your session and allow tutor invitations)","Diese Person kann nicht eingeladen werden (sie muss in deiner Session gewesen sein und Einladungen erlauben)","No puedes invitar a esta persona (debe haber estado en tu sesión y permitir invitaciones)"],
@@ -8605,7 +8624,7 @@ async function tuLoad(which){
   TU.busy=false; if(S.screen==="tutor"||S.screen==="mytutors") xr();
   if(which==="tutor") tuBoardLoad();
 }
-function tuOpen(){ TU.pros=null; TU.board=null; go("tutor"); tuLoad("tutor"); }
+function tuOpen(){ TU.pros=null; TU.board=null; TU.sess=null; go("tutor"); tuLoad("tutor"); }
 function tuMine(){ TU.hosts=null; go("mytutors"); tuLoad("student"); }
 function tuWhen(iso){ try{ return new Date(iso).toLocaleDateString(uiLoc(),{day:"numeric",month:"short"}); }catch(e){ return ""; } }
 function tuSwitch(on,label,sub,fn){
@@ -8709,29 +8728,138 @@ VIEWS.tutor = function(){
       ${!me.adult?`<p class="note" style="margin:8px 0 0">⚠️ ${tr("Confirm you're 18+ in your exchange profile first.","Bestätige zuerst im Tandem-Profil, dass du 18+ bist.","Primero confirma en tu perfil de intercambio que tienes 18+.")}</p>`:""}
       <button class="btn primary" style="margin-top:12px" onclick="tuSet('tutor_on')">${tr("Turn on Tutor Studio","Tutor Studio einschalten","Activar Tutor Studio")}</button></div>`;
   const req=tuLink("tutor","pending").filter(l=>l.started_by==="student"), wait=tuLink("tutor","pending").filter(l=>l.started_by==="tutor"), act=tuLink("tutor","active"), pros=TU.pros||[], fresh=pros.filter(p=>!p.status||p.status==="ended"||p.status==="declined");
-  const tabs=[["pros",tr("Prospects","Interessierte","Interesados")+` · ${fresh.length}`],["board","📊 Teacher Board · "+act.length]];
-  const proRow=p=>{ const st=p.status, mine=act.concat(wait).find(l=>l.user_id===p.user_id);
-    const right=mine&&mine.status==="active"?`<span class="note" style="margin:0">✅ ${tr("Student","Lernende/r","Alumno")}</span>`
-      : st==="pending"?`<span class="note" style="margin:0">⏳ ${tr("Invited","Eingeladen","Invitado")}</span>`
-      : st?`<span class="note" style="margin:0">${tr("Invited before","Schon eingeladen","Ya invitado")}</span>`
-      : `<button class="chip on" onclick="tuDo('pt_tutor_invite',{p_student:'${p.user_id}'},'📩 ${tr("Invitation sent","Einladung gesendet","Invitación enviada")}')">${tr("Invite as student","Als Lernende/n einladen","Invitar como alumno")}</button>`;
-    return tuRow(p,right,esc(p.session||"")+(p.met_at?" · "+tuWhen(p.met_at):"")); };
-  return `${top}<h1 style="margin-bottom:4px">🧑‍🏫 Tutor Studio</h1>
-    <p class="sub">Teach · Connect · Track · Engage</p>
-    ${TU.err?`<div class="err">${esc(TU.err)}</div>`:""}
-    ${req.length?`<div class="card"><h3>🔔 ${tr("Lesson requests","Unterrichtsanfragen","Solicitudes de clase")}</h3>${req.map(l=>tuRow(l,
-      `<button class="chip on" onclick="tuDo('pt_tutor_answer',{p_id:${l.id},p_yes:true},'🎉 ${tr("New student!","Neue/r Lernende/r!","¡Nuevo alumno!")}')">${tr("Accept","Annehmen","Aceptar")}</button> <button class="chip" onclick="tuDo('pt_tutor_answer',{p_id:${l.id},p_yes:false},'${tr("Declined","Abgelehnt","Rechazada")}')">${tr("Decline","Ablehnen","Rechazar")}</button>`,
-      tr("Wants lessons · shares their practice","Möchte Unterricht · teilt das Üben","Quiere clases · comparte su práctica"))).join("")}</div>`:""}
-    <div class="row" role="tablist" style="margin:4px 0 10px">${tabs.map(([k,l])=>`<button class="chip ${TU.tab===k?"on":""}" role="tab" aria-selected="${TU.tab===k}" onclick="TU.tab='${k}';xr()">${l}</button>`).join("")}</div>
-    ${TU.tab==="pros"?`<div class="card"><h3>👋 ${tr("Prospects","Interessierte","Interesados")}</h3>
-      <p class="note" style="margin-top:0">${tr("People who joined your sessions in the last 90 days and allow tutor invitations. One invitation per person.","Leute aus deinen Sessions der letzten 90 Tage, die Einladungen erlauben. Eine Einladung pro Person.","Personas de tus sesiones de los últimos 90 días que permiten invitaciones. Una invitación por persona.")}</p>
-      ${TU.pros===null?`<p class="note">${tr("Loading…","Lädt…","Cargando…")}</p>`:pros.length?pros.map(proRow).join("")
-        :`<p class="note" style="margin:0">${tr("No one yet. Host a session, and people who allow tutor invitations will show up here.","Noch niemand. Leite eine Session: Leute, die Einladungen erlauben, erscheinen hier.","Nadie todavía. Organiza una sesión y aquí aparecerá quien permita invitaciones.")}</p>`}
-      <p class="note" style="margin:10px 0 0">🔒 ${tr("You only see their name and photo until they say yes.","Du siehst nur Name und Foto, bis sie Ja sagen.","Solo ves su nombre y foto hasta que digan que sí.")}</p></div>`
-    :tuBoardHtml(act,wait)}
-    ${tuSwitch(true,tr("Tutor Studio is on","Tutor Studio ist an","Tutor Studio activado"),tr("Turn off to hide yourself from students' “Tutors you've met”. Your students stay connected.","Ausschalten, um dich bei „Lehrkräfte, die du kennst“ zu verbergen. Deine Lernenden bleiben verbunden.","Desactívalo para no aparecer en «Profes que conoces». Tus alumnos siguen conectados."),"tuSet('tutor_on')")}`;
+  let body;
+  if(TU.tab==="pros") body=tsHead(tr("Prospects","Interessierte","Interesados"),tr("People who joined your sessions in the last 90 days and allow tutor invitations","Leute aus deinen Sessions der letzten 90 Tage, die Einladungen erlauben","Personas de tus sesiones de los últimos 90 días que permiten invitaciones"))+
+    `<div class="tsx-card">${TU.pros===null?`<p class="note">${tr("Loading…","Lädt…","Cargando…")}</p>`:pros.length?pros.map(proRow).join("")
+      :`<p class="note" style="margin:0">${tr("No one yet. Host a session, and people who allow tutor invitations will show up here.","Noch niemand. Leite eine Session: Leute, die Einladungen erlauben, erscheinen hier.","Nadie todavía. Organiza una sesión y aquí aparecerá quien permita invitaciones.")}</p>`}
+      <p class="note" style="margin:12px 0 0;font-size:13px">🔒 ${tr("One invitation per person. You only see their name and photo until they say yes.","Eine Einladung pro Person. Du siehst nur Name und Foto, bis sie Ja sagen.","Una invitación por persona. Solo ves su nombre y foto hasta que digan que sí.")}</p></div>
+    <div style="margin-top:16px">${tuSwitch(true,tr("Tutor Studio is on","Tutor Studio ist an","Tutor Studio activado"),tr("Turn off to hide yourself from students' “Tutors you've met”. Your students stay connected.","Ausschalten, um dich bei „Lehrkräfte, die du kennst“ zu verbergen. Deine Lernenden bleiben verbunden.","Desactívalo para no aparecer en «Profes que conoces». Tus alumnos siguen conectados."),"tuSet('tutor_on')")}</div>`;
+  else if(TU.tab==="board") body=tsReq(req)+tsStudents(wait);
+  else if(TU.tab==="tasks") body=tsTasks();
+  else if(TU.tab==="posts") body=tsHead(tr("Announcements","Ankündigungen","Avisos"),tr("A short message to all your students or one group","Eine kurze Nachricht an alle oder eine Gruppe","Un mensaje corto a todos o a un grupo"),(TU.board||[]).length?`<button class="btn primary" style="width:auto;margin:0;padding:0 18px;min-height:42px" onclick="tuPostOpen()">${tr("New announcement","Neue Ankündigung","Nuevo aviso")}</button>`:"")+tsPostsCard(20);
+  else body=tsOverview(act,req);
+  return tsShell(TU.tab,body);
 };
 
+/* ---- 🎓 Tutor Studio shell: sidebar on desktop, chip row on phones ---- */
+WIDE.tutor="studio"; WIDE.tstud="studio"; NAV_TAB.tutor="profile"; NAV_TAB.tstud="profile";
+const TSI={
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/>',
+  pros:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  tasks:'<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/>',
+  posts:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9.5a4 4 0 0 1 0 5"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>' };
+const tsIco=(k,s)=>`<svg width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TSI[k]}</svg>`;
+function tsShell(tab,body){
+  const act=tuLink("tutor","active"), fresh=(TU.pros||[]).filter(p=>!p.status||p.status==="ended"||p.status==="declined"), open=(TU.tasks||[]).filter(t=>t.progress<t.goal), posts=((TU.eng&&TU.eng.posts)||[]).length;
+  const nav=[["home","home",tr("Overview","Übersicht","Resumen"),""],["board","users",tr("Students","Lernende","Alumnos"),act.length],["pros","pros",tr("Prospects","Interessierte","Interesados"),fresh.length||""],["tasks","tasks",tr("Practice","Übungen","Práctica"),open.length||""],["posts","posts",tr("Announcements","Ankündigungen","Avisos"),posts||""]];
+  return `<div class="tsx"><aside class="tsx-side" aria-label="Tutor Studio">
+      <div class="tsx-brand"><div style="font-size:19px;font-weight:800">Tutor Studio</div><div class="note" style="margin:2px 0 0;font-size:12px">Teach · Connect · Track · Engage</div></div>
+      <nav class="tsx-nav">${nav.map(([k,ic,l,n])=>`<button class="tsx-ni ${tab===k?"on":""}" ${tab===k?'aria-current="page"':""} onclick="TU.tab='${k}';go('tutor')">${tsIco(ic)}${l}${n!==""?`<i>${n}</i>`:""}</button>`).join("")}
+        <button class="tsx-ni" onclick="go('account')">${tsIco("back")}${tr("Profile","Profil","Perfil")}</button></nav></aside>
+    <main style="min-width:0">${TU.err?`<div class="err">${esc(TU.err)}</div>`:""}${body}</main></div>`;
+}
+function tsFilters(){ const groups=[...new Set((TU.board||[]).map(b=>b.group).filter(Boolean))]; if(TU.grp&&!groups.includes(TU.grp)) TU.grp="";
+  return `<label class="sr-only" for="tsLang">${tr("Language","Sprache","Idioma")}</label><select id="tsLang" class="tsx-sel" onchange="TU.blang=this.value;tuBoardLoad()">${[["",tr("All languages","Alle Sprachen","Todos los idiomas")],["de","🇩🇪 "+ptLname("de")],["es","🇪🇸 "+ptLname("es")],["en","🇬🇧 "+ptLname("en")]].map(([k,l])=>`<option value="${k}" ${TU.blang===k?"selected":""}>${l}</option>`).join("")}</select>
+    ${groups.length?`<label class="sr-only" for="tsGrp">${tr("Group","Gruppe","Grupo")}</label><select id="tsGrp" class="tsx-sel" onchange="TU.grp=this.value;xr()"><option value="">${tr("All students","Alle Lernenden","Todos los alumnos")}</option>${groups.map(g=>`<option value="${esc(g)}" ${TU.grp===g?"selected":""}>${esc(g)}</option>`).join("")}</select>`:""}`; }
+function tsHead(title,sub,right){ return `<div class="tsx-head"><div><h1>${title}</h1>${sub?`<p class="note" style="margin:4px 0 0;font-size:14px">${sub}</p>`:""}</div><div class="tsx-tools">${right||""}</div></div>`; }
+const tsB=()=>(TU.board||[]).filter(b=>!TU.grp||b.group===TU.grp);
+// last week's numbers for a key: per student "prev" from the board
+function tsDelta(cur,prev,kind){ if(prev==null) return "";
+  if(kind==="pts"){ if(cur==null||prev==null) return `<span class="tsx-eq">${tr("no data last week","letzte Woche keine Daten","sin datos la semana pasada")}</span>`; const d=Math.round(cur-prev); return d===0?`<span class="tsx-eq">= ${tr("last week","letzte Woche","semana pasada")}</span>`:`<span class="${d>0?"tsx-up":"tsx-dn"}">${d>0?"▲ +":"▼ "}${d} pts ${tr("vs last week","ggü. letzter Woche","vs semana pasada")}</span>`; }
+  if(!prev) return cur?`<span class="tsx-up">${tr("new this week","neu diese Woche","nuevo esta semana")}</span>`:`<span class="tsx-eq">${tr("no activity yet","noch keine Aktivität","aún sin actividad")}</span>`;
+  const d=Math.round((cur-prev)/prev*100); return d===0?`<span class="tsx-eq">= ${tr("last week","letzte Woche","semana pasada")}</span>`:`<span class="${d>0?"tsx-up":"tsx-dn"}">${d>0?"▲ +":"▼ "}${d}% ${tr("vs last week","ggü. letzter Woche","vs semana pasada")}</span>`; }
+function tsSpark(vals,col){ const w=96,h=30,mx=Math.max(1,...vals), st=w/(vals.length-1||1), pts=vals.map((v,i)=>`${(i*st).toFixed(1)},${(h-3-v/mx*(h-6)).toFixed(1)}`).join(" ");
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" style="display:block"><polyline points="0,${h} ${pts} ${w},${h}" fill="${col}22" stroke="none"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
+function tsKeys(off){ return Array.from({ length:7 },(_,k)=>{ const d=new Date(Date.now()-(6-k+(off||0))*864e5); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }); }
+function tsKpis(B){
+  const K=tsKeys(0), per=k=>B.reduce((a,b)=>a+((b.perday||{})[k]||0),0), who=k=>B.filter(b=>((b.perday||{})[k]||0)>0).length;
+  const sum=(f)=>B.reduce((a,b)=>a+(f(b)||0),0), P=f=>sum(b=>b.prev&&f(b.prev));
+  const N=sum(b=>b.n), OK=sum(b=>b.ok), pN=P(p=>p.n), pOK=P(p=>p.ok), act=B.filter(b=>(b.days||[]).length).length, pAct=B.filter(b=>b.prev&&b.prev.days>0).length;
+  const card=(label,val,delta,spark)=>`<div class="tsx-kpi"><span>${label}</span><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><b>${val}</b>${spark||""}</div><div style="min-height:18px">${delta}</div></div>`;
+  return `<div class="tsx-k4">
+    ${card(tr("Active students","Aktive Lernende","Alumnos activos"),`${act}<small style="font-size:16px;color:var(--muted)"> / ${B.length}</small>`,tsDelta(act,B.length?pAct:null),tsSpark(K.map(who),"#2F4B7C"))}
+    ${card(tr("Answers","Antworten","Respuestas"),N.toLocaleString(uiLoc()),tsDelta(N,B.length?pN:null),tsSpark(K.map(per),"#F25C3B"))}
+    ${card(tr("Right answers","Richtige Antworten","Respuestas correctas"),tuPct(OK,N),tsDelta(N?OK/N*100:null,pN?pOK/pN*100:null,"pts"),"")}
+    ${card(tr("Minutes practised","Minuten geübt","Minutos de práctica"),Math.round(sum(b=>b.secs)/60),tsDelta(sum(b=>b.secs),B.length?P(p=>p.secs):null),"")}</div>`; }
+function tsActivity(B){ const K=tsKeys(0), KP=tsKeys(7), per=k=>B.reduce((a,b)=>a+((b.perday||{})[k]||0),0), cur=K.map(per), prv=KP.map(per), mx=Math.max(1,...cur,...prv);
+  const L=tr("Mo Tu We Th Fr Sa Su","Mo Di Mi Do Fr Sa So","Lu Ma Mi Ju Vi Sá Do").split(" "), H=190;
+  const star=B.filter(b=>(b.n||0)>0).sort((a,b)=>(b.days||[]).length-(a.days||[]).length||(b.n||0)-(a.n||0))[0];
+  return `<div class="tsx-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
+      <div><h3>${tr("Class activity","Aktivität der Klasse","Actividad de la clase")}</h3><p class="tsx-sub">${tr("Answers per day · this week vs last week","Antworten pro Tag · diese vs. letzte Woche","Respuestas por día · esta semana vs la pasada")}</p></div>
+      <div style="display:flex;gap:14px;font-size:12px;font-weight:700;color:var(--muted)"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#F25C3B;margin-inline-end:5px"></i>${tr("This week","Diese Woche","Esta semana")}</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#E6E0D7;margin-inline-end:5px"></i>${tr("Last week","Letzte Woche","Semana pasada")}</span></div></div>
+    <div role="img" aria-label="${tr("This week","Diese Woche","Esta semana")}: ${cur.join(", ")}. ${tr("Last week","Letzte Woche","Semana pasada")}: ${prv.join(", ")}" style="display:flex;gap:10px;align-items:flex-end;height:${H+40}px;margin-top:6px">
+      ${cur.map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end">
+        <span style="font-size:12px;font-weight:800;color:var(--ink)">${v||""}</span>
+        <div style="display:flex;gap:3px;align-items:flex-end;width:100%;justify-content:center"><i style="display:block;width:38%;max-width:16px;height:${Math.max(3,Math.round(prv[i]/mx*H))}px;border-radius:6px 6px 3px 3px;background:#E6E0D7"></i><i style="display:block;width:44%;max-width:22px;height:${Math.max(3,Math.round(v/mx*H))}px;border-radius:6px 6px 3px 3px;background:${i===6?"#F2B544":"#F25C3B"}"></i></div>
+        <span style="font-size:12px;font-weight:700;color:var(--muted)">${L[(new Date(K[i]+"T12:00:00").getDay()+6)%7]}</span></div>`).join("")}</div>
+    ${star?`<div style="display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:#FDF2D8;font-size:14px"><span aria-hidden="true">⭐</span><span><b>${esc(star.name||"")}</b> ${tr(`is your star of the week · ${(star.days||[]).length} days, ${star.n} answers`,`ist Star der Woche · ${(star.days||[]).length} Tage, ${star.n} Antworten`,`es la estrella de la semana · ${(star.days||[]).length} días, ${star.n} respuestas`)}</span></div>`:""}</div>`; }
+function tsDonut(parts,center,sub){ const tot=parts.reduce((a,p)=>a+p[1],0)||1, r=52, C=2*Math.PI*r; let off=0;
+  return `<svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="${parts.map(p=>p[0]+": "+p[1]).join(", ")}"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#F1ECE4" stroke-width="16"/>
+    ${parts.filter(p=>p[1]>0).map(p=>{ const len=p[1]/tot*C, el=`<circle cx="70" cy="70" r="${r}" fill="none" stroke="${p[2]}" stroke-width="16" stroke-dasharray="${Math.max(0,len-3).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 70 70)"/>`; off+=len; return el; }).join("")}
+    <text x="70" y="66" text-anchor="middle" font-size="26" font-weight="800" fill="#1B2A41" font-family="inherit">${center}</text><text x="70" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#5B6474" font-family="inherit">${sub}</text></svg>`; }
+function tsStatus(B){ const g=[0,0,0]; B.forEach(b=>{ const d=(b.days||[]).length; g[d>=3?0:d>=1?1:2]++; });
+  const parts=[[tr("On track","Auf Kurs","Al día"),g[0],"#2A8C82"],[tr("A little","Ein bisschen","Un poco"),g[1],"#F2B544"],[tr("No practice","Kein Üben","Sin práctica"),g[2],"#F25C3B"]];
+  return `<div class="tsx-card"><h3>${tr("Students this week","Lernende diese Woche","Alumnos esta semana")}</h3><p class="tsx-sub">${tr("On track = 3+ practice days","Auf Kurs = 3+ Übungstage","Al día = 3+ días de práctica")}</p>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${tsDonut(parts,B.length,tr("students","Lernende","alumnos"))}
+      <div style="flex:1;min-width:120px">${parts.map(p=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px"><i style="width:10px;height:10px;border-radius:3px;background:${p[2]}"></i><span style="flex:1">${p[0]}</span><b>${p[1]}</b></div>`).join("")}</div></div>
+    ${tuNudgeBtn(B)}</div>`; }
+function tsWeak(B){ const weak=tuTopics(B).filter(o=>o.n>=4&&o.ok/o.n<.8).sort((a,b)=>a.ok/a.n-b.ok/b.n||b.weak.size-a.weak.size).slice(0,4);
+  return `<div class="tsx-card"><h3>${tr("Class weak spots","Schwächen der Klasse","Puntos débiles de la clase")}</h3><p class="tsx-sub">${tr("Topics with under 80% right · last 7 days","Themen unter 80 % richtig · letzte 7 Tage","Temas con menos del 80 % · últimos 7 días")}</p>
+    ${weak.length?weak.map(o=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="min-width:0">${PT_FLAG[o.lang]||""} ${esc(o.l)}</b><span style="display:flex;gap:10px;align-items:center"><b>${tuPct(o.ok,o.n)}</b><button class="chip on" onclick="tuAssignTopic(decodeURIComponent('${encodeURIComponent(o.k)}'))">${tr("Assign","Zuweisen","Asignar")}</button></span></div>${tuBar(o.ok,o.n)}
+      <span class="note" style="margin:0;font-size:12px">${tr(`${o.weak.size} of ${B.length} students find this hard · ${o.n} answers`,`${o.weak.size} von ${B.length} finden das schwer · ${o.n} Antworten`,`A ${o.weak.size} de ${B.length} les cuesta · ${o.n} respuestas`)}</span></div>`).join("")
+      :`<p class="note" style="margin:0">${B.length?tr("No weak spots this week, or not enough practice yet.","Diese Woche keine Schwächen oder noch zu wenig geübt.","Sin puntos débiles esta semana o aún poca práctica."):tr("Once your students practise, their hardest topics show up here.","Sobald deine Lernenden üben, erscheinen hier die schwierigsten Themen.","Cuando tus alumnos practiquen, aquí verás sus temas más difíciles.")}</p>`}</div>`; }
+async function tsSessLoad(){ if(!(A.user&&A.sb)||TU.sessBusy) return; TU.sessBusy=true;
+  try{ const { data, error }=await A.sb.from("activities").select("id,title,starts_at,duration_min,status").eq("host_id",A.user.id).gte("starts_at",new Date(Date.now()-3*36e5).toISOString()).lte("starts_at",new Date(Date.now()+7*864e5).toISOString()).order("starts_at",{ ascending:true }).limit(6);
+    TU.sess=error?[]:(data||[]).filter(a=>a.status!=="cancelled"); }catch(e){ TU.sess=[]; }
+  TU.sessBusy=false; if(S.screen==="tutor") xr(); }
+function tsSessions(){ if(!TU.sess){ setTimeout(tsSessLoad,0); }
+  const L=TU.sess||[], fmt=iso=>{ try{ const d=new Date(iso), t=new Date(); const same=d.toDateString()===t.toDateString(); return { day:same?tr("Today","Heute","Hoy"):d.toLocaleDateString(uiLoc(),{ weekday:"short", day:"numeric", month:"short" }), time:d.toLocaleTimeString(uiLoc(),{ hour:"2-digit", minute:"2-digit" }) }; }catch(e){ return { day:"", time:"" }; } };
+  return `<div class="tsx-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><h3>${tr("Your sessions","Deine Sessions","Tus sesiones")}</h3><p class="tsx-sub">${tr("Next 7 days","Nächste 7 Tage","Próximos 7 días")}</p></div><button class="tsx-lnk" onclick="hOpen()">+ ${tr("Host a session","Session anbieten","Organizar sesión")}</button></div>
+    ${TU.sess===undefined||TU.sess===null?`<p class="note">${tr("Loading…","Lädt…","Cargando…")}</p>`:L.length?L.map(a=>{ const f=fmt(a.starts_at); return `<button onclick="sOpen('${a.id}')" class="tsx-li" style="all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)">
+        <span style="flex:none;width:64px;text-align:center;border-radius:12px;background:var(--plum-soft);padding:6px 0"><b style="display:block;font-size:15px">${f.time}</b><span style="font-size:11px;font-weight:700;color:var(--muted)">${esc(f.day)}</span></span>
+        <span style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(a.title||"")}</b><span class="note" style="margin:0;font-size:13px">${a.duration_min||60} min</span></span><span aria-hidden="true" style="color:var(--muted)">›</span></button>`; }).join("")
+      :`<p class="note" style="margin:0">${tr("No sessions planned. Host one: new prospects come from your sessions.","Keine Sessions geplant. Biete eine an: neue Interessierte kommen aus deinen Sessions.","No hay sesiones. Organiza una: los nuevos interesados vienen de tus sesiones.")}</p>`}</div>`; }
+function tsTaskSum(B){ const ids=new Set(B.map(b=>b.id)), T=(TU.tasks||[]).filter(t=>ids.has(t.link_id)), done=T.filter(t=>t.progress>=t.goal), late=T.filter(t=>t.progress<t.goal&&t.due<taDue(0)), name=id=>{ const b=(TU.board||[]).find(x=>x.id===id); return b?b.name:""; };
+  return `<div class="tsx-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><h3>${tr("Practice assigned","Zugewiesene Übungen","Práctica asignada")}</h3><p class="tsx-sub">${tr(`${done.length} of ${T.length} done · ${late.length} overdue`,`${done.length} von ${T.length} erledigt · ${late.length} überfällig`,`${done.length} de ${T.length} hechas · ${late.length} atrasadas`)}</p></div>${T.length?`<button class="tsx-lnk" onclick="TU.tab='tasks';xr()">${tr("See all","Alle","Ver todo")} ›</button>`:""}</div>
+    ${T.length?`${tuBar(done.length,T.length,"var(--teal)")}${T.filter(t=>t.progress<t.goal).slice(0,4).map(t=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span style="min-width:0"><b>${esc(name(t.link_id))}</b> · ${esc(t.label||tgName(t.game))}</span><b>${TG[t.game]&&TG[t.game].tick?"—":`${t.progress}/${t.goal}`}</b></div><span class="note" style="margin:0;font-size:12px">${taDueTxt(t.due)}</span></div>`).join("")}`
+      :`<p class="note" style="margin:0 0 10px">${tr("Nothing assigned yet.","Noch nichts zugewiesen.","Nada asignado aún.")}</p>`}</div>`; }
+function tsOverview(act,req){ const B=tsB(), h=new Date().getHours();
+  const hi=h<12?tr("Good morning","Guten Morgen","Buenos días"):h<18?tr("Good afternoon","Guten Tag","Buenas tardes"):tr("Good evening","Guten Abend","Buenas noches");
+  return tsHead(`${hi}, ${esc((meName()||"").split(" ")[0])}`,new Date().toLocaleDateString(uiLoc(),{ weekday:"long", day:"numeric", month:"long" })+" · "+tr("last 7 days","letzte 7 Tage","últimos 7 días"),
+      tsFilters()+(B.length?`<button class="btn primary" style="width:auto;margin:0;padding:0 18px;min-height:42px" onclick="tuAssignAll()">${tr("Assign practice","Übung zuweisen","Asignar práctica")}</button>`:""))+
+    tsReq(req)+(TU.board===null?`<p class="note">${tr("Loading…","Lädt…","Cargando…")}</p>`:(TU.berr?`<div class="err">${esc(TU.berr)}</div>`:"")+tsKpis(B)+
+    `<div class="tsx-g3">${tsActivity(B)}${tsStatus(B)}</div><div class="tsx-g2">${tsWeak(B)}${tsSessions()}</div><div class="tsx-g2">${tsTaskSum(B)}${tsPostsCard(2)}</div>`); }
+function tuAssignAll(){ const B=tsB(); if(!B.length) return; const who=[{ label:(TU.grp?TU.grp+" · ":tr("All students · ","Alle · ","Todos · "))+B.length, ids:B.map(b=>b.id) }];
+  tuAssign({ who, lang:TU.blang||((B[0].langs||[])[0])||"de" }); }
+function tsReq(req){ if(!req.length) return "";
+  return `<div class="tsx-card" style="margin:0 0 16px;border-color:#F7D9C6;background:#FFF8F2"><h3>${tr("Lesson requests","Unterrichtsanfragen","Solicitudes de clase")}</h3><p class="tsx-sub">${tr("They agreed to share their practice with you","Sie teilen ihr Üben mit dir","Comparten su práctica contigo")}</p>${req.map(l=>tuRow(l,
+      `<button class="chip on" onclick="tuDo('pt_tutor_answer',{p_id:${l.id},p_yes:true},'🎉 ${tr("New student!","Neue/r Lernende/r!","¡Nuevo alumno!")}')">${tr("Accept","Annehmen","Aceptar")}</button> <button class="chip" onclick="tuDo('pt_tutor_answer',{p_id:${l.id},p_yes:false},'${tr("Declined","Abgelehnt","Rechazada")}')">${tr("Decline","Ablehnen","Rechazar")}</button>`,
+      tr("Wants lessons with you","Möchte Unterricht bei dir","Quiere clases contigo"))).join("")}</div>`; }
+function tsPostsCard(max){ const P=((TU.eng&&TU.eng.posts)||[]).slice(0,max||20);
+  return `<div class="tsx-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><h3>${tr("Announcements","Ankündigungen","Avisos")}</h3><p class="tsx-sub">${tr("Shown on your students' Home for 14 days","14 Tage auf der Startseite deiner Lernenden","Se ven en el inicio de tus alumnos 14 días")}</p></div>${(TU.board||[]).length?`<button class="tsx-lnk" onclick="tuPostOpen()">+ ${tr("New","Neu","Nuevo")}</button>`:""}</div>
+    ${P.length?P.map(p=>`<div style="display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)"><div style="flex:1;min-width:0"><div style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px">${esc(p.body)}</div>
+      <span class="note" style="margin:0;font-size:12px">${p.group?esc(p.group):tr("All students","Alle","Todos")} · ${tuWhen(p.at)}</span></div>
+      <button class="chip" aria-label="${tr("Delete","Löschen","Borrar")}" onclick="if(confirm('${tr("Delete this announcement?","Diese Ankündigung löschen?","¿Borrar este aviso?")}')) tuRpc('pt_tutor_post_delete',{p_id:${p.id}}).then(tuEngLoad).catch(e=>bToast(tuErr(e)))">✕</button></div>`).join("")
+      :`<p class="note" style="margin:0">${tr("Send a quick message to your class or a group.","Schick eine kurze Nachricht an deine Klasse oder eine Gruppe.","Envía un mensaje rápido a tu clase o a un grupo.")}</p>`}</div>`; }
+function tsStudents(wait){ const B=tsB();
+  const rows=B.map(b=>{ const [bg,fg,lab]=tuStatus(b), d=b.prev&&b.prev.n?tsDelta(b.n||0,b.prev.n):"";
+    return `<button onclick="TU.sel=${b.id};go('tstud')" style="all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)">
+      <span style="flex:none;border-radius:50%;padding:2px;border:3px solid ${fg}">${dmAv(b.avatar_url,b.name)}</span>
+      <span style="flex:1;min-width:0"><b style="display:block;font-size:16px">${esc(b.name||tr("Member","Mitglied","Miembro"))}</b>
+        <span class="note" style="display:block;margin:2px 0 0;font-size:12px">${b.group?esc(b.group)+" · ":""}${tr(`${b.n||0} answers`,`${b.n||0} Antworten`,`${b.n||0} respuestas`)}${d?" · "+d:""}</span></span>
+      <span style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px">${tuDots(b.days)}<span style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:${bg};color:${fg}">${lab}</span></span>
+      ${tuRing(b.ok||0,b.n||0,50)}</button>`; }).join("");
+  return tsHead(tr("Students","Lernende","Alumnos"),tr(`${B.length} active · tap a student for details`,`${B.length} aktiv · tippe für Details`,`${B.length} activos · toca para ver detalles`),tsFilters())+
+    `<div class="tsx-card">${TU.board===null?`<p class="note">${tr("Loading…","Lädt…","Cargando…")}</p>`:B.length?rows:`<p class="note" style="margin:0">${tr("No students yet. Invite someone from Prospects.","Noch keine Lernenden. Lade jemanden unter Interessierte ein.","Aún no hay alumnos. Invita a alguien desde Interesados.")}</p>`}
+      ${tuNudgeBtn(B)}</div>
+    ${wait.length?`<div class="tsx-card" style="margin-top:16px"><h3>${tr("Invited","Eingeladen","Invitados")}</h3><p class="tsx-sub">${tr("Waiting for them to agree","Warten auf Zustimmung","Esperando que acepten")}</p>${wait.map(l=>tuRow(l,`<button class="chip" onclick="tuDo('pt_tutor_end',{p_id:${l.id}},'${tr("Invitation withdrawn","Einladung zurückgezogen","Invitación retirada")}')">${tr("Withdraw","Zurückziehen","Retirar")}</button>`,tr(`Invited ${tuWhen(l.created_at)}`,`Eingeladen am ${tuWhen(l.created_at)}`,`Invitado el ${tuWhen(l.created_at)}`))).join("")}</div>`:""}`; }
+function tsTasks(){ const T=TU.tasks||[], name=id=>{ const b=(TU.board||[]).find(x=>x.id===id); return b?b.name:""; }, open=T.filter(t=>t.progress<t.goal), done=T.filter(t=>t.progress>=t.goal);
+  const list=L=>L.map(t=>`<div style="display:flex;gap:10px;align-items:center"><span style="flex:none;width:120px;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name(t.link_id))}</span><div style="flex:1;min-width:0">${taRow(t,`<button class="chip" aria-label="${tr("Cancel","Abbrechen","Cancelar")}" onclick="if(confirm('${tr("Cancel this practice?","Diese Übung zurücknehmen?","¿Cancelar esta práctica?")}')) tuRpc('pt_tutor_task_cancel',{p_id:${t.id}}).then(tuTasksLoad).catch(e=>bToast(tuErr(e)))">✕</button>`)}</div></div>`).join("");
+  return tsHead(tr("Practice","Übungen","Práctica"),tr(`${open.length} open · ${done.length} done · last 30 days`,`${open.length} offen · ${done.length} erledigt · letzte 30 Tage`,`${open.length} abiertas · ${done.length} hechas · últimos 30 días`),(TU.board||[]).length?`<button class="btn primary" style="width:auto;margin:0;padding:0 18px;min-height:42px" onclick="tuAssignAll()">${tr("Assign practice","Übung zuweisen","Asignar práctica")}</button>`:"")+
+    `<div class="tsx-g2"><div class="tsx-card"><h3>${tr("Open","Offen","Abiertas")}</h3>${open.length?list(open):`<p class="note" style="margin:0">${tr("Nothing open.","Nichts offen.","Nada abierto.")}</p>`}</div>
+      <div class="tsx-card"><h3>${tr("Done","Erledigt","Hechas")}</h3>${done.length?list(done):`<p class="note" style="margin:0">${tr("Nothing done yet.","Noch nichts erledigt.","Nada hecho aún.")}</p>`}</div></div>`; }
 /* ---- 📊 Teacher Board (step 2: Track) · data only for active students who agreed ---- */
 async function tuBoardLoad(){
   if(!(TU.me&&TU.me.tutor_on)) return; let tz="Europe/Berlin"; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz; }catch(e){}
@@ -8754,56 +8882,53 @@ function tuTopics(list){ const m={};
   for(const o of Object.values(m)) for(const [id,p] of Object.entries(o.per)) if(p.n>=2&&p.ok/p.n<.8) o.weak.add(id);
   return Object.values(m); }
 function tuBar(ok,n,col){ const p=n?Math.round(ok/n*100):0; return `<div style="height:8px;border-radius:999px;background:#EEE9E1;margin:5px 0"><div style="width:${p}%;height:8px;border-radius:999px;background:${col||(p<65?"#E06A3B":p<80?"#E8A21A":"var(--teal)")}"></div></div>`; }
-function tuBoardHtml(act,wait){
-  const groups=[...new Set((TU.board||[]).map(b=>b.group).filter(Boolean))]; if(TU.grp&&!groups.includes(TU.grp)) TU.grp="";
-  const B=(TU.board||[]).filter(b=>!TU.grp||b.group===TU.grp);
-  const filt=`<div class="row" style="gap:6px;margin:0 0 8px">${[["",tr("All languages","Alle Sprachen","Todos los idiomas")],["de","🇩🇪"],["es","🇪🇸"],["en","🇬🇧"]].map(([k,l])=>`<button class="chip ${TU.blang===k?"on":""}" aria-pressed="${TU.blang===k}" onclick="TU.blang='${k}';tuBoardLoad()">${l}</button>`).join("")}</div>
-    ${groups.length?`<div class="row" style="gap:6px;margin:0 0 8px">${[["",tr("All students","Alle","Todos")]].concat(groups.map(g=>[g,g])).map(([k,l])=>`<button class="chip ${TU.grp===k?"on":""}" aria-pressed="${TU.grp===k}" onclick="TU.grp=decodeURIComponent('${encodeURIComponent(k)}');xr()">${esc(l)}</button>`).join("")}</div>`:""}`;
-  if(TU.board===null) return `<div class="card"><h3>📊 Teacher Board</h3><p class="note">${tr("Loading…","Lädt…","Cargando…")}</p></div>`;
-  const weak=tuTopics(B).filter(o=>o.n>=4&&o.ok/o.n<.8).sort((a,b)=>a.ok/a.n-b.ok/b.n||b.weak.size-a.weak.size).slice(0,3);
-  const rows=B.map(b=>{ const [bg,fg,lab]=tuStatus(b);
-    return `<button onclick="TU.sel=${b.id};go('tstud')" style="all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)">${dmAv(b.avatar_url,b.name)}
-      <span style="flex:1;min-width:0"><b style="display:block">${esc(b.name||tr("Member","Mitglied","Miembro"))}</b>
-        <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:3px">${tuDots(b.days)}<span class="note" style="margin:0;font-size:13px"><b>${tuPct(b.ok,b.n)}</b> ${tr("right","richtig","bien")}</span>${b.group?`<span class="note" style="margin:0;font-size:12px">· ${esc(b.group)}</span>`:""}</span></span>
-      <span style="flex:none;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:${bg};color:${fg}">${lab}</span></button>`; }).join("");
-  return filt+(TU.berr?`<div class="err">${esc(TU.berr)}</div>`:"")+
-    `<div class="card"><h3>🎯 ${tr("Class weak spots","Schwächen der Klasse","Puntos débiles de la clase")}</h3>
-      ${weak.length?weak.map(o=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><b>${PT_FLAG[o.lang]||""} ${esc(o.l)}</b><b>${tuPct(o.ok,o.n)}</b></div>${tuBar(o.ok,o.n)}
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="note" style="margin:0;font-size:13px">${tr(`${o.weak.size} of ${B.length} students find this hard · ${o.n} answers`,`${o.weak.size} von ${B.length} finden das schwer · ${o.n} Antworten`,`A ${o.weak.size} de ${B.length} les cuesta · ${o.n} respuestas`)}</span><button class="chip on" style="flex:none" onclick="tuAssignTopic(decodeURIComponent('${encodeURIComponent(o.k)}'))">📝 ${tr("Assign","Zuweisen","Asignar")}</button></div></div>`).join("")
-        :`<p class="note" style="margin:0">${B.length?tr("No weak spots this week (or not enough practice yet). 🎉","Diese Woche keine Schwächen (oder noch zu wenig geübt). 🎉","Sin puntos débiles esta semana (o aún poca práctica). 🎉"):tr("Once your students practise, their hardest topics show up here.","Sobald deine Lernenden üben, erscheinen hier die schwierigsten Themen.","Cuando tus alumnos practiquen, aquí verás sus temas más difíciles.")}</p>`}
-      <p class="note" style="margin:8px 0 0;font-size:13px">${tr("Last 7 days","Letzte 7 Tage","Últimos 7 días")}</p></div>
-    <div class="card"><h3>🎓 ${tr("Students","Lernende","Alumnos")} · ${B.length}</h3>
-      ${B.length?rows:`<p class="note" style="margin:0">${tr("No students yet. Invite someone from Prospects.","Noch keine Lernenden. Lade jemanden unter Interessierte ein.","Aún no hay alumnos. Invita a alguien desde Interesados.")}</p>`}
-      ${tuNudgeBtn(B)}
-      ${wait.map(l=>tuRow(l,`<button class="chip" onclick="tuDo('pt_tutor_end',{p_id:${l.id}},'${tr("Invitation withdrawn","Einladung zurückgezogen","Invitación retirada")}')">${tr("Withdraw","Zurückziehen","Retirar")}</button>`,"⏳ "+tr("Invited · waiting for them to agree","Eingeladen · wartet auf Zustimmung","Invitado · esperando que acepte"))).join("")}</div>`+tuPostsHtml();
-}
+/* ---- visual helpers: % ring and 7-day bars ---- */
+function tuRing(ok,n,size,dark){ const s=size||48, r=s/2-5, C=2*Math.PI*r, p=n?ok/n:0, col=!n?"#C9C2B8":p<.65?"#E06A3B":p<.8?"#E8A21A":"#2A8C82";
+  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" role="img" aria-label="${n?Math.round(p*100)+"% "+tr("right","richtig","bien"):tr("no answers yet","noch keine Antworten","sin respuestas")}" style="flex:none">
+    <circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${dark?"rgba(255,255,255,.18)":"#EEE9E1"}" stroke-width="6"/>
+    <circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${s/2} ${s/2})"/>
+    <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-size="${Math.round(s/4)}" font-weight="800" fill="${dark?"#fff":"#1B2A41"}" font-family="inherit">${n?Math.round(p*100)+"%":"—"}</text></svg>`; }
+function tuBars(per,dark){ const K=tuDayKeys(), v=K.map(k=>(per&&per[k])||0), mx=Math.max(1,...v), L=tr("Mo Tu We Th Fr Sa Su","Mo Di Mi Do Fr Sa So","Lu Ma Mi Ju Vi Sá Do").split(" ");
+  return `<div role="img" aria-label="${tr("Answers per day, last 7 days","Antworten pro Tag, letzte 7 Tage","Respuestas por día, últimos 7 días")}: ${v.join(", ")}" style="display:flex;gap:6px;align-items:flex-end;height:96px;margin:12px 0 4px">
+    ${v.map((x,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end">
+      <span style="font-size:11px;font-weight:800;${dark?"color:rgba(255,255,255,.85)":"color:#5B6474"}">${x||""}</span>
+      <i style="display:block;width:100%;max-width:30px;height:${Math.max(4,Math.round(x/mx*62))}px;border-radius:7px;background:${x?(i===6?"#F2B544":dark?"#F25C3B":"#2A8C82"):(dark?"rgba(255,255,255,.16)":"#E6E0D7")}"></i>
+      <span style="font-size:11px;font-weight:700;${dark?"color:rgba(255,255,255,.7)":"color:#5B6474"}">${L[(new Date(K[i]+"T12:00:00").getDay()+6)%7]}</span></div>`).join("")}</div>`; }
+function tuStatTiles(items){ return `<div class="brstats">${items.map(([e,bg,v,l])=>`<div><i style="background:${bg}">${e}</i><b>${v}</b><span>${l}</span></div>`).join("")}</div>`; }
 async function tuLabel(id){ const b=(TU.board||[]).find(x=>x.id===id); if(!b) return;
   const v=window.prompt(tr("Group name (e.g. Tuesday B1). Leave empty to remove.","Gruppenname (z. B. Dienstag B1). Leer lassen zum Entfernen.","Nombre del grupo (p. ej. Martes B1). Déjalo vacío para quitarlo."), b.group||""); if(v===null) return;
   try{ await tuRpc("pt_tutor_label",{ p_id:id, p_label:v }); b.group=v.trim().slice(0,40)||null; bToast(tr("Saved","Gespeichert","Guardado")); }catch(e){ bToast(tuErr(e)); } xr(); }
 VIEWS.tstud = function(){
-  const top=`<div class="topline"><button class="chip" onclick="TU.tab='board';go('tutor')">${uiBack()} Teacher Board</button><span>🎓</span></div>`;
+  const top=`<div class="topline"><button class="chip" onclick="TU.tab='board';go('tutor')">${uiBack()} ${tr("Students","Lernende","Alumnos")}</button><span></span></div>`;
   const b=(TU.board||[]).find(x=>x.id===TU.sel); if(!b) return top+`<p class="note center" style="margin-top:40px">${tr("Student not found","Nicht gefunden","No encontrado")}</p>`;
   const T=tuTopics([b]).filter(o=>o.n>=2), hard=T.filter(o=>o.ok/o.n<.8).sort((a,c)=>a.ok/a.n-c.ok/c.n), good=T.filter(o=>o.ok/o.n>=.8).sort((a,c)=>c.n-a.n).slice(0,3), [bg,fg,lab]=tuStatus(b);
-  const topic=(o,as)=>`<div style="padding:7px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:15px;align-items:center"><span>${PT_FLAG[o.lang]||""} ${esc(o.l)}</span><span style="display:flex;gap:8px;align-items:center"><b>${o.ok} / ${o.n}</b>${as?`<button class="chip on" onclick="tuAssignTopic(decodeURIComponent('${encodeURIComponent(o.k)}'),${b.id})">📝</button>`:""}</span></div>${tuBar(o.ok,o.n)}</div>`;
-  const tasks=(TU.tasks||[]).filter(t=>t.link_id===b.id);
-  const stat=(v,l)=>`<div style="flex:1;min-width:70px;text-align:center;background:var(--bg2,#F4EFE7);border-radius:14px;padding:10px 4px"><b style="font-size:20px;display:block">${v}</b><span class="note" style="margin:0;font-size:12px">${l}</span></div>`;
-  return `${top}<div style="display:flex;gap:12px;align-items:center;margin:6px 0 12px">${dmAv(b.avatar_url,b.name)}<div style="flex:1;min-width:0"><h1 style="margin:0;font-size:26px">${esc(b.name||"")}</h1>
-      <span class="note" style="margin:0;font-size:13px">${tr(`Your student since ${tuWhen(b.since)}`,`Lernt bei dir seit ${tuWhen(b.since)}`,`Tu alumno desde ${tuWhen(b.since)}`)}${b.last_at?" · "+tr(`last practice ${tuWhen(b.last_at)}`,`zuletzt geübt ${tuWhen(b.last_at)}`,`última práctica ${tuWhen(b.last_at)}`):""}</span></div>
-      <span style="flex:none;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:${bg};color:${fg}">${lab}</span></div>
-    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>${tr("Last 7 days","Letzte 7 Tage","Últimos 7 días")}</b>${tuDots(b.days)}</div>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${stat((b.days||[]).length,tr("days","Tage","días"))}${stat(Math.round((b.secs||0)/60),tr("minutes","Minuten","minutos"))}${stat(b.n||0,tr("answers","Antworten","respuestas"))}${stat(tuPct(b.ok,b.n),tr("right","richtig","bien"))}</div>
-      <div style="margin-top:10px">${tuNudgedAt(b.id)?`<span class="note" style="margin:0;font-size:13px">🔔 ${tr(`Nudged ${tuWhen(tuNudgedAt(b.id))}`,`Erinnert am ${tuWhen(tuNudgedAt(b.id))}`,`Recordado el ${tuWhen(tuNudgedAt(b.id))}`)}</span>`:`<button class="chip" onclick="tuNudge([${b.id}])">🔔 ${tr("Nudge to practise","Ans Üben erinnern","Recordar practicar")}</button>`}</div></div>
+  const topic=(o,as)=>`<div style="padding:7px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:15px;align-items:center"><span>${PT_FLAG[o.lang]||""} ${esc(o.l)}</span><span style="display:flex;gap:8px;align-items:center"><b>${o.ok} / ${o.n}</b>${as?`<button class="chip on" aria-label="${tr("Assign practice","Übung zuweisen","Asignar práctica")}" onclick="tuAssignTopic(decodeURIComponent('${encodeURIComponent(o.k)}'),${b.id})">📝</button>`:""}</span></div>${tuBar(o.ok,o.n)}</div>`;
+  const tasks=(TU.tasks||[]).filter(t=>t.link_id===b.id), td=tasks.filter(t=>t.progress>=t.goal).length;
+  const nud=tuNudgedAt(b.id);
+  return tsShell("board",`${top}<div class="brhero">
+      <div style="display:flex;gap:12px;align-items:center"><span style="flex:none;border-radius:50%;padding:2px;border:3px solid ${fg==="#1E6B63"?"#5FD0C2":fg==="#8A5A00"?"#F2B544":"#F25C3B"}">${dmAv(b.avatar_url,b.name)}</span>
+        <div style="flex:1;min-width:0"><div style="font-size:24px;font-weight:800;line-height:1.15">${esc(b.name||"")}</div>
+          <div style="font-size:13px;opacity:.8;margin-top:2px">${b.group?esc(b.group)+" · ":""}${tr(`since ${tuWhen(b.since)}`,`seit ${tuWhen(b.since)}`,`desde ${tuWhen(b.since)}`)}</div>
+          <span style="display:inline-block;margin-top:6px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:${bg};color:${fg}">${lab}</span></div>
+        ${tuRing(b.ok||0,b.n||0,74,true)}</div>
+      ${tuBars(b.perday||{},true)}
+      <div style="font-size:13px;opacity:.85">${b.last_at?tr(`Last practice ${tuWhen(b.last_at)}`,`Zuletzt geübt ${tuWhen(b.last_at)}`,`Última práctica ${tuWhen(b.last_at)}`):tr("No practice yet","Noch nicht geübt","Aún sin práctica")}</div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="brshare" style="position:static;background:#F25C3B" onclick="tuAssignFor(${b.id})">📝 ${tr("Assign practice","Übung zuweisen","Asignar práctica")}</button>
+        ${nud?`<span style="font-size:13px;opacity:.85;align-self:center">🔔 ${tr(`Nudged ${tuWhen(nud)}`,`Erinnert am ${tuWhen(nud)}`,`Recordado el ${tuWhen(nud)}`)}</span>`:`<button class="brshare" style="position:static" onclick="tuNudge([${b.id}])">🔔 ${tr("Nudge","Erinnern","Recordar")}</button>`}</div></div>
+    ${tuStatTiles([["🔥","#FCE6DF",(b.days||[]).length,tr("days","Tage","días")],["⏱️","#FDF2D8",Math.round((b.secs||0)/60),tr("minutes","Minuten","minutos")],["💬","#E7EDF6",b.n||0,tr("answers","Antworten","respuestas")],["📝","#DDEFEC",tasks.length?`${td}/${tasks.length}`:"0",tr("tasks done","Aufgaben fertig","tareas hechas")]])}
+    <div class="tsx-g2" style="margin-top:12px"><div>
     <div class="card"><h3>🎯 ${tr("Needs work","Braucht Übung","Necesita práctica")}</h3>${hard.length?hard.map(o=>topic(o,1)).join(""):`<p class="note" style="margin:0">${tr("Nothing stands out this week.","Diese Woche fällt nichts auf.","Nada destaca esta semana.")}</p>`}</div>
     ${good.length?`<div class="card"><h3>💪 ${tr("Going well","Läuft gut","Va bien")}</h3>${good.map(o=>topic(o)).join("")}</div>`:""}
-    <div class="card"><h3>📝 ${tr("Practice assigned","Zugewiesene Übungen","Práctica asignada")}</h3>${tasks.length?tasks.map(t=>taRow(t,`<button class="chip" aria-label="${tr("Cancel","Abbrechen","Cancelar")}" onclick="if(confirm('${tr("Cancel this practice?","Diese Übung zurücknehmen?","¿Cancelar esta práctica?")}')) tuRpc('pt_tutor_task_cancel',{p_id:${t.id}}).then(tuTasksLoad).catch(e=>bToast(tuErr(e)))">✕</button>`)).join(""):`<p class="note" style="margin:0 0 10px">${tr("Nothing assigned yet.","Noch nichts zugewiesen.","Nada asignado aún.")}</p>`}
-      <button class="btn primary" style="margin-top:10px" onclick="tuAssignFor(${b.id})">📝 ${tr("Assign practice","Übung zuweisen","Asignar práctica")}</button></div>
-    ${(b.mist||[]).length?`<div class="card"><h3>✏️ ${tr("Latest mistakes","Letzte Fehler","Últimos errores")}</h3>${b.mist.map(m=>`<div style="padding:7px 0;border-top:1px solid var(--line);font-size:15px"><s style="color:#B8371C">${esc(m.w||"")}</s> → <b style="color:#1E6B63">${esc(m.r||"")}</b></div>`).join("")}</div>`:""}
+    ${(b.mist||[]).length?`<div class="card"><h3>✏️ ${tr("Latest mistakes","Letzte Fehler","Últimos errores")}</h3>${b.mist.map(m=>`<div style="padding:8px 0;border-top:1px solid var(--line);font-size:15px"><s style="color:#B8371C">${esc(m.w||"")}</s><br><b style="color:#1E6B63">✓ ${esc(m.r||"")}</b></div>`).join("")}</div>`:""}
+    </div><div>
+    <div class="card"><h3>📝 ${tr("Practice assigned","Zugewiesene Übungen","Práctica asignada")}</h3>${tasks.length?tasks.map(t=>taRow(t,`<button class="chip" aria-label="${tr("Cancel","Abbrechen","Cancelar")}" onclick="if(confirm('${tr("Cancel this practice?","Diese Übung zurücknehmen?","¿Cancelar esta práctica?")}')) tuRpc('pt_tutor_task_cancel',{p_id:${t.id}}).then(tuTasksLoad).catch(e=>bToast(tuErr(e)))">✕</button>`)).join(""):`<p class="note" style="margin:0">${tr("Nothing assigned yet.","Noch nichts zugewiesen.","Nada asignado aún.")}</p>`}</div>
     <div class="card"><h3>🏷️ ${tr("Group","Gruppe","Grupo")}</h3><p class="note" style="margin-top:0">${b.group?esc(b.group):tr("No group (1-to-1)","Keine Gruppe (Einzelunterricht)","Sin grupo (individual)")}</p>
       <button class="btn secondary" onclick="tuLabel(${b.id})">${b.group?tr("Change group","Gruppe ändern","Cambiar grupo"):tr("Add to a group","Einer Gruppe zuordnen","Añadir a un grupo")}</button></div>
+    </div></div>
     <p class="note center" style="margin:6px 0 10px">🔒 ${tr("You see practice results only. Never chats, notes or partners.","Du siehst nur Übungsergebnisse. Nie Chats, Notizen oder Partner.","Solo ves resultados de práctica. Nunca chats, notas ni compañeros.")}</p>
-    <button class="btn ghost" onclick="if(confirm(tuEndTxt())) tuRpc('pt_tutor_end',{p_id:${b.id}}).then(()=>{ bToast('${tr("Connection ended","Verbindung beendet","Conexión terminada")}'); TU.board=null; TU.busy=false; tuOpen(); }).catch(e=>bToast(tuErr(e)))">${tr("End connection","Verbindung beenden","Terminar conexión")}</button>`;
+    <button class="btn ghost" onclick="if(confirm(tuEndTxt())) tuRpc('pt_tutor_end',{p_id:${b.id}}).then(()=>{ bToast('${tr("Connection ended","Verbindung beendet","Conexión terminada")}'); TU.board=null; TU.busy=false; tuOpen(); }).catch(e=>bToast(tuErr(e)))">${tr("End connection","Verbindung beenden","Terminar conexión")}</button>`);
 };
-
 /* ---- 📝 Assign practice (step 3: Engage) · real PonteTalk games only ---- */
 const TG={
   sb:{ e:"🧱", n:()=>"Sentence Builder", L:["de","es","en"] },
