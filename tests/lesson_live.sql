@@ -26,6 +26,7 @@ begin
   res:=res||format('4. The tutor doesn''t get her own board as "Live now"|%s|%s', jsonb_array_length(pt_my_live_boards())=0, jsonb_array_length(pt_my_live_boards()));
   perform pt_board_publish(b2);
   update lesson_boards set created_at=now()-interval '13 hours', updated_at=now()-interval '13 hours' where id=b1;
+  begin execute format('update lesson_boards set live_at = now() - interval ''13 hours'' where id = %s', b1); exception when undefined_column then null; end;
   perform set_config('request.jwt.claim.sub',g::text,true);
   res:=res||format('5. Gone after Finish|%s|%s', jsonb_array_length(pt_my_live_boards())=0, jsonb_array_length(pt_my_live_boards()));
   perform set_config('request.jwt.claim.sub',a::text,true);

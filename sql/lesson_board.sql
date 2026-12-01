@@ -109,6 +109,8 @@ begin
 end $$;
 
 -- ---------- tutor ----------
+-- (lesson_prep.sql adds a 6th argument; drop it so re-running this file never leaves two versions. Re-run lesson_prep.sql after this.)
+drop function if exists public.pt_board_create(text, text, uuid, bigint, bigint, boolean);
 create or replace function public.pt_board_create(p_title text, p_lang text, p_activity uuid default null, p_link bigint default null, p_group bigint default null)
 returns bigint language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); v_id bigint; v_title text := nullif(left(trim(coalesce(p_title,'')),80),'');
