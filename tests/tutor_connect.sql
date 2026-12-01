@@ -15,6 +15,7 @@ begin
   perform set_config('request.jwt.claim.sub',t::text,true);
   begin perform pt_tutor_prospects(); msg:='listed'; exception when others then msg:=sqlerrm; end;
   res:=res||format('1. Prospects need Tutor Studio switched on|%s|%s', msg like '%tutor_off%', msg);
+  begin insert into tutor_applications(user_id,about,status) values (t,'QA approved tutor for the connect checks.','approved'); exception when undefined_table then null; end;
   perform pt_tutor_set(null,true);
   select count(*) into n from pt_tutor_prospects();
   res:=res||format('2. Nobody shows before they opt in|%s|%s prospects', n=0, n);
