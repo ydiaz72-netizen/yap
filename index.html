@@ -139,6 +139,12 @@
   .tsx-kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;min-width:0}.tsx-kpi span{font-size:13px;font-weight:700;color:var(--muted)}.tsx-kpi b{display:block;font-size:28px;letter-spacing:-.02em;margin:4px 0 2px}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
   .lbsurf{background:#fff radial-gradient(#E4DED4 1px,transparent 1.2px) 0 0/22px 22px;border:1px solid var(--line);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .tcta{display:block;width:100%;box-sizing:border-box;margin-top:14px;padding:18px 18px 16px;border:0;border-radius:20px;background:linear-gradient(135deg,#1B2A41 0%,#2F4B7C 100%);color:#fff;font:inherit;text-align:start;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(27,42,65,.25);transition:transform .15s}
+  .tcta:hover{transform:translateY(-2px)} .tcta:active{transform:scale(.99)}
+  .tcta::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#F2B33D55,transparent 70%)}
+  .tcta-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;background:#F2B33D;color:#1B2A41;border-radius:999px;padding:3px 10px}
+  .tcta-h{display:block;font-size:22px;font-weight:800;line-height:1.2;margin-top:8px}
+  .tcta-go{display:inline-block;margin-top:14px;background:#F25C3B;color:#fff;font-weight:800;border-radius:999px;padding:10px 18px}
   .lvban{display:flex;gap:14px;align-items:center;width:100%;box-sizing:border-box;margin:0 0 12px;padding:14px 16px;border:0;border-radius:20px;background:linear-gradient(135deg,#F25C3B,#D9466A);color:#fff;font:inherit;cursor:pointer;box-shadow:0 8px 24px rgba(242,92,59,.28)}
   .lvdot{width:14px;height:14px;border-radius:50%;background:#fff;flex:none;animation:pulse 1.4s infinite}
   .lvgo{flex:none;background:#fff;color:#D9466A;font-weight:800;border-radius:999px;padding:8px 14px}
@@ -8707,13 +8713,25 @@ async function tuDo(fn,args,msg,confirmTxt){
   TU.busy=false; tuLoad(S.screen==="tutor"?"tutor":"student");
 }
 const tuEndTxt=()=>tr("End this connection? You can connect again later.","Diese Verbindung beenden? Ihr könnt euch später wieder verbinden.","¿Terminar esta conexión? Podéis volver a conectar más tarde.");
+/* ---- "Do you teach languages?" invite (account card) ---- */
+function tuTeachCta(){ const on=!!(TU.me&&TU.me.tutor_on);
+  const pt=(e,t)=>`<li style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><span aria-hidden="true">${e}</span><span>${t}</span></li>`;
+  return `<button onclick="tuOpen()" class="tcta" aria-label="${on?tr("Open Tutor Studio","Tutor Studio öffnen","Abrir Tutor Studio"):tr("Do you teach languages? Open Tutor Studio","Unterrichtest du Sprachen? Tutor Studio öffnen","¿Das clases de idiomas? Abrir Tutor Studio")}">
+    <span class="tcta-tag">${on?"🧑‍🏫 Tutor Studio":tr("✨ FOR TEACHERS","✨ FÜR LEHRKRÄFTE","✨ PARA PROFES")}</span>
+    <span class="tcta-h">${on?tr("Your classroom is waiting","Dein Klassenzimmer wartet","Tu aula te espera"):tr("Do you teach languages?","Unterrichtest du Sprachen?","¿Das clases de idiomas?")}</span>
+    <ul style="list-style:none;margin:8px 0 0;padding:0;font-size:14px;opacity:.92;text-align:start">
+      ${pt("📒",tr("Live lesson board your students can follow","Live-Unterrichts-Board, das deine Lernenden mitverfolgen","Pizarra de clase en vivo para tus alumnos"))}
+      ${pt("📊",tr("See every student's progress and mistakes","Fortschritt und Fehler jeder Person sehen","Ve el progreso y los errores de cada alumno"))}
+      ${pt("⚔️",tr("Class battles and team sprints","Klassen-Duelle und Team-Sprints","Batallas de clases y sprints por equipos"))}
+      ${pt("🎓",tr("Get found by new students in the Teacher Hub","Neue Lernende finden dich im Lehrkräfte-Bereich","Nuevos alumnos te encuentran en el directorio"))}</ul>
+    <span class="tcta-go">${on?tr("Open Tutor Studio","Tutor Studio öffnen","Abrir Tutor Studio"):tr("Start teaching here","Hier unterrichten","Empieza a enseñar aquí")} →</span></button>`; }
 /* ---- account card ---- */
 function tuCard(){ if(!(A.user&&A.status==="in")) return "";
   return `<div class="card"><h3>🎓 ${tr("Tutors","Lehrkräfte","Profes")}</h3>
     <button class="btn secondary" onclick="thOpen()">🔎 ${tr("Find a teacher (Teacher Hub)","Lehrkraft finden","Buscar profe (directorio)")}</button>
     <button class="btn secondary" onclick="tuMine()">📚 ${tr("My tutors","Meine Lehrkräfte","Mis profes")}</button>
     <button class="btn secondary" onclick="nkOpen()">🗂️ ${tr("Lessons & practice (My Desk)","Unterricht & Übungen (Schreibtisch)","Clases y práctica (Mi escritorio)")}</button>
-    <button class="btn ghost" onclick="tuOpen()">🧑‍🏫 ${tr("I teach languages: Tutor Studio","Ich unterrichte: Tutor Studio","Doy clases: Tutor Studio")}</button></div>`;
+    ${tuTeachCta()}</div>`;
 }
 /* ---- student side ---- */
 VIEWS.mytutors = function(){
