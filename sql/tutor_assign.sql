@@ -6,6 +6,7 @@
 --   a real PonteTalk game, a language, an optional grammar topic, a goal (answers), a due date and a short note.
 -- Progress counts by itself from the student's game answers (learn_log) since the task was given.
 -- Easy reads and DTZ practice don't log answers, so there the student taps "Done".
+-- (Updated 2026-12-01: each task also shows right / wrong, % right, time and the latest mistakes. Run it again.)
 -- Only for ACTIVE students who AGREED. When a student leaves, their tasks disappear.
 -- =====================================================================
 
@@ -40,11 +41,21 @@ returns int language sql stable security definer set search_path = public as $$
                   and (cardinality(t.skills) = 0 or l.skill = any(t.skills))) end;
 $$;
 
+-- the answers behind a task (same filter as the progress): right / wrong and the latest mistakes
 create or replace function public.pt_task_json(t public.tutor_tasks)
 returns jsonb language sql stable security definer set search_path = public as $$
+  with l as (
+    select * from learn_log l
+     where t.game not in ('read','dtz') and l.user_id = t.student and l.at >= t.created_at and coalesce(l.lang,'de') = t.lang
+       and l.game = any(case when t.game = 'sb' then array['sb','sx'] else array[t.game] end)
+       and (cardinality(t.skills) = 0 or l.skill = any(t.skills)))
   select jsonb_build_object('id', t.id, 'link_id', t.link_id, 'game', t.game, 'lang', t.lang, 'skills', to_jsonb(t.skills),
            'label', t.label, 'goal', t.goal, 'due', t.due, 'note', t.note, 'created_at', t.created_at,
-           'done_at', t.done_at, 'progress', least(pt_task_progress(t), t.goal));
+           'done_at', t.done_at, 'progress', least(pt_task_progress(t), t.goal),
+           'n', (select count(*) from l), 'ok', (select count(*) from l where l.ok),
+           'secs', (select coalesce(sum(l.secs),0) from l), 'last_at', (select max(l.at) from l),
+           'mist', coalesce((select jsonb_agg(jsonb_build_object('i', m.item, 'w', m.wrong, 'r', m.right_a, 'at', m.at) order by m.at desc)
+                     from (select * from l where not l.ok order by l.at desc limit 8) m), '[]'::jsonb));
 $$;
 
 -- ---------- tutor: give practice ----------
