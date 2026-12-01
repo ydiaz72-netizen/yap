@@ -8217,6 +8217,7 @@ function homeDash(){
       <div class="card" style="margin:0"><div class="dhead"><h1 class="dhi">${tr("Hi","Hallo","Hola")} ${esc(name)}</h1><div style="display:flex;gap:8px">${nwBtn()}${dmBtn()}${bellBtn()}</div></div>
         <p class="sub" style="margin:2px 0 14px">${tr("Here's what's next for you.","Das steht als Nächstes an.","Esto es lo próximo para ti.")}</p>${nextCard()}</div>
       ${holdCard()}
+      ${ttCard()}
       ${recCard()}
       ${brCard()}
       ${weekCard().replace('<div class="card">','<div class="card" style="margin:0">')}
@@ -8736,6 +8737,7 @@ async function tuBoardLoad(){
   if(!(TU.me&&TU.me.tutor_on)) return; let tz="Europe/Berlin"; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz; }catch(e){}
   try{ TU.board=await tuRpc("pt_tutor_board",{ p_tz:tz, p_lang:TU.blang||null })||[]; TU.berr=""; }
   catch(e){ TU.board=TU.board||[]; TU.berr=tuErr(e); }
+  tuTasksLoad();
   if(S.screen==="tutor"||S.screen==="tstud") xr();
 }
 function tuDayKeys(){ return Array.from({ length:7 },(_,k)=>{ const d=new Date(Date.now()-(6-k)*864e5); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }); }
@@ -8747,8 +8749,8 @@ const tuPct=(ok,n)=>n?Math.round(ok/n*100)+"%":"—";
 // group a student's raw skills into the same topics as the Bridge Report
 function tuTopics(list){ const m={};
   for(const b of list) for(const x of (b.skills||[])){ let g=null; try{ g=brSkill(x.s); }catch(e){} if(!g) continue;
-    const key=g.k+"|"+(x.lang||"de"), o=m[key]||(m[key]={ k:key, l:g.l, lang:x.lang||"de", n:0, ok:0, who:new Set(), weak:new Set(), per:{} });
-    o.n+=x.n; o.ok+=x.ok; o.who.add(b.id); const p=o.per[b.id]||(o.per[b.id]={ n:0, ok:0 }); p.n+=x.n; p.ok+=x.ok; }
+    const key=g.k+"|"+(x.lang||"de"), o=m[key]||(m[key]={ k:key, l:g.l, lang:x.lang||"de", n:0, ok:0, who:new Set(), weak:new Set(), per:{}, raw:new Set() });
+    o.raw.add(x.s); o.n+=x.n; o.ok+=x.ok; o.who.add(b.id); const p=o.per[b.id]||(o.per[b.id]={ n:0, ok:0 }); p.n+=x.n; p.ok+=x.ok; }
   for(const o of Object.values(m)) for(const [id,p] of Object.entries(o.per)) if(p.n>=2&&p.ok/p.n<.8) o.weak.add(id);
   return Object.values(m); }
 function tuBar(ok,n,col){ const p=n?Math.round(ok/n*100):0; return `<div style="height:8px;border-radius:999px;background:#EEE9E1;margin:5px 0"><div style="width:${p}%;height:8px;border-radius:999px;background:${col||(p<65?"#E06A3B":p<80?"#E8A21A":"var(--teal)")}"></div></div>`; }
@@ -8768,9 +8770,9 @@ function tuBoardHtml(act,wait){
   return filt+(TU.berr?`<div class="err">${esc(TU.berr)}</div>`:"")+
     `<div class="card"><h3>🎯 ${tr("Class weak spots","Schwächen der Klasse","Puntos débiles de la clase")}</h3>
       ${weak.length?weak.map(o=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><b>${PT_FLAG[o.lang]||""} ${esc(o.l)}</b><b>${tuPct(o.ok,o.n)}</b></div>${tuBar(o.ok,o.n)}
-        <span class="note" style="margin:0;font-size:13px">${tr(`${o.weak.size} of ${B.length} students find this hard · ${o.n} answers`,`${o.weak.size} von ${B.length} finden das schwer · ${o.n} Antworten`,`A ${o.weak.size} de ${B.length} les cuesta · ${o.n} respuestas`)}</span></div>`).join("")
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="note" style="margin:0;font-size:13px">${tr(`${o.weak.size} of ${B.length} students find this hard · ${o.n} answers`,`${o.weak.size} von ${B.length} finden das schwer · ${o.n} Antworten`,`A ${o.weak.size} de ${B.length} les cuesta · ${o.n} respuestas`)}</span><button class="chip on" style="flex:none" onclick="tuAssignTopic(decodeURIComponent('${encodeURIComponent(o.k)}'))">📝 ${tr("Assign","Zuweisen","Asignar")}</button></div></div>`).join("")
         :`<p class="note" style="margin:0">${B.length?tr("No weak spots this week (or not enough practice yet). 🎉","Diese Woche keine Schwächen (oder noch zu wenig geübt). 🎉","Sin puntos débiles esta semana (o aún poca práctica). 🎉"):tr("Once your students practise, their hardest topics show up here.","Sobald deine Lernenden üben, erscheinen hier die schwierigsten Themen.","Cuando tus alumnos practiquen, aquí verás sus temas más difíciles.")}</p>`}
-      <p class="note" style="margin:8px 0 0;font-size:13px">${tr("Last 7 days · assigning practice comes next","Letzte 7 Tage · Aufgaben verteilen kommt als Nächstes","Últimos 7 días · asignar práctica llega pronto")}</p></div>
+      <p class="note" style="margin:8px 0 0;font-size:13px">${tr("Last 7 days","Letzte 7 Tage","Últimos 7 días")}</p></div>
     <div class="card"><h3>🎓 ${tr("Students","Lernende","Alumnos")} · ${B.length}</h3>
       ${B.length?rows:`<p class="note" style="margin:0">${tr("No students yet. Invite someone from Prospects.","Noch keine Lernenden. Lade jemanden unter Interessierte ein.","Aún no hay alumnos. Invita a alguien desde Interesados.")}</p>`}
       ${quiet?`<p class="note" style="margin:10px 0 0">💤 ${tr(`${quiet} didn't practise this week. Nudges come with the next step.`,`${quiet} haben diese Woche nicht geübt. Erinnerungen kommen im nächsten Schritt.`,`${quiet} no practicaron esta semana. Los recordatorios llegan en el próximo paso.`)}</p>`:""}
@@ -8783,21 +8785,113 @@ VIEWS.tstud = function(){
   const top=`<div class="topline"><button class="chip" onclick="TU.tab='board';go('tutor')">${uiBack()} Teacher Board</button><span>🎓</span></div>`;
   const b=(TU.board||[]).find(x=>x.id===TU.sel); if(!b) return top+`<p class="note center" style="margin-top:40px">${tr("Student not found","Nicht gefunden","No encontrado")}</p>`;
   const T=tuTopics([b]).filter(o=>o.n>=2), hard=T.filter(o=>o.ok/o.n<.8).sort((a,c)=>a.ok/a.n-c.ok/c.n), good=T.filter(o=>o.ok/o.n>=.8).sort((a,c)=>c.n-a.n).slice(0,3), [bg,fg,lab]=tuStatus(b);
-  const topic=o=>`<div style="padding:7px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:15px"><span>${PT_FLAG[o.lang]||""} ${esc(o.l)}</span><b>${o.ok} / ${o.n}</b></div>${tuBar(o.ok,o.n)}</div>`;
+  const topic=(o,as)=>`<div style="padding:7px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:15px;align-items:center"><span>${PT_FLAG[o.lang]||""} ${esc(o.l)}</span><span style="display:flex;gap:8px;align-items:center"><b>${o.ok} / ${o.n}</b>${as?`<button class="chip on" onclick="tuAssignTopic(decodeURIComponent('${encodeURIComponent(o.k)}'),${b.id})">📝</button>`:""}</span></div>${tuBar(o.ok,o.n)}</div>`;
+  const tasks=(TU.tasks||[]).filter(t=>t.link_id===b.id);
   const stat=(v,l)=>`<div style="flex:1;min-width:70px;text-align:center;background:var(--bg2,#F4EFE7);border-radius:14px;padding:10px 4px"><b style="font-size:20px;display:block">${v}</b><span class="note" style="margin:0;font-size:12px">${l}</span></div>`;
   return `${top}<div style="display:flex;gap:12px;align-items:center;margin:6px 0 12px">${dmAv(b.avatar_url,b.name)}<div style="flex:1;min-width:0"><h1 style="margin:0;font-size:26px">${esc(b.name||"")}</h1>
       <span class="note" style="margin:0;font-size:13px">${tr(`Your student since ${tuWhen(b.since)}`,`Lernt bei dir seit ${tuWhen(b.since)}`,`Tu alumno desde ${tuWhen(b.since)}`)}${b.last_at?" · "+tr(`last practice ${tuWhen(b.last_at)}`,`zuletzt geübt ${tuWhen(b.last_at)}`,`última práctica ${tuWhen(b.last_at)}`):""}</span></div>
       <span style="flex:none;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:${bg};color:${fg}">${lab}</span></div>
     <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>${tr("Last 7 days","Letzte 7 Tage","Últimos 7 días")}</b>${tuDots(b.days)}</div>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${stat((b.days||[]).length,tr("days","Tage","días"))}${stat(Math.round((b.secs||0)/60),tr("minutes","Minuten","minutos"))}${stat(b.n||0,tr("answers","Antworten","respuestas"))}${stat(tuPct(b.ok,b.n),tr("right","richtig","bien"))}</div></div>
-    <div class="card"><h3>🎯 ${tr("Needs work","Braucht Übung","Necesita práctica")}</h3>${hard.length?hard.map(topic).join(""):`<p class="note" style="margin:0">${tr("Nothing stands out this week.","Diese Woche fällt nichts auf.","Nada destaca esta semana.")}</p>`}</div>
-    ${good.length?`<div class="card"><h3>💪 ${tr("Going well","Läuft gut","Va bien")}</h3>${good.map(topic).join("")}</div>`:""}
+    <div class="card"><h3>🎯 ${tr("Needs work","Braucht Übung","Necesita práctica")}</h3>${hard.length?hard.map(o=>topic(o,1)).join(""):`<p class="note" style="margin:0">${tr("Nothing stands out this week.","Diese Woche fällt nichts auf.","Nada destaca esta semana.")}</p>`}</div>
+    ${good.length?`<div class="card"><h3>💪 ${tr("Going well","Läuft gut","Va bien")}</h3>${good.map(o=>topic(o)).join("")}</div>`:""}
+    <div class="card"><h3>📝 ${tr("Practice assigned","Zugewiesene Übungen","Práctica asignada")}</h3>${tasks.length?tasks.map(t=>taRow(t,`<button class="chip" aria-label="${tr("Cancel","Abbrechen","Cancelar")}" onclick="if(confirm('${tr("Cancel this practice?","Diese Übung zurücknehmen?","¿Cancelar esta práctica?")}')) tuRpc('pt_tutor_task_cancel',{p_id:${t.id}}).then(tuTasksLoad).catch(e=>bToast(tuErr(e)))">✕</button>`)).join(""):`<p class="note" style="margin:0 0 10px">${tr("Nothing assigned yet.","Noch nichts zugewiesen.","Nada asignado aún.")}</p>`}
+      <button class="btn primary" style="margin-top:10px" onclick="tuAssignFor(${b.id})">📝 ${tr("Assign practice","Übung zuweisen","Asignar práctica")}</button></div>
     ${(b.mist||[]).length?`<div class="card"><h3>✏️ ${tr("Latest mistakes","Letzte Fehler","Últimos errores")}</h3>${b.mist.map(m=>`<div style="padding:7px 0;border-top:1px solid var(--line);font-size:15px"><s style="color:#B8371C">${esc(m.w||"")}</s> → <b style="color:#1E6B63">${esc(m.r||"")}</b></div>`).join("")}</div>`:""}
     <div class="card"><h3>🏷️ ${tr("Group","Gruppe","Grupo")}</h3><p class="note" style="margin-top:0">${b.group?esc(b.group):tr("No group (1-to-1)","Keine Gruppe (Einzelunterricht)","Sin grupo (individual)")}</p>
       <button class="btn secondary" onclick="tuLabel(${b.id})">${b.group?tr("Change group","Gruppe ändern","Cambiar grupo"):tr("Add to a group","Einer Gruppe zuordnen","Añadir a un grupo")}</button></div>
     <p class="note center" style="margin:6px 0 10px">🔒 ${tr("You see practice results only. Never chats, notes or partners.","Du siehst nur Übungsergebnisse. Nie Chats, Notizen oder Partner.","Solo ves resultados de práctica. Nunca chats, notas ni compañeros.")}</p>
     <button class="btn ghost" onclick="if(confirm(tuEndTxt())) tuRpc('pt_tutor_end',{p_id:${b.id}}).then(()=>{ bToast('${tr("Connection ended","Verbindung beendet","Conexión terminada")}'); TU.board=null; TU.busy=false; tuOpen(); }).catch(e=>bToast(tuErr(e)))">${tr("End connection","Verbindung beenden","Terminar conexión")}</button>`;
 };
+
+/* ---- 📝 Assign practice (step 3: Engage) · real PonteTalk games only ---- */
+const TG={
+  sb:{ e:"🧱", n:()=>"Sentence Builder", L:["de","es","en"] },
+  bb:{ e:"🌉", n:()=>"Bridge Builder", L:["de","es","en"] },
+  conj:{ e:"🔁", n:()=>tr("Conjugate!","Konjugier mal!","¡Conjuga!"), L:["de","es","en"] },
+  hangman:{ e:"🛟", n:()=>tr("Save the Pal","Rette den Pal","Salva al Pal"), L:["de","es","en"] },
+  cards:{ e:"🃏", n:()=>tr("Flashcards","Karteikarten","Tarjetas"), L:["de"] },
+  split:{ e:"✂️", n:()=>tr("Split or Stick?","Trennen oder kleben?","¿Se separa o se pega?"), L:["de"] },
+  read:{ e:"📖", n:()=>tr("Easy reads","Leichte Texte","Lecturas fáciles"), L:["de","es","en"], tick:true },
+  dtz:{ e:"📝", n:()=>tr("DTZ practice","DTZ-Training","Práctica DTZ"), L:["de"], tick:true } };
+function tgOf(raw){ const s=raw||""; return /^(sb|sbt|sxes|sxen):/.test(s)?"sb":/^bb/.test(s)?"bb":(s==="conj"||s==="question")?"conj":s==="spelling"?"hangman":(s==="vocab"||s==="gender"||s.startsWith("case:"))?"cards":s==="split"?"split":null; }
+const tgName=g=>TG[g]?`${TG[g].e} ${TG[g].n()}`:g;
+function taDue(d){ const x=new Date(Date.now()+(d==null?3:d)*864e5); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`; }
+let TA=null;
+// who: [{label, ids}] · first entry is preselected
+function tuAssign(o){
+  TA=Object.assign({ who:[], w:0, game:"sb", lang:"de", skills:[], label:"", goal:10, due:taDue(3), note:"" }, o||{});
+  if(!TG[TA.game].L.includes(TA.lang)) TA.lang=TG[TA.game].L[0];
+  const old=document.getElementById("taSheet"); if(old) old.remove();
+  const box=document.createElement("div"); box.className="sheet-bg"; box.id="taSheet";
+  box.addEventListener("click",e=>{ if(e.target===box) box.remove(); }); document.body.appendChild(box); taRender();
+}
+function tuAssignFor(id,o){ const b=(TU.board||[]).find(x=>x.id===id); if(!b) return; const all=(TU.board||[]).map(x=>x.id);
+  const who=[{ label:b.name||"", ids:[id] }]; if(b.group){ const g=(TU.board||[]).filter(x=>x.group===b.group).map(x=>x.id); if(g.length>1) who.push({ label:`${b.group} · ${g.length}`, ids:g }); }
+  if(all.length>1) who.push({ label:tr(`All students · ${all.length}`,`Alle · ${all.length}`,`Todos · ${all.length}`), ids:all });
+  tuAssign(Object.assign({ who, lang:(b.langs&&b.langs[0])||"de" }, o||{})); }
+function tuAssignTopic(key,fromId){ const src=fromId?(TU.board||[]).filter(b=>b.id===fromId):(TU.board||[]).filter(b=>!TU.grp||b.group===TU.grp);
+  const o=tuTopics(src).find(x=>x.k===key); if(!o) return; const raw=[...o.raw], game=tgOf(raw[0])||"sb", pre={ game, lang:o.lang, skills:raw, label:o.l };
+  if(fromId) return tuAssignFor(fromId,pre);
+  const all=src.map(b=>b.id), weak=[...o.weak].map(Number), who=[];
+  if(weak.length&&weak.length<all.length) who.push({ label:tr(`Who finds it hard · ${weak.length}`,`Wer es schwer findet · ${weak.length}`,`A quien le cuesta · ${weak.length}`), ids:weak });
+  who.push({ label:(TU.grp?TU.grp+" · ":tr("All students · ","Alle · ","Todos · "))+all.length, ids:all });
+  tuAssign(Object.assign({ who }, pre)); }
+function taSet(k,v){ if(!TA) return; if(k==="game"){ if(TA.game!==v){ TA.skills=[]; TA.label=""; } TA.game=v; if(!TG[v].L.includes(TA.lang)) TA.lang=TG[v].L[0]; }
+  else if(k==="lang"){ if(TA.lang!==v){ TA.skills=[]; TA.label=""; } TA.lang=v; } else TA[k]=v; taRender(); }
+function taRender(){ const box=document.getElementById("taSheet"); if(!box||!TA) return;
+  const ch=(on,lab,fn,dis)=>`<button class="chip ${on?"on":""}" aria-pressed="${!!on}" ${dis?"disabled style=\"opacity:.4\"":""} onclick="${fn}">${lab}</button>`;
+  const lab=t=>`<p class="nplabel" style="margin:12px 0 6px">${t}</p>`, tick=TG[TA.game].tick;
+  box.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="taH" style="max-height:88vh;overflow:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="taH" style="margin:0">📝 ${tr("Assign practice","Übung zuweisen","Asignar práctica")}</h3>
+      <button class="chip" aria-label="${tr("Close","Schließen","Cerrar")}" onclick="document.getElementById('taSheet').remove()">✕</button></div>
+    ${lab(tr("For","Für","Para"))}<div class="row" style="gap:6px">${TA.who.map((w,i)=>ch(TA.w===i,esc(w.label),`taSet('w',${i})`)).join("")}</div>
+    ${lab(tr("Language","Sprache","Idioma"))}<div class="row" style="gap:6px">${["de","es","en"].map(l=>ch(TA.lang===l,PT_FLAG[l]+" "+ptLname(l),`taSet('lang','${l}')`,!TG[TA.game].L.includes(l))).join("")}</div>
+    ${lab(tr("Game","Spiel","Juego"))}<div class="row" style="gap:6px">${Object.keys(TG).filter(g=>TG[g].L.includes(TA.lang)).map(g=>ch(TA.game===g,tgName(g),`taSet('game','${g}')`)).join("")}</div>
+    ${TA.label?`<div style="display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:14px;background:#FFF1E6"><b style="flex:1">🎯 ${esc(TA.label)}</b><button class="chip" aria-label="${tr("Remove topic","Thema entfernen","Quitar tema")}" onclick="taSet('label','');TA.skills=[];taRender()">✕</button></div>`:""}
+    ${tick?`<p class="note" style="margin:12px 0 0">✅ ${tr("They tap Done when finished.","Sie tippen auf Erledigt, wenn sie fertig sind.","Tocan Hecho al terminar.")}</p>`
+      :`${lab(tr("Goal","Ziel","Meta"))}<div class="row" style="gap:6px">${[5,10,20,30].map(n=>ch(TA.goal===n,tr(`${n} answers`,`${n} Antworten`,`${n} respuestas`),`taSet('goal',${n})`)).join("")}</div>`}
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+      <label style="flex:1;min-width:140px;font-size:13px;font-weight:700">${tr("Due","Fällig","Fecha límite")}<input type="date" value="${TA.due}" min="${taDue(0)}" max="${taDue(60)}" onchange="TA.due=this.value" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit"></label></div>
+    <label style="display:block;margin-top:10px;font-size:13px;font-weight:700">${tr("Note (optional)","Notiz (optional)","Nota (opcional)")}<input maxlength="200" value="${esc(TA.note)}" oninput="TA.note=this.value" placeholder="${tr("e.g. Watch the verb position!","z. B. Achte auf die Verbstellung!","p. ej. ¡Ojo con la posición del verbo!")}" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit"></label>
+    <button class="btn primary" style="margin-top:14px" onclick="taSend()">📝 ${tr("Assign","Zuweisen","Asignar")} · ${esc(TA.who[TA.w]?TA.who[TA.w].label:"")}</button>
+    <p class="note center" style="margin:8px 0 0;font-size:13px">${tr("They see it on their Home screen. Progress counts by itself.","Sie sehen es auf ihrer Startseite. Der Fortschritt zählt von selbst.","Lo ven en su inicio. El progreso se cuenta solo.")}</p></div>`; }
+async function taSend(){ if(!TA) return; const w=TA.who[TA.w]; if(!w||!w.ids.length) return;
+  try{ const n=await tuRpc("pt_tutor_assign",{ p_links:w.ids, p_game:TA.game, p_lang:TA.lang, p_skills:TA.skills||[], p_label:TA.label||null, p_goal:TG[TA.game].tick?1:TA.goal, p_due:TA.due, p_note:TA.note||null });
+    const s=document.getElementById("taSheet"); if(s) s.remove(); TA=null;
+    bToast("📝 "+(n===1?tr("Practice assigned","Übung zugewiesen","Práctica asignada"):tr(`Assigned to ${n} students`,`An ${n} Lernende vergeben`,`Asignada a ${n} alumnos`)));
+    tuTasksLoad(); }
+  catch(e){ const m=String((e&&e.message)||e); bToast(m.includes("task_due")?tr("Pick a due date from today to 60 days ahead","Wähle ein Datum von heute bis in 60 Tagen","Elige una fecha entre hoy y 60 días"):m.includes("task_who")?tr("No active students selected","Keine aktiven Lernenden ausgewählt","No hay alumnos activos seleccionados"):tuErr(e)); } }
+async function tuTasksLoad(){ try{ TU.tasks=await tuRpc("pt_tutor_tasks")||[]; }catch(e){ TU.tasks=TU.tasks||[]; } if(S.screen==="tutor"||S.screen==="tstud") xr(); }
+function taDueTxt(d){ const t=taDue(0); if(d<t) return "⚠️ "+tr("Overdue","Überfällig","Atrasada"); if(d===t) return tr("Due today","Heute fällig","Para hoy");
+  try{ return tr("Due ","Fällig ","Para el ")+new Date(d+"T12:00:00").toLocaleDateString(uiLoc(),{ weekday:"short", day:"numeric", month:"short" }); }catch(e){ return d; } }
+function taRow(t,right){ const done=t.progress>=t.goal;
+  return `<div style="padding:9px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+      <span style="min-width:0"><b>${PT_FLAG[t.lang]||""} ${esc(t.label||tgName(t.game))}</b><br><span class="note" style="margin:0;font-size:13px">${t.label?tgName(t.game)+" · ":""}${done?"✅ "+tr("Done","Erledigt","Hecha"):taDueTxt(t.due)}</span></span>
+      <span style="flex:none;display:flex;gap:6px;align-items:center"><b style="font-size:14px">${TG[t.game]&&TG[t.game].tick?(done?"✓":"—"):`${t.progress}/${t.goal}`}</b>${right||""}</span></div>${tuBar(t.progress,t.goal,done?"var(--teal)":"#F2B544")}</div>`; }
+/* ---- student: practice from my tutor (Home) ---- */
+const TT={ list:null, at:0, busy:false };
+async function ttLoad(force){ if(!(A.user&&A.sb)||TT.busy) return; if(!force&&TT.list&&Date.now()-TT.at<60000) return; TT.busy=true;
+  try{ try{ await llFlush(); }catch(e){} const { data, error }=await A.sb.rpc("pt_my_tasks"); if(!error){ TT.list=data||[]; TT.at=Date.now(); } else TT.list=TT.list||[]; }catch(e){ TT.list=TT.list||[]; }
+  TT.busy=false; if(S.screen==="home") xr(); }
+function ttCard(){ if(!(A.user&&A.status==="in")) return ""; if(TT.list===null){ setTimeout(()=>ttLoad(),0); return ""; } ttLoad();
+  if(!TT.list.length) return "";
+  return `<div class="card" style="margin:0"><h3 style="margin-top:0">📝 ${tr("From your tutor","Von deiner Lehrkraft","De tu profe")}</h3>
+    ${TT.list.map(t=>{ const done=t.progress>=t.goal, tick=TG[t.game]&&TG[t.game].tick;
+      return taRow(t,"")+`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-2px 0 6px">
+        <span class="note" style="flex:1;margin:0;font-size:13px">${esc((t.tutor&&t.tutor.name)||"")}${t.note?` · “${esc(t.note)}”`:""}</span>
+        ${done?"":`<button class="chip on" onclick="ttStart(${t.id})">▶ ${tr("Start","Los","Empezar")}</button>${tick?`<button class="chip" onclick="ttDone(${t.id})">✅ ${tr("Done","Erledigt","Hecho")}</button>`:""}`}</div>`; }).join("")}</div>`; }
+function ttStart(id){ const t=(TT.list||[]).find(x=>x.id===id); if(!t) return; const L=t.lang, sk=(t.skills||[])[0]||"";
+  try{ switch(t.game){
+    case "sb": if(L==="de"){ const k=sk.split(":")[1]; if(k&&/^sbt?:/.test(sk)) sbFocus(BR_ALIAS[k]||k); else sbOpen(); } else sxOpen(L); break;
+    case "bb": bbOpen(L); break;
+    case "conj": kjOpen(); kjSetLang(L); break;
+    case "hangman": hmOpen(L); break;
+    case "cards": if(sk.startsWith("case:")) vcOpen().then(()=>csStart(sk.slice(5))); else recVc(sk==="gender"?"gender":undefined); break;
+    case "split": ssOpen(); break;
+    case "read": rdOpen(); rdSetLang(L); break;
+    case "dtz": dtOpen(); break; } }catch(e){ bToast(tr("Couldn't open the game","Spiel konnte nicht geöffnet werden","No se pudo abrir el juego")); } }
+async function ttDone(id){ try{ const { error }=await A.sb.rpc("pt_task_done",{ p_id:id }); if(error) throw error; bToast("🎉 "+tr("Nice work!","Gut gemacht!","¡Buen trabajo!")); }catch(e){ bToast(bErr(e)); } ttLoad(true); }
 
 /* ===================== NOTIFICATION SETTINGS ===================== */
 const NP = { loaded:false, busy:false, v:{ all_emails:true, in_app:true, seat_offers:true, approvals:true, join_requests:true, reminders:true, cancellations:true, session_matches:true } };
@@ -9504,6 +9598,7 @@ function nbText(n){
                               : "🏁 "+tr(`The Echo Challenge ${ph} is over. Tap to see the echoes.`,`Die Echo Challenge ${ph} ist vorbei. Tippe, um die Aufnahmen zu sehen.`,`El reto Echo ${ph} terminó. Toca para ver los ecos.`);
     case "tutor_invite": return "🎓 "+tr(`${who} invited you to join their class as a student. Tap to see what they'd see.`,`${who} lädt dich als Lernende/n in die Klasse ein. Tippe, um zu sehen, was geteilt würde.`,`${who} te invita a su clase como alumno. Toca para ver qué vería.`);
     case "tutor_request": return "🎓 "+tr(`${who} asked you for lessons. Tap to answer.`,`${who} möchte Unterricht bei dir. Tippe zum Antworten.`,`${who} te pidió clases. Toca para responder.`);
+    case "tutor_task":   return "📝 "+tr(`${who} gave you practice${d.label?": "+d.label:""}. Tap to start.`,`${who} hat dir eine Übung gegeben${d.label?": "+d.label:""}. Tippe zum Starten.`,`${who} te dio práctica${d.label?": "+d.label:""}. Toca para empezar.`);
     case "tutor_yes":    return "🎉 "+(d.role==="tutor"?tr(`${who} accepted your request. You're now their student!`,`${who} hat deine Anfrage angenommen. Du bist jetzt dabei!`,`${who} aceptó tu solicitud. ¡Ya eres su alumno!`):tr(`${who} joined your class!`,`${who} ist deiner Klasse beigetreten!`,`¡${who} se unió a tu clase!`));
     case "reminder_prep": { const h=n.from_name?who:tr("The host","Der Host","El anfitrión");
                            return "📚 "+tr(`${t} is in 3 days. ${h} shared materials: have a look before the call. Want to focus on something? Tell them in the chat.`,`${t} ist in 3 Tagen. ${h} hat Materialien geteilt: schau sie dir vorher an. Willst du dich auf etwas konzentrieren? Sag es im Chat.`,`${t} es en 3 días. ${h} compartió materiales: échales un vistazo antes. ¿Quieres centrarte en algo? Díselo en el chat.`); }
@@ -9557,6 +9652,7 @@ async function nbTap(id){
   if(n.kind==="times_nudge"){ xOpenTimes(); return; }
   if(n.kind==="tutor_invite"||(n.kind==="tutor_yes"&&d0(n).role==="tutor")){ tuMine(); return; }
   if(n.kind==="tutor_request"||n.kind==="tutor_yes"){ tuOpen(); return; }
+  if(n.kind==="tutor_task"){ go("home"); ttLoad(true); return; }
   if(n.kind==="ref_joined"){ RF.d=null; go("invite"); return; }
   if(n.kind==="shop_new"&&d0(n).item){ SH.one=null; SH.oneId=d0(n).item; go("shopitem"); shOneLoad(SH.oneId); return; }
   if(/^echo_/.test(n.kind) && n.data && n.data.lounge){ await luEnter(n.data.lounge); ecOpen(); return; }
