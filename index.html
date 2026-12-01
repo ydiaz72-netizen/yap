@@ -9162,10 +9162,18 @@ async function taSend(){ if(!TA) return; const w=TA.who[TA.w]; if(!w||!w.ids.len
 async function tuTasksLoad(){ try{ TU.tasks=await tuRpc("pt_tutor_tasks")||[]; }catch(e){ TU.tasks=TU.tasks||[]; } if(S.screen==="tutor"||S.screen==="tstud") xr(); }
 function taDueTxt(d){ const t=taDue(0); if(d<t) return "⚠️ "+tr("Overdue","Überfällig","Atrasada"); if(d===t) return tr("Due today","Heute fällig","Para hoy");
   try{ return tr("Due ","Fällig ","Para el ")+new Date(d+"T12:00:00").toLocaleDateString(uiLoc(),{ weekday:"short", day:"numeric", month:"short" }); }catch(e){ return d; } }
-function taRow(t,right){ const done=t.progress>=t.goal;
-  return `<div style="padding:9px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+function taRow(t,right){ const done=t.progress>=t.goal, tick=TG[t.game]&&TG[t.game].tick, n=t.n||0, ok=t.ok||0, bad=n-ok, pct=n?Math.round(ok/n*100):null;
+  const fill=Math.min(100,Math.round((t.progress||0)/t.goal*100)), okW=n?Math.round(ok/n*100):100;
+  const bar=tick?tuBar(t.progress,t.goal,done?"var(--teal)":"#F2B544")
+    :`<div role="img" aria-label="${tr(`${t.progress} of ${t.goal} answers, ${ok} right, ${bad} wrong`,`${t.progress} von ${t.goal} Antworten, ${ok} richtig, ${bad} falsch`,`${t.progress} de ${t.goal} respuestas, ${ok} bien, ${bad} mal`)}" style="height:8px;border-radius:999px;background:#EEE9E1;margin:6px 0 4px;overflow:hidden"><div style="width:${fill}%;height:100%;display:flex"><i style="width:${okW}%;background:#2A8C82"></i><i style="flex:1;background:#E06A3B"></i></div></div>`;
+  const stats=tick||!n?"":`<div style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;align-items:center"><span style="color:#1E6B63;font-weight:800">✓ ${ok} ${tr("right","richtig","bien")}</span><span style="color:#B8371C;font-weight:800">✗ ${bad} ${tr("wrong","falsch","mal")}</span>
+      <span style="font-weight:800;padding:1px 8px;border-radius:999px;background:${pct<65?"#FCE4DE":pct<80?"#FDF0D9":"#E3F1EE"};color:${pct<65?"#B8371C":pct<80?"#8A5A00":"#1E6B63"}">${pct}%</span>
+      <span class="note" style="margin:0;font-size:12px">${Math.max(1,Math.round((t.secs||0)/60))} min${t.last_at?" · "+tr(`last ${tuWhen(t.last_at)}`,`zuletzt ${tuWhen(t.last_at)}`,`última ${tuWhen(t.last_at)}`):""}</span></div>`;
+  const M=t.mist||[], mist=M.length?`<details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px;font-weight:800;color:#A93412;min-height:28px">${tr(`See mistakes (${M.length})`,`Fehler ansehen (${M.length})`,`Ver errores (${M.length})`)}</summary>
+      ${M.map(m=>`<div style="padding:6px 0;border-top:1px dashed var(--line);font-size:14px">${m.i&&m.i!==m.r?`<span class="note" style="display:block;margin:0;font-size:12px">${esc(m.i)}</span>`:""}<s style="color:#B8371C">${esc(m.w||"—")}</s> → <b style="color:#1E6B63">${esc(m.r||"")}</b></div>`).join("")}</details>`:"";
+  return `<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
       <span style="min-width:0"><b>${PT_FLAG[t.lang]||""} ${esc(t.label||tgName(t.game))}</b><br><span class="note" style="margin:0;font-size:13px">${t.label?tgName(t.game)+" · ":""}${done?"✅ "+tr("Done","Erledigt","Hecha"):taDueTxt(t.due)}</span></span>
-      <span style="flex:none;display:flex;gap:6px;align-items:center"><b style="font-size:14px">${TG[t.game]&&TG[t.game].tick?(done?"✓":"—"):`${t.progress}/${t.goal}`}</b>${right||""}</span></div>${tuBar(t.progress,t.goal,done?"var(--teal)":"#F2B544")}</div>`; }
+      <span style="flex:none;display:flex;gap:6px;align-items:center"><span style="text-align:end"><b style="font-size:14px">${tick?(done?"✓":"—"):`${t.progress}/${t.goal}`}</b>${tick?"":`<span class="note" style="display:block;margin:0;font-size:11px">${tr("answers","Antworten","respuestas")}</span>`}</span>${right||""}</span></div>${bar}${stats}${mist}</div>`; }
 /* ---- student: practice from my tutor (Home) ---- */
 const TT={ list:null, posts:[], at:0, busy:false };
 async function ttLoad(force){ if(!(A.user&&A.sb)||TT.busy) return; if(!force&&TT.list&&Date.now()-TT.at<60000) return; TT.busy=true;

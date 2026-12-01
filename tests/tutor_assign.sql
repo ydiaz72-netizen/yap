@@ -29,6 +29,7 @@ begin
   res:=res||format('5. The student sees the tutor''s name and note|%s|%s · %s', j->'tutor'->>'name' is not null and j->>'note'='Watch the verb!', j->'tutor'->>'name', j->>'note');
   insert into learn_log(user_id,lang,game,skill,ok) values (s,'de','sb','sb:time',true),(s,'de','sb','sb:time',true);
   select x into j from pt_my_tasks() x limit 1;
+  res:=res||format('5b. Task shows right / wrong and the mistake|%s|%s', (j->>'n')::int=4 and (j->>'ok')::int=3 and jsonb_array_length(j->'mist')=1, j->>'ok'||' of '||(j->>'n')||' right');
   res:=res||format('6. Progress stops at the goal|%s|%s of %s', (j->>'progress')::int=3, j->>'progress', j->>'goal');
   perform pt_task_done(tid);
   select done_at is null into msg from tutor_tasks where id=tid;
