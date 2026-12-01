@@ -139,6 +139,9 @@
   .tsx-kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;min-width:0}.tsx-kpi span{font-size:13px;font-weight:700;color:var(--muted)}.tsx-kpi b{display:block;font-size:28px;letter-spacing:-.02em;margin:4px 0 2px}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
   .lbsurf{background:#fff radial-gradient(#E4DED4 1px,transparent 1.2px) 0 0/22px 22px;border:1px solid var(--line);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .lvban{display:flex;gap:14px;align-items:center;width:100%;box-sizing:border-box;margin:0 0 12px;padding:14px 16px;border:0;border-radius:20px;background:linear-gradient(135deg,#F25C3B,#D9466A);color:#fff;font:inherit;cursor:pointer;box-shadow:0 8px 24px rgba(242,92,59,.28)}
+  .lvdot{width:14px;height:14px;border-radius:50%;background:#fff;flex:none;animation:pulse 1.4s infinite}
+  .lvgo{flex:none;background:#fff;color:#D9466A;font-weight:800;border-radius:999px;padding:8px 14px}
   .lblink{display:flex;gap:10px;align-items:center;width:100%;box-sizing:border-box;background:#fff;border:1px solid #CFE0F2;border-radius:14px;padding:10px 12px;margin-top:6px;text-decoration:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
   .lblink:hover{border-color:#1F5A96}.lbli{font-size:22px;flex:none}.lblt{flex:1;min-width:0;display:flex;flex-direction:column}.lblt b{overflow-wrap:anywhere}.lblt small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .lbpad{display:block;width:100%;box-sizing:border-box;min-height:min(46vh,420px);border:0;background:transparent;font:inherit;font-size:21px;line-height:1.55;color:var(--ink);resize:vertical;outline:none;padding:4px 2px}
@@ -3319,6 +3322,7 @@ function authReturn(){
   else if(r==="partner"){ let id=PT.oneId; try{ id=id||sessionStorage.getItem("pt_partner"); }catch(e){} if(id) ptOneOpen(id); else ptOpen(); }
   else if(r==="reports") raOpen();
   else if(r==="stats") stOpen();
+  else if(r==="lboard"){ let id=null; try{ id=+sessionStorage.getItem("pt_lboard"); sessionStorage.removeItem("pt_lboard"); }catch(e){} if(id) lbOpen(id); else go("home"); }
   else if(r==="shopitem" && SH.oneId){ go("shopitem"); shOneLoad(SH.oneId); }
   else if(r==="board") bOpen();
   else if(r==="session" && S.sid) sOpen(S.sid);
@@ -8245,6 +8249,7 @@ function homeDash(){
     <div style="min-width:0;display:flex;flex-direction:column;gap:18px">
       <div class="card" style="margin:0"><div class="dhead"><h1 class="dhi">${tr("Hi","Hallo","Hola")} ${esc(name)}</h1><div style="display:flex;gap:8px">${nwBtn()}${dmBtn()}${bellBtn()}</div></div>
         <p class="sub" style="margin:2px 0 14px">${tr("Here's what's next for you.","Das steht als Nächstes an.","Esto es lo próximo para ti.")}</p>${nextCard()}</div>
+      ${lvBanner()}
       ${holdCard()}
       ${ttCard()}
       ${recCard()}
@@ -9405,13 +9410,13 @@ VIEWS.lboard = function(){
   const d=LB.d, back=d&&d.mine?`TU.tab='boards';go('tutor')`:"nkOpen()";
   const top=`<div class="topline"><button class="chip" onclick="lbUnwatch();${d?back:"go('home')"}">${uiBack()} ${d&&d.mine?"Tutor Studio":tr("My Desk","Mein Schreibtisch","Mi escritorio")}</button><span>📒</span></div>`;
   if(d===undefined) return top+`<p class="note center" style="margin-top:40px">${tr("Loading…","Lädt…","Cargando…")}</p>`;
-  if(!d) return top+`<div class="card center"><h3>${tr("This board isn't available","Dieses Board ist nicht verfügbar","Esta pizarra no está disponible")}</h3></div>`;
+  if(!d) return top+`<div class="card center"><div style="font-size:40px" aria-hidden="true">📒</div><h3>${tr("This board isn't available","Dieses Board ist nicht verfügbar","Esta pizarra no está disponible")}</h3><p class="note">${tr("It's only for people in that lesson, session or group. If you should be in it, ask your tutor to add you.","Es ist nur für Leute in dieser Stunde, Session oder Gruppe. Wenn du dazugehörst, frag deine Lehrkraft.","Es solo para quien está en esa clase, sesión o grupo. Si deberías estar, pide a tu profe que te añada.")}</p></div>`;
   const live=d.status==="live", B=d.blocks||[];
   const head=`<div class="brhero"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><div style="min-width:0"><div class="brhl">${live?`<span style="display:inline-flex;align-items:center;gap:6px;color:#fff;background:#F25C3B;border-radius:999px;padding:2px 10px"><i style="width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite"></i>LIVE</span>`:tr("Lesson notes","Unterrichtsnotizen","Notas de clase")}</div>
       <div style="font-size:26px;font-weight:800;line-height:1.15;margin-top:6px">${esc(d.title)}</div>
       <div style="opacity:.85;font-size:14px;margin-top:4px">${esc((d.tutor&&d.tutor.name)||"")} · ${lbWho(d)} · ${tuWhen(d.published_at||d.created_at)}${d.lang?" · "+(PT_FLAG[d.lang]||lname(d.lang)):""}</div></div>
-      ${d.mine?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="brshare" style="position:static" onclick="lbRename()">${tr("Rename","Umbenennen","Renombrar")}</button><button class="brshare" style="position:static;background:#F25C3B" onclick="lbPublish()">${live?tr("Finish & send","Fertig & senden","Terminar y enviar"):tr("Send updates","Änderungen senden","Enviar cambios")}</button></div>`:""}</div>
-      ${d.mine?`<div style="font-size:13px;opacity:.85;margin-top:10px">${live?tr(`${d.people||0} people can watch live. “Finish & send” puts it in their Notebook and the words in their flashcards.`,`${d.people||0} Personen sehen live zu. „Fertig & senden“ legt es in ihr Notizbuch und die Wörter in ihre Karteikarten.`,`${d.people||0} personas lo ven en vivo. «Terminar y enviar» lo guarda en su cuaderno y las palabras en sus tarjetas.`):tr("Sent to notebooks. Changes show there too; “Send updates” adds new words to flashcards.","An Notizbücher gesendet. Änderungen erscheinen dort; „Änderungen senden“ fügt neue Wörter zu den Karteikarten hinzu.","Enviado a los cuadernos. Los cambios también aparecen; «Enviar cambios» añade palabras nuevas a las tarjetas.")}</div>`
+      ${d.mine?`<div style="display:flex;gap:8px;flex-wrap:wrap">${live?`<button class="brshare" style="position:static" onclick="lbShare()">🔗 ${tr("Share link","Link teilen","Compartir enlace")}</button>`:""}<button class="brshare" style="position:static" onclick="lbRename()">${tr("Rename","Umbenennen","Renombrar")}</button><button class="brshare" style="position:static;background:#F25C3B" onclick="lbPublish()">${live?tr("Finish & send","Fertig & senden","Terminar y enviar"):tr("Send updates","Änderungen senden","Enviar cambios")}</button></div>`:""}</div>
+      ${d.mine?`<div style="font-size:13px;opacity:.85;margin-top:10px">${live?tr(`${d.people||0} people can watch live: they see a “Live now” button on Home and in their Desk, or use 🔗 Share link. “Finish & send” puts it in their Notebook and the words in their flashcards.`,`${d.people||0} Personen sehen live zu. „Fertig & senden“ legt es in ihr Notizbuch und die Wörter in ihre Karteikarten.`,`${d.people||0} personas lo ven en vivo. «Terminar y enviar» lo guarda en su cuaderno y las palabras en sus tarjetas.`):tr("Sent to notebooks. Changes show there too; “Send updates” adds new words to flashcards.","An Notizbücher gesendet. Änderungen erscheinen dort; „Änderungen senden“ fügt neue Wörter zu den Karteikarten hinzu.","Enviado a los cuadernos. Los cambios también aparecen; «Enviar cambios» añade palabras nuevas a las tarjetas.")}</div>`
         :live?`<div style="font-size:13px;opacity:.85;margin-top:10px">${tr("Your tutor is writing… it updates by itself. You'll get it in your Notebook after the lesson.","Deine Lehrkraft schreibt… es aktualisiert sich selbst. Danach landet es in deinem Notizbuch.","Tu profe está escribiendo… se actualiza solo. Después de la clase estará en tu cuaderno.")}</div>`:""}</div>`;
   const queue=d.mine&&live&&(LB.q||[]).length?`<div class="card" style="border:2px solid #B9A6EA;background:#F7F3FF"><h3 style="margin-top:0">✋ ${tr(`Hands up · ${LB.q.length}`,`Meldungen · ${LB.q.length}`,`Manos levantadas · ${LB.q.length}`)}</h3>
       ${LB.q.map(h=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #E4DBF7">${dmAv(h.avatar_url,h.name)}<div style="flex:1;min-width:0"><b>${esc(h.name||"")}</b><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(h.text)}</div></div>
@@ -9551,6 +9556,19 @@ function lsPill(){ let el=document.getElementById("lsPill"); const x=lsGet();
   const T=LS_TEAM[(x.team||1)-1], n=Math.max(0,Math.round((x.ends-Date.now())/1000)); el.style.background=T[2];
   el.textContent=`⚔️ ${lsTeam(x.team)} · ${lbWClock(n)} · ${tr("Scoreboard","Tabelle","Marcador")} ›`; }
 setInterval(lsPill,1000);
+/* 🔴 Live now: the live lesson boards I'm part of (session, group or 1-to-1). SQL: sql/lesson_live.sql */
+const LVB={ list:null, at:0, busy:false };
+async function lvLoad(force){ if(!(A.user&&A.sb)||LVB.busy) return; if(!force&&LVB.list&&Date.now()-LVB.at<30000) return; LVB.busy=true;
+  try{ const r=await A.sb.rpc("pt_my_live_boards"); if(!r.error){ const before=JSON.stringify((LVB.list||[]).map(b=>b.id)); LVB.list=r.data||[]; LVB.at=Date.now();
+    if(before!==JSON.stringify(LVB.list.map(b=>b.id))&&(S.screen==="home"||S.screen==="desk")) xr(); } }catch(e){} LVB.busy=false; }
+function lvBanner(){ if(!(A.user&&A.status==="in")) return ""; setTimeout(()=>lvLoad(),0); const L=LVB.list||[]; if(!L.length) return "";
+  return L.slice(0,2).map(b=>`<button class="lvban" onclick="lbOpen(${b.id})"><span class="lvdot" aria-hidden="true"></span><span style="flex:1;min-width:0;text-align:start"><b style="display:block;font-size:13px;letter-spacing:.06em">${tr("LIVE NOW","JETZT LIVE","EN VIVO")}</b><span style="display:block;font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📒 ${esc(b.title)}</span><small style="opacity:.85">${esc((b.tutor&&b.tutor.name)||"")}${b.lang?" · "+(PT_FLAG[b.lang]||""):""}</small></span><span class="lvgo">${tr("Join","Beitreten","Entrar")} ›</span></button>`).join(""); }
+setInterval(()=>{ if(document.visibilityState==="visible"&&(S.screen==="home"||S.screen==="desk")) lvLoad(); },30000);
+function lbLink(id){ return (location.protocol.startsWith("http")?location.origin:"https://pontetalk.setzio.com")+"/?lesson="+id; }
+async function lbShare(){ const d=LB.d; if(!d) return; const url=lbLink(d.id), text=`📒 ${d.title} · ${tr("live lesson board","Live-Unterrichts-Board","pizarra de clase en vivo")}`;
+  try{ if(navigator.share){ await navigator.share({ title:"PonteTalk", text, url }); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(url); bToast("🔗 "+tr("Link copied. Paste it in Zoom, Meet or WhatsApp","Link kopiert. In Zoom, Meet oder WhatsApp einfügen","Enlace copiado. Pégalo en Zoom, Meet o WhatsApp")); }
+  catch(e){ window.prompt(tr("Copy this link:","Link kopieren:","Copia este enlace:"), url); } }
 function lbRaise(){ const old=document.getElementById("lbSheet"); if(old) old.remove(); const box=document.createElement("div"); box.className="sheet-bg"; box.id="lbSheet";
   box.addEventListener("click",e=>{ if(e.target===box) box.remove(); });
   box.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lbRH"><h3 id="lbRH" style="margin:0 0 6px">✋ ${tr("Raise your hand","Melde dich","Levanta la mano")}</h3><p class="note" style="margin:0 0 8px">${tr("Your tutor sees it first and decides whether to show it on the board (with your name).","Deine Lehrkraft sieht es zuerst und entscheidet, ob es mit deinem Namen aufs Board kommt.","Tu profe lo ve primero y decide si mostrarlo en la pizarra (con tu nombre).")}</p>
@@ -9813,6 +9831,7 @@ VIEWS.desk = function(){
   return top+`<div class="dkp">
     <h1 class="dkwel"><span>${tr("Welcome back,","Willkommen zurück,","Bienvenido/a,")}</span> ${esc(name||tr("friend","Freund","amigo"))}!</h1>
     ${DK.err?`<div class="card" style="background:var(--coral-soft);padding:10px 14px">${esc(DK.err)}</div>`:""}
+    ${lvBanner()}
     ${dkLangCards()}
     <div class="dktabs2" role="tablist">${tb("home",tr("Overview","Übersicht","Resumen"))}${tb("notes",tr("Notes","Notizen","Notas"),dkNotesF().length)}${tb("words",tr("Words","Wörter","Palabras"),nW)}${tb("guides",tr("Guides","Materialien","Guías"),dkGuidesF().length)}${dkHasTutor()?tb("tutor","🎓 "+tr("From my tutor","Von meiner Lehrkraft","De mi profe"),dkTutorN()||null):""}</div>
     ${DK.tab==="home"?dkDash():DK.tab==="words"?dkWordsHtml():DK.tab==="guides"?dkGuidesHtml():DK.tab==="tutor"?dkTutorHtml():dkNotesHtml()}</div>`;
@@ -15356,6 +15375,10 @@ try{ const pid=new URLSearchParams(location.search).get("partner"); if(pid && /^
   let n=0; const w=setInterval(()=>{ n++;
     if(A.status==="in"&&A.user){ clearInterval(w); ptOneOpen(pid); }
     else if((A.status==="out"&&n>2)||n>20){ clearInterval(w); A.ret="partner"; A.msg="Sign in (free) to see this language partner · Melde dich an, um das Profil zu sehen"; go("account"); } },500); } }catch(e){}
+try{ const bq=new URLSearchParams(location.search).get("lesson"); if(bq && /^\d{1,12}$/.test(bq)){ const bid=+bq; try{ sessionStorage.setItem("pt_lboard",bq); }catch(e){} history.replaceState&&history.replaceState(null,"",location.pathname);
+  let n=0; const w=setInterval(()=>{ n++;
+    if(A.status==="in"&&A.user&&A.sb){ clearInterval(w); try{ sessionStorage.removeItem("pt_lboard"); }catch(e){} lbOpen(bid); }
+    else if((A.status==="out"&&n>2)||n>20){ clearInterval(w); A.ret="lboard"; A.msg="Sign in to join the live lesson board · Melde dich an, um dem Unterrichts-Board beizutreten"; go("account"); } },500); } }catch(e){}
 try{ const lid=new URLSearchParams(location.search).get("lounge"); if(lid && /^[a-z]{2,5}-[a-z]{2,5}$/.test(lid)){
   LU.pend=lid; S.screen="lounges"; try{ sessionStorage.setItem("pt_lounge",lid); }catch(e){}
   let n=0; const w=setInterval(()=>{ n++;
