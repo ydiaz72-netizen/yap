@@ -35,8 +35,10 @@ begin
   res:=res||format('6. Sessions hosted are counted|%s|%s', (j->>'hosted')::int=1, j->>'hosted');
   res:=res||format('7. Someone who joined their session can request lessons|%s|%s', (j->>'can_request')::boolean, j->>'can_request');
   perform set_config('request.jwt.claim.sub',x::text,true);
+  -- (after tutor_hub.sql: strangers can request when the teacher allows Hub requests; here she switched them off)
+  begin execute format('update tutor_profiles set open_requests = false where user_id = %L', t); exception when undefined_column then null; end;
   j:=pt_tutor_profile(t);
-  res:=res||format('8. Someone who never joined sees the profile but can''t request yet|%s|%s', j is not null and not (j->>'can_request')::boolean, j->>'can_request');
+  res:=res||format('8. Someone who never joined sees the profile but can''t request (Hub requests off)|%s|%s', j is not null and not (j->>'can_request')::boolean, j->>'can_request');
   begin perform pt_block(t); exception when undefined_function then insert into user_blocks(a,b) values (x,t); end;
   res:=res||format('9. Blocked people see nothing|%s|%s', pt_tutor_profile(t) is null, coalesce(pt_tutor_profile(t)::text,'null'));
   perform set_config('request.jwt.claim.sub',t::text,true);

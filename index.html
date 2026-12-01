@@ -8223,6 +8223,7 @@ function quickCard(){
     <button class="btn qbtn" style="background:var(--teal);color:#fff" onclick="wpOpen(null)">🎯 ${tr("Practise my words","Meine Wörter üben","Practicar mis palabras")}</button>
     <button class="btn secondary qbtn" onclick="luOpen()">🛋️ ${tr("Chat in a lounge","In einer Lounge chatten","Chatear en una sala")} <span data-lupres-all>${lpAll()}</span></button>
     <button class="btn secondary qbtn" onclick="ptOpen()">👥 ${tr("Find a partner","Partner finden","Buscar compañero")} <span data-ptcount>${ptCountHtml()}</span></button>
+    <button class="btn secondary qbtn" onclick="thOpen()">🎓 ${tr("Find a teacher","Lehrkraft finden","Buscar profe")}</button>
     <button class="btn secondary qbtn" onclick="cfOpen()">☕ ${tr("Find a language café","Sprachcafé finden","Buscar un café de idiomas")}</button>
     <button class="btn secondary qbtn" onclick="dkOpen()">🗂️ ${tr("My Desk","Mein Schreibtisch","Mi escritorio")}</button>
     <button class="btn secondary qbtn" onclick="vcOpen()">🃏 ${tr("Vocabulary flashcards","Vokabel-Karteikarten","Tarjetas de vocabulario")}</button>
@@ -8696,7 +8697,7 @@ async function tuAgree(kind,ref){
     if(kind==="accept"){ await tuRpc("pt_tutor_answer",{ p_id:+ref, p_yes:true }); bToast("🎉 "+tr("You're in! Your tutor can now help you between lessons.","Du bist dabei! Deine Lehrkraft kann dir jetzt zwischen den Stunden helfen.","¡Ya estás! Tu profe ya puede ayudarte entre clases.")); }
     else { await tuRpc("pt_tutor_request",{ p_tutor:ref }); bToast("📨 "+tr("Request sent. You'll get a notification when they answer.","Anfrage gesendet. Du bekommst eine Nachricht, wenn sie antworten.","Solicitud enviada. Te avisaremos cuando responda.")); }
   }catch(e){ bToast(tuErr(e)); }
-  TU.busy=false; if(S.screen==="tprof"){ TPR.view=undefined; tpLoad(); return; } tuLoad(S.screen==="tutor"?"tutor":"student");
+  TU.busy=false; if(S.screen==="thub"){ thLoad(); return; } if(S.screen==="tprof"){ TPR.view=undefined; tpLoad(); return; } tuLoad(S.screen==="tutor"?"tutor":"student");
 }
 async function tuDo(fn,args,msg,confirmTxt){
   if(confirmTxt && !window.confirm(confirmTxt)) return;
@@ -8707,6 +8708,7 @@ const tuEndTxt=()=>tr("End this connection? You can connect again later.","Diese
 /* ---- account card ---- */
 function tuCard(){ if(!(A.user&&A.status==="in")) return "";
   return `<div class="card"><h3>🎓 ${tr("Tutors","Lehrkräfte","Profes")}</h3>
+    <button class="btn secondary" onclick="thOpen()">🔎 ${tr("Find a teacher (Teacher Hub)","Lehrkraft finden","Buscar profe (directorio)")}</button>
     <button class="btn secondary" onclick="tuMine()">📚 ${tr("My tutors","Meine Lehrkräfte","Mis profes")}</button>
     <button class="btn secondary" onclick="nkOpen()">🗂️ ${tr("Lessons & practice (My Desk)","Unterricht & Übungen (Schreibtisch)","Clases y práctica (Mi escritorio)")}</button>
     <button class="btn ghost" onclick="tuOpen()">🧑‍🏫 ${tr("I teach languages: Tutor Studio","Ich unterrichte: Tutor Studio","Doy clases: Tutor Studio")}</button></div>`;
@@ -8885,10 +8887,85 @@ function tpEdit(){ const m=TPR.mine||{}; if(!TPR.form) TPR.form={ headline:m.hea
       <button class="btn primary" style="margin-top:14px" onclick="tpSave()">${tr("Save profile","Profil speichern","Guardar perfil")}</button></div>
     <div style="display:flex;flex-direction:column;gap:16px">
       <div class="tsx-card">${tuSwitch(F.visible,tr("Public profile","Öffentliches Profil","Perfil público"),tr("When on, anyone on PonteTalk can open your profile and see your upcoming public sessions.","Wenn an, kann jede Person auf PonteTalk dein Profil und deine öffentlichen Sessions sehen.","Si está activo, cualquiera en PonteTalk puede ver tu perfil y tus sesiones públicas."),"TPR.form.visible=!TPR.form.visible;xr()")}</div>
+      ${thHoursHtml()}
       <div class="tsx-card"><h3>${tr("Share your profile","Profil teilen","Comparte tu perfil")}</h3><p class="tsx-sub">${tr("Put it in your Instagram bio, emails or flyers","Für Instagram-Bio, E-Mails oder Flyer","Para tu bio de Instagram, correos o folletos")}</p>
         <div style="font-size:13px;word-break:break-all;background:var(--bg);border-radius:12px;padding:10px 12px">${esc(tpLink())}</div>
         <button class="btn secondary" style="margin-top:10px" onclick="tpCopy()" ${TPR.mine&&TPR.mine.visible?"":"disabled"}>${tr("Copy link","Link kopieren","Copiar enlace")}</button>
         ${TPR.mine&&TPR.mine.visible?"":`<p class="note" style="margin:8px 0 0;font-size:12px">${tr("Save with Public profile on to share it.","Mit „Öffentliches Profil“ an speichern, um zu teilen.","Guarda con «Perfil público» activo para compartirlo.")}</p>`}</div></div></div>`; }
+/* ---- 🎓 Teacher Hub: find teachers by language, level, lesson type and availability. SQL: sql/tutor_hub.sql ---- */
+const TH_DAYS=[["Mon","Mo","Lu"],["Tue","Di","Ma"],["Wed","Mi","Mi"],["Thu","Do","Ju"],["Fri","Fr","Vi"],["Sat","Sa","Sá"],["Sun","So","Do"]];
+const TH_PARTS={ m:["🌅","Morning","Vormittag","Mañana"], a:["☀️","Afternoon","Nachmittag","Tarde"], e:["🌙","Evening","Abend","Noche"] };
+const thDay=n=>tr(...TH_DAYS[n-1]), thPart=k=>TH_PARTS[k][0]+" "+tr(TH_PARTS[k][1],TH_PARTS[k][2],TH_PARTS[k][3]);
+const TH={ list:null, f:{ lang:"", level:"", format:"", dow:0, part:"", week:false }, busy:false };
+function thOpen(){ go("thub"); thLoad(); }
+async function thLoad(){ if(!(A.user&&A.sb)||TH.busy) return; TH.busy=true; try{ TH.list=await tuRpc("pt_tutor_hub",{})||[]; }catch(e){ TH.list=TH.list||[]; } TH.busy=false; if(S.screen==="thub") xr(); }
+function thSet(k,v){ TH.f[k]=TH.f[k]===v?(typeof v==="boolean"?false:k==="dow"?0:""):v; xr(); }
+function thTz(tz){ try{ const mine=Intl.DateTimeFormat().resolvedOptions().timeZone; return tz&&tz!==mine?` <small class="note" style="margin:0">(${esc(tz.split("/").pop().replace(/_/g," "))} ${tr("time","Zeit","hora")})</small>`:""; }catch(e){ return ""; } }
+function thWeekTxt(W){ const by={}; (W||[]).forEach(x=>{ const [d,pa]=x.split(":"); (by[d]=by[d]||[]).push(pa); });
+  return Object.keys(by).slice(0,4).map(d=>{ const dt=new Date(d+"T12:00:00"); return `${dt.toLocaleDateString(uiLoc(),{ weekday:"short" })} ${by[d].map(k=>TH_PARTS[k][0]).join("")}`; }).join(" · "); }
+WIDE.thub="xl"; NAV_TAB.thub="home";
+VIEWS.thub = function(){
+  const top=`<div class="topline"><button class="chip" onclick="go('home')">${uiBack()} ${tr("Home","Start","Inicio")}</button><span>🎓 ${tr("Teacher Hub","Lehrkräfte","Profes")}</span></div>`;
+  if(!(A.user&&A.status==="in")) return top+`<div class="card center"><div style="font-size:40px">🎓</div><h3>${tr("Find a teacher","Finde eine Lehrkraft","Encuentra un profe")}</h3><p class="note">${tr("Sign in (free) to see teachers and request lessons.","Melde dich (kostenlos) an, um Lehrkräfte zu sehen und Unterricht anzufragen.","Entra (gratis) para ver profes y pedir clases.")}</p><button class="btn primary" onclick="A.ret='home';go('account')">${tr("Sign in","Anmelden","Entrar")}</button></div>`;
+  if(TH.list===null){ setTimeout(thLoad,0); return top+`<p class="note center" style="margin-top:40px">${tr("Loading…","Lädt…","Cargando…")}</p>`; }
+  const F=TH.f, all=TH.list, langs=[...new Set(all.flatMap(t=>t.teaches||[]))];
+  const L=all.filter(t=>(!F.lang||(t.teaches||[]).includes(F.lang))&&(!F.level||(t.levels||[]).includes(F.level))&&(!F.format||(t.formats||[]).includes(F.format))
+    &&(!F.dow&&!F.part||(t.slots||[]).some(x=>(!F.dow||x[0]===String(F.dow))&&(!F.part||x[1]===F.part)))&&(!F.week||(t.week||[]).length));
+  const ch=(on,lab,fn)=>`<button class="chip ${on?"on":""}" aria-pressed="${!!on}" onclick="${fn}">${lab}</button>`, row=(lab,inner)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><span class="nplabel" style="margin:0;min-width:84px">${lab}</span>${inner}</div>`;
+  const filters=`<div class="card" style="padding:14px 16px">
+    ${row(tr("Language","Sprache","Idioma"),langs.map(c=>ch(F.lang===c,(PT_FLAG[c]||"")+" "+esc(lname(c)),`thSet('lang','${c}')`)).join(""))}
+    ${row(tr("Level","Niveau","Nivel"),["A1","A2","B1","B2","C1","C2"].map(c=>ch(F.level===c,c,`thSet('level','${c}')`)).join(""))}
+    ${row(tr("Lessons","Unterricht","Clases"),Object.keys(TPF).map(c=>ch(F.format===c,tr(...TPF[c]).replace(/ \(.*\)/,""),`thSet('format','${c}')`)).join(""))}
+    ${row(tr("When","Wann","Cuándo"),[1,2,3,4,5,6,7].map(d=>ch(F.dow===d,thDay(d),`thSet('dow',${d})`)).join("")+`<span style="width:6px"></span>`+Object.keys(TH_PARTS).map(k=>ch(F.part===k,thPart(k),`thSet('part','${k}')`)).join(""))}
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">${ch(F.week,"🟢 "+tr("Free this week","Diese Woche frei","Libre esta semana"),"thSet('week',true)")}
+      ${F.lang||F.level||F.format||F.dow||F.part||F.week?`<button class="linkbtn" onclick="TH.f={ lang:'', level:'', format:'', dow:0, part:'', week:false };xr()">${tr("Clear filters","Filter löschen","Quitar filtros")}</button>`:""}<span class="note" style="margin:0 0 0 auto">${tr(`${L.length} teacher${L.length===1?"":"s"}`,`${L.length} Lehrkräfte`,`${L.length} profe${L.length===1?"":"s"}`)}</span></div></div>`;
+  const card=t=>{ const W=t.week||[];
+    const act=t.link==="active"?`<span class="chip" style="cursor:default">✅ ${tr("Your teacher","Deine Lehrkraft","Tu profe")}</span>`:t.link==="pending"?`<span class="chip" style="cursor:default">⏳ ${tr("Requested","Angefragt","Solicitado")}</span>`
+      :(t.open||t.met)?`<button class="chip on" onclick="tuConsent('request','${t.user_id}','${encodeURIComponent(t.name||"")}')">${tr("Request lessons","Unterricht anfragen","Pedir clases")}</button>`:"";
+    return `<div class="tsx-card" style="display:flex;flex-direction:column;gap:10px">
+      <button onclick="tpOpen('${t.user_id}')" style="all:unset;cursor:pointer;display:flex;gap:12px;align-items:center">${dmAv(t.avatar_url,t.name)}<span style="min-width:0"><b style="font-size:17px;display:block">${esc(t.name||"")}</b><span class="note" style="margin:0;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(t.headline||"")}</span></span></button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${(t.teaches||[]).map(c=>`<span style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#F1ECE4">${PT_FLAG[c]||""} ${esc(lname(c))}</span>`).join("")}${(t.levels||[]).length?`<span style="font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:#E7EDF6;color:#2F4B7C">${t.levels[0]}${t.levels.length>1?"–"+t.levels[t.levels.length-1]:""}</span>`:""}</div>
+      <div style="font-size:13px">${(t.formats||[]).slice(0,3).map(f=>TPF[f]?tr(...TPF[f]).replace(/ \(.*\)/,""):f).join(" · ")}</div>
+      <div style="font-size:13px;padding:8px 10px;border-radius:12px;background:${W.length?"#E3F1EE":"#F7F3EE"}">${W.length?`🟢 ${tr("Free this week","Diese Woche frei","Libre esta semana")}: <b>${thWeekTxt(W)}</b>${thTz(t.tz)}`:(t.slots||[]).length?"🏖️ "+tr("Not available this week","Diese Woche nicht verfügbar","No disponible esta semana"):tr("No schedule yet","Noch keine Zeiten","Aún sin horario")}</div>
+      ${t.next?`<button class="linkbtn" style="text-align:start" onclick="sOpen('${t.next.id}')">📅 ${esc(new Date(t.next.starts_at).toLocaleString(uiLoc(),{ weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" }))} · ${esc(t.next.title||"")}</button>`:""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="chip" onclick="tpOpen('${t.user_id}')">${tr("Profile","Profil","Perfil")}</button>${act}</div></div>`; };
+  return top+`<h1 style="margin-bottom:4px">🎓 ${tr("Find a teacher","Finde eine Lehrkraft","Encuentra un profe")}</h1><p class="sub">${tr("Approved teachers on PonteTalk. Request lessons and they'll answer you here. PonteTalk doesn't handle payments.","Geprüfte Lehrkräfte auf PonteTalk. Frag Unterricht an, sie antworten dir hier. PonteTalk wickelt keine Zahlungen ab.","Profes aprobados en PonteTalk. Pide clases y te responderán aquí. PonteTalk no gestiona pagos.")}</p>${filters}
+    ${L.length?`<div class="tsx-k3">${L.map(card).join("")}</div>`:`<div class="card center"><div style="font-size:40px" aria-hidden="true">🔎</div><p class="note">${all.length?tr("No teacher matches. Try fewer filters.","Keine Lehrkraft passt. Weniger Filter probieren.","Ningún profe coincide. Prueba con menos filtros."):tr("No public teachers yet. Check back soon!","Noch keine öffentlichen Lehrkräfte. Schau bald wieder vorbei!","Aún no hay profes públicos. ¡Vuelve pronto!")}</p></div>`}`;
+};
+/* teacher: weekly schedule + blocked-out dates (in My teacher profile) */
+async function thAwayLoad(){ try{ TPR.away=await tuRpc("pt_tutor_away_mine")||[]; }catch(e){ TPR.away=TPR.away||[]; } if(S.screen==="tutor") xr(); }
+function thHoursHtml(){ const m=TPR.mine||{}; if(!TPR.hrs) TPR.hrs={ slots:[...(m.slots||[])], open:m.open_requests!==false };
+  if(TPR.away===undefined){ TPR.away=null; setTimeout(thAwayLoad,0); } if(!TPR.af) TPR.af={ from:taDue(0), to:taDue(0), parts:[], note:"" };
+  const H=TPR.hrs, A2=TPR.af, tz=(()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){ return "Europe/Berlin"; } })();
+  const cell=(d,k)=>{ const on=H.slots.includes(d+k); return `<button type="button" aria-pressed="${on}" aria-label="${thDay(d)} ${tr(TH_PARTS[k][1],TH_PARTS[k][2],TH_PARTS[k][3])}" onclick="thSlot('${d}${k}')" style="border:1px solid ${on?"#2A8C82":"var(--line)"};background:${on?"#2A8C82":"#fff"};color:${on?"#fff":"var(--muted)"};border-radius:10px;height:34px;font:inherit;font-size:13px;cursor:pointer">${on?"✓":""}</button>`; };
+  const inp="border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:#fff";
+  return `<div class="tsx-card"><h3>🗓️ ${tr("When I teach","Wann ich unterrichte","Cuándo enseño")}</h3><p class="tsx-sub" style="margin:0 0 10px">${tr("Students filter the Teacher Hub by this.","Lernende filtern danach im Lehrkräfte-Bereich.","Los alumnos filtran por esto en el directorio.")} ${tr("Time zone","Zeitzone","Zona horaria")}: ${esc(tz)}</p>
+    <div style="display:grid;grid-template-columns:auto repeat(7,1fr);gap:4px;align-items:center;font-size:12px">
+      <span></span>${[1,2,3,4,5,6,7].map(d=>`<b style="text-align:center">${thDay(d)}</b>`).join("")}
+      ${Object.keys(TH_PARTS).map(k=>`<span style="padding-right:6px;white-space:nowrap">${thPart(k)}</span>${[1,2,3,4,5,6,7].map(d=>cell(d,k)).join("")}`).join("")}</div>
+    <div style="margin-top:12px">${tuSwitch(H.open,tr("Lesson requests from the Teacher Hub","Anfragen aus dem Lehrkräfte-Bereich","Solicitudes desde el directorio"),tr("When on, students who haven't met you yet can request lessons. You always accept or decline.","Wenn an, können Lernende, die dich noch nicht kennen, Unterricht anfragen. Du nimmst immer selbst an oder lehnst ab.","Si está activo, alumnos que aún no te conocen pueden pedirte clases. Tú siempre aceptas o rechazas."),"TPR.hrs.open=!TPR.hrs.open;xr()")}</div>
+    <button class="btn primary" style="margin-top:12px" onclick="thHoursSave()">${tr("Save schedule","Zeiten speichern","Guardar horario")}</button></div>
+  <div class="tsx-card"><h3>🏖️ ${tr("Not available","Nicht verfügbar","No disponible")}</h3><p class="tsx-sub" style="margin:0 0 10px">${tr("Block out holidays or a few hours. They're taken out of your “free this week”.","Blocke Urlaub oder ein paar Stunden. Sie fallen aus deinem „diese Woche frei“ raus.","Bloquea vacaciones o unas horas. Se quitan de tu «libre esta semana».")}</p>
+    ${TPR.away===null?`<p class="note">${tr("Loading…","Lädt…","Cargando…")}</p>`:(TPR.away||[]).map(w=>`<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><span style="flex:1;font-size:14px"><b>${esc(dkDate(w.from))}${w.to!==w.from?" – "+esc(dkDate(w.to)):""}</b> · ${(w.parts||[]).length?w.parts.map(k=>TH_PARTS[k][0]).join(""):tr("all day","ganztägig","todo el día")}${w.note?` · ${esc(w.note)}`:""}</span><button class="chip" aria-label="${tr("Remove","Entfernen","Quitar")}" onclick="thAwayDel(${w.id})">✕</button></div>`).join("")}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:10px">
+      <label style="font-size:12px;font-weight:700">${tr("From","Von","Desde")}<input type="date" value="${A2.from}" min="${taDue(0)}" onchange="TPR.af.from=this.value;if(TPR.af.to<this.value){TPR.af.to=this.value;xr();}" style="display:block;${inp}"></label>
+      <label style="font-size:12px;font-weight:700">${tr("To","Bis","Hasta")}<input type="date" value="${A2.to}" min="${A2.from}" onchange="TPR.af.to=this.value" style="display:block;${inp}"></label></div>
+    <div class="row" style="gap:6px;margin-top:8px">${`<button class="chip ${!A2.parts.length?"on":""}" onclick="TPR.af.parts=[];xr()">${tr("All day","Ganztägig","Todo el día")}</button>`+Object.keys(TH_PARTS).map(k=>`<button class="chip ${A2.parts.includes(k)?"on":""}" onclick="thAwayPart('${k}')">${thPart(k)}</button>`).join("")}</div>
+    <label class="sr-only" for="thAN">${tr("Note (only you see it)","Notiz (nur für dich)","Nota (solo tú la ves)")}</label><input id="thAN" maxlength="60" value="${esc(A2.note)}" oninput="TPR.af.note=this.value" placeholder="${tr("Note, e.g. Holiday (only you see it)","Notiz, z. B. Urlaub (nur für dich)","Nota, p. ej. Vacaciones (solo tú)")}" style="display:block;width:100%;box-sizing:border-box;margin-top:8px;${inp}">
+    <button class="btn secondary" style="margin-top:10px" onclick="thAwayAdd()">🏖️ ${tr("Block out","Blockieren","Bloquear")}</button></div>`; }
+function thSlot(x){ const a=TPR.hrs.slots, i=a.indexOf(x); if(i>=0) a.splice(i,1); else a.push(x); xr(); }
+function thAwayPart(k){ const a=TPR.af.parts, i=a.indexOf(k); if(i>=0) a.splice(i,1); else a.push(k); if(a.length===3) TPR.af.parts=[]; xr(); }
+async function thHoursSave(){ let tz="Europe/Berlin"; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz; }catch(e){}
+  try{ TPR.mine=await tuRpc("pt_tutor_hours_save",{ p_slots:TPR.hrs.slots, p_tz:tz, p_open:TPR.hrs.open }); TPR.hrs=null; bToast("🗓️ "+tr("Schedule saved","Zeiten gespeichert","Horario guardado")); }catch(e){ bToast(tuErr(e)); } xr(); }
+async function thAwayAdd(){ const F=TPR.af; try{ await tuRpc("pt_tutor_away_add",{ p_from:F.from, p_to:F.to, p_parts:F.parts, p_note:F.note||null }); TPR.af=null; bToast("🏖️ "+tr("Blocked out","Blockiert","Bloqueado")); }
+  catch(e){ bToast(String(e&&e.message||e).includes("away_dates")?tr("Check the dates","Prüfe die Daten","Revisa las fechas"):tuErr(e)); } thAwayLoad(); }
+async function thAwayDel(id){ try{ await tuRpc("pt_tutor_away_delete",{ p_id:id }); }catch(e){} thAwayLoad(); }
+function thAvailHtml(p){ const S2=p.slots||[]; if(!S2.length&&!(p.away||[]).length) return "";
+  return `<div class="card"><h3>🗓️ ${tr("When they teach","Wann sie unterrichtet","Cuándo enseña")}${thTz(p.tz)}</h3>
+    ${(p.week||[]).length?`<p style="margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#E3F1EE;font-size:14px">🟢 ${tr("Free this week","Diese Woche frei","Libre esta semana")}: <b>${thWeekTxt(p.week)}</b></p>`:S2.length?`<p style="margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#F7F3EE;font-size:14px">🏖️ ${tr("Not available this week","Diese Woche nicht verfügbar","No disponible esta semana")}</p>`:""}
+    <div style="display:grid;grid-template-columns:auto repeat(7,1fr);gap:4px;align-items:center;font-size:12px"><span></span>${[1,2,3,4,5,6,7].map(d=>`<b style="text-align:center">${thDay(d)}</b>`).join("")}
+      ${Object.keys(TH_PARTS).map(k=>`<span style="padding-right:6px;white-space:nowrap">${thPart(k)}</span>${[1,2,3,4,5,6,7].map(d=>`<span style="height:26px;border-radius:8px;background:${S2.includes(d+k)?"#2A8C82":"#F1ECE4"}"></span>`).join("")}`).join("")}</div>
+    ${(p.away||[]).length?`<p class="note" style="margin:10px 0 0;font-size:13px">🏖️ ${tr("Not available","Nicht verfügbar","No disponible")}: ${p.away.slice(0,4).map(w=>esc(dkDate(w.from))+(w.to!==w.from?"–"+esc(dkDate(w.to)):"")+((w.parts||[]).length?" "+w.parts.map(k=>TH_PARTS[k][0]).join(""):"")).join(", ")}</p>`:""}</div>`; }
 function tpTog(k,v){ const a=TPR.form[k], i=a.indexOf(v); if(i>=0) a.splice(i,1); else a.push(v); xr(); }
 async function tpSave(){ const F=TPR.form; if(F.visible&&(!F.headline.trim()||!F.bio.trim()||!F.teaches.length)){ bToast(tr("Add a headline, a few words about you and a language before making it public","Füge Überschrift, ein paar Worte über dich und eine Sprache hinzu, bevor du es veröffentlichst","Añade titular, unas palabras sobre ti y un idioma antes de publicarlo")); return; }
   try{ TPR.mine=await tuRpc("pt_tutor_profile_save",{ p_headline:F.headline, p_bio:F.bio, p_teaches:F.teaches, p_levels:F.levels, p_formats:F.formats, p_visible:F.visible }); TPR.form=null; bToast(tr("Profile saved","Profil gespeichert","Perfil guardado")); }
@@ -8908,12 +8985,13 @@ VIEWS.tprof = function(){
     :p.link==="active"?`<span class="brshare" style="position:static;display:inline-block">✅ ${tr("You're their student","Du lernst bei ihr/ihm","Eres su alumno")}</span>`
     :p.link==="pending"?`<span class="brshare" style="position:static;display:inline-block">⏳ ${tr("Request sent","Anfrage gesendet","Solicitud enviada")}</span>`
     :p.can_request?`<button class="brshare" style="position:static;background:#F25C3B" onclick="tuConsent('request','${p.user_id}','${encodeURIComponent(p.name||"")}')">${tr("Request lessons","Unterricht anfragen","Pedir clases")}</button>`
-    :`<div style="font-size:14px;opacity:.9">${tr("Join one of their sessions to request lessons.","Nimm an einer Session teil, um Unterricht anzufragen.","Únete a una de sus sesiones para pedir clases.")}</div>`;
+    :`<div style="font-size:14px;opacity:.9">${tr("Join one of their sessions to meet them, then request lessons.","Nimm an einer Session teil, um sie kennenzulernen, und frag dann Unterricht an.","Únete a una de sus sesiones para conocerle y luego pide clases.")}</div>`;
   const chips=(arr,lab)=>arr&&arr.length?`<div class="row" style="gap:6px;margin-top:6px">${arr.map(x=>`<span class="chip" style="cursor:default">${esc(lab(x))}</span>`).join("")}</div>`:"";
   return top+`<div class="brhero"><div style="display:flex;gap:14px;align-items:center">${dmAv(p.avatar_url,p.name)}<div style="min-width:0"><div class="brhl">${tr("Teacher on PonteTalk","Lehrkraft auf PonteTalk","Profe en PonteTalk")}</div>
       <div style="font-size:26px;font-weight:800;line-height:1.15">${esc(p.name||"")}</div>${p.headline?`<div style="opacity:.9;margin-top:2px">${esc(p.headline)}</div>`:""}</div></div>
       <div style="display:flex;gap:18px;margin:14px 0;flex-wrap:wrap;font-size:14px"><span><b style="font-size:20px">${p.hosted||0}</b> ${tr("sessions hosted","Sessions geleitet","sesiones dadas")}</span>${p.since?`<span><b style="font-size:20px">${new Date(p.since).getFullYear()}</b> ${tr("teaching here since","unterrichtet hier seit","enseña aquí desde")}</span>`:""}</div>${cta}</div>
     <div class="card"><h3>${tr("Teaches","Unterrichtet","Enseña")}</h3>${chips(p.teaches,c=>lname(c))}${chips(p.levels,x=>x)}${chips(p.formats,f=>TPF[f]?tr(...TPF[f]):f)}</div>
+    ${thAvailHtml(p)}
     ${p.bio?`<div class="card"><h3>${tr("About me","Über mich","Sobre mí")}</h3><p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.bio)}</p></div>`:""}
     <div class="card"><h3>${tr("Upcoming sessions","Nächste Sessions","Próximas sesiones")}</h3>${(p.sessions||[]).length?p.sessions.map(a=>`<button onclick="sOpen('${a.id}')" style="all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)"><span style="flex:1;min-width:0"><b style="display:block">${esc(a.title||"")}</b><span class="note" style="margin:0;font-size:13px">${fmt(a.starts_at)} · ${a.duration_min||60} min</span></span><span class="chip on">${tr("Open","Öffnen","Abrir")}</span></button>`).join("")
       :`<p class="note" style="margin:0">${tr("No public sessions in the next 30 days.","Keine öffentlichen Sessions in den nächsten 30 Tagen.","No hay sesiones públicas en los próximos 30 días.")}</p>`}</div>`;
