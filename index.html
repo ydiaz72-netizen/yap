@@ -137,6 +137,7 @@
   .tsx-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0}.tsx-card h3{margin:0 0 2px;font-size:17px}.tsx-card .tsx-sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
   .tsx-k4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}.tsx-g2,.tsx-g3{display:grid;grid-template-columns:1fr;gap:16px;margin:0 0 16px}
   .tsx-kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;min-width:0}.tsx-kpi span{font-size:13px;font-weight:700;color:var(--muted)}.tsx-kpi b{display:block;font-size:28px;letter-spacing:-.02em;margin:4px 0 2px}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
   .tsx-k3{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 16px}
   .tsx-up{color:#1E6B63;font-size:12px;font-weight:800}.tsx-dn{color:#B8371C;font-size:12px;font-weight:800}.tsx-eq{color:var(--muted);font-size:12px;font-weight:700}
   .tsx-li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.tsx-li:first-of-type{border-top:0}
@@ -8495,7 +8496,7 @@ VIEWS.session = function(){
   if(!s) return `${top}<div class="card center" style="margin-top:16px"><h3>${tr("This session isn't available anymore","Diese Session ist nicht mehr verfügbar","Esta sesión ya no está disponible")}</h3>
       <p class="note">${tr("It may have ended or been cancelled.","Sie ist vorbei oder wurde abgesagt.","Puede que haya terminado o se haya cancelado.")}</p>
       <button class="btn primary" onclick="bOpen()">${tr("Find another session","Andere Session finden","Buscar otra sesión")}</button></div>`;
-  return `${top}
+  return `${top}${lbSessSlot(s)}
     ${!A.user?`<p class="sub">${tr("You're invited to a PonteTalk session! Sign in (free) to join.","Du bist zu einer PonteTalk-Session eingeladen! Melde dich (kostenlos) an.","¡Te han invitado a una sesión de PonteTalk! Entra gratis para unirte.")}</p>`:""}
     ${bCard(s).replace("A.ret='board'","A.ret='session'")}
     <p class="center"><button class="linkbtn" onclick="bOpen()">${tr("See all sessions →","Alle Sessions →","Ver todas las sesiones →")}</button></p>
@@ -8632,7 +8633,7 @@ async function tuLoad(which){
   TU.busy=false; if(S.screen==="tutor"||S.screen==="mytutors") xr();
   if(which==="tutor"){ tuBoardLoad(); tpMineLoad(); }
 }
-function tuOpen(){ TU.pros=null; TU.board=null; TU.sess=null; TU.hosted=undefined; TU.reach=undefined; TPR.form=null; go("tutor"); tuLoad("tutor"); }
+function tuOpen(){ TU.boards=undefined; TU.pros=null; TU.board=null; TU.sess=null; TU.hosted=undefined; TU.reach=undefined; TPR.form=null; go("tutor"); tuLoad("tutor"); }
 function tuMine(){ TU.hosts=null; go("mytutors"); tuLoad("student"); }
 function tuWhen(iso){ try{ return new Date(iso).toLocaleDateString(uiLoc(),{day:"numeric",month:"short"}); }catch(e){ return ""; } }
 function tuSwitch(on,label,sub,fn){
@@ -8697,6 +8698,7 @@ const tuEndTxt=()=>tr("End this connection? You can connect again later.","Diese
 function tuCard(){ if(!(A.user&&A.status==="in")) return "";
   return `<div class="card"><h3>🎓 ${tr("Tutors","Lehrkräfte","Profes")}</h3>
     <button class="btn secondary" onclick="tuMine()">📚 ${tr("My tutors","Meine Lehrkräfte","Mis profes")}</button>
+    <button class="btn secondary" onclick="nkOpen()">📒 ${tr("My notebook","Mein Notizbuch","Mi cuaderno")}</button>
     <button class="btn ghost" onclick="tuOpen()">🧑‍🏫 ${tr("I teach languages: Tutor Studio","Ich unterrichte: Tutor Studio","Doy clases: Tutor Studio")}</button></div>`;
 }
 /* ---- student side ---- */
@@ -8745,6 +8747,7 @@ VIEWS.tutor = function(){
   else if(TU.tab==="board") body=tsReq(req)+tsStudents(wait);
   else if(TU.tab==="tasks") body=tsTasks();
   else if(TU.tab==="groups") body=tsGroupsPage();
+  else if(TU.tab==="boards") body=tsBoards();
   else if(TU.tab==="profile") body=tpEdit();
   else if(TU.tab==="posts") body=tsHead(tr("Announcements","Ankündigungen","Avisos"),tr("A short message to all your students or one group","Eine kurze Nachricht an alle oder eine Gruppe","Un mensaje corto a todos o a un grupo"),(TU.board||[]).length?`<button class="btn primary" style="width:auto;margin:0;padding:0 18px;min-height:42px" onclick="tuPostOpen()">${tr("New announcement","Neue Ankündigung","Nuevo aviso")}</button>`:"")+tsPostsCard(20);
   else body=tsOverview(act,req);
@@ -8765,7 +8768,7 @@ const TSI={
 const tsIco=(k,s)=>`<svg width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TSI[k]}</svg>`;
 function tsShell(tab,body){
   const act=tuLink("tutor","active"), fresh=(TU.pros||[]).filter(p=>!p.status||p.status==="ended"||p.status==="declined"), open=(TU.tasks||[]).filter(t=>t.progress<t.goal), posts=((TU.eng&&TU.eng.posts)||[]).length;
-  const nav=[["home","home",tr("Overview","Übersicht","Resumen"),""],["board","users",tr("Students","Lernende","Alumnos"),act.length||""],["groups","grid",tr("Groups","Gruppen","Grupos"),(TU.groups||[]).length||""],["pros","pros",tr("Prospects","Interessierte","Interesados"),fresh.length||""],["tasks","tasks",tr("Practice","Übungen","Práctica"),open.length||""],["posts","posts",tr("Announcements","Ankündigungen","Avisos"),posts||""],["profile","user",tr("My profile","Mein Profil","Mi perfil"),tpDone(TPR.mine)?"":"!"]];
+  const nav=[["home","home",tr("Overview","Übersicht","Resumen"),""],["board","users",tr("Students","Lernende","Alumnos"),act.length||""],["groups","grid",tr("Groups","Gruppen","Grupos"),(TU.groups||[]).length||""],["pros","pros",tr("Prospects","Interessierte","Interesados"),fresh.length||""],["tasks","tasks",tr("Practice","Übungen","Práctica"),open.length||""],["posts","posts",tr("Announcements","Ankündigungen","Avisos"),posts||""],["boards","tasks",tr("Lesson boards","Unterrichts-Boards","Pizarras"),""],["profile","user",tr("My profile","Mein Profil","Mi perfil"),tpDone(TPR.mine)?"":"!"]];
   return `<div class="tsx"><aside class="tsx-side" aria-label="Tutor Studio">
       <div class="tsx-brand"><div style="font-size:19px;font-weight:800">Tutor Studio</div><div class="note" style="margin:2px 0 0;font-size:12px">Teach · Connect · Track · Engage</div></div>
       <nav class="tsx-nav">${nav.map(([k,ic,l,n])=>`<button class="tsx-ni ${tab===k?"on":""}" ${tab===k?'aria-current="page"':""} onclick="TU.tab='${k}';go('tutor')">${tsIco(ic)}${l}${n!==""?`<i>${n}</i>`:""}</button>`).join("")}
@@ -8938,7 +8941,7 @@ function tsSessCards(){ if(!TU.sess){ setTimeout(tsSessLoad,0); }
   return `<div style="display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px"><h2 style="margin:0;font-size:18px">${tr("Upcoming sessions","Nächste Sessions","Próximas sesiones")}</h2><button class="tsx-lnk" onclick="hOpen()">+ ${tr("Host a session","Session anbieten","Organizar sesión")}</button></div>
     <div class="tsx-k3">${L.map(a=>{ const [lab,bg,fg]=tsRel(a.starts_at); return `<div class="tsx-card" style="display:flex;flex-direction:column;gap:8px"><span style="align-self:flex-start;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:${bg};color:${fg}">${esc(lab)}</span>
       <b style="font-size:16px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">${esc(a.title||"")}</b><span class="note" style="margin:0;font-size:13px">${a.duration_min||60} min</span>
-      <button class="btn secondary" style="margin:auto 0 0;min-height:42px" onclick="sOpen('${a.id}')">${tr("Open session","Session öffnen","Abrir sesión")}</button></div>`; }).join("")}</div>`; }
+      <div style="display:flex;gap:8px;margin-top:auto"><button class="btn secondary" style="margin:0;min-height:42px" onclick="sOpen('${a.id}')">${tr("Open session","Session öffnen","Abrir sesión")}</button><button class="btn secondary" style="margin:0;min-height:42px;width:auto;padding:0 14px" aria-label="${tr("Lesson board","Unterrichts-Board","Pizarra de clase")}" onclick="lbStart({ activity:'${a.id}' })">📒</button></div></div>`; }).join("")}</div>`; }
 /* ---- smooth area chart: this week vs last week ---- */
 function tsArea(B){ const K=tsKeys(0), KP=tsKeys(7), per=k=>B.reduce((a,b)=>a+((b.perday||{})[k]||0),0), cur=K.map(per), prv=KP.map(per), mx=Math.max(4,...cur,...prv)*1.15;
   const W=700, H=210, pl=34, pr=14, pt=16, pb=30, x=i=>pl+i*(W-pl-pr)/6, y=v=>pt+(H-pt-pb)*(1-v/mx);
@@ -9232,7 +9235,7 @@ async function ttLoad(force){ if(!(A.user&&A.sb)||TT.busy) return; if(!force&&TT
   TT.busy=false; if(S.screen==="home") xr(); }
 function ttCard(){ if(!(A.user&&A.status==="in")) return ""; if(TT.list===null){ setTimeout(()=>ttLoad(),0); return ""; } ttLoad();
   const posts=ttPostsHtml(); if(!TT.list.length&&!posts) return "";
-  return `<div class="card" style="margin:0"><h3 style="margin-top:0">📝 ${tr("From your tutor","Von deiner Lehrkraft","De tu profe")}</h3>${posts}
+  return `<div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3 style="margin-top:0">📝 ${tr("From your tutor","Von deiner Lehrkraft","De tu profe")}</h3><button class="tsx-lnk" onclick="nkOpen()">📒 ${tr("Notebook","Notizbuch","Cuaderno")} ›</button></div>${posts}
     ${TT.list.map(t=>{ const done=t.progress>=t.goal, tick=TG[t.game]&&TG[t.game].tick;
       return taRow(t,"")+`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-2px 0 6px">
         <span class="note" style="flex:1;margin:0;font-size:13px">${esc((t.tutor&&t.tutor.name)||"")}${t.note?` · “${esc(t.note)}”`:""}</span>
@@ -9297,6 +9300,129 @@ function ttPostsHtml(){ const h=ttHidden(), P=(TT.posts||[]).filter(p=>!h.includ
     <span aria-hidden="true">📣</span><div style="flex:1;min-width:0"><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.body)}</div>
     <span class="note" style="margin:0;font-size:12px">${esc((p.tutor&&p.tutor.name)||"")} · ${tuWhen(p.at)}</span></div>
     <button class="chip" aria-label="${tr("Hide","Ausblenden","Ocultar")}" onclick="ttHide(${p.id})">✕</button></div>`).join(""); }
+
+/* ===================== 📒 LESSON BOARD (live notes) + NOTEBOOK ===================== */
+// Tutor writes blocks live during a lesson; people in the lesson watch it update.
+// "Finish" sends it to each person's Notebook and puts new words into their My words. SQL: sql/lesson_board.sql
+const LBK={
+  words:{ e:"📚", c:"#E7EDF6", f:"#2F4B7C", n:["New words","Neue Wörter","Palabras nuevas"] },
+  correction:{ e:"✏️", c:"#FCE6DF", f:"#A93412", n:["Correction","Korrektur","Corrección"] },
+  grammar:{ e:"📐", c:"#DDEFEC", f:"#1E6B63", n:["Grammar tip","Grammatik-Tipp","Consejo de gramática"] },
+  phrase:{ e:"💬", c:"#FDF2D8", f:"#8A5A00", n:["Useful phrase","Nützlicher Ausdruck","Frase útil"] },
+  next:{ e:"🎯", c:"#F1ECE4", f:"#1B2A41", n:["Next time","Nächstes Mal","La próxima vez"] },
+  note:{ e:"📝", c:"#F1ECE4", f:"#1B2A41", n:["Note","Notiz","Nota"] } };
+const LB={ id:null, d:undefined, ch:null, poll:null, busy:false, form:null };
+function lbErr(e){ const m=String((e&&e.message)||e||""); return m.includes("board_who")?tr("You can only open boards for your own sessions, groups or students","Boards nur für eigene Sessions, Gruppen oder Lernende","Solo puedes abrir pizarras para tus sesiones, grupos o alumnos"):tuErr(e); }
+async function lbLoad(){ if(!(A.user&&A.sb)||!LB.id||LB.busy) return; LB.busy=true;
+  try{ LB.d=await tuRpc("pt_board_get",{ p_board:LB.id }); }catch(e){ LB.d=LB.d||null; } LB.busy=false; if(S.screen==="lboard") xr(); }
+function lbWatch(){ lbUnwatch(); try{ LB.ch=A.sb.channel("lboard-"+LB.id).on("broadcast",{ event:"chg" },()=>lbLoad()).subscribe(); }catch(e){}
+  LB.poll=setInterval(()=>{ if(S.screen!=="lboard"){ lbUnwatch(); return; } if(document.visibilityState==="visible"&&LB.d&&LB.d.status==="live") lbLoad(); },12000); }
+function lbUnwatch(){ try{ if(LB.ch) A.sb.removeChannel(LB.ch); }catch(e){} LB.ch=null; if(LB.poll) clearInterval(LB.poll); LB.poll=null; }
+function lbPing(){ try{ if(LB.ch) LB.ch.send({ type:"broadcast", event:"chg", payload:{} }); }catch(e){} }
+function lbOpen(id){ LB.id=id; LB.d=undefined; go("lboard"); lbLoad(); lbWatch(); }
+async function lbStart(o){ try{ const id=await tuRpc("pt_board_create",{ p_title:o.title||null, p_lang:o.lang||null, p_activity:o.activity||null, p_link:o.link||null, p_group:o.group||null }); const s=document.getElementById("lbSheet"); if(s) s.remove(); lbOpen(id); }catch(e){ bToast(lbErr(e)); } }
+function lbWho(d){ return d.activity_id?tr("Session","Session","Sesión"):d.group?tr(`Group: ${d.group}`,`Gruppe: ${d.group}`,`Grupo: ${d.group}`):d.student?tr(`1-to-1: ${d.student.name}`,`Einzel: ${d.student.name}`,`Individual: ${d.student.name}`):""; }
+function lbBlock(k,mine){ const K=LBK[k.kind]||LBK.note, d=k.data||{};
+  let body="";
+  if(k.kind==="words") body=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px">${(d.items||[]).map(w=>`<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px"><b style="font-size:16px">${esc(w.w)}</b><div style="font-size:14px;color:var(--muted)">${esc(w.m||"")}</div>${w.ex?`<div style="font-size:13px;font-style:italic;margin-top:3px">${esc(w.ex)}</div>`:""}</div>`).join("")}</div>`;
+  else if(k.kind==="correction") body=`<div style="font-size:17px"><s style="color:#B8371C">${esc(d.wrong||"")}</s></div><div style="font-size:17px;font-weight:800;color:#1E6B63;margin-top:2px">✓ ${esc(d.right||"")}</div>${d.why?`<div class="note" style="margin:4px 0 0;font-size:14px">💡 ${esc(d.why)}</div>`:""}`;
+  else if(k.kind==="grammar") body=`<b style="font-size:16px">${esc(d.title||"")}</b><div style="white-space:pre-wrap;margin-top:4px;font-size:15px">${esc(d.body||"")}</div>`;
+  else if(k.kind==="phrase") body=`<div style="font-size:17px;font-weight:700">“${esc(d.text||"")}”</div>${d.meaning?`<div class="note" style="margin:2px 0 0">${esc(d.meaning)}</div>`:""}`;
+  else body=`<div style="white-space:pre-wrap;font-size:15px">${esc(d.text||"")}</div>`;
+  return `<div style="border-radius:16px;padding:12px 14px;background:${K.c};margin:0 0 10px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px"><span style="font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:${K.f}">${K.e} ${tr(...K.n)}</span>
+    ${mine?`<span style="display:flex;gap:6px"><button class="chip" onclick="lbEdit('${k.kind}',${k.id})">${tr("Edit","Bearbeiten","Editar")}</button><button class="chip" aria-label="${tr("Delete","Löschen","Borrar")}" onclick="lbDel(${k.id})">✕</button></span>`:""}</div>${body}</div>`; }
+WIDE.lboard="xl"; NAV_TAB.lboard="sessions"; WIDE.notebook="md"; NAV_TAB.notebook="home";
+VIEWS.lboard = function(){
+  const d=LB.d, back=d&&d.mine?`TU.tab='boards';go('tutor')`:"go('notebook');nkLoad()";
+  const top=`<div class="topline"><button class="chip" onclick="lbUnwatch();${d?back:"go('home')"}">${uiBack()} ${d&&d.mine?"Tutor Studio":tr("Notebook","Notizbuch","Cuaderno")}</button><span>📒</span></div>`;
+  if(d===undefined) return top+`<p class="note center" style="margin-top:40px">${tr("Loading…","Lädt…","Cargando…")}</p>`;
+  if(!d) return top+`<div class="card center"><h3>${tr("This board isn't available","Dieses Board ist nicht verfügbar","Esta pizarra no está disponible")}</h3></div>`;
+  const live=d.status==="live", B=d.blocks||[];
+  const head=`<div class="brhero"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><div style="min-width:0"><div class="brhl">${live?`<span style="display:inline-flex;align-items:center;gap:6px;color:#fff;background:#F25C3B;border-radius:999px;padding:2px 10px"><i style="width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite"></i>LIVE</span>`:tr("Lesson notes","Unterrichtsnotizen","Notas de clase")}</div>
+      <div style="font-size:26px;font-weight:800;line-height:1.15;margin-top:6px">${esc(d.title)}</div>
+      <div style="opacity:.85;font-size:14px;margin-top:4px">${esc((d.tutor&&d.tutor.name)||"")} · ${lbWho(d)} · ${tuWhen(d.published_at||d.created_at)}${d.lang?" · "+(PT_FLAG[d.lang]||lname(d.lang)):""}</div></div>
+      ${d.mine?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="brshare" style="position:static" onclick="lbRename()">${tr("Rename","Umbenennen","Renombrar")}</button><button class="brshare" style="position:static;background:#F25C3B" onclick="lbPublish()">${live?tr("Finish & send","Fertig & senden","Terminar y enviar"):tr("Send updates","Änderungen senden","Enviar cambios")}</button></div>`:""}</div>
+      ${d.mine?`<div style="font-size:13px;opacity:.85;margin-top:10px">${live?tr(`${d.people||0} people can watch live. “Finish & send” puts it in their Notebook and the words in their flashcards.`,`${d.people||0} Personen sehen live zu. „Fertig & senden“ legt es in ihr Notizbuch und die Wörter in ihre Karteikarten.`,`${d.people||0} personas lo ven en vivo. «Terminar y enviar» lo guarda en su cuaderno y las palabras en sus tarjetas.`):tr("Sent to notebooks. Changes show there too; “Send updates” adds new words to flashcards.","An Notizbücher gesendet. Änderungen erscheinen dort; „Änderungen senden“ fügt neue Wörter zu den Karteikarten hinzu.","Enviado a los cuadernos. Los cambios también aparecen; «Enviar cambios» añade palabras nuevas a las tarjetas.")}</div>`
+        :live?`<div style="font-size:13px;opacity:.85;margin-top:10px">${tr("Your tutor is writing… it updates by itself. You'll get it in your Notebook after the lesson.","Deine Lehrkraft schreibt… es aktualisiert sich selbst. Danach landet es in deinem Notizbuch.","Tu profe está escribiendo… se actualiza solo. Después de la clase estará en tu cuaderno.")}</div>`:""}</div>`;
+  const tools=d.mine?`<div class="row" style="gap:6px;margin:0 0 12px;position:sticky;top:8px;z-index:2;background:var(--bg);padding:6px 0">${Object.keys(LBK).map(k=>`<button class="chip" onclick="lbEdit('${k}')">+ ${LBK[k].e} ${tr(...LBK[k].n)}</button>`).join("")}</div>`:"";
+  const body=B.length?B.map(k=>lbBlock(k,d.mine)).join(""):`<div class="card center"><p class="note" style="margin:0">${d.mine?tr("Add your first block: new words, a correction, a grammar tip…","Füge den ersten Block hinzu: neue Wörter, eine Korrektur, einen Grammatik-Tipp…","Añade el primer bloque: palabras nuevas, una corrección, un consejo…"):tr("Nothing on the board yet. It fills in as your tutor writes.","Noch nichts auf dem Board. Es füllt sich, während deine Lehrkraft schreibt.","Aún no hay nada. Se llenará mientras tu profe escribe.")}</p></div>`;
+  return top+head+tools+body;
+};
+function lbEdit(kind,id){ const k=id?(LB.d.blocks||[]).find(x=>x.id===id):null, d=(k&&k.data)||{};
+  LB.form={ kind, id:id||null, text:kind==="words"?(d.items||[]).map(w=>w.w+" = "+(w.m||"")+(w.ex?" | "+w.ex:"")).join("\n"):"", d:Object.assign({},d) };
+  const inp="display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit";
+  const fld=(key,lab,ph,area)=>`<label style="display:block;margin-top:10px;font-size:13px;font-weight:800">${lab}${area?`<textarea rows="${area}" oninput="LB.form.d.${key}=this.value" placeholder="${ph}" style="${inp};resize:vertical">${esc(LB.form.d[key]||"")}</textarea>`:`<input oninput="LB.form.d.${key}=this.value" value="${esc(LB.form.d[key]||"")}" placeholder="${ph}" style="${inp};min-height:44px">`}</label>`;
+  let f="";
+  if(kind==="words") f=`<label style="display:block;margin-top:10px;font-size:13px;font-weight:800">${tr("One word per line: word = meaning | example","Ein Wort pro Zeile: Wort = Bedeutung | Beispiel","Una palabra por línea: palabra = significado | ejemplo")}<textarea id="lbWords" rows="7" oninput="LB.form.text=this.value" placeholder="der Hund = the dog | Der Hund schläft.\ndie Katze = the cat" style="${inp};resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:15px">${esc(LB.form.text)}</textarea></label><p class="note" style="margin:6px 0 0;font-size:12px">${tr("They go into each student's flashcards when you finish (only words they don't have yet).","Beim Abschluss kommen sie in die Karteikarten jeder Person (nur neue Wörter).","Al terminar van a las tarjetas de cada alumno (solo palabras nuevas).")}</p>`;
+  else if(kind==="correction") f=fld("wrong",tr("What was said","Was gesagt wurde","Lo que se dijo"),"Heute ich gehe ins Kino")+fld("right",tr("Better","Besser","Mejor"),"Heute gehe ich ins Kino")+fld("why",tr("Why (optional)","Warum (optional)","Por qué (opcional)"),tr("After a time word, the verb comes second.","Nach einer Zeitangabe steht das Verb an Position 2.","Tras una expresión de tiempo, el verbo va segundo."));
+  else if(kind==="grammar") f=fld("title",tr("Title","Titel","Título"),tr("Verb in slot 2","Verb auf Platz 2","Verbo en posición 2"))+fld("body",tr("Rule and examples","Regel und Beispiele","Regla y ejemplos"),"",6);
+  else if(kind==="phrase") f=fld("text",tr("Phrase","Ausdruck","Frase"),"Kein Problem!")+fld("meaning",tr("Meaning (optional)","Bedeutung (optional)","Significado (opcional)"),"No problem!");
+  else f=fld("text",tr("Text","Text","Texto"),kind==="next"?tr("Next time: past tense with haben / sein","Nächstes Mal: Perfekt mit haben / sein","Próxima vez: pasado con haben / sein"):"",5);
+  const old=document.getElementById("lbSheet"); if(old) old.remove(); const box=document.createElement("div"); box.className="sheet-bg"; box.id="lbSheet";
+  box.addEventListener("click",e=>{ if(e.target===box) box.remove(); });
+  box.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lbH"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="lbH" style="margin:0">${LBK[kind].e} ${tr(...LBK[kind].n)}</h3><button class="chip" aria-label="${tr("Close","Schließen","Cerrar")}" onclick="document.getElementById('lbSheet').remove()">✕</button></div>${f}
+    <button class="btn primary" style="margin-top:14px" onclick="lbSave()">${id?tr("Save","Speichern","Guardar"):tr("Add to board","Aufs Board","Añadir a la pizarra")}</button></div>`;
+  document.body.appendChild(box); const t=box.querySelector("textarea,input"); if(t) t.focus(); }
+async function lbSave(){ const F=LB.form; if(!F) return; let data=F.d;
+  if(F.kind==="words"){ const items=F.text.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const [a,ex]=l.split("|"), i=a.search(/=|–|—|:| - /), w=i>0?a.slice(0,i):a, m=i>0?a.slice(i+1).replace(/^[=>\s-]+/,""):""; return { w:w.trim(), m:m.trim(), ex:(ex||"").trim() }; }).filter(x=>x.w);
+    if(!items.length){ bToast(tr("Add at least one word","Mindestens ein Wort","Añade al menos una palabra")); return; } data={ items }; }
+  else if(F.kind==="correction"&&!(data.wrong||"").trim()&&!(data.right||"").trim()) return;
+  try{ await tuRpc("pt_board_block_save",{ p_board:LB.id, p_id:F.id, p_kind:F.kind, p_data:data }); const s=document.getElementById("lbSheet"); if(s) s.remove(); LB.form=null; await lbLoad(); lbPing(); }
+  catch(e){ bToast(lbErr(e)); } }
+async function lbDel(id){ if(!window.confirm(tr("Delete this block?","Diesen Block löschen?","¿Borrar este bloque?"))) return; try{ await tuRpc("pt_board_block_delete",{ p_id:id }); await lbLoad(); lbPing(); }catch(e){ bToast(lbErr(e)); } }
+async function lbRename(){ const t=window.prompt(tr("Board title","Titel","Título"),LB.d.title); if(!t) return; try{ await tuRpc("pt_board_rename",{ p_board:LB.id, p_title:t }); await lbLoad(); lbPing(); }catch(e){ bToast(lbErr(e)); } }
+async function lbPublish(){ const live=LB.d.status==="live";
+  if(!window.confirm(live?tr("Finish the lesson board? It goes to everyone's Notebook and new words go to their flashcards.","Board abschließen? Es geht in alle Notizbücher und neue Wörter in die Karteikarten.","¿Terminar la pizarra? Irá al cuaderno de todos y las palabras nuevas a sus tarjetas."):tr("Send updates? New words go to flashcards.","Änderungen senden? Neue Wörter kommen in die Karteikarten.","¿Enviar cambios? Las palabras nuevas van a las tarjetas."))) return;
+  try{ const n=await tuRpc("pt_board_publish",{ p_board:LB.id }); bToast("📒 "+tr(`Sent to ${n} notebook${n===1?"":"s"}`,`An ${n} Notizbuch/-bücher gesendet`,`Enviado a ${n} cuaderno${n===1?"":"s"}`)); await lbLoad(); lbPing(); }catch(e){ bToast(lbErr(e)); } }
+/* ---- tutor: boards page + new board ---- */
+async function lbMineLoad(){ try{ TU.boards=await tuRpc("pt_board_mine")||[]; }catch(e){ TU.boards=TU.boards||[]; } if(S.screen==="tutor") xr(); }
+function tsBoards(){ if(TU.boards===undefined){ TU.boards=null; setTimeout(lbMineLoad,0); } const L=TU.boards||[];
+  return tsHead(tr("Lesson boards","Unterrichts-Boards","Pizarras de clase"),tr("Write live while you teach. Students watch it fill in, then keep it in their Notebook.","Schreib live beim Unterrichten. Lernende sehen zu und behalten es im Notizbuch.","Escribe en vivo mientras enseñas. Los alumnos lo ven y lo guardan en su cuaderno."),`<button class="btn primary" style="width:auto;margin:0;padding:0 18px;min-height:42px" onclick="lbNew()">+ ${tr("New board","Neues Board","Nueva pizarra")}</button>`)+
+    `<div class="tsx-card">${TU.boards===null?`<p class="note">${tr("Loading…","Lädt…","Cargando…")}</p>`:L.length?L.map(b=>`<button onclick="lbOpen(${b.id})" style="all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)">
+        <span style="flex:none;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;${b.status==="live"?"background:#F25C3B;color:#fff":"background:#E3F1EE;color:#1E6B63"}">${b.status==="live"?"LIVE":tr("Sent","Gesendet","Enviada")}</span>
+        <span style="flex:1;min-width:0"><b style="display:block">${esc(b.title)}</b><span class="note" style="margin:0;font-size:13px">${b.group?esc(b.group)+" · ":b.student?esc(b.student.name)+" · ":tr("Session · ","Session · ","Sesión · ")}${tuWhen(b.created_at)} · ${tr(`${b.blocks} blocks`,`${b.blocks} Blöcke`,`${b.blocks} bloques`)}${b.status!=="live"?" · "+tr(`${b.readers} notebooks`,`${b.readers} Notizbücher`,`${b.readers} cuadernos`):""}</span></span><span aria-hidden="true" style="color:var(--muted)">›</span></button>`).join("")
+      :`<p class="note" style="margin:0">${tr("No boards yet. Open one for a session, a group or a student.","Noch keine Boards. Öffne eines für eine Session, Gruppe oder Person.","Aún no hay pizarras. Abre una para una sesión, un grupo o un alumno.")}</p>`}</div>`; }
+function lbNew(){ const S2=(TU.sess||[]), G=TU.groups||[], St=(TU.board||[]);
+  const opt=(fn,lab,sub)=>`<button onclick="${fn}" style="all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)"><span style="flex:1;min-width:0"><b>${esc(lab)}</b>${sub?`<span class="note" style="display:block;margin:0;font-size:12px">${esc(sub)}</span>`:""}</span><span class="chip on">${tr("Open","Öffnen","Abrir")}</span></button>`;
+  const old=document.getElementById("lbSheet"); if(old) old.remove(); const box=document.createElement("div"); box.className="sheet-bg"; box.id="lbSheet";
+  box.addEventListener("click",e=>{ if(e.target===box) box.remove(); });
+  box.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lbN" style="max-height:85vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="lbN" style="margin:0">📒 ${tr("New lesson board","Neues Unterrichts-Board","Nueva pizarra de clase")}</h3><button class="chip" aria-label="${tr("Close","Schließen","Cerrar")}" onclick="document.getElementById('lbSheet').remove()">✕</button></div>
+    ${S2.length?`<p class="nplabel" style="margin:12px 0 4px">${tr("For a session","Für eine Session","Para una sesión")}</p>${S2.map(a=>opt(`lbStart({ activity:'${a.id}' })`,a.title,tsRel(a.starts_at)[0])).join("")}`:""}
+    ${G.length?`<p class="nplabel" style="margin:12px 0 4px">${tr("For a group","Für eine Gruppe","Para un grupo")}</p>${G.map(g=>opt(`lbStart({ group:${g.id}, title:decodeURIComponent('${encodeURIComponent(g.name+" · "+new Date().toLocaleDateString(uiLoc(),{ day:"numeric", month:"short" }))}'), lang:'${g.lang||""}' })`,g.name,[g.level,g.meets].filter(Boolean).join(" · "))).join("")}`:""}
+    ${St.length?`<p class="nplabel" style="margin:12px 0 4px">${tr("For one student","Für eine Person","Para un alumno")}</p>${St.map(b=>opt(`lbStart({ link:${b.id}, title:decodeURIComponent('${encodeURIComponent((b.name||"")+" · "+new Date().toLocaleDateString(uiLoc(),{ day:"numeric", month:"short" }))}'), lang:'${(b.langs||[])[0]||""}' })`,b.name||"",b.group||tr("1-to-1","Einzel","Individual"))).join("")}`:""}
+    ${!S2.length&&!G.length&&!St.length?`<p class="note">${tr("Host a session or connect with a student first.","Biete zuerst eine Session an oder verbinde dich mit Lernenden.","Primero organiza una sesión o conecta con un alumno.")}</p>`:""}</div>`;
+  document.body.appendChild(box); }
+/* ---- session page: the board button ---- */
+const LBS={};
+async function lbSessLoad(sid){ LBS[sid]=LBS[sid]||{}; try{ const { data }=await A.sb.rpc("pt_board_for_session",{ p_activity:sid }); LBS[sid].b=data||null; }catch(e){ LBS[sid].b=null; }
+  if(!TU.me){ try{ TU.me=await tuRpc("pt_tutor_me")||{}; }catch(e){} } LBS[sid].done=true; if(S.screen==="session"&&S.sid===sid) xr(); }
+function lbSessSlot(s){ if(!(A.user&&A.sb&&s)) return ""; const st=LBS[s.activity_id]; if(!st){ LBS[s.activity_id]={}; setTimeout(()=>lbSessLoad(s.activity_id),0); return ""; } if(!st.done) return "";
+  const host=s.host_id===A.user.id, b=st.b;
+  if(b) return `<button class="btn ${b.status==="live"?"primary":"secondary"}" style="margin:0 0 12px" onclick="lbOpen(${b.id})">📒 ${tr("Lesson board","Unterrichts-Board","Pizarra de clase")}${b.status==="live"?" · LIVE":""}</button>`;
+  if(host&&TU.me&&TU.me.tutor_on) return `<button class="btn secondary" style="margin:0 0 12px" onclick="lbStart({ activity:'${s.activity_id}' })">📒 ${tr("Open a lesson board for this session","Unterrichts-Board für diese Session öffnen","Abrir pizarra para esta sesión")}</button>`;
+  return ""; }
+/* ---- student: 📒 Notebook ---- */
+const NBK={ list:null, f:"all", q:"", open:{} };
+async function nkLoad(){ try{ NBK.list=await tuRpc("pt_my_notebook")||[]; }catch(e){ NBK.list=NBK.list||[]; } if(S.screen==="notebook") xr(); }
+function nkOpen(){ NBK.list=null; go("notebook"); nkLoad(); }
+async function nkStar(id,on){ const x=(NBK.list||[]).find(b=>b.id===id); if(x) x.starred=on; xr(); try{ await tuRpc("pt_notebook_star",{ p_board:id, p_on:on }); }catch(e){} }
+VIEWS.notebook = function(){ const top=`<div class="topline"><button class="chip" onclick="go('home')">${uiBack()} ${tr("Home","Start","Inicio")}</button><span>📒</span></div>`;
+  if(!A.user) return top+`<p class="note center">${tr("Please sign in first","Bitte zuerst anmelden","Primero entra en tu cuenta")}</p>`;
+  if(NBK.list===null) return top+`<p class="note center" style="margin-top:40px">${tr("Loading…","Lädt…","Cargando…")}</p>`;
+  const q=NBK.q.trim().toLowerCase(), F=NBK.f, kinds={ all:null, words:["words"], correction:["correction"], grammar:["grammar"], phrase:["phrase"] }[F]||null;
+  const match=k=>!q||JSON.stringify(k.data||{}).toLowerCase().includes(q);
+  const L=NBK.list.filter(b=>F!=="star"||b.starred).map(b=>({ ...b, bl:(b.blocks||[]).filter(k=>(!kinds||kinds.includes(k.kind))&&match(k)) })).filter(b=>b.bl.length||(!kinds&&!q&&F!=="star"&&!(b.blocks||[]).length)||(F==="star"&&b.bl.length));
+  const cnt=k=>NBK.list.reduce((a,b)=>a+(b.blocks||[]).filter(x=>x.kind===k).reduce((s,x)=>s+(k==="words"?((x.data&&x.data.items)||[]).length:1),0),0);
+  const chips=[["all",tr("All","Alle","Todo")],["words",`📚 ${tr("Words","Wörter","Palabras")} · ${cnt("words")}`],["correction",`✏️ ${tr("Corrections","Korrekturen","Correcciones")} · ${cnt("correction")}`],["grammar",`📐 ${tr("Grammar","Grammatik","Gramática")} · ${cnt("grammar")}`],["phrase",`💬 ${tr("Phrases","Ausdrücke","Frases")} · ${cnt("phrase")}`],["star","⭐"]];
+  return top+`<h1 style="margin-bottom:4px">📒 ${tr("My notebook","Mein Notizbuch","Mi cuaderno")}</h1><p class="sub">${tr("Everything your tutors wrote in your lessons, in one place.","Alles, was deine Lehrkräfte im Unterricht notiert haben, an einem Ort.","Todo lo que tus profes escribieron en clase, en un solo lugar.")}</p>
+    ${NBK.list.length?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn primary" style="width:auto;margin:0;padding:0 16px;min-height:42px" onclick="MW.list=null;vcOpen().then(()=>{ mwLoad().then(()=>{ try{ vcMineMerge(); }catch(e){} vcStart('learn','mine'); }); })">▶️ ${tr("Practise my words","Meine Wörter üben","Practicar mis palabras")}</button></div>
+    <label class="sr-only" for="nbQ">${tr("Search","Suchen","Buscar")}</label><input id="nbQ" type="search" value="${esc(NBK.q)}" oninput="NBK.q=this.value;clearTimeout(NBK.t);NBK.t=setTimeout(()=>{ xr(); const i=document.getElementById('nbQ'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } },250)" placeholder="${tr("Search words, corrections, tips…","Wörter, Korrekturen, Tipps suchen…","Buscar palabras, correcciones, consejos…")}" style="display:block;width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;margin:0 0 10px">
+    <div class="row" style="gap:6px;margin:0 0 12px">${chips.map(([k,l])=>`<button class="chip ${NBK.f===k?"on":""}" aria-pressed="${NBK.f===k}" onclick="NBK.f='${k}';xr()">${l}</button>`).join("")}</div>`:""}
+    ${L.length?L.map(b=>{ const open=NBK.open[b.id]!==false; return `<div class="card"><div style="display:flex;gap:10px;align-items:flex-start">
+        <button onclick="NBK.open[${b.id}]=${open?"false":"true"};xr()" aria-expanded="${open}" style="all:unset;cursor:pointer;flex:1;min-width:0"><b style="font-size:17px">${esc(b.title)}</b><div class="note" style="margin:2px 0 0;font-size:13px">${esc((b.tutor&&b.tutor.name)||"")} · ${tuWhen(b.published_at)}${b.words_added?" · "+tr(`+${b.words_added} new words`,`+${b.words_added} neue Wörter`,`+${b.words_added} palabras nuevas`):""}</div></button>
+        <button class="chip" aria-label="${b.starred?tr("Unstar","Stern entfernen","Quitar estrella"):tr("Star","Markieren","Marcar")}" aria-pressed="${!!b.starred}" onclick="nkStar(${b.id},${!b.starred})">${b.starred?"⭐":"☆"}</button></div>
+        ${open?`<div style="margin-top:10px">${b.bl.map(k=>lbBlock(k,false)).join("")}</div>`:""}</div>`; }).join("")
+      :`<div class="card center"><div style="font-size:40px" aria-hidden="true">📒</div><p class="note">${NBK.list.length?tr("Nothing matches.","Nichts gefunden.","No hay resultados."):tr("Your lesson notes will appear here after a lesson with a tutor.","Deine Unterrichtsnotizen erscheinen hier nach einer Stunde mit einer Lehrkraft.","Tus notas de clase aparecerán aquí después de una clase con un profe.")}</p></div>`}`; };
 
 /* ===================== NOTIFICATION SETTINGS ===================== */
 const NP = { loaded:false, busy:false, v:{ all_emails:true, in_app:true, seat_offers:true, approvals:true, join_requests:true, reminders:true, cancellations:true, session_matches:true } };
@@ -10008,6 +10134,7 @@ function nbText(n){
     case "tutor_post":   return "📣 "+`${who}: ${d.text||""}`;
     case "tutor_apply":  return "🎓 "+tr(`New tutor application: ${who}`,`Neue Lehrkraft-Bewerbung: ${who}`,`Nueva solicitud de profe: ${who}`);
     case "tutor_decided": return d.yes?"🎉 "+tr("You're approved! Tutor Studio is ready for you.","Du bist freigeschaltet! Tutor Studio ist bereit.","¡Estás aprobado! Tutor Studio está listo."):tr("Your Tutor Studio application wasn't approved this time. Tap for details.","Deine Tutor-Studio-Bewerbung wurde diesmal nicht freigeschaltet. Tippe für Details.","Tu solicitud de Tutor Studio no fue aprobada esta vez. Toca para ver detalles.");
+    case "board_new":    return "📒 "+tr(`${who} sent you the notes from “${d.title||""}”${d.words?` (+${d.words} new words)`:""}.`,`${who} hat dir die Notizen zu „${d.title||""}“ geschickt${d.words?` (+${d.words} neue Wörter)`:""}.`,`${who} te envió las notas de «${d.title||""}»${d.words?` (+${d.words} palabras nuevas)`:""}.`);
     case "tutor_yes":    return "🎉 "+(d.role==="tutor"?tr(`${who} accepted your request. You're now their student!`,`${who} hat deine Anfrage angenommen. Du bist jetzt dabei!`,`${who} aceptó tu solicitud. ¡Ya eres su alumno!`):tr(`${who} joined your class!`,`${who} ist deiner Klasse beigetreten!`,`¡${who} se unió a tu clase!`));
     case "reminder_prep": { const h=n.from_name?who:tr("The host","Der Host","El anfitrión");
                            return "📚 "+tr(`${t} is in 3 days. ${h} shared materials: have a look before the call. Want to focus on something? Tell them in the chat.`,`${t} ist in 3 Tagen. ${h} hat Materialien geteilt: schau sie dir vorher an. Willst du dich auf etwas konzentrieren? Sag es im Chat.`,`${t} es en 3 días. ${h} compartió materiales: échales un vistazo antes. ¿Quieres centrarte en algo? Díselo en el chat.`); }
@@ -10062,6 +10189,7 @@ async function nbTap(id){
   if(n.kind==="tutor_invite"||(n.kind==="tutor_yes"&&d0(n).role==="tutor")){ tuMine(); return; }
   if(n.kind==="tutor_request"||n.kind==="tutor_yes"||n.kind==="tutor_decided"){ tuOpen(); return; }
   if(n.kind==="tutor_apply"){ taaOpen(); return; }
+  if(n.kind==="board_new"&&d0(n).board){ lbOpen(d0(n).board); return; }
   if(n.kind==="tutor_task"||n.kind==="tutor_post"||n.kind==="tutor_nudge"){ go("home"); ttLoad(true); return; }
   if(n.kind==="ref_joined"){ RF.d=null; go("invite"); return; }
   if(n.kind==="shop_new"&&d0(n).item){ SH.one=null; SH.oneId=d0(n).item; go("shopitem"); shOneLoad(SH.oneId); return; }
