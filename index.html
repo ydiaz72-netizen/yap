@@ -9373,17 +9373,20 @@ async function lbLoad(){ if(!(A.user&&A.sb)||!LB.id||LB.busy) return; LB.busy=tr
   try{ LB.d=await tuRpc("pt_board_get",{ p_board:LB.id });
     const ae=document.activeElement; if(!(ae&&ae.id==="lbPad")){ try{ LB.pad=await tuRpc("pt_board_pad_get",{ p_board:LB.id }); }catch(e){} }
     try{ LB.w=await tuRpc("pt_write_list",{ p_board:LB.id })||[]; LB.wAt=Date.now(); }catch(e){ LB.w=LB.w||[]; }
+    try{ LB.sp=await tuRpc("pt_sprint_list",{ p_board:LB.id })||[]; LB.sAt=Date.now();
+      const o=LB.sp.find(x=>x.open); if(o&&LB.d&&!LB.d.mine&&!o.my_team){ try{ o.my_team=await tuRpc("pt_sprint_join",{ p_id:o.id }); }catch(e){} } }catch(e){ LB.sp=LB.sp||[]; }
     if(LB.d&&LB.d.status==="live"){ if(LB.d.mine) LB.q=await tuRpc("pt_hand_queue",{ p_board:LB.id })||[]; else LB.hands=await tuRpc("pt_hand_mine",{ p_board:LB.id })||[]; } }
   catch(e){ LB.d=LB.d||null; } LB.busy=false; const ae=document.activeElement;
-  if(S.screen==="lboard"&&!document.getElementById("lbSheet")&&!LB.form&&!LB.wf&&!LB.wfix&&!(ae&&(ae.id==="lbPad"||ae.id==="lbWT"))) xr(); lbWTick();
+  if(S.screen==="lboard"&&!document.getElementById("lbSheet")&&!LB.form&&!LB.wf&&!LB.sf&&!LB.wfix&&!(ae&&(ae.id==="lbPad"||ae.id==="lbWT"))) xr(); lbWTick(); lbSTick();
+  const os=(LB.sp||[]).find(z=>z.open); if(os&&LB.sSeen!==os.id){ LB.sSeen=os.id; if(LB.d&&!LB.d.mine) setTimeout(()=>{ const c=document.getElementById("lbSC"+os.id); if(c) c.closest(".card").scrollIntoView({ behavior:"smooth", block:"center" }); },60); }
   const ow=(LB.w||[]).find(w=>w.open); if(ow&&LB.wSeen!==ow.id){ LB.wSeen=ow.id; if(LB.d&&!LB.d.mine) setTimeout(()=>{ const c=document.getElementById("lbWC"+ow.id); if(c) c.closest(".card").scrollIntoView({ behavior:"smooth", block:"center" }); },60); } }
 function lbPadType(el){ LB.pad=el.value; el.style.height="auto"; el.style.height=Math.max(220,el.scrollHeight)+"px"; const st=document.getElementById("lbPadSt"); if(st) st.textContent=tr("Saving…","Speichert…","Guardando…");
   clearTimeout(LB.padT); LB.padT=setTimeout(async()=>{ try{ await tuRpc("pt_board_pad",{ p_board:LB.id, p_text:LB.pad }); lbPing(); if(st) st.textContent="✓ "+tr("Saved · everyone sees it","Gespeichert · alle sehen es","Guardado · todos lo ven"); }catch(e){ if(st) st.textContent=lbErr(e); } },800); }
 function lbWatch(){ lbUnwatch(); try{ LB.ch=A.sb.channel("lboard-"+LB.id).on("broadcast",{ event:"chg" },()=>lbLoad()).subscribe(); }catch(e){}
   LB.poll=setInterval(()=>{ if(S.screen!=="lboard"){ lbUnwatch(); return; } if(document.visibilityState==="visible"&&LB.d&&LB.d.status==="live") lbLoad(); },12000); }
-function lbUnwatch(){ if(LB.wT){ clearInterval(LB.wT); LB.wT=null; } try{ if(LB.ch) A.sb.removeChannel(LB.ch); }catch(e){} LB.ch=null; if(LB.poll) clearInterval(LB.poll); LB.poll=null; }
+function lbUnwatch(){ if(LB.wT){ clearInterval(LB.wT); LB.wT=null; } if(LB.sT){ clearInterval(LB.sT); LB.sT=null; } try{ if(LB.ch) A.sb.removeChannel(LB.ch); }catch(e){} LB.ch=null; if(LB.poll) clearInterval(LB.poll); LB.poll=null; }
 function lbPing(){ try{ if(LB.ch) LB.ch.send({ type:"broadcast", event:"chg", payload:{} }); }catch(e){} }
-function lbOpen(id){ LB.id=id; LB.d=undefined; LB.q=[]; LB.hands=[]; LB.pad=null; LB.form=null; LB.w=[]; LB.wf=null; LB.wfix=null; LB.wDraft={}; go("lboard"); lbLoad(); lbWatch(); }
+function lbOpen(id){ LB.id=id; LB.d=undefined; LB.q=[]; LB.hands=[]; LB.pad=null; LB.form=null; LB.w=[]; LB.wf=null; LB.wfix=null; LB.wDraft={}; LB.sp=[]; LB.sf=null; go("lboard"); lbLoad(); lbWatch(); }
 async function lbStart(o){ try{ const id=await tuRpc("pt_board_create",{ p_title:o.title||null, p_lang:o.lang||null, p_activity:o.activity||null, p_link:o.link||null, p_group:o.group||null }); const s=document.getElementById("lbSheet"); if(s) s.remove(); lbOpen(id); }catch(e){ bToast(lbErr(e)); } }
 function lbWho(d){ return d.activity_id?tr("Session","Session","Sesión"):d.group?tr(`Group: ${d.group}`,`Gruppe: ${d.group}`,`Grupo: ${d.group}`):d.student?tr(`1-to-1: ${d.student.name}`,`Einzel: ${d.student.name}`,`Individual: ${d.student.name}`):""; }
 function lbBlock(k,mine){ const K=LBK[k.kind]||LBK.note, d=k.data||{};
@@ -9419,11 +9422,11 @@ VIEWS.lboard = function(){
   const pad=d.mine?`<label class="sr-only" for="lbPad">${tr("Whiteboard","Whiteboard","Pizarra")}</label><textarea id="lbPad" class="lbpad" oninput="lbPadType(this)" placeholder="${tr("Write on the whiteboard… everyone in the lesson sees it live.","Schreib aufs Whiteboard… alle im Unterricht sehen es live.","Escribe en la pizarra… todos en la clase lo ven en vivo.")}">${esc(LB.pad||"")}</textarea><div class="note" id="lbPadSt" style="margin:6px 2px 0;font-size:12px;text-align:end">${tr("Saves by itself","Speichert automatisch","Se guarda solo")}</div>`
     :`<div class="lbpad" style="white-space:pre-wrap;overflow-wrap:anywhere">${LB.pad?esc(LB.pad):`<span class="note">${live?tr("Your tutor's whiteboard. It updates by itself.","Das Whiteboard deiner Lehrkraft. Es aktualisiert sich selbst.","La pizarra de tu profe. Se actualiza sola."):""}</span>`}</div>`;
   const board=`<div class="lbsurf"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">🧑‍🏫 ${tr("Whiteboard","Whiteboard","Pizarra")}</div>${pad}</div>`;
-  const W=LB.w||[], S=[...B.map(k=>({ at:k.at, h:()=>lbBlock(k,d.mine) })), ...W.map(w=>({ at:w.at, h:()=>lbWCard(w,d.mine,live) }))].sort((x,y)=>String(x.at||"").localeCompare(String(y.at||"")));
+  const W=LB.w||[], S=[...B.map(k=>({ at:k.at, h:()=>lbBlock(k,d.mine) })), ...W.map(w=>({ at:w.at, h:()=>lbWCard(w,d.mine,live) })), ...(LB.sp||[]).map(x=>({ at:x.at, h:()=>lbSCard(x,d.mine) }))].sort((x,y)=>String(x.at||"").localeCompare(String(y.at||"")));
   const blocks=S.length?`<div style="margin-top:16px">${S.map(x=>x.h()).join("")}</div>`:"";
-  const tools=d.mine?`<div id="lbTools" class="row" style="gap:6px;margin:14px 0 10px">${live?`<button class="chip ${LB.wf?"on":""}" style="border-color:#F2B33D" onclick="lbWForm()">+ ⏱️ ${tr("Write-along","Schreibrunde","Escritura en vivo")}</button>`:""}${Object.keys(LBK).filter(k=>k!=="question").map(k=>`<button class="chip ${LB.form&&LB.form.kind===k&&!LB.form.id?"on":""}" onclick="lbEdit('${k}')">+ ${LBK[k].e} ${tr(...LBK[k].n)}</button>`).join("")}</div>`:"";
+  const tools=d.mine?`<div id="lbTools" class="row" style="gap:6px;margin:14px 0 10px">${live?`<button class="chip ${LB.wf?"on":""}" style="border-color:#F2B33D" onclick="lbWForm()">+ ⏱️ ${tr("Write-along","Schreibrunde","Escritura en vivo")}</button><button class="chip ${LB.sf?"on":""}" style="border-color:#F7A48F" onclick="lbSForm()">+ ⚔️ ${tr("Team sprint","Team-Sprint","Sprint por equipos")}</button>`:""}${Object.keys(LBK).filter(k=>k!=="question").map(k=>`<button class="chip ${LB.form&&LB.form.kind===k&&!LB.form.id?"on":""}" onclick="lbEdit('${k}')">+ ${LBK[k].e} ${tr(...LBK[k].n)}</button>`).join("")}</div>`:"";
   const form=d.mine&&LB.form?`<div id="lbForm" class="card" style="border:2px solid ${LBK[LB.form.kind].f}33;background:${LBK[LB.form.kind].c}">${LB.formHtml||""}</div>`:"";
-  const body=board+blocks+tools+form+(d.mine&&live&&LB.wf?lbWFormHtml():"");
+  const body=board+blocks+tools+form+(d.mine&&live&&LB.wf?lbWFormHtml():"")+(d.mine&&live&&LB.sf?lbSFormHtml():"");
   return top+head+mineQ+queue+body;
 };
 /* ⏱️ timed write-along */
@@ -9459,7 +9462,7 @@ async function lbWSend(id,quiet){ const v=LB.wDraft[id]; if(v==null) return; cle
   try{ await tuRpc("pt_write_submit",{ p_write:id, p_text:v }); const w=(LB.w||[]).find(x=>x.id===id); if(w){ if(!w.mine&&v.trim()) w.n=(w.n||0)+1; w.mine=v.trim()?{ body:v }:null; }
     if(st) st.textContent=v.trim()?"✓ "+tr("Sent · you can still change it","Gesendet · du kannst es noch ändern","Enviado · aún puedes cambiarlo"):""; if(!quiet) lbPing(); }
   catch(e){ if(st) st.textContent=String(e&&e.message||e).includes("write_closed")?tr("Time's up!","Die Zeit ist um!","¡Se acabó el tiempo!"):lbErr(e); } }
-function lbWForm(){ LB.form=null; LB.wf=LB.wf?null:{ prompt:"", mins:2, anon:false }; xr(); if(LB.wf) setTimeout(()=>{ const f=document.getElementById("lbWForm"); if(f){ f.scrollIntoView({ behavior:"smooth", block:"center" }); const t=f.querySelector("textarea"); if(t) t.focus(); } },30); }
+function lbWForm(){ LB.form=null; LB.sf=null; LB.wf=LB.wf?null:{ prompt:"", mins:2, anon:false }; xr(); if(LB.wf) setTimeout(()=>{ const f=document.getElementById("lbWForm"); if(f){ f.scrollIntoView({ behavior:"smooth", block:"center" }); const t=f.querySelector("textarea"); if(t) t.focus(); } },30); }
 function lbWFormHtml(){ const F=LB.wf; return `<div id="lbWForm" class="card" style="background:#FFF8E6;border:2px solid #F2B33D"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">⏱️ ${tr("Write-along","Schreibrunde","Escritura en vivo")}</h3><button class="chip" aria-label="${tr("Close","Schließen","Cerrar")}" onclick="LB.wf=null;xr()">✕</button></div>
   <p class="note" style="margin:4px 0 0">${tr("Everyone writes an answer. Nobody sees the answers until time is up, then they all appear at once.","Alle schreiben eine Antwort. Niemand sieht sie, bis die Zeit um ist – dann erscheinen alle auf einmal.","Todos escriben una respuesta. Nadie las ve hasta que acabe el tiempo; luego aparecen todas a la vez.")}</p>
   <label style="display:block;margin-top:10px;font-size:13px;font-weight:800" for="lbWP">${tr("What should they write?","Was sollen sie schreiben?","¿Qué deben escribir?")}</label><textarea id="lbWP" rows="2" maxlength="300" oninput="LB.wf.prompt=this.value" placeholder="${tr("Write one sentence about your weekend in Perfekt","Schreib einen Satz über dein Wochenende im Perfekt","Escribe una frase sobre tu fin de semana en Perfekt")}" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:17px">${esc(F.prompt)}</textarea>
@@ -9498,6 +9501,56 @@ function lbLinkAdd(){ const u=document.getElementById("lbLU"), t=document.getEle
   if(!ok){ bToast(tr("That doesn't look like a link","Das sieht nicht wie ein Link aus","Eso no parece un enlace")); return; }
   const sid=lbShopId(v), it=sid&&(SH.list||[]).find(i=>String(i.id)===sid);
   lbLinkPush(sid?{ t:(t&&t.value.trim())||(it&&it.title)||"", shop:sid, k:it?it.kind:"" }:{ t:(t&&t.value.trim())||"", u:v }); u.value=""; if(t) t.value=""; u.focus(); }
+/* ⚔️ Live team sprint (one lesson): teams split automatically, everyone plays on their phone, live scoreboard. SQL: sql/lesson_sprint.sql */
+const LS_TEAM=[["🔴",["Red","Rot","Rojo"],"#E5484D","#FDE7E7"],["🔵",["Blue","Blau","Azul"],"#2F6FD1","#E3EDFB"],["🟢",["Green","Grün","Verde"],"#2A8C82","#DDF1EE"],["🟡",["Yellow","Gelb","Amarillo"],"#C58A00","#FCF1D2"]];
+const lsTeam=n=>{ const t=LS_TEAM[(n||1)-1]; return t[0]+" "+tr(...t[1]); };
+function lbSLeft(x){ return Math.max(0, Math.round((x.left||0)-(Date.now()-(LB.sAt||Date.now()))/1000)); }
+function lbSTick(){ const o=(LB.sp||[]).find(x=>x.open); if(!o){ if(LB.sT){ clearInterval(LB.sT); LB.sT=null; } return; } if(LB.sT) return; let k=0;
+  LB.sT=setInterval(()=>{ if(S.screen!=="lboard"){ clearInterval(LB.sT); LB.sT=null; return; } const x=(LB.sp||[]).find(y=>y.open); if(!x){ clearInterval(LB.sT); LB.sT=null; return; }
+    const n=lbSLeft(x), el=document.getElementById("lbSC"+x.id); if(el){ el.textContent=lbWClock(n); el.style.color=n<=10?"#F25C3B":""; }
+    if(n<=0){ clearInterval(LB.sT); LB.sT=null; llFlush(); setTimeout(()=>lbLoad(),2500); return; }
+    if(++k%4===0&&!LB.busy) lbLoad(); },1000); }
+function lbSCard(x,mine){ const n=lbSLeft(x), open=x.open&&n>0, S2=x.score||[], max=Math.max(1,...S2.map(t=>+t.avg||0)), best=S2.slice().sort((a,b)=>b.avg-a.avg||b.ok-a.ok)[0], tie=S2.filter(t=>+t.avg===+(best&&best.avg)).length>1;
+  const rows=S2.map(t=>{ const T=LS_TEAM[t.team-1], me=x.my_team===t.team, w=Math.round(100*(+t.avg||0)/max);
+    return `<div style="margin-top:10px;padding:10px 12px;border-radius:14px;background:${T[3]};${me?`outline:3px solid ${T[2]}`:""}">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:20px">${!open&&best&&best.team===t.team&&!tie&&+t.avg>0?"🏆 ":""}${lsTeam(t.team)}${me?` · ${tr("you","du","tú")}`:""}</b><span style="font-size:26px;font-weight:800;font-variant-numeric:tabular-nums">${t.avg}</span></div>
+      <div style="height:14px;border-radius:99px;background:#fff;margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.max(+t.avg>0?3:0,w)}%;background:${T[2]};border-radius:99px;transition:width .6s"></div></div>
+      <div class="note" style="margin:6px 0 0;font-size:13px">${(t.names||[]).map(esc).join(", ")} · ${tr(`${t.ok} right`,`${t.ok} richtig`,`${t.ok} correctas`)}</div></div>`; }).join("");
+  const mineTeam=x.my_team?LS_TEAM[x.my_team-1]:null;
+  return `<div class="card" style="border:2px solid ${open?"#F25C3B":"#F7D9C6"};background:#FFFBF8">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#B8371C">⚔️ ${tr("Team sprint","Team-Sprint","Sprint por equipos")}</div>
+      <b style="font-size:18px">${PT_FLAG[x.lang]||""} ${tgName(x.game)}</b></div>
+      ${open?`<div style="display:flex;gap:8px;align-items:center"><span id="lbSC${x.id}" style="font-size:30px;font-weight:800;font-variant-numeric:tabular-nums">${lbWClock(n)}</span>${mine?`<button class="chip" onclick="lbSStop(${x.id})">${tr("End now","Jetzt beenden","Terminar ya")}</button>`:""}</div>`
+        :`<span class="note" style="margin:0">${tie||!best||!(+best.avg>0)?tr("Finished","Beendet","Terminado"):"🏆 "+tr(`${tr(...LS_TEAM[best.team-1][1])} wins!`,`${tr(...LS_TEAM[best.team-1][1])} gewinnt!`,`¡Gana ${tr(...LS_TEAM[best.team-1][1])}!`)}</span>`}</div>
+    <p class="note" style="margin:6px 0 0;font-size:13px">${tr("Score = right answers ÷ team size. Every right answer counts!","Punkte = richtige Antworten ÷ Teamgröße. Jede richtige Antwort zählt!","Puntos = respuestas correctas ÷ tamaño del equipo. ¡Cada respuesta correcta cuenta!")}</p>
+    ${rows}
+    ${open&&!mine&&mineTeam?`<button class="btn primary" style="margin-top:12px;background:${mineTeam[2]}" onclick="lsPlay(${x.id})">▶ ${tr(`Play for ${tr(...mineTeam[1])}`,`Für ${tr(...mineTeam[1])} spielen`,`Juega por ${tr(...mineTeam[1])}`)}</button>`:""}</div>`; }
+function lbSForm(){ LB.form=null; LB.wf=null; LB.sf=LB.sf?null:{ game:"sb", lang:(LB.d&&["de","es","en"].includes(LB.d.lang))?LB.d.lang:"de", mins:5, teams:2 }; xr(); if(LB.sf) setTimeout(()=>{ const f=document.getElementById("lbSForm"); if(f) f.scrollIntoView({ behavior:"smooth", block:"center" }); },30); }
+function lbSSet(k,v){ if(!LB.sf) return; LB.sf[k]=v; if(k==="lang"&&!TG[LB.sf.game].L.includes(v)) LB.sf.game="sb"; xr(); }
+function lbSFormHtml(){ const F=LB.sf, ch=(on,lab,fn)=>`<button class="chip ${on?"on":""}" aria-pressed="${!!on}" onclick="${fn}">${lab}</button>`, lab=t=>`<p class="nplabel" style="margin:12px 0 6px">${t}</p>`, ppl=(LB.d&&LB.d.people)||0;
+  return `<div id="lbSForm" class="card" style="background:#FFF8F2;border:2px solid #F7A48F"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">⚔️ ${tr("Team sprint","Team-Sprint","Sprint por equipos")}</h3><button class="chip" aria-label="${tr("Close","Schließen","Cerrar")}" onclick="LB.sf=null;xr()">✕</button></div>
+    <p class="note" style="margin:4px 0 0">${tr(`The ${ppl} people in this lesson are split into teams. Everyone plays on their phone; the scoreboard here updates live.`,`Die ${ppl} Personen in dieser Stunde werden in Teams aufgeteilt. Alle spielen am Handy; die Tabelle hier aktualisiert sich live.`,`Las ${ppl} personas de esta clase se dividen en equipos. Todos juegan en su móvil; la tabla se actualiza en vivo.`)}</p>
+    ${lab(tr("Language","Sprache","Idioma"))}<div class="row" style="gap:6px">${["de","es","en"].map(l=>ch(F.lang===l,PT_FLAG[l]+" "+ptLname(l),`lbSSet('lang','${l}')`)).join("")}</div>
+    ${lab(tr("Game","Spiel","Juego"))}<div class="row" style="gap:6px">${Object.keys(TG).filter(g=>!TG[g].tick&&TG[g].L.includes(F.lang)).map(g=>ch(F.game===g,tgName(g),`lbSSet('game','${g}')`)).join("")}</div>
+    ${lab(tr("Teams","Teams","Equipos"))}<div class="row" style="gap:6px">${[2,3,4].map(n=>ch(F.teams===n,LS_TEAM.slice(0,n).map(t=>t[0]).join(""),`lbSSet('teams',${n})`)).join("")}</div>
+    ${lab(tr("Time","Zeit","Tiempo"))}<div class="row" style="gap:6px">${[3,5,10].map(m=>ch(F.mins===m,m+" min",`lbSSet('mins',${m})`)).join("")}</div>
+    <button class="btn primary" style="margin-top:14px" onclick="lbSStart()">⚔️ ${tr("Split teams & start","Teams bilden & starten","Formar equipos y empezar")}</button></div>`; }
+async function lbSStart(){ const F=LB.sf; if(!F) return;
+  try{ await tuRpc("pt_sprint_start",{ p_board:LB.id, p_game:F.game, p_lang:F.lang, p_mins:F.mins, p_teams:F.teams }); LB.sf=null; await lbLoad(); xr(); lbPing(); }
+  catch(e){ const m=String(e&&e.message||e); bToast(m.includes("sprint_people")?tr("You need at least 2 people in the lesson","Mindestens 2 Personen in der Stunde nötig","Necesitas al menos 2 personas en la clase"):m.includes("sprint_open")?tr("A sprint is already running","Es läuft schon ein Sprint","Ya hay un sprint en marcha"):lbErr(e)); } }
+async function lbSStop(id){ try{ await tuRpc("pt_sprint_stop",{ p_id:id }); }catch(e){ bToast(lbErr(e)); } await lbLoad(); xr(); lbPing(); }
+/* student: remember the sprint while they play, show a small timer pill on every screen */
+function lsGet(){ try{ const x=JSON.parse(localStorage.getItem("pt_ls")||"null"); return x&&x.ends>Date.now()?x:null; }catch(e){ return null; } }
+function lsActive(){ return !!lsGet(); }
+function lsPlay(id){ const x=(LB.sp||[]).find(y=>y.id===id); if(!x) return; try{ localStorage.setItem("pt_ls",JSON.stringify({ board:LB.id, id, team:x.my_team, ends:Date.now()+lbSLeft(x)*1000 })); }catch(e){}
+  lbUnwatch(); ttGo({ game:x.game, lang:x.lang, skills:[] }); lsPill(); }
+function lsPill(){ let el=document.getElementById("lsPill"); const x=lsGet();
+  if(!x||S.screen==="lboard"){ if(el) el.remove(); if(!x){ try{ if(localStorage.getItem("pt_ls")){ localStorage.removeItem("pt_ls"); llFlush(); } }catch(e){} } return; }
+  if(!el){ el=document.createElement("button"); el.id="lsPill"; el.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:60;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer";
+    el.onclick=()=>{ const y=lsGet(); if(y){ llFlush(); lbOpen(y.board); } }; document.body.appendChild(el); }
+  const T=LS_TEAM[(x.team||1)-1], n=Math.max(0,Math.round((x.ends-Date.now())/1000)); el.style.background=T[2];
+  el.textContent=`⚔️ ${lsTeam(x.team)} · ${lbWClock(n)} · ${tr("Scoreboard","Tabelle","Marcador")} ›`; }
+setInterval(lsPill,1000);
 function lbRaise(){ const old=document.getElementById("lbSheet"); if(old) old.remove(); const box=document.createElement("div"); box.className="sheet-bg"; box.id="lbSheet";
   box.addEventListener("click",e=>{ if(e.target===box) box.remove(); });
   box.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lbRH"><h3 id="lbRH" style="margin:0 0 6px">✋ ${tr("Raise your hand","Melde dich","Levanta la mano")}</h3><p class="note" style="margin:0 0 8px">${tr("Your tutor sees it first and decides whether to show it on the board (with your name).","Deine Lehrkraft sieht es zuerst und entscheidet, ob es mit deinem Namen aufs Board kommt.","Tu profe lo ve primero y decide si mostrarlo en la pizarra (con tu nombre).")}</p>
@@ -9508,7 +9561,7 @@ async function lbRaiseSend(){ const t=(document.getElementById("lbRT")||{}).valu
   try{ await tuRpc("pt_hand_raise",{ p_board:LB.id, p_text:t }); const s=document.getElementById("lbSheet"); if(s) s.remove(); bToast("✋ "+tr("Sent to your tutor","An deine Lehrkraft gesendet","Enviado a tu profe")); lbPing(); await lbLoad(); }
   catch(e){ const m=String((e&&e.message)||e); bToast(m.includes("hand_wait")?tr("Wait until your tutor answers your other questions","Warte, bis deine anderen Fragen beantwortet sind","Espera a que tu profe vea tus otras preguntas"):m.includes("board_closed")?tr("This lesson board is closed","Dieses Board ist geschlossen","Esta pizarra está cerrada"):lbErr(e)); } }
 async function lbHand(id,yes){ try{ await tuRpc("pt_hand_decide",{ p_id:id, p_yes:yes }); await lbLoad(); lbPing(); }catch(e){ bToast(lbErr(e)); } }
-function lbEdit(kind,id){ LB.wf=null; const k=id?(LB.d.blocks||[]).find(x=>x.id===id):null, d=(k&&k.data)||{};
+function lbEdit(kind,id){ LB.wf=null; LB.sf=null; const k=id?(LB.d.blocks||[]).find(x=>x.id===id):null, d=(k&&k.data)||{};
   LB.form={ kind, id:id||null, text:kind==="words"?(d.items||[]).map(w=>w.w+" = "+(w.m||"")+(w.ex?" | "+w.ex:"")).join("\n"):"", d:Object.assign({},d) };
   const inp="display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit";
   const fld=(key,lab,ph,area)=>`<label style="display:block;margin-top:10px;font-size:13px;font-weight:800">${lab}${area?`<textarea rows="${area}" oninput="LB.form.d.${key}=this.value" placeholder="${ph}" style="${inp};resize:vertical">${esc(LB.form.d[key]||"")}</textarea>`:`<input oninput="LB.form.d.${key}=this.value" value="${esc(LB.form.d[key]||"")}" placeholder="${ph}" style="${inp};min-height:44px">`}</label>`;
@@ -13867,7 +13920,7 @@ function llKeep(){ try{ localStorage.setItem("pt_ll",JSON.stringify(llQ().slice(
 function llAdd(game,skill,ok,item,wrong,right,lang){ try{ const now=Date.now(), t=LL.last?Math.min(120,Math.round((now-LL.last)/1000)):30; LL.last=now;
   const cut=(x,n)=>x==null?null:String(x).slice(0,n);
   llQ().push({ g:game, s:skill, ok:!!ok, i:cut(item,160), w:ok?null:cut(wrong,240), r:ok?null:cut(right,240), t, at:new Date(now).toISOString(), lv:(typeof VC!=="undefined"&&VC.level)||null, lang:lang||"de" }); llKeep();
-  clearTimeout(LL.tm); LL.tm=setTimeout(llFlush,8000); }catch(e){} }
+  if(!LL.tm) LL.tm=setTimeout(()=>{ LL.tm=null; llFlush(); },lsActive()?2500:8000); }catch(e){} }
 async function llFlush(){ const q=llQ(); if(!q.length||!(A.user&&A.sb)||LL.busy) return; LL.busy=true; const batch=q.slice(0,300);
   try{ const { error }=await A.sb.rpc("pt_learn_add",{ p_rows:batch }); if(!error){ LL.q=llQ().slice(batch.length); llKeep(); } }catch(e){} LL.busy=false; }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") llFlush(); });
