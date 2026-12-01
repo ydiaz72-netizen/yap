@@ -139,6 +139,8 @@
   .tsx-kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;min-width:0}.tsx-kpi span{font-size:13px;font-weight:700;color:var(--muted)}.tsx-kpi b{display:block;font-size:28px;letter-spacing:-.02em;margin:4px 0 2px}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
   .lbsurf{background:#fff radial-gradient(#E4DED4 1px,transparent 1.2px) 0 0/22px 22px;border:1px solid var(--line);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .lblink{display:flex;gap:10px;align-items:center;width:100%;box-sizing:border-box;background:#fff;border:1px solid #CFE0F2;border-radius:14px;padding:10px 12px;margin-top:6px;text-decoration:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+  .lblink:hover{border-color:#1F5A96}.lbli{font-size:22px;flex:none}.lblt{flex:1;min-width:0;display:flex;flex-direction:column}.lblt b{overflow-wrap:anywhere}.lblt small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .lbpad{display:block;width:100%;box-sizing:border-box;min-height:min(46vh,420px);border:0;background:transparent;font:inherit;font-size:21px;line-height:1.55;color:var(--ink);resize:vertical;outline:none;padding:4px 2px}
   @media (max-width:600px){ .lbpad{font-size:18px;min-height:30vh} }
   .tsx-k3{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 16px}
@@ -8701,7 +8703,7 @@ const tuEndTxt=()=>tr("End this connection? You can connect again later.","Diese
 function tuCard(){ if(!(A.user&&A.status==="in")) return "";
   return `<div class="card"><h3>🎓 ${tr("Tutors","Lehrkräfte","Profes")}</h3>
     <button class="btn secondary" onclick="tuMine()">📚 ${tr("My tutors","Meine Lehrkräfte","Mis profes")}</button>
-    <button class="btn secondary" onclick="nkOpen()">📒 ${tr("My notebook","Mein Notizbuch","Mi cuaderno")}</button>
+    <button class="btn secondary" onclick="nkOpen()">🗂️ ${tr("Lessons & practice (My Desk)","Unterricht & Übungen (Schreibtisch)","Clases y práctica (Mi escritorio)")}</button>
     <button class="btn ghost" onclick="tuOpen()">🧑‍🏫 ${tr("I teach languages: Tutor Studio","Ich unterrichte: Tutor Studio","Doy clases: Tutor Studio")}</button></div>`;
 }
 /* ---- student side ---- */
@@ -9235,14 +9237,10 @@ const TT={ list:null, posts:[], at:0, busy:false };
 async function ttLoad(force){ if(!(A.user&&A.sb)||TT.busy) return; if(!force&&TT.list&&Date.now()-TT.at<60000) return; TT.busy=true;
   try{ try{ await llFlush(); }catch(e){} const { data, error }=await A.sb.rpc("pt_my_tasks"); if(!error){ TT.list=data||[]; TT.at=Date.now(); } else TT.list=TT.list||[];
     try{ const r=await A.sb.rpc("pt_my_posts"); if(!r.error) TT.posts=r.data||[]; }catch(e){} }catch(e){ TT.list=TT.list||[]; }
-  TT.busy=false; if(S.screen==="home") xr(); }
+  TT.busy=false; if(S.screen==="home"||S.screen==="desk") xr(); }
 function ttCard(){ if(!(A.user&&A.status==="in")) return ""; if(TT.list===null){ setTimeout(()=>ttLoad(),0); return ""; } ttLoad();
-  const posts=ttPostsHtml(); if(!TT.list.length&&!posts) return "";
-  return `<div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3 style="margin-top:0">📝 ${tr("From your tutor","Von deiner Lehrkraft","De tu profe")}</h3><button class="tsx-lnk" onclick="nkOpen()">📒 ${tr("Notebook","Notizbuch","Cuaderno")} ›</button></div>${posts}
-    ${TT.list.map(t=>{ const done=t.progress>=t.goal, tick=TG[t.game]&&TG[t.game].tick;
-      return taRow(t,"")+`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-2px 0 6px">
-        <span class="note" style="flex:1;margin:0;font-size:13px">${esc((t.tutor&&t.tutor.name)||"")}${t.note?` · “${esc(t.note)}”`:""}</span>
-        ${done?"":`<button class="chip on" onclick="ttStart(${t.id})">▶ ${tr("Start","Los","Empezar")}</button>${tick?`<button class="chip" onclick="ttDone(${t.id})">✅ ${tr("Done","Erledigt","Hecho")}</button>`:""}`}</div>`; }).join("")}</div>`; }
+  const open=TT.list.filter(t=>t.progress<t.goal).length, np=(TT.posts||[]).filter(p=>!ttHidden().includes(p.id)).length; if(!open&&!np) return "";
+  return `<button class="card" style="margin:0;display:flex;gap:12px;align-items:center;width:100%;text-align:start;cursor:pointer;font:inherit;color:inherit" onclick="nkOpen()"><span style="font-size:26px" aria-hidden="true">🎓</span><span style="flex:1;min-width:0"><b>${tr("From your tutor","Von deiner Lehrkraft","De tu profe")}</b><span class="note" style="display:block;margin:2px 0 0">${[open?tr(`${open} practice task${open===1?"":"s"} to do`,`${open} Übung${open===1?"":"en"} offen`,`${open} práctica${open===1?"":"s"} pendiente${open===1?"":"s"}`):"",np?tr(`${np} message${np===1?"":"s"}`,`${np} Nachricht${np===1?"":"en"}`,`${np} mensaje${np===1?"":"s"}`):""].filter(Boolean).join(" · ")}</span></span><span class="tsx-lnk">${tr("My Desk","Mein Schreibtisch","Mi escritorio")} ›</span></button>`; }
 function ttStart(id){ const t=(TT.list||[]).find(x=>x.id===id); if(!t) return; const L=t.lang, sk=(t.skills||[])[0]||"";
   try{ switch(t.game){
     case "sb": if(L==="de"){ const k=sk.split(":")[1]; if(k&&/^sbt?:/.test(sk)) sbFocus(BR_ALIAS[k]||k); else sbOpen(); } else sxOpen(L); break;
@@ -9314,6 +9312,7 @@ const LBK={
   phrase:{ e:"💬", c:"#FDF2D8", f:"#8A5A00", n:["Useful phrase","Nützlicher Ausdruck","Frase útil"] },
   next:{ e:"🎯", c:"#F1ECE4", f:"#1B2A41", n:["Next time","Nächstes Mal","La próxima vez"] },
   note:{ e:"📝", c:"#F1ECE4", f:"#1B2A41", n:["Note","Notiz","Nota"] },
+  link:{ e:"🔗", c:"#E8F1FA", f:"#1F5A96", n:["Links & materials","Links & Material","Enlaces y materiales"] },
   question:{ e:"✋", c:"#EEE7FB", f:"#5B3FA8", n:["Question","Frage","Pregunta"] } };
 const LB={ id:null, d:undefined, ch:null, poll:null, busy:false, form:null };
 function lbErr(e){ const m=String((e&&e.message)||e||""); return m.includes("board_who")?tr("You can only open boards for your own sessions, groups or students","Boards nur für eigene Sessions, Gruppen oder Lernende","Solo puedes abrir pizarras para tus sesiones, grupos o alumnos"):tuErr(e); }
@@ -9336,7 +9335,8 @@ async function lbStart(o){ try{ const id=await tuRpc("pt_board_create",{ p_title
 function lbWho(d){ return d.activity_id?tr("Session","Session","Sesión"):d.group?tr(`Group: ${d.group}`,`Gruppe: ${d.group}`,`Grupo: ${d.group}`):d.student?tr(`1-to-1: ${d.student.name}`,`Einzel: ${d.student.name}`,`Individual: ${d.student.name}`):""; }
 function lbBlock(k,mine){ const K=LBK[k.kind]||LBK.note, d=k.data||{};
   let body="";
-  if(k.kind==="words") body=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px">${(d.items||[]).map(w=>`<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px"><b style="font-size:16px">${esc(w.w)}</b><div style="font-size:14px;color:var(--muted)">${esc(w.m||"")}</div>${w.ex?`<div style="font-size:13px;font-style:italic;margin-top:3px">${esc(w.ex)}</div>`:""}</div>`).join("")}</div>`;
+  if(k.kind==="link") body=lbLinksView(d.items||[]);
+  else if(k.kind==="words") body=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px">${(d.items||[]).map(w=>`<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px"><b style="font-size:16px">${esc(w.w)}</b><div style="font-size:14px;color:var(--muted)">${esc(w.m||"")}</div>${w.ex?`<div style="font-size:13px;font-style:italic;margin-top:3px">${esc(w.ex)}</div>`:""}</div>`).join("")}</div>`;
   else if(k.kind==="correction") body=`<div style="font-size:17px"><s style="color:#B8371C">${esc(d.wrong||"")}</s></div><div style="font-size:17px;font-weight:800;color:#1E6B63;margin-top:2px">✓ ${esc(d.right||"")}</div>${d.why?`<div class="note" style="margin:4px 0 0;font-size:14px">💡 ${esc(d.why)}</div>`:""}`;
   else if(k.kind==="grammar") body=`<b style="font-size:16px">${esc(d.title||"")}</b><div style="white-space:pre-wrap;margin-top:4px;font-size:15px">${esc(d.body||"")}</div>`;
   else if(k.kind==="question") body=`<div style="font-size:16px;font-weight:700">${esc(d.text||"")}</div>${d.answer?`<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff;font-size:15px">💬 ${esc(d.answer)}</div>`:""}`;
@@ -9346,8 +9346,8 @@ function lbBlock(k,mine){ const K=LBK[k.kind]||LBK.note, d=k.data||{};
     ${mine?`<span style="display:flex;gap:6px"><button class="chip" onclick="lbEdit('${k.kind}',${k.id})">${tr("Edit","Bearbeiten","Editar")}</button><button class="chip" aria-label="${tr("Delete","Löschen","Borrar")}" onclick="lbDel(${k.id})">✕</button></span>`:""}</div>${body}</div>`; }
 WIDE.lboard="studio"; NAV_TAB.lboard="sessions"; WIDE.notebook="md"; NAV_TAB.notebook="home";
 VIEWS.lboard = function(){
-  const d=LB.d, back=d&&d.mine?`TU.tab='boards';go('tutor')`:"go('notebook');nkLoad()";
-  const top=`<div class="topline"><button class="chip" onclick="lbUnwatch();${d?back:"go('home')"}">${uiBack()} ${d&&d.mine?"Tutor Studio":tr("Notebook","Notizbuch","Cuaderno")}</button><span>📒</span></div>`;
+  const d=LB.d, back=d&&d.mine?`TU.tab='boards';go('tutor')`:"nkOpen()";
+  const top=`<div class="topline"><button class="chip" onclick="lbUnwatch();${d?back:"go('home')"}">${uiBack()} ${d&&d.mine?"Tutor Studio":tr("My Desk","Mein Schreibtisch","Mi escritorio")}</button><span>📒</span></div>`;
   if(d===undefined) return top+`<p class="note center" style="margin-top:40px">${tr("Loading…","Lädt…","Cargando…")}</p>`;
   if(!d) return top+`<div class="card center"><h3>${tr("This board isn't available","Dieses Board ist nicht verfügbar","Esta pizarra no está disponible")}</h3></div>`;
   const live=d.status==="live", B=d.blocks||[];
@@ -9419,6 +9419,32 @@ async function lbWStart(){ const F=LB.wf; if(!F||!F.prompt.trim()){ bToast(tr("W
 async function lbWClose(id){ try{ await tuRpc("pt_write_close",{ p_write:id }); await lbLoad(); xr(); lbPing(); }catch(e){ bToast(lbErr(e)); } }
 async function lbWAnon(id,on){ try{ await tuRpc("pt_write_anon",{ p_write:id, p_on:on }); await lbLoad(); xr(); lbPing(); }catch(e){ bToast(lbErr(e)); } }
 async function lbWMark(id,act){ const i=document.getElementById("lbWF"); try{ await tuRpc("pt_write_mark",{ p_answer:id, p_do:act, p_fix:act==="fix"&&i?i.value:null }); LB.wfix=null; await lbLoad(); xr(); lbPing(); }catch(e){ bToast(lbErr(e)); } }
+/* 🔗 Links & materials block: outside https links or PonteShop resources (?r=<id> links become shop references) */
+function lbShopId(u){ try{ const x=new URL(u); if(/pontetalk|localhost|127\.0\.0\.1/.test(x.hostname)||x.origin===location.origin){ const r=x.searchParams.get("r"); if(r&&/^[A-Za-z0-9_-]{1,64}$/.test(r)) return r; } }catch(e){} return null; }
+function lbHost(u){ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return ""; } }
+function lbLinksView(items){ return items.map(x=>{ if(x.shop){ const it=(SH.list||[]).find(i=>String(i.id)===String(x.shop)), k=shKind((it&&it.kind)||x.k||"");
+    return `<button class="lblink" onclick="lbShopOpen('${esc(x.shop)}')"><span class="lbli">${k[1]}</span><span class="lblt"><b>${esc(x.t||(it&&it.title)||"PonteShop")}</b><small>📘 PonteShop · ${esc(k[2])}</small></span><span aria-hidden="true">›</span></button>`; }
+    if(!/^https?:\/\//i.test(x.u||"")) return "";
+    return `<a class="lblink" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><span class="lbli">🌐</span><span class="lblt"><b>${esc(x.t||lbHost(x.u))}</b><small>${esc(lbHost(x.u))} ↗</small></span><span aria-hidden="true">↗</span></a>`; }).join(""); }
+function lbShopOpen(id){ lbUnwatch(); SH.one=null; SH.oneId=id; go("shopitem"); shOneLoad(id); }
+function lbLinksEdit(){ const L=(LB.form&&LB.form.d.items)||[]; if(!L.length) return `<p class="note" style="margin:10px 0 0">${tr("No links yet.","Noch keine Links.","Aún no hay enlaces.")}</p>`;
+  return `<div style="margin-top:10px">${L.map((x,i)=>`<div style="display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px"><span>${x.shop?"📘":"🌐"}</span>
+    <label class="sr-only" for="lbLt${i}">${tr("Title","Titel","Título")}</label><input id="lbLt${i}" value="${esc(x.t||"")}" placeholder="${esc(x.shop?"PonteShop":lbHost(x.u))}" oninput="LB.form.d.items[${i}].t=this.value" style="flex:1;min-width:0;border:0;font:inherit;font-weight:700;background:transparent">
+    <small class="note" style="margin:0;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.shop?"PonteShop":lbHost(x.u))}</small>
+    <button class="chip" aria-label="${tr("Remove","Entfernen","Quitar")}" onclick="LB.form.d.items.splice(${i},1);document.getElementById('lbLinks').innerHTML=lbLinksEdit()">✕</button></div>`).join("")}</div>`; }
+function lbShopSelect(){ const L=SH.list||[], mine=L.filter(i=>i.is_owner), pub=L.filter(i=>!i.is_owner&&i.visibility!=="unlisted"&&i.published!==false);
+  const o=i=>`<option value="${esc(String(i.id))}">${esc(shKind(i.kind)[1]+" "+i.title)}${i.visibility==="unlisted"?" 🔗":""}</option>`;
+  return `<select id="lbShopSel" onchange="lbShopPick(this)" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff">
+    <option value="">${SH.list?tr("Choose a resource…","Material wählen…","Elige un recurso…"):tr("Loading…","Lädt…","Cargando…")}</option>
+    ${mine.length?`<optgroup label="${tr("My resources","Meine Materialien","Mis recursos")}">${mine.map(o).join("")}</optgroup>`:""}${pub.length?`<optgroup label="PonteShop">${pub.map(o).join("")}</optgroup>`:""}</select>`; }
+function lbShopPick(sel){ const id=sel.value; if(!id) return; const it=(SH.list||[]).find(i=>String(i.id)===id); lbLinkPush({ t:it?it.title:"", shop:id, k:it?it.kind:"" }); sel.value=""; }
+function lbLinkPush(x){ const L=LB.form.d.items=LB.form.d.items||[]; if(L.length>=10){ bToast(tr("Max 10 links","Max. 10 Links","Máx. 10 enlaces")); return; }
+  if(L.some(y=>(x.shop&&y.shop===x.shop)||(x.u&&y.u===x.u))){ bToast(tr("Already added","Schon dabei","Ya está")); return; } L.push(x); document.getElementById("lbLinks").innerHTML=lbLinksEdit(); }
+function lbLinkAdd(){ const u=document.getElementById("lbLU"), t=document.getElementById("lbLT"); let v=(u&&u.value||"").trim(); if(!v) return;
+  if(!/^https?:\/\//i.test(v)) v="https://"+v; let ok=false; try{ ok=!!new URL(v).hostname.includes("."); }catch(e){}
+  if(!ok){ bToast(tr("That doesn't look like a link","Das sieht nicht wie ein Link aus","Eso no parece un enlace")); return; }
+  const sid=lbShopId(v), it=sid&&(SH.list||[]).find(i=>String(i.id)===sid);
+  lbLinkPush(sid?{ t:(t&&t.value.trim())||(it&&it.title)||"", shop:sid, k:it?it.kind:"" }:{ t:(t&&t.value.trim())||"", u:v }); u.value=""; if(t) t.value=""; u.focus(); }
 function lbRaise(){ const old=document.getElementById("lbSheet"); if(old) old.remove(); const box=document.createElement("div"); box.className="sheet-bg"; box.id="lbSheet";
   box.addEventListener("click",e=>{ if(e.target===box) box.remove(); });
   box.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lbRH"><h3 id="lbRH" style="margin:0 0 6px">✋ ${tr("Raise your hand","Melde dich","Levanta la mano")}</h3><p class="note" style="margin:0 0 8px">${tr("Your tutor sees it first and decides whether to show it on the board (with your name).","Deine Lehrkraft sieht es zuerst und entscheidet, ob es mit deinem Namen aufs Board kommt.","Tu profe lo ve primero y decide si mostrarlo en la pizarra (con tu nombre).")}</p>
@@ -9434,7 +9460,15 @@ function lbEdit(kind,id){ LB.wf=null; const k=id?(LB.d.blocks||[]).find(x=>x.id=
   const inp="display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit";
   const fld=(key,lab,ph,area)=>`<label style="display:block;margin-top:10px;font-size:13px;font-weight:800">${lab}${area?`<textarea rows="${area}" oninput="LB.form.d.${key}=this.value" placeholder="${ph}" style="${inp};resize:vertical">${esc(LB.form.d[key]||"")}</textarea>`:`<input oninput="LB.form.d.${key}=this.value" value="${esc(LB.form.d[key]||"")}" placeholder="${ph}" style="${inp};min-height:44px">`}</label>`;
   let f="";
-  if(kind==="words") f=`<label style="display:block;margin-top:10px;font-size:13px;font-weight:800">${tr("One word per line: word = meaning | example","Ein Wort pro Zeile: Wort = Bedeutung | Beispiel","Una palabra por línea: palabra = significado | ejemplo")}<textarea id="lbWords" rows="7" oninput="LB.form.text=this.value" placeholder="der Hund = the dog | Der Hund schläft.\ndie Katze = the cat" style="${inp};resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:15px">${esc(LB.form.text)}</textarea></label><p class="note" style="margin:6px 0 0;font-size:12px">${tr("They go into each student's flashcards when you finish (only words they don't have yet).","Beim Abschluss kommen sie in die Karteikarten jeder Person (nur neue Wörter).","Al terminar van a las tarjetas de cada alumno (solo palabras nuevas).")}</p>`;
+  if(kind==="link"){ LB.form.d.items=(d.items||[]).map(x=>Object.assign({},x)); if(SH.list===null||SH.list===undefined) shLoad().then(()=>{ const el=document.getElementById("lbShopSel"); if(el) el.outerHTML=lbShopSelect(); });
+    f=`<div id="lbLinks">${lbLinksEdit()}</div>
+    <label style="display:block;margin-top:12px;font-size:13px;font-weight:800" for="lbLU">${tr("Paste a link","Link einfügen","Pega un enlace")}</label>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><input id="lbLU" type="url" inputmode="url" placeholder="https://…" style="flex:2;min-width:200px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit" onkeydown="if(event.key==='Enter')lbLinkAdd()">
+      <label class="sr-only" for="lbLT">${tr("Title (optional)","Titel (optional)","Título (opcional)")}</label><input id="lbLT" placeholder="${tr("Title (optional)","Titel (optional)","Título (opcional)")}" style="flex:1;min-width:150px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit" onkeydown="if(event.key==='Enter')lbLinkAdd()">
+      <button class="chip on" onclick="lbLinkAdd()">+ ${tr("Add","Hinzufügen","Añadir")}</button></div>
+    <label style="display:block;margin-top:12px;font-size:13px;font-weight:800" for="lbShopSel">📘 ${tr("Or pick from PonteShop","Oder aus PonteShop wählen","O elige de PonteShop")}</label>${lbShopSelect()}
+    <p class="note" style="margin:6px 0 0;font-size:12px">${tr("Your own “only with the link” resources work too: your students can open them from the lesson.","Auch deine eigenen „nur mit Link“-Materialien gehen: deine Lernenden öffnen sie aus der Stunde.","También tus recursos «solo con enlace»: tus alumnos pueden abrirlos desde la clase.")}</p>`; }
+  else if(kind==="words") f=`<label style="display:block;margin-top:10px;font-size:13px;font-weight:800">${tr("One word per line: word = meaning | example","Ein Wort pro Zeile: Wort = Bedeutung | Beispiel","Una palabra por línea: palabra = significado | ejemplo")}<textarea id="lbWords" rows="7" oninput="LB.form.text=this.value" placeholder="der Hund = the dog | Der Hund schläft.\ndie Katze = the cat" style="${inp};resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:15px">${esc(LB.form.text)}</textarea></label><p class="note" style="margin:6px 0 0;font-size:12px">${tr("They go into each student's flashcards when you finish (only words they don't have yet).","Beim Abschluss kommen sie in die Karteikarten jeder Person (nur neue Wörter).","Al terminar van a las tarjetas de cada alumno (solo palabras nuevas).")}</p>`;
   else if(kind==="correction") f=fld("wrong",tr("What was said","Was gesagt wurde","Lo que se dijo"),"Heute ich gehe ins Kino")+fld("right",tr("Better","Besser","Mejor"),"Heute gehe ich ins Kino")+fld("why",tr("Why (optional)","Warum (optional)","Por qué (opcional)"),tr("After a time word, the verb comes second.","Nach einer Zeitangabe steht das Verb an Position 2.","Tras una expresión de tiempo, el verbo va segundo."));
   else if(kind==="grammar") f=fld("title",tr("Title","Titel","Título"),tr("Verb in slot 2","Verb auf Platz 2","Verbo en posición 2"))+fld("body",tr("Rule and examples","Regel und Beispiele","Regla y ejemplos"),"",6);
   else if(kind==="question") f=fld("text",tr("Question","Frage","Pregunta"),"",3)+fld("answer",tr("Your answer (optional)","Deine Antwort (optional)","Tu respuesta (opcional)"),"",4);
@@ -9447,6 +9481,7 @@ async function lbSave(){ const F=LB.form; if(!F) return; let data=F.d;
   if(F.kind==="words"){ const items=F.text.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const [a,ex]=l.split("|"), i=a.search(/=|–|—|:| - /), w=i>0?a.slice(0,i):a, m=i>0?a.slice(i+1).replace(/^[=>\s-]+/,""):""; return { w:w.trim(), m:m.trim(), ex:(ex||"").trim() }; }).filter(x=>x.w);
     if(!items.length){ bToast(tr("Add at least one word","Mindestens ein Wort","Añade al menos una palabra")); return; } data={ items }; }
   else if(F.kind==="correction"&&!(data.wrong||"").trim()&&!(data.right||"").trim()) return;
+  else if(F.kind==="link"){ const u=document.getElementById("lbLU"); if(u&&u.value.trim()) lbLinkAdd(); if(!(F.d.items||[]).length){ bToast(tr("Add at least one link","Mindestens einen Link hinzufügen","Añade al menos un enlace")); return; } data={ items:F.d.items }; }
   try{ await tuRpc("pt_board_block_save",{ p_board:LB.id, p_id:F.id, p_kind:F.kind, p_data:data }); LB.form=null; await lbLoad(); xr(); lbPing(); if(!F.id) setTimeout(()=>{ const t=document.getElementById("lbTools"); if(t) t.scrollIntoView({ behavior:"smooth", block:"end" }); },30); }
   catch(e){ bToast(lbErr(e)); } }
 async function lbDel(id){ if(!window.confirm(tr("Delete this block?","Diesen Block löschen?","¿Borrar este bloque?"))) return; try{ await tuRpc("pt_board_block_delete",{ p_id:id }); await lbLoad(); lbPing(); }catch(e){ bToast(lbErr(e)); } }
@@ -9483,18 +9518,30 @@ function lbSessSlot(s){ if(!(A.user&&A.sb&&s)) return ""; const st=LBS[s.activit
   return ""; }
 /* ---- student: 📒 Notebook ---- */
 const NBK={ list:null, f:"all", q:"", open:{} };
-async function nkLoad(){ try{ NBK.list=await tuRpc("pt_my_notebook")||[]; try{ const P=await tuRpc("pt_my_notebook_pads")||{}; NBK.list.forEach(b=>{ if(P[b.id]) b.pad=P[b.id]; }); }catch(e){} try{ const Wr=await tuRpc("pt_my_notebook_writes")||{}; NBK.list.forEach(b=>{ if(Wr[b.id]) b.wr=Wr[b.id]; }); }catch(e){} }catch(e){ NBK.list=NBK.list||[]; } if(S.screen==="notebook") xr(); }
-function nkOpen(){ NBK.list=null; go("notebook"); nkLoad(); }
+async function nkLoad(){ try{ NBK.list=await tuRpc("pt_my_notebook")||[]; try{ const P=await tuRpc("pt_my_notebook_pads")||{}; NBK.list.forEach(b=>{ if(P[b.id]) b.pad=P[b.id]; }); }catch(e){} try{ const Wr=await tuRpc("pt_my_notebook_writes")||{}; NBK.list.forEach(b=>{ if(Wr[b.id]) b.wr=Wr[b.id]; }); }catch(e){} }catch(e){ NBK.list=NBK.list||[]; } if(S.screen==="notebook"||S.screen==="desk") xr(); }
+function nkOpen(){ NBK.list=null; dkOpen(); DK.tab="tutor"; nkLoad(); ttLoad(true); }
 async function nkStar(id,on){ const x=(NBK.list||[]).find(b=>b.id===id); if(x) x.starred=on; xr(); try{ await tuRpc("pt_notebook_star",{ p_board:id, p_on:on }); }catch(e){} }
-VIEWS.notebook = function(){ const top=`<div class="topline"><button class="chip" onclick="go('home')">${uiBack()} ${tr("Home","Start","Inicio")}</button><span>📒</span></div>`;
-  if(!A.user) return top+`<p class="note center">${tr("Please sign in first","Bitte zuerst anmelden","Primero entra en tu cuenta")}</p>`;
-  if(NBK.list===null) return top+`<p class="note center" style="margin-top:40px">${tr("Loading…","Lädt…","Cargando…")}</p>`;
-  const q=NBK.q.trim().toLowerCase(), F=NBK.f, kinds={ all:null, words:["words"], correction:["correction"], grammar:["grammar"], phrase:["phrase"] }[F]||null;
+VIEWS.notebook = function(){ setTimeout(()=>nkOpen(),0); return `<p class="note center" style="margin-top:40px">${tr("Loading…","Lädt…","Cargando…")}</p>`; };
+/* 🎓 Desk › From my tutor: practice, announcements and lesson notes in one place */
+function dkTutorHtml(){ if(TT.list===null||TT.list===undefined) setTimeout(()=>ttLoad(),0); if(NBK.list===null) setTimeout(()=>nkLoad(),0);
+  const T=TT.list||[], posts=ttPostsHtml(), open=T.filter(t=>t.progress<t.goal), done=T.filter(t=>t.progress>=t.goal);
+  const row=t=>{ const fin=t.progress>=t.goal, tick=TG[t.game]&&TG[t.game].tick;
+    return taRow(t,"")+`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-2px 0 6px"><span class="note" style="flex:1;margin:0;font-size:13px">${esc((t.tutor&&t.tutor.name)||"")}${t.note?` · “${esc(t.note)}”`:""}</span>
+      ${fin?"":`<button class="chip on" onclick="ttStart(${t.id})">▶ ${tr("Start","Los","Empezar")}</button>${tick?`<button class="chip" onclick="ttDone(${t.id})">✅ ${tr("Done","Erledigt","Hecho")}</button>`:""}`}</div>`; };
+  const prac=T.length||posts?`<div class="dkc" style="margin-bottom:16px"><div class="dkch"><h3>📝 ${tr("Practice from your tutor","Übungen von deiner Lehrkraft","Práctica de tu profe")}</h3>${open.length?`<span class="dkover">${open.length} ${tr("to do","offen","pendientes")}</span>`:""}</div>${posts}
+      ${open.map(row).join("")}${done.length?`<details style="margin-top:6px"><summary class="note" style="cursor:pointer;margin:0">✅ ${tr(`Done (${done.length})`,`Erledigt (${done.length})`,`Hechas (${done.length})`)}</summary>${done.map(row).join("")}</details>`:""}
+      ${!T.length?`<p class="dksub" style="margin:0">${tr("No practice right now.","Gerade keine Übungen.","No hay práctica ahora.")}</p>`:""}</div>`:"";
+  return prac+`<h2 style="margin:4px 0 4px;font-size:20px">📒 ${tr("Lesson notes","Unterrichtsnotizen","Notas de clase")}</h2>`+nkBody();
+}
+function nkBody(){
+  if(!A.user) return `<p class="note center">${tr("Please sign in first","Bitte zuerst anmelden","Primero entra en tu cuenta")}</p>`;
+  if(NBK.list===null) return `<p class="note center" style="margin-top:20px">${tr("Loading…","Lädt…","Cargando…")}</p>`;
+  const q=NBK.q.trim().toLowerCase(), F=NBK.f, kinds={ all:null, words:["words"], correction:["correction"], grammar:["grammar"], phrase:["phrase"], link:["link"] }[F]||null;
   const match=k=>!q||JSON.stringify(k.data||{}).toLowerCase().includes(q);
   const L=NBK.list.filter(b=>F!=="star"||b.starred).map(b=>({ ...b, bl:(b.blocks||[]).filter(k=>(!kinds||kinds.includes(k.kind))&&match(k)) })).filter(b=>b.bl.length||(b.pad&&!kinds&&(!q||b.pad.toLowerCase().includes(q))&&(F!=="star"||b.starred))||(!kinds&&!q&&F!=="star"&&!(b.blocks||[]).length));
-  const cnt=k=>NBK.list.reduce((a,b)=>a+(b.blocks||[]).filter(x=>x.kind===k).reduce((s,x)=>s+(k==="words"?((x.data&&x.data.items)||[]).length:1),0),0);
-  const chips=[["all",tr("All","Alle","Todo")],["words",`📚 ${tr("Words","Wörter","Palabras")} · ${cnt("words")}`],["correction",`✏️ ${tr("Corrections","Korrekturen","Correcciones")} · ${cnt("correction")}`],["grammar",`📐 ${tr("Grammar","Grammatik","Gramática")} · ${cnt("grammar")}`],["phrase",`💬 ${tr("Phrases","Ausdrücke","Frases")} · ${cnt("phrase")}`],["star","⭐"]];
-  return top+`<h1 style="margin-bottom:4px">📒 ${tr("My notebook","Mein Notizbuch","Mi cuaderno")}</h1><p class="sub">${tr("Everything your tutors wrote in your lessons, in one place.","Alles, was deine Lehrkräfte im Unterricht notiert haben, an einem Ort.","Todo lo que tus profes escribieron en clase, en un solo lugar.")}</p>
+  const cnt=k=>NBK.list.reduce((a,b)=>a+(b.blocks||[]).filter(x=>x.kind===k).reduce((s,x)=>s+(k==="words"||k==="link"?((x.data&&x.data.items)||[]).length:1),0),0);
+  const chips=[["all",tr("All","Alle","Todo")],["words",`📚 ${tr("Words","Wörter","Palabras")} · ${cnt("words")}`],["correction",`✏️ ${tr("Corrections","Korrekturen","Correcciones")} · ${cnt("correction")}`],["grammar",`📐 ${tr("Grammar","Grammatik","Gramática")} · ${cnt("grammar")}`],["phrase",`💬 ${tr("Phrases","Ausdrücke","Frases")} · ${cnt("phrase")}`],...(cnt("link")?[["link",`🔗 ${tr("Links","Links","Enlaces")} · ${cnt("link")}`]]:[]),["star","⭐"]];
+  return `<p class="sub" style="margin-top:0">${tr("Everything your tutors wrote in your lessons, in one place.","Alles, was deine Lehrkräfte im Unterricht notiert haben, an einem Ort.","Todo lo que tus profes escribieron en clase, en un solo lugar.")}</p>
     ${NBK.list.length?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn primary" style="width:auto;margin:0;padding:0 16px;min-height:42px" onclick="MW.list=null;vcOpen().then(()=>{ mwLoad().then(()=>{ try{ vcMineMerge(); }catch(e){} vcStart('learn','mine'); }); })">▶️ ${tr("Practise my words","Meine Wörter üben","Practicar mis palabras")}</button></div>
     <label class="sr-only" for="nbQ">${tr("Search","Suchen","Buscar")}</label><input id="nbQ" type="search" value="${esc(NBK.q)}" oninput="NBK.q=this.value;clearTimeout(NBK.t);NBK.t=setTimeout(()=>{ xr(); const i=document.getElementById('nbQ'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } },250)" placeholder="${tr("Search words, corrections, tips…","Wörter, Korrekturen, Tipps suchen…","Buscar palabras, correcciones, consejos…")}" style="display:block;width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;margin:0 0 10px">
     <div class="row" style="gap:6px;margin:0 0 12px">${chips.map(([k,l])=>`<button class="chip ${NBK.f===k?"on":""}" aria-pressed="${NBK.f===k}" onclick="NBK.f='${k}';xr()">${l}</button>`).join("")}</div>`:""}
@@ -9661,8 +9708,8 @@ VIEWS.desk = function(){
     <h1 class="dkwel"><span>${tr("Welcome back,","Willkommen zurück,","Bienvenido/a,")}</span> ${esc(name||tr("friend","Freund","amigo"))}!</h1>
     ${DK.err?`<div class="card" style="background:var(--coral-soft);padding:10px 14px">${esc(DK.err)}</div>`:""}
     ${dkLangCards()}
-    <div class="dktabs2" role="tablist">${tb("home",tr("Overview","Übersicht","Resumen"))}${tb("notes",tr("Notes","Notizen","Notas"),dkNotesF().length)}${tb("words",tr("Words","Wörter","Palabras"),nW)}${tb("guides",tr("Guides","Materialien","Guías"),dkGuidesF().length)}</div>
-    ${DK.tab==="home"?dkDash():DK.tab==="words"?dkWordsHtml():DK.tab==="guides"?dkGuidesHtml():dkNotesHtml()}</div>`;
+    <div class="dktabs2" role="tablist">${tb("home",tr("Overview","Übersicht","Resumen"))}${tb("notes",tr("Notes","Notizen","Notas"),dkNotesF().length)}${tb("words",tr("Words","Wörter","Palabras"),nW)}${tb("guides",tr("Guides","Materialien","Guías"),dkGuidesF().length)}${dkHasTutor()?tb("tutor","🎓 "+tr("From my tutor","Von meiner Lehrkraft","De mi profe"),dkTutorN()||null):""}</div>
+    ${DK.tab==="home"?dkDash():DK.tab==="words"?dkWordsHtml():DK.tab==="guides"?dkGuidesHtml():DK.tab==="tutor"?dkTutorHtml():dkNotesHtml()}</div>`;
 };
 
 
@@ -9730,6 +9777,15 @@ function dkWeek(){ const d=new Date(), dow=(d.getDay()+6)%7, out=[];
     out.push({ l:x.toLocaleDateString(UI==="de"?"de-DE":UI==="es"?"es-ES":"en-GB",{weekday:"narrow"}), done:!!((VC.days||{})[k]||{}).n, today:i===dow, future:i>dow }); }
   return out; }
 function dkWordStats(){ const now=Date.now(); let learning=0, mastered=0, due=0; for(const id in VC.p){ const x=VC.p[id]; if(!x||!x.r) continue; if(x.i>=21) mastered++; else learning++; if(x.d<=now) due++; } return { learning, mastered, due, total:learning+mastered }; }
+function dkHasTutor(){ if(TT.list===null||TT.list===undefined) setTimeout(()=>ttLoad(),0); if(NBK.list===null&&A.user) setTimeout(()=>{ if(NBK.list===null) nkLoad(); },0);
+  return DK.tab==="tutor"||(TT.list||[]).length>0||(TT.posts||[]).length>0||(NBK.list||[]).length>0; }
+function dkTutorN(){ return (TT.list||[]).filter(t=>t.progress<t.goal).length; }
+function dkTutorCard(){ if(!dkHasTutor()) return ""; const open=(TT.list||[]).filter(t=>t.progress<t.goal), L=(NBK.list||[]).slice(0,2), np=ttPostsHtml()?(TT.posts||[]).filter(p=>!ttHidden().includes(p.id)).length:0;
+  return `<div class="dkc"><div class="dkch"><h3>🎓 ${tr("From my tutor","Von meiner Lehrkraft","De mi profe")}</h3><button class="dkround" aria-label="${tr("Open","Öffnen","Abrir")}" onclick="DK.tab='tutor';xr()">↗</button></div>
+    ${open.length?`<button class="dkrowi" onclick="DK.tab='tutor';xr()"><span class="dkic">📝</span><span class="dkrt">${tr(`${open.length} practice task${open.length===1?"":"s"} to do`,`${open.length} Übung${open.length===1?"":"en"} offen`,`${open.length} práctica${open.length===1?"":"s"} pendiente${open.length===1?"":"s"}`)}</span></button>`:""}
+    ${np?`<button class="dkrowi" onclick="DK.tab='tutor';xr()"><span class="dkic">📣</span><span class="dkrt">${tr(`${np} message${np===1?"":"s"}`,`${np} Nachricht${np===1?"":"en"}`,`${np} mensaje${np===1?"":"s"}`)}</span></button>`:""}
+    ${L.map(b=>`<button class="dkrowi" onclick="DK.tab='tutor';NBK.open[${b.id}]=true;xr()"><span class="dkic">📒</span><span class="dkrt">${esc(b.title)}</span><span class="dkrd">${dkDate(b.published_at||b.created_at)}</span></button>`).join("")}
+    ${!open.length&&!np&&!L.length?`<p class="dksub" style="margin:0">${tr("Nothing new right now.","Gerade nichts Neues.","Nada nuevo ahora.")}</p>`:""}</div>`; }
 function dkDash(){ const LG=DK.lang, Dset=LG?dkLangDays(LG):new Set([...dkLangDays("de"),...dkLangDays("es")]);
   const st=dkStreakOf(Dset), wk=dkWeekOf(Dset), ws=dkWordStats(), today=(VC.days||{})[vcToday()]||{};
   const goal=VC.goal||10, newLeft=Math.max(0,goal-(today.w||0)), notesToday=(DK.n||[]).filter(n=>new Date(n.updated_at).toDateString()===new Date().toDateString()).length;
@@ -9772,7 +9828,7 @@ function dkDash(){ const LG=DK.lang, Dset=LG?dkLangDays(LG):new Set([...dkLangDa
   const wotdCard=w?`<div class="dkc dkwotd2" onclick="DK.wFlip=!DK.wFlip;xr()" role="button" tabindex="0"><div class="dkch"><small class="dkover">${tr("Word of the day","Wort des Tages","Palabra del día")}</small><button class="dkround" aria-label="${tr("Another word","Anderes Wort","Otra palabra")}" onclick="event.stopPropagation();DK.wShift=(DK.wShift||0)+1;DK.wFlip=false;xr()">›</button></div>
     <div class="dkwd g-${DK.wFlip?"":dkGender(w.word)}">${esc(DK.wFlip?w.meaning:w.word)}</div><div class="dksub" style="margin:2px 0 0">${DK.wFlip?esc(w.ex||w.word):tr("Tap to see the meaning","Tippen für die Bedeutung","Toca para ver el significado")}</div></div>`:"";
   const todayCard=dkTodayCard();
-  return `<div class="dkgrid2 ${LG?"lv":""}"><div class="dkmain">${LG?dkLangView(LG):""}<div class="dkpair">${notesCard}${wordsCard}</div>${guidesCard}</div><aside class="dkside">${actCard}${todayCard||tasksCard}${LG&&LG!=="de"?"":wotdCard}</aside></div>`;
+  return `<div class="dkgrid2 ${LG?"lv":""}"><div class="dkmain">${LG?dkLangView(LG):""}<div class="dkpair">${notesCard}${wordsCard}</div>${guidesCard}</div><aside class="dkside">${dkTutorCard()}${actCard}${todayCard||tasksCard}${LG&&LG!=="de"?"":wotdCard}</aside></div>`;
 }
 /* 🧩 Note templates: never start from a blank page */
 function dkTpls(){ return [
