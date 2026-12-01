@@ -9092,7 +9092,7 @@ function tsGroupsPage(){ const G=TU.groups, B=TU.board||[], solo=B.filter(b=>!b.
     (G===undefined||G===null?`<p class="note">${tr("Loading…","Lädt…","Cargando…")}</p>`:G.length?`<div class="tsx-k3">${G.map(card).join("")}</div>`
       :`<div class="tsx-card"><h3>${tr("No groups yet","Noch keine Gruppen","Aún no hay grupos")}</h3><p class="tsx-sub">${tr("Create one per class, e.g. “Tuesday B1 English”, then put students in it from their page.","Erstelle eine pro Klasse, z. B. „Dienstag B1 Englisch“, und ordne Lernende auf ihrer Seite zu.","Crea uno por clase, p. ej. «Martes B1 inglés», y añade alumnos desde su página.")}</p><button class="btn primary" style="width:auto" onclick="tgOpen()">+ ${tr("New group","Neue Gruppe","Nuevo grupo")}</button></div>`)+
     (B.length?`<p class="note" style="margin:6px 0 0">${tr(`${solo} 1-to-1 student${solo===1?"":"s"} (no group)`,`${solo} Einzel-Lernende (ohne Gruppe)`,`${solo} alumno${solo===1?"":"s"} individual${solo===1?"":"es"} (sin grupo)`)}</p>`:"")+
-    `<div class="tsx-card" style="margin-top:16px;background:#FFF8F2;border-color:#F7D9C6"><h3>⚔️ ${tr("Coming soon: Battle of the classes","Bald: Klassen-Duell","Pronto: Batalla de clases")}</h3><p class="tsx-sub" style="margin:0">${tr("Put two groups against each other in a practice challenge.","Lass zwei Gruppen in einer Übungs-Challenge gegeneinander antreten.","Enfrenta a dos grupos en un reto de práctica.")}</p></div>`; }
+    btTutorHtml(); }
 
 /* ---- 📊 Teacher Board (step 2: Track) · data only for active students who agreed ---- */
 async function tuBoardLoad(){
@@ -9236,12 +9236,65 @@ function taRow(t,right){ const done=t.progress>=t.goal, tick=TG[t.game]&&TG[t.ga
 const TT={ list:null, posts:[], at:0, busy:false };
 async function ttLoad(force){ if(!(A.user&&A.sb)||TT.busy) return; if(!force&&TT.list&&Date.now()-TT.at<60000) return; TT.busy=true;
   try{ try{ await llFlush(); }catch(e){} const { data, error }=await A.sb.rpc("pt_my_tasks"); if(!error){ TT.list=data||[]; TT.at=Date.now(); } else TT.list=TT.list||[];
-    try{ const r=await A.sb.rpc("pt_my_posts"); if(!r.error) TT.posts=r.data||[]; }catch(e){} }catch(e){ TT.list=TT.list||[]; }
+    try{ const r=await A.sb.rpc("pt_my_posts"); if(!r.error) TT.posts=r.data||[]; }catch(e){}
+    try{ const r=await A.sb.rpc("pt_my_battles"); if(!r.error) TT.battles=r.data||[]; }catch(e){} }catch(e){ TT.list=TT.list||[]; }
   TT.busy=false; if(S.screen==="home"||S.screen==="desk") xr(); }
 function ttCard(){ if(!(A.user&&A.status==="in")) return ""; if(TT.list===null){ setTimeout(()=>ttLoad(),0); return ""; } ttLoad();
-  const open=TT.list.filter(t=>t.progress<t.goal).length, np=(TT.posts||[]).filter(p=>!ttHidden().includes(p.id)).length; if(!open&&!np) return "";
-  return `<button class="card" style="margin:0;display:flex;gap:12px;align-items:center;width:100%;text-align:start;cursor:pointer;font:inherit;color:inherit" onclick="nkOpen()"><span style="font-size:26px" aria-hidden="true">🎓</span><span style="flex:1;min-width:0"><b>${tr("From your tutor","Von deiner Lehrkraft","De tu profe")}</b><span class="note" style="display:block;margin:2px 0 0">${[open?tr(`${open} practice task${open===1?"":"s"} to do`,`${open} Übung${open===1?"":"en"} offen`,`${open} práctica${open===1?"":"s"} pendiente${open===1?"":"s"}`):"",np?tr(`${np} message${np===1?"":"s"}`,`${np} Nachricht${np===1?"":"en"}`,`${np} mensaje${np===1?"":"s"}`):""].filter(Boolean).join(" · ")}</span></span><span class="tsx-lnk">${tr("My Desk","Mein Schreibtisch","Mi escritorio")} ›</span></button>`; }
-function ttStart(id){ const t=(TT.list||[]).find(x=>x.id===id); if(!t) return; const L=t.lang, sk=(t.skills||[])[0]||"";
+  const open=TT.list.filter(t=>t.progress<t.goal).length, np=(TT.posts||[]).filter(p=>!ttHidden().includes(p.id)).length, nb=(TT.battles||[]).filter(b=>b.running).length; if(!open&&!np&&!nb) return "";
+  return `<button class="card" style="margin:0;display:flex;gap:12px;align-items:center;width:100%;text-align:start;cursor:pointer;font:inherit;color:inherit" onclick="nkOpen()"><span style="font-size:26px" aria-hidden="true">🎓</span><span style="flex:1;min-width:0"><b>${tr("From your tutor","Von deiner Lehrkraft","De tu profe")}</b><span class="note" style="display:block;margin:2px 0 0">${[nb?"⚔️ "+tr(`${nb} battle${nb===1?"":"s"} on`,`${nb} Duell${nb===1?"":"e"} läuft`,`${nb} batalla${nb===1?"":"s"} en curso`):"",open?tr(`${open} practice task${open===1?"":"s"} to do`,`${open} Übung${open===1?"":"en"} offen`,`${open} práctica${open===1?"":"s"} pendiente${open===1?"":"s"}`):"",np?tr(`${np} message${np===1?"":"s"}`,`${np} Nachricht${np===1?"":"en"}`,`${np} mensaje${np===1?"":"s"}`):""].filter(Boolean).join(" · ")}</span></span><span class="tsx-lnk">${tr("My Desk","Mein Schreibtisch","Mi escritorio")} ›</span></button>`; }
+/* ⚔️ Battle of the classes (over days). Score = right answers in the game during the battle ÷ students in the group. SQL: sql/tutor_battle.sql */
+let BT=null;
+const BT_COL=["#F25C3B","#2F4B7C","#2A8C82","#8A5A00","#5B3FA8","#B8371C"];
+function btLeft(b){ const ms=new Date(b.ends_at)-Date.now(); if(ms<=0) return tr("Ended","Beendet","Terminada"); const d=ms>=864e5?Math.ceil(ms/864e5-0.01):0, h=Math.ceil(ms/36e5);
+  return d?tr(`${d} day${d===1?"":"s"} left`,`noch ${d} Tag${d===1?"":"e"}`,`quedan ${d} día${d===1?"":"s"}`):tr(`${Math.max(1,h)} h left`,`noch ${Math.max(1,h)} Std.`,`quedan ${Math.max(1,h)} h`); }
+function btRank(b){ const i=(b.score||[]).findIndex(g=>g.g===b.my_group); return i<0?0:i+1; }
+function btBoard(b,mine){ const S=b.score||[], max=Math.max(1,...S.map(g=>+g.avg||0)), lead=S[0]&&+S[0].avg>0&&!(S[1]&&+S[1].avg===+S[0].avg);
+  return S.map((g,i)=>{ const me=mine&&g.g===b.my_group, w=Math.round(100*(+g.avg||0)/max);
+    return `<div style="display:flex;gap:10px;align-items:center;margin-top:8px;${me?"background:#FFF1E6;border-radius:12px;padding:6px 8px;margin-left:-8px;margin-right:-8px":""}">
+      <span style="width:26px;text-align:center;font-weight:800">${i===0&&lead?(b.running?"👑":"🏆"):i+1}</span>
+      <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.name)}${me?` · ${tr("your team","dein Team","tu equipo")}`:""}</b><span><b>${g.avg}</b> <small class="note" style="margin:0">${tr("per student","pro Person","por persona")}</small></span></div>
+        <div style="height:10px;border-radius:99px;background:#F1ECE4;margin-top:4px;overflow:hidden"><div style="height:100%;width:${Math.max(g.avg>0?4:0,w)}%;background:${BT_COL[i%BT_COL.length]};border-radius:99px"></div></div>
+        <small class="note" style="margin:2px 0 0;display:block;font-size:12px">${tr(`${g.players} of ${g.members} playing · ${g.ok} right answers`,`${g.players} von ${g.members} spielen · ${g.ok} richtige Antworten`,`${g.players} de ${g.members} juegan · ${g.ok} respuestas correctas`)}</small></div></div>`; }).join(""); }
+function btHead(b){ return `<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap"><div style="min-width:0"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#B8371C">⚔️ ${tr("Battle of the classes","Klassen-Duell","Batalla de clases")}</div>
+    <b style="font-size:18px">${esc(b.title)}</b><div class="note" style="margin:2px 0 0;font-size:13px">${PT_FLAG[b.lang]||""} ${tgName(b.game)}${b.label?" · 🎯 "+esc(b.label):""}</div></div>
+    <span style="font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:${b.running?"#FCE6DF;color:#A93412":"#F1ECE4;color:#5B6474"}">${b.running?"⏳ ":""}${btLeft(b)}</span></div>`; }
+function btMineCard(b){ const r=btRank(b), n=(b.score||[]).length;
+  return `<div class="dkc" style="margin-bottom:16px;border:2px solid ${b.running?"#F7C2B2":"#ECE7DF"}">${btHead(b)}
+    <p class="dksub" style="margin:8px 0 0">${b.running?tr(`Your team is #${r} of ${n}. Every right answer in ${tgName(b.game)} counts for your team.`,`Dein Team ist Platz ${r} von ${n}. Jede richtige Antwort in ${tgName(b.game)} zählt für dein Team.`,`Tu equipo va #${r} de ${n}. Cada respuesta correcta en ${tgName(b.game)} cuenta para tu equipo.`)
+      :r===1?"🏆 "+tr("Your team won!","Dein Team hat gewonnen!","¡Tu equipo ganó!"):tr(`Your team finished #${r} of ${n}.`,`Dein Team wurde ${r}. von ${n}.`,`Tu equipo quedó #${r} de ${n}.`)} ${tr(`You: ${b.me_ok} right answers.`,`Du: ${b.me_ok} richtige Antworten.`,`Tú: ${b.me_ok} respuestas correctas.`)}</p>
+    ${btBoard(b,true)}
+    ${b.running?`<button class="dkgo" style="margin-top:12px" onclick="ttGo({ game:'${b.game}', lang:'${b.lang}', skills:${esc(JSON.stringify(b.skills||[]))} })">▶ ${tr("Play for your team","Für dein Team spielen","Juega por tu equipo")}</button>`:""}</div>`; }
+async function btLoad(){ try{ TU.battles=await tuRpc("pt_tutor_battles")||[]; }catch(e){ TU.battles=TU.battles||[]; } if(S.screen==="tutor") xr(); }
+function btTutorHtml(){ if(TU.battles===undefined){ TU.battles=null; setTimeout(btLoad,0); }
+  const G=(TU.groups||[]).filter(g=>(g.students||0)>0), L=TU.battles||[];
+  const head=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px"><h2 style="margin:0;font-size:22px">⚔️ ${tr("Battle of the classes","Klassen-Duell","Batalla de clases")}</h2>
+    ${BT?"":`<button class="chip on" ${G.length<2?"disabled style=\"opacity:.5\"":""} onclick="btNew()">+ ${tr("New battle","Neues Duell","Nueva batalla")}</button>`}</div>
+    <p class="tsx-sub" style="margin:4px 0 10px">${tr("Groups compete in one game for a few days. Score = right answers ÷ students, so small groups can win too. Students only see group names and averages.","Gruppen treten ein paar Tage in einem Spiel gegeneinander an. Punkte = richtige Antworten ÷ Lernende, also können auch kleine Gruppen gewinnen. Lernende sehen nur Gruppennamen und Durchschnitte.","Los grupos compiten unos días en un juego. Puntos = respuestas correctas ÷ alumnos, así que los grupos pequeños también pueden ganar. Los alumnos solo ven nombres de grupos y promedios.")}${G.length<2?" "+tr("You need 2 groups with students.","Du brauchst 2 Gruppen mit Lernenden.","Necesitas 2 grupos con alumnos."):""}</p>`;
+  const form=BT?btFormHtml(G):"";
+  const list=TU.battles===null?`<p class="note">${tr("Loading…","Lädt…","Cargando…")}</p>`:L.length?`<div class="tsx-k3">${L.map(b=>`<div class="tsx-card" style="display:flex;flex-direction:column;gap:4px">${btHead(b)}${btBoard(b,false)}
+      ${b.running?`<button class="chip" style="align-self:flex-start;margin-top:10px" onclick="btCancel(${b.id})">${tr("Stop battle","Duell beenden","Detener batalla")}</button>`:""}</div>`).join("")}</div>`
+    :(BT?"":`<div class="tsx-card" style="background:#FFF8F2;border-color:#F7D9C6"><p class="tsx-sub" style="margin:0">${tr("No battles yet. Start one: e.g. Tuesday B1 vs Friday B1 in Sentence Builder for 7 days.","Noch keine Duelle. Starte eins: z. B. Dienstag B1 gegen Freitag B1 in Sentence Builder für 7 Tage.","Aún no hay batallas. Empieza una: p. ej. Martes B1 contra Viernes B1 en Sentence Builder durante 7 días.")}</p></div>`);
+  return head+form+list; }
+function btNew(){ const G=(TU.groups||[]).filter(g=>(g.students||0)>0); const lg=(G.find(g=>["de","es","en"].includes(g.lang))||{}).lang||"de";
+  BT={ g:G.slice(0,2).map(g=>g.id), lang:lg, game:"sb", days:7, title:"" }; xr(); }
+function btSet(k,v){ if(!BT) return; if(k==="g"){ BT.g=BT.g.includes(v)?BT.g.filter(x=>x!==v):BT.g.concat(v).slice(-6); }
+  else if(k==="lang"){ BT.lang=v; if(!TG[BT.game].L.includes(v)) BT.game="sb"; } else BT[k]=v; xr(); }
+function btFormHtml(G){ const ch=(on,lab,fn,dis)=>`<button class="chip ${on?"on":""}" aria-pressed="${!!on}" ${dis?"disabled style=\"opacity:.4\"":""} onclick="${fn}">${lab}</button>`, lab=t=>`<p class="nplabel" style="margin:12px 0 6px">${t}</p>`;
+  return `<div class="tsx-card" style="border:2px solid #F7C2B2;background:#FFF8F2;margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">⚔️ ${tr("New battle","Neues Duell","Nueva batalla")}</h3><button class="chip" aria-label="${tr("Close","Schließen","Cerrar")}" onclick="BT=null;xr()">✕</button></div>
+    ${lab(tr("Groups (2–6)","Gruppen (2–6)","Grupos (2–6)"))}<div class="row" style="gap:6px">${G.map(g=>ch(BT.g.includes(g.id),esc(g.name)+` · ${g.students}`,`btSet('g',${g.id})`)).join("")}</div>
+    ${lab(tr("Language","Sprache","Idioma"))}<div class="row" style="gap:6px">${["de","es","en"].map(l=>ch(BT.lang===l,PT_FLAG[l]+" "+ptLname(l),`btSet('lang','${l}')`)).join("")}</div>
+    ${lab(tr("Game","Spiel","Juego"))}<div class="row" style="gap:6px">${Object.keys(TG).filter(g=>!TG[g].tick&&TG[g].L.includes(BT.lang)).map(g=>ch(BT.game===g,tgName(g),`btSet('game','${g}')`)).join("")}</div>
+    ${lab(tr("How long","Wie lange","Duración"))}<div class="row" style="gap:6px">${[1,3,7,14].map(d=>ch(BT.days===d,tr(`${d} day${d===1?"":"s"}`,`${d} Tag${d===1?"":"e"}`,`${d} día${d===1?"":"s"}`),`btSet('days',${d})`)).join("")}</div>
+    <label style="display:block;margin-top:12px;font-size:13px;font-weight:700" for="btT">${tr("Name (optional)","Name (optional)","Nombre (opcional)")}</label><input id="btT" maxlength="60" value="${esc(BT.title)}" oninput="BT.title=this.value" placeholder="${esc(G.filter(g=>BT.g.includes(g.id)).map(g=>g.name).join(" vs "))}" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit">
+    <button class="btn primary" style="margin-top:14px" onclick="btStart()" ${BT.g.length<2?"disabled":""}>⚔️ ${tr("Start battle","Duell starten","Empezar batalla")}</button>
+    <p class="note center" style="margin:8px 0 0;font-size:13px">${tr("Everyone in these groups gets a notification and sees the scoreboard in their Desk.","Alle in diesen Gruppen bekommen eine Benachrichtigung und sehen die Tabelle in ihrem Schreibtisch.","Todos en estos grupos reciben un aviso y ven la tabla en su escritorio.")}</p></div>`; }
+async function btStart(){ if(!BT||BT.g.length<2) return;
+  try{ await tuRpc("pt_battle_create",{ p_groups:BT.g, p_game:BT.game, p_lang:BT.lang, p_skills:[], p_label:null, p_days:BT.days, p_title:BT.title||null }); BT=null; bToast("⚔️ "+tr("Battle started!","Duell gestartet!","¡Batalla iniciada!")); await btLoad(); }
+  catch(e){ const m=String(e&&e.message||e); bToast(m.includes("battle_empty")?tr("Each group needs at least one student","Jede Gruppe braucht mindestens eine/n Lernende/n","Cada grupo necesita al menos un alumno"):m.includes("slow_down")?tr("Max 3 battles at the same time","Max. 3 Duelle gleichzeitig","Máx. 3 batallas a la vez"):tuErr(e)); } }
+async function btCancel(id){ if(!confirm(tr("Stop this battle? Students won't see it anymore.","Dieses Duell beenden? Lernende sehen es dann nicht mehr.","¿Detener esta batalla? Los alumnos ya no la verán."))) return;
+  try{ await tuRpc("pt_battle_cancel",{ p_id:id }); }catch(e){ bToast(tuErr(e)); } btLoad(); }
+function ttStart(id){ const t=(TT.list||[]).find(x=>x.id===id); if(t) ttGo(t); }
+function ttGo(t){ const L=t.lang, sk=(t.skills||[])[0]||"";
   try{ switch(t.game){
     case "sb": if(L==="de"){ const k=sk.split(":")[1]; if(k&&/^sbt?:/.test(sk)) sbFocus(BR_ALIAS[k]||k); else sbOpen(); } else sxOpen(L); break;
     case "bb": bbOpen(L); break;
@@ -9531,7 +9584,7 @@ function dkTutorHtml(){ if(TT.list===null||TT.list===undefined) setTimeout(()=>t
   const prac=T.length||posts?`<div class="dkc" style="margin-bottom:16px"><div class="dkch"><h3>📝 ${tr("Practice from your tutor","Übungen von deiner Lehrkraft","Práctica de tu profe")}</h3>${open.length?`<span class="dkover">${open.length} ${tr("to do","offen","pendientes")}</span>`:""}</div>${posts}
       ${open.map(row).join("")}${done.length?`<details style="margin-top:6px"><summary class="note" style="cursor:pointer;margin:0">✅ ${tr(`Done (${done.length})`,`Erledigt (${done.length})`,`Hechas (${done.length})`)}</summary>${done.map(row).join("")}</details>`:""}
       ${!T.length?`<p class="dksub" style="margin:0">${tr("No practice right now.","Gerade keine Übungen.","No hay práctica ahora.")}</p>`:""}</div>`:"";
-  return prac+`<h2 style="margin:4px 0 4px;font-size:20px">📒 ${tr("Lesson notes","Unterrichtsnotizen","Notas de clase")}</h2>`+nkBody();
+  return (TT.battles||[]).map(btMineCard).join("")+prac+`<h2 style="margin:4px 0 4px;font-size:20px">📒 ${tr("Lesson notes","Unterrichtsnotizen","Notas de clase")}</h2>`+nkBody();
 }
 function nkBody(){
   if(!A.user) return `<p class="note center">${tr("Please sign in first","Bitte zuerst anmelden","Primero entra en tu cuenta")}</p>`;
@@ -9778,10 +9831,11 @@ function dkWeek(){ const d=new Date(), dow=(d.getDay()+6)%7, out=[];
   return out; }
 function dkWordStats(){ const now=Date.now(); let learning=0, mastered=0, due=0; for(const id in VC.p){ const x=VC.p[id]; if(!x||!x.r) continue; if(x.i>=21) mastered++; else learning++; if(x.d<=now) due++; } return { learning, mastered, due, total:learning+mastered }; }
 function dkHasTutor(){ if(TT.list===null||TT.list===undefined) setTimeout(()=>ttLoad(),0); if(NBK.list===null&&A.user) setTimeout(()=>{ if(NBK.list===null) nkLoad(); },0);
-  return DK.tab==="tutor"||(TT.list||[]).length>0||(TT.posts||[]).length>0||(NBK.list||[]).length>0; }
+  return DK.tab==="tutor"||(TT.list||[]).length>0||(TT.posts||[]).length>0||(TT.battles||[]).length>0||(NBK.list||[]).length>0; }
 function dkTutorN(){ return (TT.list||[]).filter(t=>t.progress<t.goal).length; }
 function dkTutorCard(){ if(!dkHasTutor()) return ""; const open=(TT.list||[]).filter(t=>t.progress<t.goal), L=(NBK.list||[]).slice(0,2), np=ttPostsHtml()?(TT.posts||[]).filter(p=>!ttHidden().includes(p.id)).length:0;
   return `<div class="dkc"><div class="dkch"><h3>🎓 ${tr("From my tutor","Von meiner Lehrkraft","De mi profe")}</h3><button class="dkround" aria-label="${tr("Open","Öffnen","Abrir")}" onclick="DK.tab='tutor';xr()">↗</button></div>
+    ${(TT.battles||[]).filter(b=>b.running).map(b=>{ const r=btRank(b); return `<button class="dkrowi" onclick="DK.tab='tutor';xr()"><span class="dkic">⚔️</span><span class="dkrt">${esc(b.title)}</span><span class="dkrd">${r?"#"+r:""}</span></button>`; }).join("")}
     ${open.length?`<button class="dkrowi" onclick="DK.tab='tutor';xr()"><span class="dkic">📝</span><span class="dkrt">${tr(`${open.length} practice task${open.length===1?"":"s"} to do`,`${open.length} Übung${open.length===1?"":"en"} offen`,`${open.length} práctica${open.length===1?"":"s"} pendiente${open.length===1?"":"s"}`)}</span></button>`:""}
     ${np?`<button class="dkrowi" onclick="DK.tab='tutor';xr()"><span class="dkic">📣</span><span class="dkrt">${tr(`${np} message${np===1?"":"s"}`,`${np} Nachricht${np===1?"":"en"}`,`${np} mensaje${np===1?"":"s"}`)}</span></button>`:""}
     ${L.map(b=>`<button class="dkrowi" onclick="DK.tab='tutor';NBK.open[${b.id}]=true;xr()"><span class="dkic">📒</span><span class="dkrt">${esc(b.title)}</span><span class="dkrd">${dkDate(b.published_at||b.created_at)}</span></button>`).join("")}
@@ -10268,6 +10322,7 @@ function nbText(n){
     case "tutor_task":   return "📝 "+tr(`${who} gave you practice${d.label?": "+d.label:""}. Tap to start.`,`${who} hat dir eine Übung gegeben${d.label?": "+d.label:""}. Tippe zum Starten.`,`${who} te dio práctica${d.label?": "+d.label:""}. Toca para empezar.`);
     case "tutor_nudge":  return "👋 "+tr(`${who}: time for a little practice? Your tutor is cheering for you!`,`${who}: Zeit für ein bisschen Übung? Deine Lehrkraft drückt dir die Daumen!`,`${who}: ¿un poco de práctica? ¡Tu profe te anima!`);
     case "tutor_post":   return "📣 "+`${who}: ${d.text||""}`;
+    case "battle_new":   return "⚔️ "+tr(`${who} started a battle: “${d.title||""}”. Play for your team!`,`${who} hat ein Duell gestartet: „${d.title||""}“. Spiel für dein Team!`,`${who} empezó una batalla: «${d.title||""}». ¡Juega por tu equipo!`);
     case "tutor_apply":  return "🎓 "+tr(`New tutor application: ${who}`,`Neue Lehrkraft-Bewerbung: ${who}`,`Nueva solicitud de profe: ${who}`);
     case "tutor_decided": return d.yes?"🎉 "+tr("You're approved! Tutor Studio is ready for you.","Du bist freigeschaltet! Tutor Studio ist bereit.","¡Estás aprobado! Tutor Studio está listo."):tr("Your Tutor Studio application wasn't approved this time. Tap for details.","Deine Tutor-Studio-Bewerbung wurde diesmal nicht freigeschaltet. Tippe für Details.","Tu solicitud de Tutor Studio no fue aprobada esta vez. Toca para ver detalles.");
     case "board_new":    return "📒 "+tr(`${who} sent you the notes from “${d.title||""}”${d.words?` (+${d.words} new words)`:""}.`,`${who} hat dir die Notizen zu „${d.title||""}“ geschickt${d.words?` (+${d.words} neue Wörter)`:""}.`,`${who} te envió las notas de «${d.title||""}»${d.words?` (+${d.words} palabras nuevas)`:""}.`);
@@ -10326,7 +10381,7 @@ async function nbTap(id){
   if(n.kind==="tutor_request"||n.kind==="tutor_yes"||n.kind==="tutor_decided"){ tuOpen(); return; }
   if(n.kind==="tutor_apply"){ taaOpen(); return; }
   if(n.kind==="board_new"&&d0(n).board){ lbOpen(d0(n).board); return; }
-  if(n.kind==="tutor_task"||n.kind==="tutor_post"||n.kind==="tutor_nudge"){ go("home"); ttLoad(true); return; }
+  if(n.kind==="tutor_task"||n.kind==="tutor_post"||n.kind==="tutor_nudge"||n.kind==="battle_new"){ nkOpen(); return; }
   if(n.kind==="ref_joined"){ RF.d=null; go("invite"); return; }
   if(n.kind==="shop_new"&&d0(n).item){ SH.one=null; SH.oneId=d0(n).item; go("shopitem"); shOneLoad(SH.oneId); return; }
   if(/^echo_/.test(n.kind) && n.data && n.data.lounge){ await luEnter(n.data.lounge); ecOpen(); return; }
