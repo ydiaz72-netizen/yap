@@ -145,6 +145,7 @@
   .tcta-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;background:#F2B33D;color:#1B2A41;border-radius:999px;padding:3px 10px}
   .tcta-h{display:block;font-size:22px;font-weight:800;line-height:1.2;margin-top:8px}
   .tcta-go{display:inline-block;margin-top:14px;background:#F25C3B;color:#fff;font-weight:800;border-radius:999px;padding:10px 18px}
+  .testbar{position:sticky;top:0;z-index:70;background:repeating-linear-gradient(135deg,#7C3AED,#7C3AED 14px,#6D28D9 14px,#6D28D9 28px);color:#fff;text-align:center;font-size:13px;padding:6px 10px;border-radius:0 0 12px 12px;margin:0 0 8px}
   .lvban{display:flex;gap:14px;align-items:center;width:100%;box-sizing:border-box;margin:0 0 12px;padding:14px 16px;border:0;border-radius:20px;background:linear-gradient(135deg,#F25C3B,#D9466A);color:#fff;font:inherit;cursor:pointer;box-shadow:0 8px 24px rgba(242,92,59,.28)}
   .lvdot{width:14px;height:14px;border-radius:50%;background:#fff;flex:none;animation:pulse 1.4s infinite}
   .lvgo{flex:none;background:#fff;color:#D9466A;font-weight:800;border-radius:999px;padding:8px 14px}
@@ -1693,7 +1694,7 @@ function render(){
   if(S.screen!=="lobby"){ const c=$("ochat"); if(c) c.remove(); }
   stopTimer(false);
   const v = VIEWS[S.screen]();
-  app.innerHTML = (NAV_TAB[S.screen]&&typeof betaBar==="function"?betaBar():"") + v;
+  app.innerHTML = (IS_TEST?`<div class="testbar" role="note">🧪 <b>TEST</b> · ${tr("test database, not real users","Test-Datenbank, keine echten Nutzer","base de datos de prueba, no son usuarios reales")}</div>`:"") + (NAV_TAB[S.screen]&&typeof betaBar==="function"?betaBar():"") + v;
   window.scrollTo(0,0);
   if(AFTER[S.screen]) AFTER[S.screen]();
   if(typeof navSync==="function") navSync();
@@ -2185,8 +2186,14 @@ function resetStats(){ saveStats({started:0,completed:0,replays:0,ratings:[]}); 
    Transport: Supabase Realtime (broadcast + presence). No database tables,
    nothing is stored on a server.
    ===================================================================== */
-const SB_URL = "https://urcqlknkfxnurxyhwvin.supabase.co";
-const SB_KEY = "sb_publishable_3h1UKntrdbfYUYUxi9e8Fw_-g9y3kze";
+/* 🧪 Test environment: only the real site uses the real database. Vercel preview links (one per PR),
+   test.pontetalk.setzio.com and localhost use the separate TEST database once TEST_DB is filled in.
+   See tests/TEST_ENVIRONMENT.md */
+const PROD_HOSTS = ["pontetalk.setzio.com", "yap-eosin.vercel.app"];
+const TEST_DB = { url:"", key:"" };   // ← the test project's URL + publishable key go here
+const IS_TEST = !!TEST_DB.url && !PROD_HOSTS.includes(location.hostname);
+const SB_URL = IS_TEST ? TEST_DB.url : "https://urcqlknkfxnurxyhwvin.supabase.co";
+const SB_KEY = IS_TEST ? TEST_DB.key : "sb_publishable_3h1UKntrdbfYUYUxi9e8Fw_-g9y3kze";
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 const O = { role:null, code:"", me:null, G:null, online:[], tr:null, status:"idle", err:"",

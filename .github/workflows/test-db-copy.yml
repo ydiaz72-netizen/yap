@@ -1,0 +1,57 @@
+# 🧪 Copy the REAL database's structure (tables, functions, rules — NO user data) into the TEST database.
+# Run it from GitHub → Actions → "Test DB · copy structure from live" → Run workflow.
+# Needs two repository secrets: PROD_DB_URL (read only here) and TEST_DB_URL. See tests/TEST_ENVIRONMENT.md
+name: "Test DB · copy structure from live"
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type COPY to overwrite the TEST database structure'
+        required: true
+jobs:
+  copy:
+    if: ${{ github.event.inputs.confirm == 'COPY' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Install psql 17
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y -qq postgresql-client-17 >/dev/null
+          echo "/usr/lib/postgresql/17/bin" >> $GITHUB_PATH
+      - name: Safety check — the two databases must be different
+        env: { PROD_DB_URL: "${{ secrets.PROD_DB_URL }}", TEST_DB_URL: "${{ secrets.TEST_DB_URL }}" }
+        run: |
+          [ -n "$PROD_DB_URL" ] && [ -n "$TEST_DB_URL" ] || { echo "::error::Add the PROD_DB_URL and TEST_DB_URL secrets first"; exit 1; }
+          [ "$PROD_DB_URL" != "$TEST_DB_URL" ] || { echo "::error::PROD_DB_URL and TEST_DB_URL are the same!"; exit 1; }
+          PGOPTIONS='-c default_transaction_read_only=on' psql "$PROD_DB_URL" -Atc "select 'live database reachable (read only)'"
+          psql "$TEST_DB_URL" -Atc "select 'test database reachable'"
+      - name: Dump live structure (no data)
+        env: { PROD_DB_URL: "${{ secrets.PROD_DB_URL }}" }
+        run: |
+          supabase db dump --db-url "$PROD_DB_URL" -f schema.sql
+          export PGOPTIONS='-c default_transaction_read_only=on'
+          # things the normal dump leaves out: triggers on auth.users, storage buckets + rules, realtime tables
+          psql "$PROD_DB_URL" -At -c "select pg_get_triggerdef(t.oid)||';' from pg_trigger t where t.tgrelid='auth.users'::regclass and not t.tgisinternal" > extras.sql
+          psql "$PROD_DB_URL" -At -c "select format('insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values (%L,%L,%L,%L,%L) on conflict (id) do nothing;', id,name,public,file_size_limit,allowed_mime_types) from storage.buckets" >> extras.sql
+          psql "$PROD_DB_URL" -At -c "select format('drop policy if exists %I on storage.objects; create policy %I on storage.objects as %s for %s to %s%s%s;', policyname, policyname, permissive, cmd, array_to_string(roles, ','), coalesce(' using ('||qual||')',''), coalesce(' with check ('||with_check||')','')) from pg_policies where schemaname='storage' and tablename='objects'" >> extras.sql
+          psql "$PROD_DB_URL" -At -c "select format('alter publication supabase_realtime add table %I.%I;', schemaname, tablename) from pg_publication_tables where pubname='supabase_realtime'" > realtime.sql
+          wc -l schema.sql extras.sql realtime.sql
+      - name: Load it into the TEST database
+        env: { TEST_DB_URL: "${{ secrets.TEST_DB_URL }}" }
+        run: |
+          psql "$TEST_DB_URL" -q -f schema.sql > load.log 2>&1 || true
+          psql "$TEST_DB_URL" -q -f extras.sql >> load.log 2>&1 || true
+          while read -r l; do psql "$TEST_DB_URL" -q -c "$l" >> load.log 2>&1 || true; done < realtime.sql
+          # reference data that lives in our sql files (lounges, vocab…): every file is safe to run again
+          for f in $(ls sql/*.sql | sort); do psql "$TEST_DB_URL" -q -f "$f" >> load.log 2>&1 || true; done
+          psql "$TEST_DB_URL" -q -c "notify pgrst, 'reload schema'" || true
+          echo "### 🧪 Test database updated" >> $GITHUB_STEP_SUMMARY
+          echo "Tables: $(psql "$TEST_DB_URL" -Atc "select count(*) from information_schema.tables where table_schema='public'")  ·  Functions: $(psql "$TEST_DB_URL" -Atc "select count(*) from pg_proc where pronamespace='public'::regnamespace")" >> $GITHUB_STEP_SUMMARY
+          echo "Messages while loading (\"already exists\" is normal): $(grep -c ERROR load.log || true)" >> $GITHUB_STEP_SUMMARY
+          grep ERROR load.log | grep -v "already exists" | sort | uniq -c | sort -rn | head -25 >> $GITHUB_STEP_SUMMARY || true
+      - uses: actions/upload-artifact@v4
+        with: { name: test-db-load-log, path: load.log }

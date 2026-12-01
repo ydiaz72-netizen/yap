@@ -1,0 +1,53 @@
+# 🧪 On every PR that changes sql/ or tests/: apply the changed SQL to the TEST database and run the matching checks.
+# Results are posted as a comment on the PR. The live database is never touched.
+name: "Test DB · try PR SQL"
+on:
+  pull_request:
+    paths: ['sql/**', 'tests/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+concurrency: { group: test-db, cancel-in-progress: false }
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Install psql 17
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y -qq postgresql-client-17 >/dev/null
+          echo "/usr/lib/postgresql/17/bin" >> $GITHUB_PATH
+      - name: Apply changed SQL + run checks on the TEST database
+        id: run
+        env: { TEST_DB_URL: "${{ secrets.TEST_DB_URL }}", BASE: "${{ github.event.pull_request.base.sha }}" }
+        run: |
+          [ -n "$TEST_DB_URL" ] || { echo "No TEST_DB_URL secret yet: skipping" > report.md; exit 0; }
+          files=$(git diff --name-only "${BASE:-origin/main}" HEAD -- sql tests | grep '\.sql$' || true)
+          sqls=$(echo "$files" | grep '^sql/' || true)
+          tests=$( (echo "$files" | grep '^tests/' ; for f in $sqls; do t="tests/$(basename $f)"; [ -f "$t" ] && echo "$t"; done) | sort -u | grep -v '^$' || true)
+          fail=0
+          { echo "## 🧪 Test database check"; echo; echo "_Ran on the TEST database only. The live database was not touched._"; echo; } > report.md
+          for f in $sqls; do
+            [ -f "$f" ] || continue
+            if out=$(psql "$TEST_DB_URL" -v ON_ERROR_STOP=1 -q -f "$f" 2>&1); then echo "- ✅ applied \`$f\`" >> report.md
+            else echo "- ❌ \`$f\` failed: \`$(echo "$out" | grep -m1 ERROR | cut -c1-200)\`" >> report.md; fail=1; fi
+          done
+          for t in $tests; do
+            case "$t" in *.py) continue;; esac
+            out=$(psql "$TEST_DB_URL" -q -f "$t" 2>&1 || true)
+            ok=$(echo "$out" | grep -c '✅' || true); bad=$(echo "$out" | grep -cE '❌|❗' || true)
+            if [ "$bad" = "0" ] && [ "$ok" != "0" ]; then echo "- ✅ \`$t\`: $ok checks passed" >> report.md
+            else echo "- ❌ \`$t\`: $ok passed, $bad failed" >> report.md; echo '```' >> report.md; echo "$out" | grep -E '❌|❗|ERROR' | head -15 >> report.md; echo '```' >> report.md; fail=1; fi
+          done
+          [ -z "$sqls$tests" ] && echo "No SQL changes in this PR." >> report.md
+          echo "fail=$fail" >> $GITHUB_OUTPUT
+      - name: Comment on the PR
+        if: github.event_name == 'pull_request'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file report.md || true
+      - name: Result
+        run: cat report.md >> $GITHUB_STEP_SUMMARY; [ "${{ steps.run.outputs.fail }}" != "1" ]
