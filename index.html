@@ -3857,6 +3857,11 @@ const BERR = {
   balanced_needs_two_languages:["A balanced exchange needs two languages","Ausgewogener Austausch braucht zwei Sprachen","Un intercambio equilibrado necesita dos idiomas"],
   balanced_needs_seats:["Each side needs at least 1 seat","Jede Seite braucht mindestens 1 Platz","Cada lado necesita al menos 1 plaza"]
 };
+/* Insert a session and return its id WITHOUT reading the row back: for a private session the "read" rule
+   (public OR pt_can_see_activity) can't see a row that is still being saved, so insert(...).select() fails. */
+function ptUuid(){ try{ if(crypto&&crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+  const b=new Uint8Array(16); (crypto||window.msCrypto).getRandomValues(b); b[6]=(b[6]&15)|64; b[8]=(b[8]&63)|128; const h=[...b].map(x=>x.toString(16).padStart(2,"0")).join(""); return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`; }
+async function actInsert(row){ const id=ptUuid(); const { error }=await A.sb.from("activities").insert(Object.assign({ id },row)); if(error) throw error; return id; }
 function bErr(e){
   const m=String((e&&e.message)||e||"");
   const sb=m.match(/strike_block:\s*([^"\n]+)/);
@@ -6218,7 +6223,7 @@ async function trSend(){
       language_a:TR.a, language_b:TR.b||null, level_min:0, level_max:4, seats:1, balanced:false, seats_a:null, seats_b:null,
       starts_at:start.toISOString(), host_time_zone:detectTz(), duration_min:TR.dur, join_mode:"approval", topics:[], visibility:"private",
       format:"online", city:null, place_name:null, area:null, cafe_id:null, public_place_ok:false };
-    const r=await A.sb.from("activities").insert(row).select("id").single(); if(r.error) throw r.error; made=r.data.id;
+    made=await actInsert(row);
     const { error } = await A.sb.rpc("pt_trade_invite",{ p_activity:made, p_user:p.user_id }); if(error) throw error;
     const box=document.getElementById("trSheet"); if(box) box.remove();
     bToast("🤝 "+tr(`Invitation sent to ${p.name}! You'll be notified when they answer`,`Einladung an ${p.name} gesendet! Du bekommst Bescheid, wenn geantwortet wird`,`¡Invitación enviada a ${p.name}! Te avisaremos cuando responda`));
@@ -7221,8 +7226,7 @@ async function hPost(){
       bToast("✅ "+tr("Changes saved. People in the session are told about time changes","Gespeichert. Teilnehmende werden über Zeitänderungen informiert","Cambios guardados. Se avisa a los participantes de los cambios de hora"));
       bOpen(); return;
     }
-    const { data:made, error } = await A.sb.from("activities").insert(row).select("id").single();
-    if(error) throw error;
+    const made={ id:await actInsert(row) };
     if(H.lounge && made && made.id && H.vis!=="private") luAnnounce(H.lounge, made.id);
     H.lounge=null;
     if((video || mc.list.length || H.fmt==="in_person") && made && made.id){
