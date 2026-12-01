@@ -8605,7 +8605,7 @@ AFTER.room = function(){ if(!RM.chan) rmStart(); else rmPaint(); };
 /* ===================== 🎓 TUTOR STUDIO · step 1: Connect ===================== */
 // Tutors invite people from their own sessions (only those who opted in); students can also ask for lessons.
 // A link only becomes active once the student has agreed. No payments here. SQL: sql/tutor_connect.sql
-const TU={ me:null, links:null, pros:null, hosts:null, board:null, berr:"", blang:"", grp:"", sel:null, tab:"home", sess:null, busy:false, err:"" };
+const TU={ lvl:"", groups:null, me:null, links:null, pros:null, hosts:null, board:null, berr:"", blang:"", grp:"", sel:null, tab:"home", sess:null, busy:false, err:"" };
 const TU_ERR={
   tutor_off:["Turn on Tutor Studio first","Schalte zuerst das Tutor Studio ein","Activa primero el Tutor Studio"],
   tutor_not_prospect:["This person can't be invited (they need to have joined your session and allow tutor invitations)","Diese Person kann nicht eingeladen werden (sie muss in deiner Session gewesen sein und Einladungen erlauben)","No puedes invitar a esta persona (debe haber estado en tu sesión y permitir invitaciones)"],
@@ -8744,6 +8744,7 @@ VIEWS.tutor = function(){
     <div style="margin-top:16px">${tuSwitch(true,tr("Tutor Studio is on","Tutor Studio ist an","Tutor Studio activado"),tr("Turn off to hide yourself from students' “Tutors you've met”. Your students stay connected.","Ausschalten, um dich bei „Lehrkräfte, die du kennst“ zu verbergen. Deine Lernenden bleiben verbunden.","Desactívalo para no aparecer en «Profes que conoces». Tus alumnos siguen conectados."),"tuSet('tutor_on')")}</div>`;
   else if(TU.tab==="board") body=tsReq(req)+tsStudents(wait);
   else if(TU.tab==="tasks") body=tsTasks();
+  else if(TU.tab==="groups") body=tsGroupsPage();
   else if(TU.tab==="profile") body=tpEdit();
   else if(TU.tab==="posts") body=tsHead(tr("Announcements","Ankündigungen","Avisos"),tr("A short message to all your students or one group","Eine kurze Nachricht an alle oder eine Gruppe","Un mensaje corto a todos o a un grupo"),(TU.board||[]).length?`<button class="btn primary" style="width:auto;margin:0;padding:0 18px;min-height:42px" onclick="tuPostOpen()">${tr("New announcement","Neue Ankündigung","Nuevo aviso")}</button>`:"")+tsPostsCard(20);
   else body=tsOverview(act,req);
@@ -8759,22 +8760,19 @@ const TSI={
   tasks:'<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/>',
   posts:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9.5a4 4 0 0 1 0 5"/>',
   back:'<path d="M15 5l-7 7 7 7"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.3-6.5 8-6.5s6.8 2.3 8 6.5"/>' };
 const tsIco=(k,s)=>`<svg width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TSI[k]}</svg>`;
 function tsShell(tab,body){
   const act=tuLink("tutor","active"), fresh=(TU.pros||[]).filter(p=>!p.status||p.status==="ended"||p.status==="declined"), open=(TU.tasks||[]).filter(t=>t.progress<t.goal), posts=((TU.eng&&TU.eng.posts)||[]).length;
-  const nav=[["home","home",tr("Overview","Übersicht","Resumen"),""],["board","users",tr("Students","Lernende","Alumnos"),act.length||""],["pros","pros",tr("Prospects","Interessierte","Interesados"),fresh.length||""],["tasks","tasks",tr("Practice","Übungen","Práctica"),open.length||""],["posts","posts",tr("Announcements","Ankündigungen","Avisos"),posts||""],["profile","user",tr("My profile","Mein Profil","Mi perfil"),tpDone(TPR.mine)?"":"!"]];
+  const nav=[["home","home",tr("Overview","Übersicht","Resumen"),""],["board","users",tr("Students","Lernende","Alumnos"),act.length||""],["groups","grid",tr("Groups","Gruppen","Grupos"),(TU.groups||[]).length||""],["pros","pros",tr("Prospects","Interessierte","Interesados"),fresh.length||""],["tasks","tasks",tr("Practice","Übungen","Práctica"),open.length||""],["posts","posts",tr("Announcements","Ankündigungen","Avisos"),posts||""],["profile","user",tr("My profile","Mein Profil","Mi perfil"),tpDone(TPR.mine)?"":"!"]];
   return `<div class="tsx"><aside class="tsx-side" aria-label="Tutor Studio">
       <div class="tsx-brand"><div style="font-size:19px;font-weight:800">Tutor Studio</div><div class="note" style="margin:2px 0 0;font-size:12px">Teach · Connect · Track · Engage</div></div>
       <nav class="tsx-nav">${nav.map(([k,ic,l,n])=>`<button class="tsx-ni ${tab===k?"on":""}" ${tab===k?'aria-current="page"':""} onclick="TU.tab='${k}';go('tutor')">${tsIco(ic)}${l}${n!==""?`<i>${n}</i>`:""}</button>`).join("")}
         <button class="tsx-ni" onclick="go('account')">${tsIco("back")}${tr("Profile","Profil","Perfil")}</button></nav></aside>
     <main style="min-width:0">${TU.err?`<div class="err">${esc(TU.err)}</div>`:""}${body}</main></div>`;
 }
-function tsFilters(){ const groups=[...new Set((TU.board||[]).map(b=>b.group).filter(Boolean))]; if(TU.grp&&!groups.includes(TU.grp)) TU.grp="";
-  return `<label class="sr-only" for="tsLang">${tr("Language","Sprache","Idioma")}</label><select id="tsLang" class="tsx-sel" onchange="TU.blang=this.value;tuBoardLoad()">${[["",tr("All languages","Alle Sprachen","Todos los idiomas")],["de","🇩🇪 "+ptLname("de")],["es","🇪🇸 "+ptLname("es")],["en","🇬🇧 "+ptLname("en")]].map(([k,l])=>`<option value="${k}" ${TU.blang===k?"selected":""}>${l}</option>`).join("")}</select>
-    ${groups.length?`<label class="sr-only" for="tsGrp">${tr("Group","Gruppe","Grupo")}</label><select id="tsGrp" class="tsx-sel" onchange="TU.grp=this.value;xr()"><option value="">${tr("All students","Alle Lernenden","Todos los alumnos")}</option>${groups.map(g=>`<option value="${esc(g)}" ${TU.grp===g?"selected":""}>${esc(g)}</option>`).join("")}</select>`:""}`; }
 function tsHead(title,sub,right){ return `<div class="tsx-head"><div><h1>${title}</h1>${sub?`<p class="note" style="margin:4px 0 0;font-size:14px">${sub}</p>`:""}</div><div class="tsx-tools">${right||""}</div></div>`; }
-const tsB=()=>(TU.board||[]).filter(b=>!TU.grp||b.group===TU.grp);
 // last week's numbers for a key: per student "prev" from the board
 function tsDelta(cur,prev,kind){ if(prev==null) return "";
   if(kind==="pts"){ if(cur==null||prev==null) return `<span class="tsx-eq">${tr("no data last week","letzte Woche keine Daten","sin datos la semana pasada")}</span>`; const d=Math.round(cur-prev); return d===0?`<span class="tsx-eq">= ${tr("last week","letzte Woche","semana pasada")}</span>`:`<span class="${d>0?"tsx-up":"tsx-dn"}">${d>0?"▲ +":"▼ "}${d} pts ${tr("vs last week","ggü. letzter Woche","vs semana pasada")}</span>`; }
@@ -9032,12 +9030,68 @@ function tsProsHelp(){ if(TU.reach===undefined){ TU.reach=null; setTimeout(tsRea
 function tpCopyText(t){ const ok=()=>bToast(tr("Copied","Kopiert","Copiado"));
   try{ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,()=>window.prompt("",t)); else window.prompt("",t); }catch(e){ window.prompt("",t); } }
 
+/* ---- 🎓 Groups (classes): level, language, when they meet ---- */
+async function tuGroupsLoad(){ try{ TU.groups=await tuRpc("pt_tutor_groups")||[]; }catch(e){ TU.groups=TU.groups||[]; } if(["tutor","tstud"].includes(S.screen)) xr(); }
+const tgLevel=name=>{ const g=(TU.groups||[]).find(x=>x.name===name); return g&&g.level; };
+function tsFilters(){
+  const names=[...new Set((TU.groups||[]).map(g=>g.name).concat((TU.board||[]).map(b=>b.group).filter(Boolean)))]; if(TU.grp&&!names.includes(TU.grp)) TU.grp="";
+  const lvls=[...new Set((TU.groups||[]).map(g=>g.level).filter(Boolean))].sort(); if(TU.lvl&&!lvls.includes(TU.lvl)) TU.lvl="";
+  const opt=(v,l,on)=>`<option value="${esc(v)}" ${on?"selected":""}>${esc(l)}</option>`;
+  return `<label class="sr-only" for="tsLang">${tr("Language","Sprache","Idioma")}</label><select id="tsLang" class="tsx-sel" onchange="TU.blang=this.value;tuBoardLoad()">${[["",tr("All languages","Alle Sprachen","Todos los idiomas")],["de","🇩🇪 "+ptLname("de")],["es","🇪🇸 "+ptLname("es")],["en","🇬🇧 "+ptLname("en")]].map(([k,l])=>opt(k,l,TU.blang===k)).join("")}</select>
+    ${lvls.length?`<label class="sr-only" for="tsLvl">${tr("Level","Niveau","Nivel")}</label><select id="tsLvl" class="tsx-sel" onchange="TU.lvl=this.value;TU.grp='';xr()">${opt("",tr("All levels","Alle Niveaus","Todos los niveles"),!TU.lvl)}${lvls.map(l=>opt(l,l,TU.lvl===l)).join("")}</select>`:""}
+    ${names.length?`<label class="sr-only" for="tsGrp">${tr("Group","Gruppe","Grupo")}</label><select id="tsGrp" class="tsx-sel" onchange="TU.grp=this.value;xr()">${opt("",tr("All groups","Alle Gruppen","Todos los grupos"),!TU.grp)}${names.filter(n=>!TU.lvl||tgLevel(n)===TU.lvl).map(n=>opt(n,n+(tgLevel(n)?" · "+tgLevel(n):""),TU.grp===n)).join("")}</select>`:""}`; }
+const tsB=()=>(TU.board||[]).filter(b=>(!TU.grp||b.group===TU.grp)&&(!TU.lvl||(b.group&&tgLevel(b.group)===TU.lvl)));
+let TG2=null;
+function tgOpen(id,afterLink){ const g=(TU.groups||[]).find(x=>x.id===id)||{}; TG2={ id:id||null, name:g.name||"", level:g.level||"", lang:g.lang||TU.blang||"", meets:g.meets||"", after:afterLink||null };
+  const old=document.getElementById("tgSheet"); if(old) old.remove(); const box=document.createElement("div"); box.className="sheet-bg"; box.id="tgSheet";
+  box.addEventListener("click",e=>{ if(e.target===box) box.remove(); }); document.body.appendChild(box); tgRender(); }
+function tgRender(){ const box=document.getElementById("tgSheet"); if(!box||!TG2) return; const ch=(on,lab,fn)=>`<button type="button" class="chip ${on?"on":""}" aria-pressed="${!!on}" onclick="${fn}">${lab}</button>`;
+  const inp="display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit";
+  box.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tgH"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="tgH" style="margin:0">${TG2.id?tr("Edit group","Gruppe bearbeiten","Editar grupo"):tr("New group","Neue Gruppe","Nuevo grupo")}</h3><button class="chip" aria-label="${tr("Close","Schließen","Cerrar")}" onclick="document.getElementById('tgSheet').remove()">✕</button></div>
+    <label style="display:block;margin-top:12px;font-size:13px;font-weight:800">${tr("Name","Name","Nombre")}<input id="tgName" maxlength="40" value="${esc(TG2.name)}" oninput="TG2.name=this.value" placeholder="${tr("e.g. Tuesday B1 English","z. B. Dienstag B1 Englisch","p. ej. Martes B1 inglés")}" style="${inp}"></label>
+    <p class="nplabel" style="margin:12px 0 6px">${tr("Level","Niveau","Nivel")}</p><div class="row" style="gap:6px">${["A1","A2","B1","B2","C1","C2"].map(l=>ch(TG2.level===l,l,`TG2.level=TG2.level==='${l}'?'':'${l}';tgRender()`)).join("")}</div>
+    <p class="nplabel" style="margin:12px 0 6px">${tr("Language","Sprache","Idioma")}</p><div class="row" style="gap:6px">${["de","es","en"].concat(TPL.filter(c=>!["de","es","en"].includes(c)&&TG2.lang===c)).map(c=>ch(TG2.lang===c,(PT_FLAG[c]?PT_FLAG[c]+" ":"")+esc(lname(c)),`TG2.lang=TG2.lang==='${c}'?'':'${c}';tgRender()`)).join("")}</div>
+    <label style="display:block;margin-top:12px;font-size:13px;font-weight:800">${tr("When (optional)","Wann (optional)","Cuándo (opcional)")}<input maxlength="40" value="${esc(TG2.meets)}" oninput="TG2.meets=this.value" placeholder="${tr("e.g. Tue & Thu 18:00","z. B. Di & Do 18:00","p. ej. Mar y Jue 18:00")}" style="${inp}"></label>
+    <button class="btn primary" style="margin-top:14px" onclick="tgSave()">${tr("Save group","Gruppe speichern","Guardar grupo")}</button>
+    ${TG2.id?`<button class="btn ghost" onclick="tgDelete(${TG2.id})">${tr("Delete group","Gruppe löschen","Borrar grupo")}</button>`:""}</div>`; }
+async function tgSave(){ if(!TG2||!TG2.name.trim()){ bToast(tr("Give the group a name","Gib der Gruppe einen Namen","Ponle un nombre al grupo")); return; }
+  try{ const id=await tuRpc("pt_tutor_group_save",{ p_id:TG2.id, p_name:TG2.name, p_level:TG2.level||null, p_lang:TG2.lang||null, p_meets:TG2.meets||null });
+    if(TG2.after) await tuRpc("pt_tutor_set_group",{ p_link:TG2.after, p_group:id });
+    const s=document.getElementById("tgSheet"); if(s) s.remove(); TG2=null; bToast(tr("Group saved","Gruppe gespeichert","Grupo guardado")); }
+  catch(e){ const m=String((e&&e.message)||e); bToast(m.includes("group_exists")?tr("You already have a group with this name","Du hast schon eine Gruppe mit diesem Namen","Ya tienes un grupo con ese nombre"):tuErr(e)); return; }
+  await tuGroupsLoad(); tuBoardLoad(); }
+async function tgDelete(id){ if(!window.confirm(tr("Delete this group? The students stay with you as 1-to-1.","Gruppe löschen? Die Lernenden bleiben bei dir (Einzelunterricht).","¿Borrar este grupo? Los alumnos siguen contigo (individual)."))) return;
+  try{ await tuRpc("pt_tutor_group_delete",{ p_id:id }); const s=document.getElementById("tgSheet"); if(s) s.remove(); TG2=null; if(TU.grp) TU.grp=""; bToast(tr("Group deleted","Gruppe gelöscht","Grupo borrado")); }catch(e){ bToast(tuErr(e)); }
+  await tuGroupsLoad(); tuBoardLoad(); }
+async function tgSetFor(link,val){ if(val==="new"){ tgOpen(null,link); return; }
+  try{ await tuRpc("pt_tutor_set_group",{ p_link:link, p_group:val?+val:null }); bToast(tr("Saved","Gespeichert","Guardado")); }catch(e){ bToast(tuErr(e)); }
+  await tuGroupsLoad(); tuBoardLoad(); }
+function tgPicker(b){ const G=TU.groups||[], cur=G.find(g=>g.name===b.group);
+  return `<label class="sr-only" for="tgPick">${tr("Group","Gruppe","Grupo")}</label><select id="tgPick" class="tsx-sel" style="width:100%;min-height:46px" onchange="tgSetFor(${b.id},this.value)">
+    <option value="" ${cur?"":"selected"}>${tr("No group (1-to-1)","Keine Gruppe (Einzelunterricht)","Sin grupo (individual)")}</option>
+    ${G.map(g=>`<option value="${g.id}" ${cur&&cur.id===g.id?"selected":""}>${esc(g.name)}${g.level?" · "+g.level:""}${g.meets?" · "+esc(g.meets):""}</option>`).join("")}
+    <option value="new">+ ${tr("New group…","Neue Gruppe…","Nuevo grupo…")}</option></select>`; }
+function tsGroupsPage(){ const G=TU.groups, B=TU.board||[], solo=B.filter(b=>!b.group).length;
+  const card=g=>{ const S2=B.filter(b=>b.group===g.name), act=S2.filter(b=>(b.days||[]).length).length, N=S2.reduce((a,b)=>a+(b.n||0),0), OK=S2.reduce((a,b)=>a+(b.ok||0),0), ids=S2.map(b=>b.id);
+    return `<div class="tsx-card" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="min-width:0"><b style="font-size:17px">${esc(g.name)}</b>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${g.level?`<span style="font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:#E7EDF6;color:#2F4B7C">${g.level}</span>`:""}${g.lang?`<span style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg)">${PT_FLAG[g.lang]||""} ${esc(lname(g.lang))}</span>`:""}${g.meets?`<span style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#FDF2D8;color:#8A5A00">🕒 ${esc(g.meets)}</span>`:""}</div></div>
+        <button class="chip" aria-label="${tr("Edit group","Gruppe bearbeiten","Editar grupo")}" onclick="tgOpen(${g.id})">${tr("Edit","Bearbeiten","Editar")}</button></div>
+      <div style="display:flex;gap:16px;font-size:13px;color:var(--muted)"><span><b style="font-size:20px;color:var(--ink)">${g.students}</b> ${tr("students","Lernende","alumnos")}</span><span><b style="font-size:20px;color:var(--ink)">${act}</b> ${tr("practised","geübt","practicaron")}</span><span><b style="font-size:20px;color:var(--ink)">${tuPct(OK,N)}</b> ${tr("right","richtig","bien")}</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="chip on" onclick="TU.grp=decodeURIComponent('${encodeURIComponent(g.name)}');TU.lvl='';TU.tab='home';xr()">${tr("Open dashboard","Dashboard öffnen","Abrir panel")}</button>
+        ${ids.length?`<button class="chip" onclick="tuAssign({ who:[{ label:decodeURIComponent('${encodeURIComponent(g.name+" · "+ids.length)}'), ids:[${ids.join(",")}] }], lang:'${g.lang&&["de","es","en"].includes(g.lang)?g.lang:"de"}' })">${tr("Assign practice","Übung zuweisen","Asignar práctica")}</button><button class="chip" onclick="tuPostOpen();TP.g=decodeURIComponent('${encodeURIComponent(g.name)}');tpRender()">${tr("Announce","Ankündigen","Avisar")}</button>`:""}</div></div>`; };
+  return tsHead(tr("Groups","Gruppen","Grupos"),tr("Your classes: by level, language and time. Filter the dashboard, assign practice or announce per group.","Deine Klassen nach Niveau, Sprache und Zeit. Dashboard filtern, Übungen oder Ankündigungen pro Gruppe.","Tus clases por nivel, idioma y hora. Filtra el panel, asigna práctica o avisa por grupo."),`<button class="btn primary" style="width:auto;margin:0;padding:0 18px;min-height:42px" onclick="tgOpen()">+ ${tr("New group","Neue Gruppe","Nuevo grupo")}</button>`)+
+    (G===undefined||G===null?`<p class="note">${tr("Loading…","Lädt…","Cargando…")}</p>`:G.length?`<div class="tsx-k3">${G.map(card).join("")}</div>`
+      :`<div class="tsx-card"><h3>${tr("No groups yet","Noch keine Gruppen","Aún no hay grupos")}</h3><p class="tsx-sub">${tr("Create one per class, e.g. “Tuesday B1 English”, then put students in it from their page.","Erstelle eine pro Klasse, z. B. „Dienstag B1 Englisch“, und ordne Lernende auf ihrer Seite zu.","Crea uno por clase, p. ej. «Martes B1 inglés», y añade alumnos desde su página.")}</p><button class="btn primary" style="width:auto" onclick="tgOpen()">+ ${tr("New group","Neue Gruppe","Nuevo grupo")}</button></div>`)+
+    (B.length?`<p class="note" style="margin:6px 0 0">${tr(`${solo} 1-to-1 student${solo===1?"":"s"} (no group)`,`${solo} Einzel-Lernende (ohne Gruppe)`,`${solo} alumno${solo===1?"":"s"} individual${solo===1?"":"es"} (sin grupo)`)}</p>`:"")+
+    `<div class="tsx-card" style="margin-top:16px;background:#FFF8F2;border-color:#F7D9C6"><h3>⚔️ ${tr("Coming soon: Battle of the classes","Bald: Klassen-Duell","Pronto: Batalla de clases")}</h3><p class="tsx-sub" style="margin:0">${tr("Put two groups against each other in a practice challenge.","Lass zwei Gruppen in einer Übungs-Challenge gegeneinander antreten.","Enfrenta a dos grupos en un reto de práctica.")}</p></div>`; }
+
 /* ---- 📊 Teacher Board (step 2: Track) · data only for active students who agreed ---- */
 async function tuBoardLoad(){
   if(!(TU.me&&TU.me.tutor_on)) return; let tz="Europe/Berlin"; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz; }catch(e){}
   try{ TU.board=await tuRpc("pt_tutor_board",{ p_tz:tz, p_lang:TU.blang||null })||[]; TU.berr=""; }
   catch(e){ TU.board=TU.board||[]; TU.berr=tuErr(e); }
-  tuTasksLoad(); tuEngLoad();
+  tuTasksLoad(); tuEngLoad(); tuGroupsLoad();
   if(S.screen==="tutor"||S.screen==="tstud") xr();
 }
 function tuDayKeys(){ return Array.from({ length:7 },(_,k)=>{ const d=new Date(Date.now()-(6-k)*864e5); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }); }
@@ -9067,9 +9121,6 @@ function tuBars(per,dark){ const K=tuDayKeys(), v=K.map(k=>(per&&per[k])||0), mx
       <i style="display:block;width:100%;max-width:30px;height:${Math.max(4,Math.round(x/mx*62))}px;border-radius:7px;background:${x?(i===6?"#F2B544":dark?"#F25C3B":"#2A8C82"):(dark?"rgba(255,255,255,.16)":"#E6E0D7")}"></i>
       <span style="font-size:11px;font-weight:700;${dark?"color:rgba(255,255,255,.7)":"color:#5B6474"}">${L[(new Date(K[i]+"T12:00:00").getDay()+6)%7]}</span></div>`).join("")}</div>`; }
 function tuStatTiles(items){ return `<div class="brstats">${items.map(([e,bg,v,l])=>`<div><i style="background:${bg}">${e}</i><b>${v}</b><span>${l}</span></div>`).join("")}</div>`; }
-async function tuLabel(id){ const b=(TU.board||[]).find(x=>x.id===id); if(!b) return;
-  const v=window.prompt(tr("Group name (e.g. Tuesday B1). Leave empty to remove.","Gruppenname (z. B. Dienstag B1). Leer lassen zum Entfernen.","Nombre del grupo (p. ej. Martes B1). Déjalo vacío para quitarlo."), b.group||""); if(v===null) return;
-  try{ await tuRpc("pt_tutor_label",{ p_id:id, p_label:v }); b.group=v.trim().slice(0,40)||null; bToast(tr("Saved","Gespeichert","Guardado")); }catch(e){ bToast(tuErr(e)); } xr(); }
 VIEWS.tstud = function(){
   const top=`<div class="topline"><button class="chip" onclick="TU.tab='board';go('tutor')">${uiBack()} ${tr("Students","Lernende","Alumnos")}</button><span></span></div>`;
   const b=(TU.board||[]).find(x=>x.id===TU.sel); if(!b) return top+`<p class="note center" style="margin-top:40px">${tr("Student not found","Nicht gefunden","No encontrado")}</p>`;
@@ -9095,8 +9146,7 @@ VIEWS.tstud = function(){
     ${(b.mist||[]).length?`<div class="card"><h3>✏️ ${tr("Latest mistakes","Letzte Fehler","Últimos errores")}</h3>${b.mist.map(m=>`<div style="padding:8px 0;border-top:1px solid var(--line);font-size:15px"><s style="color:#B8371C">${esc(m.w||"")}</s><br><b style="color:#1E6B63">✓ ${esc(m.r||"")}</b></div>`).join("")}</div>`:""}
     </div><div>
     <div class="card"><h3>📝 ${tr("Practice assigned","Zugewiesene Übungen","Práctica asignada")}</h3>${tasks.length?tasks.map(t=>taRow(t,`<button class="chip" aria-label="${tr("Cancel","Abbrechen","Cancelar")}" onclick="if(confirm('${tr("Cancel this practice?","Diese Übung zurücknehmen?","¿Cancelar esta práctica?")}')) tuRpc('pt_tutor_task_cancel',{p_id:${t.id}}).then(tuTasksLoad).catch(e=>bToast(tuErr(e)))">✕</button>`)).join(""):`<p class="note" style="margin:0">${tr("Nothing assigned yet.","Noch nichts zugewiesen.","Nada asignado aún.")}</p>`}</div>
-    <div class="card"><h3>🏷️ ${tr("Group","Gruppe","Grupo")}</h3><p class="note" style="margin-top:0">${b.group?esc(b.group):tr("No group (1-to-1)","Keine Gruppe (Einzelunterricht)","Sin grupo (individual)")}</p>
-      <button class="btn secondary" onclick="tuLabel(${b.id})">${b.group?tr("Change group","Gruppe ändern","Cambiar grupo"):tr("Add to a group","Einer Gruppe zuordnen","Añadir a un grupo")}</button></div>
+    <div class="card"><h3>🏷️ ${tr("Group","Gruppe","Grupo")}</h3><p class="note" style="margin-top:0">${tr("Put this student in one of your classes, or keep them 1-to-1.","Ordne die Person einer Klasse zu oder lass sie im Einzelunterricht.","Pon a este alumno en una de tus clases o déjalo individual.")}</p>${tgPicker(b)}</div>
     </div></div>
     <p class="note center" style="margin:6px 0 10px">🔒 ${tr("You see practice results only. Never chats, notes or partners.","Du siehst nur Übungsergebnisse. Nie Chats, Notizen oder Partner.","Solo ves resultados de práctica. Nunca chats, notas ni compañeros.")}</p>
     <button class="btn ghost" onclick="if(confirm(tuEndTxt())) tuRpc('pt_tutor_end',{p_id:${b.id}}).then(()=>{ bToast('${tr("Connection ended","Verbindung beendet","Conexión terminada")}'); TU.board=null; TU.busy=false; tuOpen(); }).catch(e=>bToast(tuErr(e)))">${tr("End connection","Verbindung beenden","Terminar conexión")}</button>`);
