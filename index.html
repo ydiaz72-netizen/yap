@@ -8631,15 +8631,17 @@ const TU_ERR={
   not_admin:["Admins only","Nur für Admins","Solo para admins"],
   slow_down:["That's a lot of invitations today. Try again tomorrow","Das sind viele Einladungen heute. Versuch es morgen wieder","Son muchas invitaciones hoy. Prueba mañana"]
 };
-function tuErr(e){ const m=String((e&&e.message)||e||""); const k=Object.keys(TU_ERR).find(k=>m.includes(k)); return k?tr(...TU_ERR[k]):bErr(e); }
-async function tuRpc(fn,args){ const { data, error } = await A.sb.rpc(fn,args||{}); if(error) throw error; return data; }
+function tuErr(e){ if(isNetErr(e)) return tr("Connection hiccup. Check your internet and try again.","Verbindungsproblem. Prüfe dein Internet und versuch es nochmal.","Problema de conexión. Revisa tu internet e inténtalo de nuevo."); const m=String((e&&e.message)||e||""); const k=Object.keys(TU_ERR).find(k=>m.includes(k)); return k?tr(...TU_ERR[k]):bErr(e); }
+const isNetErr=e=>/load failed|failed to fetch|networkerror|network request failed|fetch failed/i.test(String((e&&(e.message||e.details))||e||""));
+async function tuRpc(fn,args){ for(let i=0;;i++){ try{ const { data, error } = await A.sb.rpc(fn,args||{}); if(error) throw error; return data; }
+  catch(e){ if(i<2&&isNetErr(e)){ await new Promise(r=>setTimeout(r,700*(i+1))); continue; } throw e; } } }
 async function tuLoad(which){
   if(!A.user||!A.sb||TU.busy) return; TU.busy=true; TU.err="";
   try{
     TU.me=await tuRpc("pt_tutor_me")||{};
     TU.links=await tuRpc("pt_tutor_links")||[];
     if(which==="tutor" && TU.me.tutor_on) TU.pros=await tuRpc("pt_tutor_prospects")||[];
-    if(which==="student") TU.hosts=await tuRpc("pt_tutor_hosts_met")||[];
+    if(which==="student"){ try{ TU.hosts=await tuRpc("pt_tutor_hosts_met")||[]; }catch(e){ TU.hosts=TU.hosts||[]; if(!isNetErr(e)) throw e; } }
   }catch(e){ TU.err=tuErr(e); TU.links=TU.links||[]; }
   TU.busy=false; if(S.screen==="tutor"||S.screen==="mytutors") xr();
   if(which==="tutor"){ tuBoardLoad(); tpMineLoad(); }
@@ -8721,7 +8723,8 @@ VIEWS.mytutors = function(){
   const me=TU.me, inv=tuLink("student","pending").filter(l=>l.started_by==="tutor"), asked=tuLink("student","pending").filter(l=>l.started_by==="student"), act=tuLink("student","active"), hosts=TU.hosts||[];
   return `${top}<h1 style="margin-bottom:4px">📚 ${tr("My tutors","Meine Lehrkräfte","Mis profes")}</h1>
     <p class="sub">${tr("Learn with a tutor you met in a session. They can follow your practice and give you exercises.","Lerne mit einer Lehrkraft aus einer Session. Sie kann dein Üben verfolgen und dir Aufgaben geben.","Aprende con un profe que conociste en una sesión. Puede seguir tu práctica y darte ejercicios.")}</p>
-    ${TU.err?`<div class="err">${esc(TU.err)}</div>`:""}
+    ${TU.err?`<div class="err" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${esc(TU.err)} <button class="chip" onclick="tuMine()">↻ ${tr("Try again","Nochmal","Reintentar")}</button></div>`:""}
+    <button class="btn secondary" style="margin:0 0 12px" onclick="thOpen()">🔎 ${tr("Find a teacher (Teacher Hub)","Lehrkraft finden","Buscar profe (directorio)")}</button>
     ${inv.length?`<div class="card"><h3>📩 ${tr("Invitations","Einladungen","Invitaciones")}</h3>${inv.map(l=>tuRow(l,
       `<button class="chip" onclick="tpOpen('${l.user_id}')">${tr("Profile","Profil","Perfil")}</button> <button class="chip on" onclick="tuConsent('accept',${l.id})">${tr("See","Ansehen","Ver")}</button> <button class="chip" onclick="tuDo('pt_tutor_answer',{p_id:${l.id},p_yes:false},'${tr("Declined","Abgelehnt","Rechazada")}')">${tr("No thanks","Nein danke","No, gracias")}</button>`,
       tr("Invited you to join their class","Lädt dich in die Klasse ein","Te invita a su clase"))).join("")}</div>`:""}
@@ -10359,7 +10362,7 @@ async function dmPick(){
   DM.picking=!DM.picking; xr();
   if(DM.picking && !DM.contacts){ try{ const { data } = await A.sb.rpc("pt_dm_contacts"); DM.contacts=data||[]; }catch(e){ DM.contacts=[]; } xr(); }
 }
-function dmAv(url,name){ return url?`<img class="avs" src="${esc(url)}" alt="" style="width:40px;height:40px">`:`<span class="avs" style="width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;background:var(--line);border-radius:50%;font-weight:800">${esc((name||"?").charAt(0).toUpperCase())}</span>`; }
+function dmAv(url,name){ return url?`<img class="avs" src="${esc(url)}" alt="" style="width:40px;height:40px" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;avs&quot; style=&quot;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;background:var(--line);border-radius:50%;font-weight:800&quot;>${esc((name||"?").charAt(0).toUpperCase()).replace(/'/g,"")}</span>'">`:`<span class="avs" style="width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;background:var(--line);border-radius:50%;font-weight:800">${esc((name||"?").charAt(0).toUpperCase())}</span>`; }
 VIEWS.inbox = function(){
   const th=DM.threads;
   return `<div class="topline"><button class="chip" onclick="goHome()">${uiBack()} ${tr("Home","Start","Inicio")}</button><span>💬 ${tr("Messages","Nachrichten","Mensajes")}</span></div>
