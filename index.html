@@ -4086,7 +4086,7 @@ async function raCheck(){
   if(!A.user || !A.sb) return;
   try{
     const [a,c,f]=await Promise.all([A.sb.rpc("pt_is_admin"), A.sb.rpc("pt_admin_report_count"), A.sb.rpc("pt_feedback_count")]);
-    RA.admin=!!(a&&a.data); RA.count=(c&&c.data)||0; FB.count=(f&&f.data)||0;
+    RA.admin=!!(a&&a.data); RA.count=(c&&c.data)||0; FB.count=(f&&f.data)||0; if(RA.admin) taaCount();
     if(S.screen==="account") xr();
   }catch(e){}
 }
@@ -4098,6 +4098,7 @@ function raCard(){
     <button class="btn secondary" onclick="ndOpen()">📧 Incomplete profiles</button>
     <button class="btn secondary" onclick="fbAdminOpen()">💡 Feedback${FB.count?` <span class="chbadge">${FB.count}</span>`:""}</button>
     <button class="btn secondary" onclick="stOpen()">📊 Stats · Statistiken</button>
+    <button class="btn secondary" onclick="taaOpen()">🎓 Tutor applications${TAA.count?` <span class="chbadge">${TAA.count}</span>`:""}</button>
     <button class="btn secondary" onclick="dsOpen()">🎙️ Audio studio · German exam</button></div>`;
 }
 /* ---------- 📧 Admin: members without languages. The app prepares the email (you send it from your own email, BCC) and sends each a 🔔. ---------- */
@@ -8612,6 +8613,10 @@ const TU_ERR={
   tutor_already:["You're already connected or waiting for an answer","Ihr seid schon verbunden oder wartet auf eine Antwort","Ya estáis conectados o esperando respuesta"],
   tutor_not_pending:["This request isn't open anymore","Diese Anfrage ist nicht mehr offen","Esta solicitud ya no está abierta"],
   blocked_user:["You can't connect with this person","Du kannst dich mit dieser Person nicht verbinden","No puedes conectar con esta persona"],
+  tutor_not_approved:["Tutor Studio needs an approved application first","Tutor Studio braucht zuerst eine Freischaltung","Tutor Studio necesita primero una solicitud aprobada"],
+  tutor_apply_short:["Tell us a bit more (at least 20 characters)","Erzähl etwas mehr (mind. 20 Zeichen)","Cuéntanos un poco más (mín. 20 caracteres)"],
+  tutor_apply_wait:["You can apply again 7 days after the last answer","Neue Bewerbung 7 Tage nach der letzten Antwort möglich","Puedes volver a solicitar 7 días después de la respuesta"],
+  not_admin:["Admins only","Nur für Admins","Solo para admins"],
   slow_down:["That's a lot of invitations today. Try again tomorrow","Das sind viele Einladungen heute. Versuch es morgen wieder","Son muchas invitaciones hoy. Prueba mañana"]
 };
 function tuErr(e){ const m=String((e&&e.message)||e||""); const k=Object.keys(TU_ERR).find(k=>m.includes(k)); return k?tr(...TU_ERR[k]):bErr(e); }
@@ -8627,7 +8632,7 @@ async function tuLoad(which){
   TU.busy=false; if(S.screen==="tutor"||S.screen==="mytutors") xr();
   if(which==="tutor"){ tuBoardLoad(); tpMineLoad(); }
 }
-function tuOpen(){ TU.pros=null; TU.board=null; TU.sess=null; TU.hosted=undefined; TPR.form=null; go("tutor"); tuLoad("tutor"); }
+function tuOpen(){ TU.pros=null; TU.board=null; TU.sess=null; TU.hosted=undefined; TU.reach=undefined; TPR.form=null; go("tutor"); tuLoad("tutor"); }
 function tuMine(){ TU.hosts=null; go("mytutors"); tuLoad("student"); }
 function tuWhen(iso){ try{ return new Date(iso).toLocaleDateString(uiLoc(),{day:"numeric",month:"short"}); }catch(e){ return ""; } }
 function tuSwitch(on,label,sub,fn){
@@ -8723,16 +8728,16 @@ VIEWS.tutor = function(){
   if(!A.user) return `${top}<p class="note center" style="margin-top:40px">${tr("Please sign in first","Bitte zuerst anmelden","Primero entra en tu cuenta")}</p>`;
   if(TU.links===null||!TU.me) return `${top}<p class="note center" style="margin-top:40px">${tr("Loading…","Lädt…","Cargando…")}</p>`;
   const me=TU.me;
-  if(!me.tutor_on) return `${top}<h1 style="margin-bottom:4px">🧑‍🏫 Tutor Studio</h1>
-    <p class="sub">${tr("For tutors who teach on PonteTalk. Free during the beta.","Für Lehrkräfte, die auf PonteTalk unterrichten. Kostenlos in der Beta.","Para profes que enseñan en PonteTalk. Gratis durante la beta.")}</p>
-    <div class="card"><div style="padding:3px 0">👋 <b>${tr("Connect","Verbinden","Conectar")}</b> · ${tr("invite people from your sessions who allow it","lade Leute aus deinen Sessions ein, die es erlauben","invita a gente de tus sesiones que lo permita")}</div>
-      <div style="padding:3px 0">✅ <b>${tr("They agree first","Sie stimmen zuerst zu","Primero aceptan")}</b> · ${tr("nothing is shared until a student says yes","nichts wird geteilt, bis jemand Ja sagt","no se comparte nada hasta que digan que sí")}</div>
-      <div style="padding:3px 0">📊 <b>${tr("Coming next","Als Nächstes","Próximamente")}</b> · ${tr("Teacher Board and assigned practice","Teacher Board und Aufgaben","Teacher Board y tareas")}</div>
-      ${!me.adult?`<p class="note" style="margin:8px 0 0">⚠️ ${tr("Confirm you're 18+ in your exchange profile first.","Bestätige zuerst im Tandem-Profil, dass du 18+ bist.","Primero confirma en tu perfil de intercambio que tienes 18+.")}</p>`:""}
-      <button class="btn primary" style="margin-top:12px" onclick="tuSet('tutor_on')">${tr("Turn on Tutor Studio","Tutor Studio einschalten","Activar Tutor Studio")}</button></div>`;
+  if(!me.tutor_on) return tuApplyView(top,me);
   const req=tuLink("tutor","pending").filter(l=>l.started_by==="student"), wait=tuLink("tutor","pending").filter(l=>l.started_by==="tutor"), act=tuLink("tutor","active"), pros=TU.pros||[], fresh=pros.filter(p=>!p.status||p.status==="ended"||p.status==="declined");
+  const proRow=p=>{ const st=p.status, mine=act.concat(wait).find(l=>l.user_id===p.user_id);
+    const right=mine&&mine.status==="active"?`<span class="note" style="margin:0">✅ ${tr("Student","Lernende/r","Alumno")}</span>`
+      : st==="pending"?`<span class="note" style="margin:0">⏳ ${tr("Invited","Eingeladen","Invitado")}</span>`
+      : st?`<span class="note" style="margin:0">${tr("Invited before","Schon eingeladen","Ya invitado")}</span>`
+      : `<button class="chip on" onclick="tuDo('pt_tutor_invite',{p_student:'${p.user_id}'},'📩 ${tr("Invitation sent","Einladung gesendet","Invitación enviada")}')">${tr("Invite as student","Als Lernende/n einladen","Invitar como alumno")}</button>`;
+    return tuRow(p,right,esc(p.session||"")+(p.met_at?" · "+tuWhen(p.met_at):"")); };
   let body;
-  if(TU.tab==="pros") body=tsHead(tr("Prospects","Interessierte","Interesados"),tr("People who joined your sessions in the last 90 days and allow tutor invitations","Leute aus deinen Sessions der letzten 90 Tage, die Einladungen erlauben","Personas de tus sesiones de los últimos 90 días que permiten invitaciones"))+
+  if(TU.tab==="pros") body=tsHead(tr("Prospects","Interessierte","Interesados"),tr("People who joined your sessions in the last 90 days and allow tutor invitations","Leute aus deinen Sessions der letzten 90 Tage, die Einladungen erlauben","Personas de tus sesiones de los últimos 90 días que permiten invitaciones"))+tsProsHelp()+
     `<div class="tsx-card">${TU.pros===null?`<p class="note">${tr("Loading…","Lädt…","Cargando…")}</p>`:pros.length?pros.map(proRow).join("")
       :`<p class="note" style="margin:0">${tr("No one yet. Host a session, and people who allow tutor invitations will show up here.","Noch niemand. Leite eine Session: Leute, die Einladungen erlauben, erscheinen hier.","Nadie todavía. Organiza una sesión y aquí aparecerá quien permita invitaciones.")}</p>`}
       <p class="note" style="margin:12px 0 0;font-size:13px">🔒 ${tr("One invitation per person. You only see their name and photo until they say yes.","Eine Einladung pro Person. Du siehst nur Name und Foto, bis sie Ja sagen.","Una invitación por persona. Solo ves su nombre y foto hasta que digan que sí.")}</p></div>
@@ -8877,7 +8882,7 @@ function tpTog(k,v){ const a=TPR.form[k], i=a.indexOf(v); if(i>=0) a.splice(i,1)
 async function tpSave(){ const F=TPR.form; if(F.visible&&(!F.headline.trim()||!F.bio.trim()||!F.teaches.length)){ bToast(tr("Add a headline, a few words about you and a language before making it public","Füge Überschrift, ein paar Worte über dich und eine Sprache hinzu, bevor du es veröffentlichst","Añade titular, unas palabras sobre ti y un idioma antes de publicarlo")); return; }
   try{ TPR.mine=await tuRpc("pt_tutor_profile_save",{ p_headline:F.headline, p_bio:F.bio, p_teaches:F.teaches, p_levels:F.levels, p_formats:F.formats, p_visible:F.visible }); TPR.form=null; bToast(tr("Profile saved","Profil gespeichert","Perfil guardado")); }
   catch(e){ bToast(tuErr(e)); } xr(); }
-function tpCopy(){ const l=tpLink(); try{ navigator.clipboard.writeText(l).then(()=>bToast(tr("Link copied","Link kopiert","Enlace copiado"))); }catch(e){ window.prompt("",l); } }
+function tpCopy(){ if(!(TPR.mine&&TPR.mine.visible)){ bToast(tr("Make your profile public first","Mach dein Profil zuerst öffentlich","Primero haz público tu perfil")); TU.tab="profile"; go("tutor"); return; } tpCopyText(tpLink()); }
 function tpOpen(uid){ TPR.uid=uid; TPR.view=undefined; go("tprof"); tpLoad(); }
 async function tpLoad(){ if(!(A.user&&A.sb)||!TPR.uid||TPR.busy) return; TPR.busy=true;
   try{ TPR.view=await tuRpc("pt_tutor_profile",{ p_user:TPR.uid }); }catch(e){ TPR.view=null; } TPR.busy=false; if(S.screen==="tprof") xr(); }
@@ -8964,6 +8969,68 @@ function tsHigh(B){ const withN=B.filter(b=>(b.n||0)>0);
     row("📈","#DDEFEC",tr("Most improved","Größter Fortschritt","Más mejorado"),imp&&imp.b,imp?tr(`+${imp.d} pts right vs last week`,`+${imp.d} Pkt. richtig ggü. letzter Woche`,`+${imp.d} pts vs semana pasada`):"")+
     row("⚠️","#FCE6DF",tr("Needs attention","Braucht Aufmerksamkeit","Necesita atención"),att,att?(!(att.days||[]).length?(att.last_at?tr(`No practice since ${tuWhen(att.last_at)}`,`Kein Üben seit ${tuWhen(att.last_at)}`,`Sin práctica desde ${tuWhen(att.last_at)}`):tr("No practice yet","Noch nicht geübt","Aún sin práctica")):tr(`${tuPct(att.ok,att.n)} right this week`,`${tuPct(att.ok,att.n)} richtig diese Woche`,`${tuPct(att.ok,att.n)} bien esta semana`)):"");
   return `<div class="tsx-card"><h3>${tr("Highlights","Highlights","Destacados")}</h3><p class="tsx-sub">${tr("This week","Diese Woche","Esta semana")}</p>${body||`<p class="note" style="margin:0">${tr("Highlights appear once your students practise.","Highlights erscheinen, sobald deine Lernenden üben.","Los destacados aparecen cuando tus alumnos practiquen.")}</p>`}</div>`; }
+
+/* ---- 🎓 apply for Tutor Studio (admin approves) ---- */
+const TAP={ about:"", teaches:[] };
+function tuApplyView(top,me){ const a=me.app, st=a&&a.status;
+  const intro=`<h1 style="margin-bottom:4px">🧑‍🏫 Tutor Studio</h1><p class="sub">${tr("For language teachers on PonteTalk. Free during the beta.","Für Sprachlehrkräfte auf PonteTalk. Kostenlos in der Beta.","Para profes de idiomas en PonteTalk. Gratis durante la beta.")}</p>
+    <div class="card"><div style="padding:3px 0">👋 <b>${tr("Connect","Verbinden","Conectar")}</b> · ${tr("meet students in your free sessions and invite them","triff Lernende in deinen kostenlosen Sessions und lade sie ein","conoce alumnos en tus sesiones gratis e invítalos")}</div>
+      <div style="padding:3px 0">📊 <b>${tr("Track","Verfolgen","Seguir")}</b> · ${tr("see their practice, weak spots and mistakes","sieh ihr Üben, Schwächen und Fehler","ve su práctica, puntos débiles y errores")}</div>
+      <div style="padding:3px 0">📝 <b>${tr("Engage","Motivieren","Motivar")}</b> · ${tr("assign practice in real games, nudge, announce","Übungen in echten Spielen, Erinnerungen, Ankündigungen","asigna práctica en juegos reales, recuerda, avisa")}</div></div>`;
+  if(st==="approved") return top+intro+`<div class="card center"><h3>🎉 ${tr("You're approved!","Du bist freigeschaltet!","¡Estás aprobado!")}</h3><button class="btn primary" onclick="tuSet('tutor_on')">${tr("Turn on Tutor Studio","Tutor Studio einschalten","Activar Tutor Studio")}</button></div>`;
+  if(st==="pending") return top+intro+`<div class="card center"><div style="font-size:40px" aria-hidden="true">⏳</div><h3>${tr("Application received","Bewerbung erhalten","Solicitud recibida")}</h3>
+    <p class="note">${tr(`Sent ${tuWhen(a.created_at)}. We'll let you know with a notification, usually within 2 days.`,`Gesendet am ${tuWhen(a.created_at)}. Du bekommst eine Benachrichtigung, meist innerhalb von 2 Tagen.`,`Enviada el ${tuWhen(a.created_at)}. Te avisaremos con una notificación, normalmente en 2 días.`)}</p></div>`;
+  const wait=st==="declined"&&a.decided_at&&Date.now()-new Date(a.decided_at).getTime()<7*864e5;
+  const ch=(on,lab,fn)=>`<button type="button" class="chip ${on?"on":""}" aria-pressed="${!!on}" onclick="${fn}">${lab}</button>`;
+  return top+intro+(st==="declined"?`<div class="card" style="border-color:#F7D9C6;background:#FFF8F2"><h3>${tr("Not approved this time","Diesmal nicht freigeschaltet","No aprobada esta vez")}</h3>${a.note?`<p style="margin:4px 0">“${esc(a.note)}”</p>`:""}
+      <p class="note" style="margin:0">${wait?tr(`You can apply again from ${tuWhen(new Date(new Date(a.decided_at).getTime()+7*864e5).toISOString())}.`,`Du kannst dich ab ${tuWhen(new Date(new Date(a.decided_at).getTime()+7*864e5).toISOString())} erneut bewerben.`,`Puedes volver a solicitarlo desde el ${tuWhen(new Date(new Date(a.decided_at).getTime()+7*864e5).toISOString())}.`):tr("You can apply again below.","Du kannst dich unten erneut bewerben.","Puedes volver a solicitarlo abajo.")}</p></div>`:"")+
+    (wait?"":`<div class="card"><h3>${tr("Apply to teach","Als Lehrkraft bewerben","Solicita enseñar")}</h3><p class="note" style="margin-top:0">${tr("A short check keeps PonteTalk safe for learners. We read every application.","Eine kurze Prüfung hält PonteTalk sicher für Lernende. Wir lesen jede Bewerbung.","Una revisión corta mantiene PonteTalk seguro. Leemos cada solicitud.")}</p>
+      <p class="nplabel" style="margin:10px 0 6px">${tr("I teach","Ich unterrichte","Enseño")}</p><div class="row" style="gap:6px">${TPL.map(c=>ch(TAP.teaches.includes(c),esc(lname(c)),`tapTog('${c}')`)).join("")}</div>
+      <label style="display:block;margin-top:14px;font-size:13px;font-weight:800">${tr("About your teaching","Über deinen Unterricht","Sobre tu forma de enseñar")}
+        <textarea maxlength="800" rows="5" oninput="TAP.about=this.value" placeholder="${tr("Your experience, who you teach, how you teach… (at least 20 characters)","Deine Erfahrung, wen und wie du unterrichtest… (mind. 20 Zeichen)","Tu experiencia, a quién y cómo enseñas… (mín. 20 caracteres)")}" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical">${esc(TAP.about)}</textarea></label>
+      ${!me.adult?`<p class="note" style="margin:8px 0 0">⚠️ ${tr("Confirm you're 18+ in your exchange profile first.","Bestätige zuerst im Tandem-Profil, dass du 18+ bist.","Primero confirma en tu perfil de intercambio que tienes 18+.")}</p>`:""}
+      <button class="btn primary" style="margin-top:12px" onclick="tapSend()">${tr("Send application","Bewerbung senden","Enviar solicitud")}</button></div>`); }
+function tapTog(c){ const i=TAP.teaches.indexOf(c); if(i>=0) TAP.teaches.splice(i,1); else TAP.teaches.push(c); xr(); }
+async function tapSend(){ if(TAP.about.trim().length<20){ bToast(tr("Tell us a bit more (at least 20 characters)","Erzähl etwas mehr (mind. 20 Zeichen)","Cuéntanos un poco más (mín. 20 caracteres)")); return; }
+  try{ await tuRpc("pt_tutor_apply",{ p_about:TAP.about, p_teaches:TAP.teaches }); bToast("📨 "+tr("Application sent!","Bewerbung gesendet!","¡Solicitud enviada!")); TAP.about=""; TAP.teaches=[]; }
+  catch(e){ bToast(tuErr(e)); } TU.busy=false; tuLoad("tutor"); }
+/* ---- admin: tutor applications ---- */
+const TAA={ list:null, count:0 };
+async function taaCount(){ try{ const { data }=await A.sb.rpc("pt_admin_tutor_count"); TAA.count=data||0; if(S.screen==="account") xr(); }catch(e){} }
+function taaOpen(){ TAA.list=null; go("tutorapps"); taaLoad(); }
+async function taaLoad(){ try{ TAA.list=await tuRpc("pt_admin_tutor_apps")||[]; }catch(e){ TAA.list=[]; bToast(tuErr(e)); } if(S.screen==="tutorapps") xr(); }
+async function taaDecide(uid,yes){ let note=null; if(!yes){ note=window.prompt("Optional note for the applicant (they'll see it) · Optionale Notiz",""); if(note===null) return; }
+  else if(!window.confirm("Approve and switch on Tutor Studio for this person? · Freischalten?")) return;
+  try{ await tuRpc("pt_admin_tutor_decide",{ p_user:uid, p_yes:yes, p_note:note }); bToast(yes?"✅ Approved · Freigeschaltet":"Declined · Abgelehnt"); }catch(e){ bToast(tuErr(e)); } taaLoad(); taaCount(); }
+WIDE.tutorapps="md"; NAV_TAB.tutorapps="profile";
+VIEWS.tutorapps = function(){ const top=`<div class="topline"><button class="chip" onclick="go('account')">${uiBack()} ${tr("Profile","Profil","Perfil")}</button><span>🎓 Admin</span></div>`;
+  if(TAA.list===null) return top+`<p class="note center" style="margin-top:40px">${tr("Loading…","Lädt…","Cargando…")}</p>`;
+  const P=TAA.list.filter(a=>a.status==="pending"), D=TAA.list.filter(a=>a.status!=="pending");
+  const item=a=>`<div class="card"><div style="display:flex;gap:12px;align-items:center">${dmAv(a.avatar_url,a.name)}<div style="flex:1;min-width:0"><b>${esc(a.name||"—")}</b><div class="note" style="margin:0;font-size:13px;overflow-wrap:anywhere">${esc(a.email||"")} · ${tr("member since","Mitglied seit","miembro desde")} ${tuWhen(a.member_since)} · ${a.hosted} ${tr("sessions hosted","Sessions geleitet","sesiones")}</div></div>
+      ${a.status!=="pending"?`<span class="chip" style="cursor:default">${a.status==="approved"?"✅":"❌"} ${a.status}</span>`:""}</div>
+    ${(a.teaches||[]).length?`<div class="row" style="gap:6px;margin-top:8px">${a.teaches.map(c=>`<span class="chip" style="cursor:default">${esc(lname(c))}</span>`).join("")}</div>`:""}
+    <p style="margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(a.about||"")}</p>${a.note?`<p class="note" style="margin:6px 0 0">📝 ${esc(a.note)}</p>`:""}
+    <p class="note" style="margin:6px 0 0;font-size:12px">${tr("Applied","Beworben","Solicitado")} ${tuWhen(a.created_at)}</p>
+    ${a.status==="pending"?`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" style="margin:0" onclick="taaDecide('${a.user_id}',true)">✅ ${tr("Approve","Freischalten","Aprobar")}</button><button class="btn secondary" style="margin:0" onclick="taaDecide('${a.user_id}',false)">${tr("Decline","Ablehnen","Rechazar")}</button></div>`
+      :a.status==="approved"?`<button class="btn ghost" style="margin-top:8px" onclick="taaDecide('${a.user_id}',false)">${tr("Remove Tutor Studio access","Tutor-Studio-Zugang entziehen","Quitar acceso")}</button>`:""}</div>`;
+  return top+`<h1>🎓 ${tr("Tutor applications","Lehrkraft-Bewerbungen","Solicitudes de profes")}</h1>
+    <h3>${tr("Waiting","Offen","Pendientes")} · ${P.length}</h3>${P.length?P.map(item).join(""):`<p class="note">${tr("No open applications. 🎉","Keine offenen Bewerbungen. 🎉","No hay solicitudes pendientes. 🎉")}</p>`}
+    ${D.length?`<h3 style="margin-top:20px">${tr("Decided (last 30 days)","Entschieden (letzte 30 Tage)","Decididas (últimos 30 días)")}</h3>${D.map(item).join("")}`:""}`; };
+/* ---- Prospects page: reach + how to grow ---- */
+async function tsReachLoad(){ try{ TU.reach=await tuRpc("pt_tutor_reach")||{}; }catch(e){ TU.reach={}; } if(S.screen==="tutor") xr(); }
+function tsProsHelp(){ if(TU.reach===undefined){ TU.reach=null; setTimeout(tsReachLoad,0); } const R=TU.reach||{};
+  const msg=tr("Hi! If you'd like lessons with me, open PonteTalk › Profile › 🎓 Tutors › My tutors and switch on “Tutors from my sessions may invite me”. Then I can send you an invitation. 🙂","Hallo! Wenn du Unterricht bei mir möchtest: PonteTalk › Profil › 🎓 Lehrkräfte › Meine Lehrkräfte, dann „Lehrkräfte aus meinen Sessions dürfen mich einladen“ einschalten. Dann kann ich dich einladen. 🙂","¡Hola! Si quieres clases conmigo, abre PonteTalk › Perfil › 🎓 Profes › Mis profes y activa «Los profes de mis sesiones pueden invitarme». Así podré invitarte. 🙂");
+  const stat=(v,l)=>`<div class="tsx-kpi"><span>${l}</span><b>${v==null?"—":v}</b></div>`;
+  return `<div class="tsx-k3">${stat(R.sessions,tr("Sessions you hosted (90 days)","Geleitete Sessions (90 Tage)","Sesiones dadas (90 días)"))}${stat(R.people,tr("People you met","Personen getroffen","Personas que conociste"))}${stat(R.open,tr("Open to invitations","Offen für Einladungen","Abiertos a invitaciones"))}</div>
+    <div class="tsx-card" style="margin:0 0 16px"><h3>${tr("How to get more prospects","So bekommst du mehr Interessierte","Cómo conseguir más interesados")}</h3><p class="tsx-sub">${tr("Prospects are people from your sessions who allow tutor invitations.","Interessierte sind Leute aus deinen Sessions, die Einladungen erlauben.","Los interesados son personas de tus sesiones que permiten invitaciones.")}</p>
+      <div class="tsx-steps">
+        <div style="display:flex;gap:12px;align-items:center;padding:10px 0"><span style="flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--coral-soft);color:#A93412">1</span><span style="flex:1"><b>${tr("Host free sessions","Kostenlose Sessions anbieten","Organiza sesiones gratis")}</b><br><span class="note" style="margin:0;font-size:13px">${tr("Everyone who joins can become a prospect.","Alle, die teilnehmen, können Interessierte werden.","Quien se une puede ser interesado.")}</span></span><button class="chip on" onclick="hOpen()">${tr("Host","Anbieten","Organizar")}</button></div>
+        <div style="display:flex;gap:12px;align-items:center;padding:10px 0"><span style="flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--coral-soft);color:#A93412">2</span><span style="flex:1"><b>${tr("Share your profile link","Profil-Link teilen","Comparte tu perfil")}</b><br><span class="note" style="margin:0;font-size:13px">${tr("People see your upcoming free sessions.","Leute sehen deine nächsten kostenlosen Sessions.","Ven tus próximas sesiones gratis.")}</span></span><button class="chip" onclick="tpCopy()">${tr("Copy","Kopieren","Copiar")}</button></div>
+      </div>
+      <div style="margin-top:6px;padding:12px;border-radius:14px;background:var(--bg)"><b style="font-size:14px">3 · ${tr("Tell your session guests how to say yes","Sag deinen Gästen, wie sie Ja sagen","Explica a tus invitados cómo decir que sí")}</b>
+        <p style="margin:6px 0 8px;font-size:14px">${esc(msg)}</p><button class="chip" onclick="tpCopyText(decodeURIComponent('${encodeURIComponent(msg)}'))">${tr("Copy message","Nachricht kopieren","Copiar mensaje")}</button></div></div>`; }
+function tpCopyText(t){ const ok=()=>bToast(tr("Copied","Kopiert","Copiado"));
+  try{ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,()=>window.prompt("",t)); else window.prompt("",t); }catch(e){ window.prompt("",t); } }
 
 /* ---- 📊 Teacher Board (step 2: Track) · data only for active students who agreed ---- */
 async function tuBoardLoad(){
@@ -9881,6 +9948,8 @@ function nbText(n){
     case "tutor_task":   return "📝 "+tr(`${who} gave you practice${d.label?": "+d.label:""}. Tap to start.`,`${who} hat dir eine Übung gegeben${d.label?": "+d.label:""}. Tippe zum Starten.`,`${who} te dio práctica${d.label?": "+d.label:""}. Toca para empezar.`);
     case "tutor_nudge":  return "👋 "+tr(`${who}: time for a little practice? Your tutor is cheering for you!`,`${who}: Zeit für ein bisschen Übung? Deine Lehrkraft drückt dir die Daumen!`,`${who}: ¿un poco de práctica? ¡Tu profe te anima!`);
     case "tutor_post":   return "📣 "+`${who}: ${d.text||""}`;
+    case "tutor_apply":  return "🎓 "+tr(`New tutor application: ${who}`,`Neue Lehrkraft-Bewerbung: ${who}`,`Nueva solicitud de profe: ${who}`);
+    case "tutor_decided": return d.yes?"🎉 "+tr("You're approved! Tutor Studio is ready for you.","Du bist freigeschaltet! Tutor Studio ist bereit.","¡Estás aprobado! Tutor Studio está listo."):tr("Your Tutor Studio application wasn't approved this time. Tap for details.","Deine Tutor-Studio-Bewerbung wurde diesmal nicht freigeschaltet. Tippe für Details.","Tu solicitud de Tutor Studio no fue aprobada esta vez. Toca para ver detalles.");
     case "tutor_yes":    return "🎉 "+(d.role==="tutor"?tr(`${who} accepted your request. You're now their student!`,`${who} hat deine Anfrage angenommen. Du bist jetzt dabei!`,`${who} aceptó tu solicitud. ¡Ya eres su alumno!`):tr(`${who} joined your class!`,`${who} ist deiner Klasse beigetreten!`,`¡${who} se unió a tu clase!`));
     case "reminder_prep": { const h=n.from_name?who:tr("The host","Der Host","El anfitrión");
                            return "📚 "+tr(`${t} is in 3 days. ${h} shared materials: have a look before the call. Want to focus on something? Tell them in the chat.`,`${t} ist in 3 Tagen. ${h} hat Materialien geteilt: schau sie dir vorher an. Willst du dich auf etwas konzentrieren? Sag es im Chat.`,`${t} es en 3 días. ${h} compartió materiales: échales un vistazo antes. ¿Quieres centrarte en algo? Díselo en el chat.`); }
@@ -9933,7 +10002,8 @@ async function nbTap(id){
   if(n.kind==="profile_nudge"){ xOpen(); return; }
   if(n.kind==="times_nudge"){ xOpenTimes(); return; }
   if(n.kind==="tutor_invite"||(n.kind==="tutor_yes"&&d0(n).role==="tutor")){ tuMine(); return; }
-  if(n.kind==="tutor_request"||n.kind==="tutor_yes"){ tuOpen(); return; }
+  if(n.kind==="tutor_request"||n.kind==="tutor_yes"||n.kind==="tutor_decided"){ tuOpen(); return; }
+  if(n.kind==="tutor_apply"){ taaOpen(); return; }
   if(n.kind==="tutor_task"||n.kind==="tutor_post"||n.kind==="tutor_nudge"){ go("home"); ttLoad(true); return; }
   if(n.kind==="ref_joined"){ RF.d=null; go("invite"); return; }
   if(n.kind==="shop_new"&&d0(n).item){ SH.one=null; SH.oneId=d0(n).item; go("shopitem"); shOneLoad(SH.oneId); return; }
