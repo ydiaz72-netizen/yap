@@ -8737,7 +8737,7 @@ async function tuBoardLoad(){
   if(!(TU.me&&TU.me.tutor_on)) return; let tz="Europe/Berlin"; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz; }catch(e){}
   try{ TU.board=await tuRpc("pt_tutor_board",{ p_tz:tz, p_lang:TU.blang||null })||[]; TU.berr=""; }
   catch(e){ TU.board=TU.board||[]; TU.berr=tuErr(e); }
-  tuTasksLoad();
+  tuTasksLoad(); tuEngLoad();
   if(S.screen==="tutor"||S.screen==="tstud") xr();
 }
 function tuDayKeys(){ return Array.from({ length:7 },(_,k)=>{ const d=new Date(Date.now()-(6-k)*864e5); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }); }
@@ -8766,7 +8766,6 @@ function tuBoardHtml(act,wait){
       <span style="flex:1;min-width:0"><b style="display:block">${esc(b.name||tr("Member","Mitglied","Miembro"))}</b>
         <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:3px">${tuDots(b.days)}<span class="note" style="margin:0;font-size:13px"><b>${tuPct(b.ok,b.n)}</b> ${tr("right","richtig","bien")}</span>${b.group?`<span class="note" style="margin:0;font-size:12px">· ${esc(b.group)}</span>`:""}</span></span>
       <span style="flex:none;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:${bg};color:${fg}">${lab}</span></button>`; }).join("");
-  const quiet=B.filter(b=>!(b.days||[]).length).length;
   return filt+(TU.berr?`<div class="err">${esc(TU.berr)}</div>`:"")+
     `<div class="card"><h3>🎯 ${tr("Class weak spots","Schwächen der Klasse","Puntos débiles de la clase")}</h3>
       ${weak.length?weak.map(o=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><b>${PT_FLAG[o.lang]||""} ${esc(o.l)}</b><b>${tuPct(o.ok,o.n)}</b></div>${tuBar(o.ok,o.n)}
@@ -8775,8 +8774,8 @@ function tuBoardHtml(act,wait){
       <p class="note" style="margin:8px 0 0;font-size:13px">${tr("Last 7 days","Letzte 7 Tage","Últimos 7 días")}</p></div>
     <div class="card"><h3>🎓 ${tr("Students","Lernende","Alumnos")} · ${B.length}</h3>
       ${B.length?rows:`<p class="note" style="margin:0">${tr("No students yet. Invite someone from Prospects.","Noch keine Lernenden. Lade jemanden unter Interessierte ein.","Aún no hay alumnos. Invita a alguien desde Interesados.")}</p>`}
-      ${quiet?`<p class="note" style="margin:10px 0 0">💤 ${tr(`${quiet} didn't practise this week. Nudges come with the next step.`,`${quiet} haben diese Woche nicht geübt. Erinnerungen kommen im nächsten Schritt.`,`${quiet} no practicaron esta semana. Los recordatorios llegan en el próximo paso.`)}</p>`:""}
-      ${wait.map(l=>tuRow(l,`<button class="chip" onclick="tuDo('pt_tutor_end',{p_id:${l.id}},'${tr("Invitation withdrawn","Einladung zurückgezogen","Invitación retirada")}')">${tr("Withdraw","Zurückziehen","Retirar")}</button>`,"⏳ "+tr("Invited · waiting for them to agree","Eingeladen · wartet auf Zustimmung","Invitado · esperando que acepte"))).join("")}</div>`;
+      ${tuNudgeBtn(B)}
+      ${wait.map(l=>tuRow(l,`<button class="chip" onclick="tuDo('pt_tutor_end',{p_id:${l.id}},'${tr("Invitation withdrawn","Einladung zurückgezogen","Invitación retirada")}')">${tr("Withdraw","Zurückziehen","Retirar")}</button>`,"⏳ "+tr("Invited · waiting for them to agree","Eingeladen · wartet auf Zustimmung","Invitado · esperando que acepte"))).join("")}</div>`+tuPostsHtml();
 }
 async function tuLabel(id){ const b=(TU.board||[]).find(x=>x.id===id); if(!b) return;
   const v=window.prompt(tr("Group name (e.g. Tuesday B1). Leave empty to remove.","Gruppenname (z. B. Dienstag B1). Leer lassen zum Entfernen.","Nombre del grupo (p. ej. Martes B1). Déjalo vacío para quitarlo."), b.group||""); if(v===null) return;
@@ -8792,7 +8791,8 @@ VIEWS.tstud = function(){
       <span class="note" style="margin:0;font-size:13px">${tr(`Your student since ${tuWhen(b.since)}`,`Lernt bei dir seit ${tuWhen(b.since)}`,`Tu alumno desde ${tuWhen(b.since)}`)}${b.last_at?" · "+tr(`last practice ${tuWhen(b.last_at)}`,`zuletzt geübt ${tuWhen(b.last_at)}`,`última práctica ${tuWhen(b.last_at)}`):""}</span></div>
       <span style="flex:none;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:${bg};color:${fg}">${lab}</span></div>
     <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>${tr("Last 7 days","Letzte 7 Tage","Últimos 7 días")}</b>${tuDots(b.days)}</div>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${stat((b.days||[]).length,tr("days","Tage","días"))}${stat(Math.round((b.secs||0)/60),tr("minutes","Minuten","minutos"))}${stat(b.n||0,tr("answers","Antworten","respuestas"))}${stat(tuPct(b.ok,b.n),tr("right","richtig","bien"))}</div></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${stat((b.days||[]).length,tr("days","Tage","días"))}${stat(Math.round((b.secs||0)/60),tr("minutes","Minuten","minutos"))}${stat(b.n||0,tr("answers","Antworten","respuestas"))}${stat(tuPct(b.ok,b.n),tr("right","richtig","bien"))}</div>
+      <div style="margin-top:10px">${tuNudgedAt(b.id)?`<span class="note" style="margin:0;font-size:13px">🔔 ${tr(`Nudged ${tuWhen(tuNudgedAt(b.id))}`,`Erinnert am ${tuWhen(tuNudgedAt(b.id))}`,`Recordado el ${tuWhen(tuNudgedAt(b.id))}`)}</span>`:`<button class="chip" onclick="tuNudge([${b.id}])">🔔 ${tr("Nudge to practise","Ans Üben erinnern","Recordar practicar")}</button>`}</div></div>
     <div class="card"><h3>🎯 ${tr("Needs work","Braucht Übung","Necesita práctica")}</h3>${hard.length?hard.map(o=>topic(o,1)).join(""):`<p class="note" style="margin:0">${tr("Nothing stands out this week.","Diese Woche fällt nichts auf.","Nada destaca esta semana.")}</p>`}</div>
     ${good.length?`<div class="card"><h3>💪 ${tr("Going well","Läuft gut","Va bien")}</h3>${good.map(o=>topic(o)).join("")}</div>`:""}
     <div class="card"><h3>📝 ${tr("Practice assigned","Zugewiesene Übungen","Práctica asignada")}</h3>${tasks.length?tasks.map(t=>taRow(t,`<button class="chip" aria-label="${tr("Cancel","Abbrechen","Cancelar")}" onclick="if(confirm('${tr("Cancel this practice?","Diese Übung zurücknehmen?","¿Cancelar esta práctica?")}')) tuRpc('pt_tutor_task_cancel',{p_id:${t.id}}).then(tuTasksLoad).catch(e=>bToast(tuErr(e)))">✕</button>`)).join(""):`<p class="note" style="margin:0 0 10px">${tr("Nothing assigned yet.","Noch nichts zugewiesen.","Nada asignado aún.")}</p>`}
@@ -8870,13 +8870,14 @@ function taRow(t,right){ const done=t.progress>=t.goal;
       <span style="min-width:0"><b>${PT_FLAG[t.lang]||""} ${esc(t.label||tgName(t.game))}</b><br><span class="note" style="margin:0;font-size:13px">${t.label?tgName(t.game)+" · ":""}${done?"✅ "+tr("Done","Erledigt","Hecha"):taDueTxt(t.due)}</span></span>
       <span style="flex:none;display:flex;gap:6px;align-items:center"><b style="font-size:14px">${TG[t.game]&&TG[t.game].tick?(done?"✓":"—"):`${t.progress}/${t.goal}`}</b>${right||""}</span></div>${tuBar(t.progress,t.goal,done?"var(--teal)":"#F2B544")}</div>`; }
 /* ---- student: practice from my tutor (Home) ---- */
-const TT={ list:null, at:0, busy:false };
+const TT={ list:null, posts:[], at:0, busy:false };
 async function ttLoad(force){ if(!(A.user&&A.sb)||TT.busy) return; if(!force&&TT.list&&Date.now()-TT.at<60000) return; TT.busy=true;
-  try{ try{ await llFlush(); }catch(e){} const { data, error }=await A.sb.rpc("pt_my_tasks"); if(!error){ TT.list=data||[]; TT.at=Date.now(); } else TT.list=TT.list||[]; }catch(e){ TT.list=TT.list||[]; }
+  try{ try{ await llFlush(); }catch(e){} const { data, error }=await A.sb.rpc("pt_my_tasks"); if(!error){ TT.list=data||[]; TT.at=Date.now(); } else TT.list=TT.list||[];
+    try{ const r=await A.sb.rpc("pt_my_posts"); if(!r.error) TT.posts=r.data||[]; }catch(e){} }catch(e){ TT.list=TT.list||[]; }
   TT.busy=false; if(S.screen==="home") xr(); }
 function ttCard(){ if(!(A.user&&A.status==="in")) return ""; if(TT.list===null){ setTimeout(()=>ttLoad(),0); return ""; } ttLoad();
-  if(!TT.list.length) return "";
-  return `<div class="card" style="margin:0"><h3 style="margin-top:0">📝 ${tr("From your tutor","Von deiner Lehrkraft","De tu profe")}</h3>
+  const posts=ttPostsHtml(); if(!TT.list.length&&!posts) return "";
+  return `<div class="card" style="margin:0"><h3 style="margin-top:0">📝 ${tr("From your tutor","Von deiner Lehrkraft","De tu profe")}</h3>${posts}
     ${TT.list.map(t=>{ const done=t.progress>=t.goal, tick=TG[t.game]&&TG[t.game].tick;
       return taRow(t,"")+`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-2px 0 6px">
         <span class="note" style="flex:1;margin:0;font-size:13px">${esc((t.tutor&&t.tutor.name)||"")}${t.note?` · “${esc(t.note)}”`:""}</span>
@@ -8892,6 +8893,55 @@ function ttStart(id){ const t=(TT.list||[]).find(x=>x.id===id); if(!t) return; c
     case "read": rdOpen(); rdSetLang(L); break;
     case "dtz": dtOpen(); break; } }catch(e){ bToast(tr("Couldn't open the game","Spiel konnte nicht geöffnet werden","No se pudo abrir el juego")); } }
 async function ttDone(id){ try{ const { error }=await A.sb.rpc("pt_task_done",{ p_id:id }); if(error) throw error; bToast("🎉 "+tr("Nice work!","Gut gemacht!","¡Buen trabajo!")); }catch(e){ bToast(bErr(e)); } ttLoad(true); }
+
+/* ---- 🔔 Nudge + 📣 Announcements (step 4: Engage) ---- */
+async function tuEngLoad(){ try{ TU.eng=await tuRpc("pt_tutor_engage")||{ nudged:{}, posts:[] }; }catch(e){ TU.eng=TU.eng||{ nudged:{}, posts:[] }; } if(S.screen==="tutor"||S.screen==="tstud") xr(); }
+const tuNudgedAt=id=>{ const t=TU.eng&&TU.eng.nudged&&TU.eng.nudged[String(id)]; return t&&Date.now()-new Date(t).getTime()<7*864e5?t:null; };
+async function tuNudge(ids){ if(!ids.length) return;
+  try{ const r=await tuRpc("pt_tutor_nudge",{ p_links:ids })||{}; const n=r.sent||0;
+    bToast(n?"🔔 "+(n===1?tr("Nudge sent","Erinnerung gesendet","Recordatorio enviado"):tr(`${n} nudges sent`,`${n} Erinnerungen gesendet`,`${n} recordatorios enviados`)):tr("Already nudged this week","Diese Woche schon erinnert","Ya recordado esta semana")); }
+  catch(e){ bToast(tuErr(e)); } tuEngLoad(); }
+function tuNudgeBtn(B){ const quiet=B.filter(b=>!(b.days||[]).length); if(!quiet.length) return "";
+  const can=quiet.filter(b=>!tuNudgedAt(b.id));
+  return `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:14px;background:#FFF6E5">
+    <span style="flex:1;min-width:160px;font-size:14px">💤 ${tr(`${quiet.length} didn't practise this week`,`${quiet.length} haben diese Woche nicht geübt`,`${quiet.length} no practicaron esta semana`)}</span>
+    ${can.length?`<button class="chip on" onclick="tuNudge([${can.map(b=>b.id).join(",")}])">🔔 ${tr(`Nudge ${can.length}`,`${can.length} erinnern`,`Recordar a ${can.length}`)}</button>`:`<span class="note" style="margin:0;font-size:13px">✓ ${tr("Nudged this week","Diese Woche erinnert","Recordados esta semana")}</span>`}</div>`; }
+let TP=null;
+function tuPostOpen(){ const groups=[...new Set((TU.board||[]).map(b=>b.group).filter(Boolean))]; TP={ g:TU.grp||"", groups, body:"" };
+  const old=document.getElementById("tpSheet"); if(old) old.remove(); const box=document.createElement("div"); box.className="sheet-bg"; box.id="tpSheet";
+  box.addEventListener("click",e=>{ if(e.target===box) box.remove(); }); document.body.appendChild(box); tpRender(); }
+function tpRender(){ const box=document.getElementById("tpSheet"); if(!box||!TP) return; const all=(TU.board||[]).length;
+  const cnt=g=>(TU.board||[]).filter(b=>!g||b.group===g).length;
+  box.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tpH">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="tpH" style="margin:0">📣 ${tr("New announcement","Neue Ankündigung","Nuevo aviso")}</h3>
+      <button class="chip" aria-label="${tr("Close","Schließen","Cerrar")}" onclick="document.getElementById('tpSheet').remove()">✕</button></div>
+    <p class="nplabel" style="margin:12px 0 6px">${tr("To","An","Para")}</p>
+    <div class="row" style="gap:6px">${[["",tr(`All students · ${all}`,`Alle · ${all}`,`Todos · ${all}`)]].concat(TP.groups.map(g=>[g,`${g} · ${cnt(g)}`])).map(([k,l])=>`<button class="chip ${TP.g===k?"on":""}" aria-pressed="${TP.g===k}" onclick="TP.g=decodeURIComponent('${encodeURIComponent(k)}');tpRender()">${esc(l)}</button>`).join("")}</div>
+    <label style="display:block;margin-top:12px;font-size:13px;font-weight:700">${tr("Message","Nachricht","Mensaje")}
+      <textarea id="tpBody" maxlength="500" rows="4" oninput="TP.body=this.value;document.getElementById('tpN').textContent=this.value.length+' / 500'" placeholder="${tr("e.g. No class next Tuesday. Practise Sentence Builder instead! 🙂","z. B. Nächsten Dienstag kein Unterricht. Übt stattdessen mit dem Sentence Builder! 🙂","p. ej. El martes no hay clase. ¡Practicad con Sentence Builder! 🙂")}" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical">${esc(TP.body)}</textarea></label>
+    <p class="note" id="tpN" style="margin:4px 0 0;text-align:end;font-size:12px">${TP.body.length} / 500</p>
+    <button class="btn primary" style="margin-top:10px" onclick="tpSend()">📣 ${tr("Send","Senden","Enviar")}</button>
+    <p class="note center" style="margin:8px 0 0;font-size:13px">${tr("They get a notification and see it on Home for 14 days.","Sie bekommen eine Benachrichtigung und sehen es 14 Tage auf der Startseite.","Reciben un aviso y lo ven en su inicio durante 14 días.")}</p></div>`;
+  const t=document.getElementById("tpBody"); if(t){ t.focus(); t.setSelectionRange(t.value.length,t.value.length); } }
+async function tpSend(){ if(!TP||!TP.body.trim()) { bToast(tr("Write a message first","Schreib zuerst eine Nachricht","Escribe primero un mensaje")); return; }
+  try{ const n=await tuRpc("pt_tutor_post",{ p_group:TP.g||null, p_body:TP.body }); const s=document.getElementById("tpSheet"); if(s) s.remove(); TP=null;
+    bToast("📣 "+tr(`Sent to ${n} students`,`An ${n} Lernende gesendet`,`Enviado a ${n} alumnos`)); }
+  catch(e){ bToast(tuErr(e)); } tuEngLoad(); }
+function tuPostsHtml(){ const P=(TU.eng&&TU.eng.posts)||[];
+  return `<div class="card"><h3>📣 ${tr("Announcements","Ankündigungen","Avisos")}</h3>
+    ${P.length?P.slice(0,5).map(p=>`<div style="display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)"><div style="flex:1;min-width:0"><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.body)}</div>
+      <span class="note" style="margin:0;font-size:12px">${p.group?esc(p.group):tr("All students","Alle","Todos")} · ${tuWhen(p.at)}</span></div>
+      <button class="chip" aria-label="${tr("Delete","Löschen","Borrar")}" onclick="if(confirm('${tr("Delete this announcement?","Diese Ankündigung löschen?","¿Borrar este aviso?")}')) tuRpc('pt_tutor_post_delete',{p_id:${p.id}}).then(tuEngLoad).catch(e=>bToast(tuErr(e)))">✕</button></div>`).join("")
+      :`<p class="note" style="margin:0 0 4px">${tr("Send a quick message to your class or a group.","Schick eine kurze Nachricht an deine Klasse oder eine Gruppe.","Envía un mensaje rápido a tu clase o a un grupo.")}</p>`}
+    <button class="btn secondary" style="margin-top:8px" onclick="tuPostOpen()" ${(TU.board||[]).length?"":"disabled"}>📣 ${tr("New announcement","Neue Ankündigung","Nuevo aviso")}</button></div>`; }
+/* student: announcements on Home (hide = this device) */
+function ttHidden(){ try{ return JSON.parse(localStorage.getItem("pt_tt_hide")||"[]"); }catch(e){ return []; } }
+function ttHide(id){ const h=ttHidden(); h.push(id); try{ localStorage.setItem("pt_tt_hide",JSON.stringify(h.slice(-100))); }catch(e){} xr(); }
+function ttPostsHtml(){ const h=ttHidden(), P=(TT.posts||[]).filter(p=>!h.includes(p.id)); if(!P.length) return "";
+  return P.slice(0,3).map(p=>`<div style="display:flex;gap:8px;align-items:flex-start;padding:10px 12px;margin:8px 0;border-radius:14px;background:#FFF1E6">
+    <span aria-hidden="true">📣</span><div style="flex:1;min-width:0"><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.body)}</div>
+    <span class="note" style="margin:0;font-size:12px">${esc((p.tutor&&p.tutor.name)||"")} · ${tuWhen(p.at)}</span></div>
+    <button class="chip" aria-label="${tr("Hide","Ausblenden","Ocultar")}" onclick="ttHide(${p.id})">✕</button></div>`).join(""); }
 
 /* ===================== NOTIFICATION SETTINGS ===================== */
 const NP = { loaded:false, busy:false, v:{ all_emails:true, in_app:true, seat_offers:true, approvals:true, join_requests:true, reminders:true, cancellations:true, session_matches:true } };
@@ -9599,6 +9649,8 @@ function nbText(n){
     case "tutor_invite": return "🎓 "+tr(`${who} invited you to join their class as a student. Tap to see what they'd see.`,`${who} lädt dich als Lernende/n in die Klasse ein. Tippe, um zu sehen, was geteilt würde.`,`${who} te invita a su clase como alumno. Toca para ver qué vería.`);
     case "tutor_request": return "🎓 "+tr(`${who} asked you for lessons. Tap to answer.`,`${who} möchte Unterricht bei dir. Tippe zum Antworten.`,`${who} te pidió clases. Toca para responder.`);
     case "tutor_task":   return "📝 "+tr(`${who} gave you practice${d.label?": "+d.label:""}. Tap to start.`,`${who} hat dir eine Übung gegeben${d.label?": "+d.label:""}. Tippe zum Starten.`,`${who} te dio práctica${d.label?": "+d.label:""}. Toca para empezar.`);
+    case "tutor_nudge":  return "👋 "+tr(`${who}: time for a little practice? Your tutor is cheering for you!`,`${who}: Zeit für ein bisschen Übung? Deine Lehrkraft drückt dir die Daumen!`,`${who}: ¿un poco de práctica? ¡Tu profe te anima!`);
+    case "tutor_post":   return "📣 "+`${who}: ${d.text||""}`;
     case "tutor_yes":    return "🎉 "+(d.role==="tutor"?tr(`${who} accepted your request. You're now their student!`,`${who} hat deine Anfrage angenommen. Du bist jetzt dabei!`,`${who} aceptó tu solicitud. ¡Ya eres su alumno!`):tr(`${who} joined your class!`,`${who} ist deiner Klasse beigetreten!`,`¡${who} se unió a tu clase!`));
     case "reminder_prep": { const h=n.from_name?who:tr("The host","Der Host","El anfitrión");
                            return "📚 "+tr(`${t} is in 3 days. ${h} shared materials: have a look before the call. Want to focus on something? Tell them in the chat.`,`${t} ist in 3 Tagen. ${h} hat Materialien geteilt: schau sie dir vorher an. Willst du dich auf etwas konzentrieren? Sag es im Chat.`,`${t} es en 3 días. ${h} compartió materiales: échales un vistazo antes. ¿Quieres centrarte en algo? Díselo en el chat.`); }
@@ -9652,7 +9704,7 @@ async function nbTap(id){
   if(n.kind==="times_nudge"){ xOpenTimes(); return; }
   if(n.kind==="tutor_invite"||(n.kind==="tutor_yes"&&d0(n).role==="tutor")){ tuMine(); return; }
   if(n.kind==="tutor_request"||n.kind==="tutor_yes"){ tuOpen(); return; }
-  if(n.kind==="tutor_task"){ go("home"); ttLoad(true); return; }
+  if(n.kind==="tutor_task"||n.kind==="tutor_post"||n.kind==="tutor_nudge"){ go("home"); ttLoad(true); return; }
   if(n.kind==="ref_joined"){ RF.d=null; go("invite"); return; }
   if(n.kind==="shop_new"&&d0(n).item){ SH.one=null; SH.oneId=d0(n).item; go("shopitem"); shOneLoad(SH.oneId); return; }
   if(/^echo_/.test(n.kind) && n.data && n.data.lounge){ await luEnter(n.data.lounge); ecOpen(); return; }
