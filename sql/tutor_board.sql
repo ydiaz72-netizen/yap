@@ -1,6 +1,7 @@
 -- =====================================================================
 -- PonteTalk · 🎓 Tutor Studio, step 2: Teacher Board (Track)
 -- Run once in Supabase → SQL Editor, AFTER tutor_connect.sql. Safe to run again.
+-- (Updated 2026-12-01: adds answers per day for the charts. Run it again.)
 --
 -- What a tutor gets, only for ACTIVE students who AGREED (consent_at set):
 --   per student, last 7 days: practice days, answers, % right, minutes,
@@ -32,6 +33,8 @@ begin
         'ok',   (select count(*) from l where l.user_id = st.student and l.ok),
         'secs', (select coalesce(sum(l.secs),0) from l where l.user_id = st.student),
         'days', (select coalesce(jsonb_agg(distinct to_char(l.at at time zone tz,'YYYY-MM-DD')),'[]'::jsonb) from l where l.user_id = st.student),
+        'perday',(select coalesce(jsonb_object_agg(d.day, d.n),'{}'::jsonb)
+                    from (select to_char(l.at at time zone tz,'YYYY-MM-DD') as day, count(*) n from l where l.user_id = st.student group by 1) d),
         'langs',(select coalesce(jsonb_agg(distinct coalesce(l.lang,'de')),'[]'::jsonb) from l where l.user_id = st.student),
         'skills', (select coalesce(jsonb_agg(jsonb_build_object('s', s.skill, 'lang', s.lang, 'n', s.n, 'ok', s.k)),'[]'::jsonb)
                      from (select l.skill, coalesce(l.lang,'de') lang, count(*) n, count(*) filter (where l.ok) k

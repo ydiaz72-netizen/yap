@@ -27,6 +27,7 @@ begin
   select b into j from pt_tutor_board('Europe/Berlin',null) b limit 1;
   res:=res||format('2. Last 7 days only: 4 answers, 2 right|%s|%s answers, %s right', (j->>'n')::int=4 and (j->>'ok')::int=2, j->>'n', j->>'ok');
   res:=res||format('3. Practice days counted|%s|%s', jsonb_array_length(j->'days')=2, j->'days');
+  res:=res||format('3b. Answers per day for the chart|%s|%s', (select sum(v::int) from jsonb_each_text(j->'perday') x(k,v))=4, j->'perday');
   res:=res||format('4. Results by grammar topic|%s|%s topics', jsonb_array_length(j->'skills')=3, jsonb_array_length(j->'skills'));
   res:=res||format('5. Latest mistakes with the right answer|%s|%s', jsonb_array_length(j->'mist')=2 and j->'mist'->0->>'w'='Heute ich gehe', j->'mist'->0);
   res:=res||format('6. No chats, notes or partners in the data|%s|%s', not (j ? 'messages' or j ? 'notes' or j ? 'partners'), (select string_agg(k,',') from jsonb_object_keys(j) k));
