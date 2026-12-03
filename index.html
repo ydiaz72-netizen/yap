@@ -10888,7 +10888,7 @@ async function nbReadAll(){
 /* ===================== VOCABULARY FLASHCARDS (spaced repetition) ===================== */
 /* Words: /vocab/de-a1.json (original list). Progress: sql/vocab.sql when signed in, this phone otherwise.
    🔊 appears only for words that have a recorded clip (Admin → Audio studio), never the phone voice. */
-const VC_V="2026-11-24b";
+const VC_V="2026-12-03a";
 const VC_LEVELS=["A1","A2","B1","B2","C1"];
 const VC_DECK="de";
 const VC_LANGS=[["en","English"],["es","Español"],["tr","Türkçe"],["uk","Українська"],["ar","العربية"],["fa","فارسی / دری"],["ur","اردو"]];
@@ -10958,6 +10958,8 @@ async function vcMineOpen(){ await vcOpen(); if(VC.d&&vcMine().length) vcStart("
 function vcMine(){ return VC.d?VC.d.words.filter(w=>w.lv==="MINE"):[]; }
 function vcSrc(w){ if(w.own) return `<div class="ecmeta" style="margin-bottom:4px">${w.src?`📖 ${esc(w.src)}`:`✍️ ${tr("Added by you","Von dir hinzugefügt","Añadida por ti")}`}</div>`;
   return w.lv==="MINE"?`<div class="ecmeta" style="margin-bottom:4px">📝 ${tr("From your session","Aus deiner Session","De tu sesión")}${w.src?": "+esc(w.src):""}${w.ok==="confirmed"?" · ✓":w.ok==="fixed"?" · ✏️":""}</div>`:""; }
+/* ⚖️ straight into the Comparing cards (from Bridge Builder level 17) */
+async function vcVgl(){ await vcOpen(); if(VC.d) vcStart("learn","vgl"); }
 async function vcOpen(){
   go("vocab");
   try{ await vcLoadData();
@@ -11044,7 +11046,8 @@ function vcStart(mode, theme){
     const due=W.filter(w=>{ const x=VC.p[w.id]; return x&&x.r&&x.d<=now&&(!theme||w.t===theme); }).sort((a,b)=>VC.p[a.id].d-VC.p[b.id].d).slice(0,60);
     const today=VC.days[vcToday()]||{ w:0 }, room=theme?Math.max(VC.goal,10):Math.max(0,VC.goal-(today.w||0));
     const mineNew=W.filter(w=>w.lv==="MINE"&&!(VC.p[w.id]&&VC.p[w.id].r)).slice(0,theme==="mine"?20:theme?0:5);
-    const fresh=theme==="mine"?mineNew:[...mineNew, ...W.filter(w=>(theme||w.lv===VC.level)&&w.lv===VC.level&&!(VC.p[w.id]&&VC.p[w.id].r)&&(!theme||w.t===theme)).slice(0,Math.max(0,room-mineNew.length))];
+    const tAny=theme&&!W.some(x=>x.lv===VC.level&&x.t===theme); /* a topic your level doesn't have (⚖️ Comparing): take it from any level */
+    const fresh=theme==="mine"?mineNew:[...mineNew, ...W.filter(w=>(tAny||w.lv===VC.level)&&!(VC.p[w.id]&&VC.p[w.id].r)&&(!theme||w.t===theme)).slice(0,Math.max(0,room-mineNew.length))];
     for(const w of due){ const types=["flip","pick"]; if(vcNoun(w)) types.push("gender"); if(vcClip(w)) types.push("listen"); list.push({ id:w.id, type:types[Math.floor(Math.random()*types.length)] }); }
     for(const w of fresh) list.push({ id:w.id, type:"new" });
     if(!list.length&&!theme) for(const w of W.filter(w=>w.lv===VC.level&&!(VC.p[w.id]&&VC.p[w.id].r)).slice(0,VC.goal)) list.push({ id:w.id, type:"new" }); // extra words on request
@@ -12395,7 +12398,7 @@ VIEWS.bridge = function(){
       go:pass?`bbChStart(${K})`:"BB.mode='free';BB.ch=null;BB.row=[];BB.res=null;BB.typed='';BB.tws=null;xr()" }); }
   if(ch&&BB.ch.done) return top+bbDone({ stars:BB.ch.done, title:tr("Challenge done!","Challenge geschafft!","¡Reto superado!"),
     sub:tr(`${BB.ch.ok} of 5 on the first try.`,`${BB.ch.ok} von 5 beim ersten Versuch.`,`${BB.ch.ok} de 5 a la primera.`),
-    xp:BB.ch.xp||0, combo:0, tries:BB.ch.all||0, ok:5, best:BB.ch.best, extra:(BB.ch.qs||[]).map(([a,b])=>`<div class="bbqdone">✅ ${esc(a)} <b>+${b}</b></div>`).join(""), go:"BB.mode='free';BB.ch=null;BB.row=[];BB.res=null;BB.typed='';BB.tws=null;xr()" });
+    xp:BB.ch.xp||0, combo:0, tries:BB.ch.all||0, ok:5, best:BB.ch.best, extra:(BB.ch.qs||[]).map(([a,b])=>`<div class="bbqdone">✅ ${esc(a)} <b>+${b}</b></div>`).join("")+(BB_CH[BB.ch.k].th==="vgl"?`<button class="btn secondary" style="margin-top:10px;width:100%" onclick="vcVgl()">🃏 ${tr("Learn the forms: alt · älter · am ältesten","Lerne die Formen: alt · älter · am ältesten","Aprende las formas: alt · älter · am ältesten")}</button>`:""), go:"BB.mode='free';BB.ch=null;BB.row=[];BB.res=null;BB.typed='';BB.tws=null;xr()" });
   if(!ch&&BB.rd&&BB.rd.done) return top+bbDone({ title:tr("Bridge complete!","Brücke fertig!","¡Puente terminado!"),
     sub:tr(`${BB_ROUND} new sentences built.`,`${BB_ROUND} neue Sätze gebaut.`,`${BB_ROUND} frases nuevas construidas.`),
     xp:BB.rd.xp, combo:BB.rd.combo, tries:BB.rd.tries, ok:BB.rd.ok, best:BB.rd.best, go:"BB.rd=bbRd();BB.row=[];BB.res=null;BB.typed='';BB.tws=null;xr()" });
@@ -13331,7 +13334,7 @@ VIEWS.vocab = function(){
       <button class="btn secondary qbtn" style="margin-top:8px" onclick="go('vocabg')">💡 ${tr("der · die · das tips","der · die · das Tipps","Consejos der · die · das")}</button>
       <button class="btn secondary qbtn" style="margin-top:8px" onclick="bbOpen()">🌉 ${tr("Bridge Builder: build sentences","Brückenbauer: Sätze bauen","Constructor de puentes: frases")}</button>
       ${duCard()}</div>
-    <div class="card"><h3 style="margin:0 0 6px">🗂️ ${tr("Topics","Themen","Temas")} (${VC.level})</h3><div class="vcth">${Object.entries(VC.d.themes).map(([k,t])=>{ const ws=vcLv(VC.level).filter(w=>w.t===k); if(!ws.length) return ""; const s2=vcStats(ws);
+    <div class="card"><h3 style="margin:0 0 6px">🗂️ ${tr("Topics","Themen","Temas")} (${VC.level})</h3><div class="vcth">${Object.entries(VC.d.themes).map(([k,t])=>{ const ws=(k==="vgl"?VC.d.words:vcLv(VC.level)).filter(w=>w.t===k); if(!ws.length) return ""; const s2=vcStats(ws);
       const L=vcLang(), lab=L==="es"?t[2]:L==="ar"?t[3]:L==="fa"?t[4]:["tr","uk","ur"].includes(L)&&L===UI?trX(t[1]):t[1];
       return `<button onclick="vcStart('learn','${k}')">${t[0]} ${esc(lab)}<small>${s2.learned}/${ws.length} ${tr("learned","gelernt","aprendidas")}</small></button>`; }).join("")}</div></div>
     <p class="note">${tr("Word list by PonteTalk. Colours:","Wortliste von PonteTalk. Farben:","Lista de palabras de PonteTalk. Colores:")} <b style="color:#2F6FD1">der</b> · <b style="color:#D9466A">die</b> · <b style="color:#2A8C82">das</b>.</p>`;
