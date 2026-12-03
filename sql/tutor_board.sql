@@ -2,6 +2,7 @@
 -- PonteTalk · 🎓 Tutor Studio, step 2: Teacher Board (Track)
 -- Run once in Supabase → SQL Editor, AFTER tutor_connect.sql. Safe to run again.
 -- (Updated 2026-12-01: adds answers per day (14 days) and last week's totals for the charts. Run it again.)
+-- (Updated 2026-12-03: p_lang can be several languages, comma-separated: 'es,en'. Run it again.)
 --
 -- What a tutor gets, only for ACTIVE students who AGREED (consent_at set):
 --   per student, last 7 days: practice days, answers, % right, minutes,
@@ -12,7 +13,7 @@
 
 create or replace function public.pt_tutor_board(p_tz text default 'Europe/Berlin', p_lang text default null)
 returns setof jsonb language plpgsql stable security definer set search_path = public as $$
-declare me uuid := auth.uid(); tz text := coalesce(nullif(p_tz,''),'Europe/Berlin'); lg text := nullif(p_lang,'');
+declare me uuid := auth.uid(); tz text := coalesce(nullif(p_tz,''),'Europe/Berlin'); lg text[] := (select array_agg(x) from unnest(string_to_array(nullif(replace(coalesce(p_lang,''),' ',''),''), ',')) x where x <> '');
 begin
   if me is null then raise exception 'sign_in_required'; end if;
   if not exists (select 1 from profiles where id = me and tutor_on) then raise exception 'tutor_off'; end if;
@@ -25,12 +26,12 @@ begin
          and not pt_blocked_between(me, t.student)),
     l14 as (
       select g.* from learn_log g join st on st.student = g.user_id
-       where g.at > now() - interval '14 days' and (lg is null or coalesce(g.lang,'de') = lg)),
+       where g.at > now() - interval '14 days' and (lg is null or coalesce(g.lang,'de') = any(lg))),
     l as (select * from l14 where l14.at > now() - interval '7 days'),
     lp as (select * from l14 where l14.at <= now() - interval '7 days')
     select pt_tutor_card(st.student) || jsonb_build_object(
         'id', st.id, 'group', st.group_label, 'since', coalesce(st.answered_at, st.created_at),
-        'last_at', (select max(x.at) from learn_log x where x.user_id = st.student and (lg is null or coalesce(x.lang,'de') = lg)),
+        'last_at', (select max(x.at) from learn_log x where x.user_id = st.student and (lg is null or coalesce(x.lang,'de') = any(lg))),
         'n',    (select count(*) from l where l.user_id = st.student),
         'ok',   (select count(*) from l where l.user_id = st.student and l.ok),
         'secs', (select coalesce(sum(l.secs),0) from l where l.user_id = st.student),

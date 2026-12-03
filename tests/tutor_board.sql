@@ -34,6 +34,12 @@ begin
   res:=res||format('6. No chats, notes or partners in the data|%s|%s', not (j ? 'messages' or j ? 'notes' or j ? 'partners'), (select string_agg(k,',') from jsonb_object_keys(j) k));
   select b into j from pt_tutor_board('Europe/Berlin','es') b limit 1;
   res:=res||format('7. Language filter (Spanish only)|%s|%s answers', (j->>'n')::int=1, j->>'n');
+  select b into j from pt_tutor_board('Europe/Berlin','de,es') b limit 1;
+  res:=res||format('7b. Several languages (German + Spanish)|%s|%s answers', (j->>'n')::int=4, j->>'n');
+  select b into j from pt_tutor_board('Europe/Berlin','en') b limit 1;
+  res:=res||format('7c. A language they don''t practise shows 0|%s|%s answers', (j->>'n')::int=0, j->>'n');
+  select b into j from pt_tutor_board('Europe/Berlin',' es , de ') b limit 1;
+  res:=res||format('7d. Spaces in the list are fine|%s|%s answers', (j->>'n')::int=4 and (j->>'last_at') is not null, j->>'n');
   perform pt_tutor_label(lid,'  Tuesday B1  ');
   select group_label into msg from tutor_students where id=lid;
   res:=res||format('8. Group label saved (trimmed)|%s|%s', msg='Tuesday B1', msg);
