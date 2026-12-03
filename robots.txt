@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /*?stats
+Disallow: /*?reports
+Disallow: /sql/
+Disallow: /supabase/
+Disallow: /tests/
+Disallow: /tools/
+
+Sitemap: https://pontetalk.setzio.com/sitemap.xml
