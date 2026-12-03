@@ -9176,7 +9176,8 @@ function tsFilters(){
   const names=[...new Set((TU.groups||[]).map(g=>g.name).concat((TU.board||[]).map(b=>b.group).filter(Boolean)))]; if(TU.grp&&!names.includes(TU.grp)) TU.grp="";
   const lvls=[...new Set((TU.groups||[]).map(g=>g.level).filter(Boolean))].sort(); if(TU.lvl&&!lvls.includes(TU.lvl)) TU.lvl="";
   const opt=(v,l,on)=>`<option value="${esc(v)}" ${on?"selected":""}>${esc(l)}</option>`;
-  return `<label class="sr-only" for="tsLang">${tr("Language","Sprache","Idioma")}</label><select id="tsLang" class="tsx-sel" onchange="TU.blang=this.value;tuBoardLoad()">${[["",tr("All languages","Alle Sprachen","Todos los idiomas")],["de","🇩🇪 "+ptLname("de")],["es","🇪🇸 "+ptLname("es")],["en","🇬🇧 "+ptLname("en")]].map(([k,l])=>opt(k,l,TU.blang===k)).join("")}</select>
+  const BL=tsLangs(), lc=(on,lab,js,aria)=>`<button type="button" class="tsx-sel" aria-pressed="${on}" ${aria?`aria-label="${aria}"`:""} style="cursor:pointer;${on?"background:#1B2A41;color:#fff;border-color:#1B2A41":""}" onclick="${js}">${lab}</button>`;
+  return `<div role="group" aria-label="${tr("Languages in your stats","Sprachen in deiner Statistik","Idiomas en tus estadísticas")}" style="display:flex;gap:6px;flex-wrap:wrap" title="${tr("Pick the languages you teach. Saved for next time.","Wähl die Sprachen, die du unterrichtest. Wird gespeichert.","Elige los idiomas que enseñas. Se guarda.")}">${lc(!BL.length,tr("All languages","Alle Sprachen","Todos los idiomas"),"tsLangSet([])")}${TS_LANGS.map(c=>lc(BL.includes(c),`${PT_FLAG[c]} ${ptLname(c)}`,`tsLangTog('${c}')`)).join("")}</div>
     ${lvls.length?`<label class="sr-only" for="tsLvl">${tr("Level","Niveau","Nivel")}</label><select id="tsLvl" class="tsx-sel" onchange="TU.lvl=this.value;TU.grp='';xr()">${opt("",tr("All levels","Alle Niveaus","Todos los niveles"),!TU.lvl)}${lvls.map(l=>opt(l,l,TU.lvl===l)).join("")}</select>`:""}
     ${names.length?`<label class="sr-only" for="tsGrp">${tr("Group","Gruppe","Grupo")}</label><select id="tsGrp" class="tsx-sel" onchange="TU.grp=this.value;xr()">${opt("",tr("All groups","Alle Gruppen","Todos los grupos"),!TU.grp)}${names.filter(n=>!TU.lvl||tgLevel(n)===TU.lvl).map(n=>opt(n,n+(tgLevel(n)?" · "+tgLevel(n):""),TU.grp===n)).join("")}</select>`:""}`; }
 const tsB=()=>(TU.board||[]).filter(b=>(!TU.grp||b.group===TU.grp)&&(!TU.lvl||(b.group&&tgLevel(b.group)===TU.lvl)));
@@ -9225,10 +9226,20 @@ function tsGroupsPage(){ const G=TU.groups, B=TU.board||[], solo=B.filter(b=>!b.
     (B.length?`<p class="note" style="margin:6px 0 0">${tr(`${solo} 1-to-1 student${solo===1?"":"s"} (no group)`,`${solo} Einzel-Lernende (ohne Gruppe)`,`${solo} alumno${solo===1?"":"s"} individual${solo===1?"":"es"} (sin grupo)`)}</p>`:"")+
     btTutorHtml(); }
 
+/* 🌍 which languages the tutor's stats show: one or more of de/es/en (none = all). Saved on this device; first time = the languages on their Hub profile */
+const TS_LANGS=["de","es","en"];
+function tsLangs(){ if(!Array.isArray(TU.blangs)){ let v=null; try{ v=JSON.parse(localStorage.getItem("pt_ts_langs")||"null"); }catch(e){}
+    if(!Array.isArray(v)) v=TPR.mine&&Array.isArray(TPR.mine.teaches)?TPR.mine.teaches.filter(c=>TS_LANGS.includes(c)):null;
+    if(Array.isArray(v)) TU.blangs=v.filter(c=>TS_LANGS.includes(c)); if(TU.blangs&&TU.blangs.length===TS_LANGS.length) TU.blangs=[]; }
+  const L=Array.isArray(TU.blangs)?TU.blangs:[]; TU.blang=L.length===1?L[0]:""; return L; }
+function tsLangSet(L){ TU.blangs=L.length===TS_LANGS.length?[]:L; try{ localStorage.setItem("pt_ts_langs",JSON.stringify(TU.blangs)); }catch(e){} tsLangs(); tuBoardLoad(); xr(); }
+function tsLangTog(c){ const L=tsLangs(); tsLangSet(L.includes(c)?L.filter(x=>x!==c):TS_LANGS.filter(x=>x===c||L.includes(x))); }
 /* ---- 📊 Teacher Board (step 2: Track) · data only for active students who agreed ---- */
 async function tuBoardLoad(){
   if(!(TU.me&&TU.me.tutor_on)) return; let tz="Europe/Berlin"; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz; }catch(e){}
-  try{ TU.board=await tuRpc("pt_tutor_board",{ p_tz:tz, p_lang:TU.blang||null })||[]; TU.berr=""; }
+  if(!Array.isArray(TU.blangs)&&TPR.mine===undefined){ let saved=null; try{ saved=localStorage.getItem("pt_ts_langs"); }catch(e){} if(!saved) await tpMineLoad(); }
+  const BL=tsLangs();
+  try{ TU.board=await tuRpc("pt_tutor_board",{ p_tz:tz, p_lang:BL.length?BL.join(","):null })||[]; TU.berr=""; }
   catch(e){ TU.board=TU.board||[]; TU.berr=tuErr(e); }
   tuTasksLoad(); tuEngLoad(); tuGroupsLoad();
   if(S.screen==="tutor"||S.screen==="tstud") xr();
