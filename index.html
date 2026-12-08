@@ -7453,7 +7453,7 @@ function homeRecs(){
 }
 
 /* ===================== BOTTOM BAR ===================== */
-const NAV_TAB = { desk:"home", news:"home", invite:"account", report:"home", sbuild:"games", sxb:"games", home:"home", bridge:"games", split:"games", conj:"games", board:"sessions", host:"sessions", session:"sessions", games:"games", account:"profile", xprofile:"profile" };
+const NAV_TAB = { desk:"home", news:"home", invite:"account", report:"home", sbuild:"games", sxb:"games", home:"home", bridge:"games", split:"games", ung:"games", conj:"games", board:"sessions", host:"sessions", session:"sessions", games:"games", account:"profile", xprofile:"profile" };
 const WIDE = { desk:"xl", home:"xl", board:"xl", host:"md", session:"md", account:"md", xprofile:"md", games:"md" };
 const ICO = {
   home:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
@@ -10899,7 +10899,7 @@ async function nbReadAll(){
 /* ===================== VOCABULARY FLASHCARDS (spaced repetition) ===================== */
 /* Words: /vocab/de-a1.json (original list). Progress: sql/vocab.sql when signed in, this phone otherwise.
    🔊 appears only for words that have a recorded clip (Admin → Audio studio), never the phone voice. */
-const VC_V="2026-12-03a";
+const VC_V="2026-12-08a";
 const VC_LEVELS=["A1","A2","B1","B2","C1"];
 const VC_DECK="de";
 const VC_LANGS=[["en","English"],["es","Español"],["tr","Türkçe"],["uk","Українська"],["ar","العربية"],["fa","فارسی / دری"],["ur","اردو"]];
@@ -14361,6 +14361,87 @@ VIEWS.split = function(){
     <button class="btn primary" style="margin-top:12px" onclick="ssNext()">${SS.i+1<SS.q.length?tr("Next","Weiter","Siguiente")+" →":tr("Finish","Fertig","Terminar")}</button></div>`;
 };
 
+/* ---- 🔄 Verb → Nomen: verb stem + -ung = noun (always die, plural -ungen). Solo, German only, best score on this device.
+   UG_DECK: [verb, noun stem, meaning en, meaning es, 1 = meaning shifts a bit]
+   UG_TRAP (Mix level): verbs that do NOT take -ung: [verb, real noun, fake -ung noun, wrong article, meaning en, meaning es] ---- */
+const UG_DECK=[
+ ["üben","Üb","exercise","el ejercicio"],["einladen","Einlad","invitation","la invitación"],["bestellen","Bestell","order","el pedido"],
+ ["erklären","Erklär","explanation","la explicación"],["entscheiden","Entscheid","decision","la decisión"],["anmelden","Anmeld","registration","la inscripción"],
+ ["vorbereiten","Vorbereit","preparation","la preparación"],["lösen","Lös","solution","la solución"],["prüfen","Prüf","exam, test","el examen"],
+ ["empfehlen","Empfehl","recommendation","la recomendación"],["verbessern","Verbesser","improvement","la mejora"],["beraten","Berat","advice, counseling","la asesoría"],
+ ["wohnen","Wohn","apartment","el piso, el apartamento",1],["rechnen","Rechn","bill, invoice","la factura",1],["meinen","Mein","opinion","la opinión"],
+ ["zahlen","Zahl","payment","el pago"],["öffnen","Öffn","opening","la apertura"],["warnen","Warn","warning","la advertencia"],
+ ["bewerben","Bewerb","job application","la solicitud de empleo"],["erfahren","Erfahr","experience","la experiencia"],["wandern","Wander","hike","la caminata"],
+ ["heizen","Heiz","heating","la calefacción"],["sitzen","Sitz","meeting","la reunión",1],["versichern","Versicher","insurance","el seguro"] ];
+const UG_TRAP=[
+ ["fahren","die Fahrt","die Fahrung","das Fahrt","trip, ride","el viaje"],["gehen","der Gang","die Gehung","das Gang","walk, hallway","el paseo, el pasillo"],
+ ["kaufen","der Kauf","die Kaufung","die Kauf","purchase","la compra"],["besuchen","der Besuch","die Besuchung","die Besuch","visit","la visita"],
+ ["helfen","die Hilfe","die Helfung","das Hilfe","help","la ayuda"],["fliegen","der Flug","die Fliegung","die Flug","flight","el vuelo"],
+ ["sprechen","die Sprache","die Sprechung","das Sprache","language","el idioma"],["anfangen","der Anfang","die Anfangung","die Anfang","beginning","el comienzo"] ];
+const UG_N=10;
+const UG={ lvl:1, q:null, i:0, pts:0, run:0, best:0, miss:[], ans:null, done:false, s:null };
+function ugLoad(){ if(UG.s) return; try{ UG.s=JSON.parse(localStorage.getItem("pt_ung")||"{}"); }catch(e){} UG.s=UG.s||{}; UG.s.best=UG.s.best||{}; UG.s.plays=UG.s.plays||0; }
+function ugSave(){ try{ localStorage.setItem("pt_ung",JSON.stringify(UG.s)); }catch(e){} }
+function ugMean(c){ return (vcLang()==="es"||UI==="es")?c.es:UI_EXTRA.includes(UI)?trX(c.en):c.en; }   /* tr/uk/fa/ur: meanings come from i18n */
+function ugShuf(a){ for(let k=a.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [a[k],a[j]]=[a[j],a[k]]; } return a; }
+function ugCard(d,trap){
+  if(trap){ const [v,ok,fake,wg,en,es]=d; return { v, trap:1, mode:"noun", right:ok, opts:ugShuf([ok,fake,wg]), en, es }; }
+  const [v,st,en,es,sh]=d, n=st+"ung";
+  if(Math.random()<0.3) return { v, st, n, mode:"pl", right:`die ${n}en`, opts:ugShuf([`die ${n}en`,`die ${n}s`,`die ${n}e`]), en, es, sh };
+  return { v, st, n, mode:"noun", right:`die ${n}`, opts:ugShuf([`die ${n}`,`der ${n}`,`das ${n}`]), en, es, sh }; }
+function ugOpen(){ ugLoad(); UG.q=null; UG.done=false; go("ung"); }
+function ugStart(){ ugLoad(); const mix=UG.lvl===2;
+  const a=ugShuf(UG_DECK.slice()).slice(0,mix?7:UG_N).map(d=>ugCard(d)), b=mix?ugShuf(UG_TRAP.slice()).slice(0,3).map(d=>ugCard(d,1)):[];
+  Object.assign(UG,{ q:ugShuf(a.concat(b)), i:0, pts:0, run:0, best:0, miss:[], ans:null, done:false }); go("ung"); }
+function ugAns(k){ if(!UG.q||UG.ans!==null||UG.done) return; const c=UG.q[UG.i], o=c.opts[k], right=o===c.right;
+  UG.ans={ k, right }; llAdd("ung","ung",right,`${c.v} → ${c.right}`,o,c.right);
+  if(right){ UG.run++; UG.best=Math.max(UG.best,UG.run); UG.pts+=10+(UG.run>=3?5:0); } else { UG.run=0; UG.miss.push(c); }
+  try{ if(navigator.vibrate) navigator.vibrate(right?20:[40,40,40]); }catch(e){} xr(); }
+function ugNext(){ if(UG.i+1<UG.q.length){ UG.i++; UG.ans=null; xr(); return; }
+  ugLoad(); UG.s.plays++; UG.s.best[UG.lvl]=Math.max(UG.s.best[UG.lvl]||0,UG.pts); ugSave(); UG.done=true; xr(); }
+/* bestell·en → die Bestell·ung (· die Bestellungen) */
+function ugBuild(c){ if(c.trap) return `<b>${esc(c.v)}</b> → <mark class="sshl">${esc(c.right)}</mark>`;
+  const vs=c.v.slice(0,c.st.length), rest=c.v.slice(c.st.length);
+  return `<b>${esc(vs)}</b><span style="opacity:.45">${esc(rest)}</span> → die <b>${esc(c.st)}</b><mark class="sshl">ung</mark>${c.mode==="pl"?` → die <b>${esc(c.st)}</b><mark class="sshl">ungen</mark>`:""}`; }
+function ugTip(c){ if(c.trap) return tr("Not every verb takes -ung. Learn this noun as it is.","Nicht jedes Verb bekommt -ung. Lern dieses Nomen so, wie es ist.","No todos los verbos llevan -ung. Aprende este sustantivo tal cual.");
+  if(c.mode==="pl") return tr("Plural: -ung → -ungen, always.","Plural: -ung → -ungen, immer.","Plural: -ung → -ungen, siempre.");
+  return (c.sh?tr("Careful: the meaning changes a bit. ","Achtung: Die Bedeutung ändert sich etwas. ","Ojo: el significado cambia un poco. "):"")+tr("Every -ung noun is feminine: die.","Jedes Nomen auf -ung ist feminin: die.","Todo sustantivo en -ung es femenino: die."); }
+VIEWS.ung = function(){
+  ugLoad(); const lv=UG.lvl, live=UG.q&&!UG.done;
+  const top=`<div class="topline"><button class="chip" onclick="${live?"UG.q=null;xr()":"UG.q=null;UG.done=false;go('games')"}">${uiBack()} ${live?tr("Stop","Stopp","Parar"):tr("Games","Spiele","Juegos")}</button><span>${live?`${UG.i+1} / ${UG.q.length} · ⭐ ${UG.pts} · 🔥 ${UG.run}`:"🇩🇪 "+tr("German only","Nur Deutsch","Solo alemán")}</span></div>`;
+  if(!UG.q) return top+`<h2 style="margin:4px 0">🔄 ${tr("Verb → Noun","Verb → Nomen","Verbo → Sustantivo")}</h2>
+    <p class="sub" style="margin:0 0 10px">${tr("Learn two words at once: turn a verb into its noun with -ung.","Zwei Wörter auf einmal lernen: Aus einem Verb wird mit -ung ein Nomen.","Aprende dos palabras a la vez: convierte un verbo en sustantivo con -ung.")}</p>
+    <div class="card" style="text-align:start;line-height:1.6">
+      <b>1 · ${tr("Stem + -ung","Stamm + -ung","Raíz + -ung")}</b> · ${tr("drop -en, add -ung","-en weg, -ung dazu","quita -en, añade -ung")}<br><span lang="de" dir="ltr"><b>bestell</b><span style="opacity:.45">en</span> → die <b>Bestell</b><mark class="sshl">ung</mark></span><br><br>
+      <b>2 · ${tr("Always die","Immer die","Siempre die")}</b> · ${tr("every -ung noun is feminine","jedes Nomen auf -ung ist feminin","todo sustantivo en -ung es femenino")}<br><br>
+      <b>3 · ${tr("Plural -ungen","Plural -ungen","Plural -ungen")}</b><br><span lang="de" dir="ltr">die Übung → die Üb<mark class="sshl">ungen</mark></span><br><br>
+      <b>⚠️ ${tr("Watch out","Achtung","Cuidado")}</b> · ${tr("not every verb works: fahren → die Fahrt, not \"die Fahrung\"","nicht jedes Verb passt: fahren → die Fahrt, nicht „die Fahrung“","no todos los verbos sirven: fahren → die Fahrt, no \"die Fahrung\"")}</div>
+    <div class="row" style="gap:8px;margin:0 0 12px">
+      <button class="chip ${lv===1?"on":""}" style="flex:1" onclick="UG.lvl=1;xr()">🟢 ${tr("Easy","Leicht","Fácil")}${UG.s.best[1]?` · ⭐ ${UG.s.best[1]}`:""}</button>
+      <button class="chip ${lv===2?"on":""}" style="flex:1" onclick="UG.lvl=2;xr()">🟠 ${tr("Mix","Mix","Mezcla")}${UG.s.best[2]?` · ⭐ ${UG.s.best[2]}`:""}</button></div>
+    <p class="note" style="margin:0 0 10px">${lv===1?tr("-ung nouns and their plurals.","Nomen auf -ung und ihr Plural.","Sustantivos en -ung y su plural."):tr("Adds trap verbs that don't take -ung.","Dazu Fallen: Verben ohne -ung.","Añade trampas: verbos sin -ung.")}</p>
+    <button class="btn primary" onclick="ugStart()">${playLbl()} · ${UG_N} ${tr("cards","Karten","tarjetas")}</button>`;
+  if(UG.done){ const n=UG.q.length, ok=n-UG.miss.length, rec=UG.pts>=(UG.s.best[lv]||0);
+    return top+`<div class="card center"><div style="font-size:44px">${ok===n?"🏅":ok>=8?"🎉":"💪"}</div>
+      <h2 style="margin:4px 0">${ok===n?tr("Word Builder!","Wortbau-Profi!","¡Maestro/a de palabras!"):ok>=8?tr("Great job!","Super gemacht!","¡Muy bien!"):tr("Keep practicing","Weiter üben","Sigue practicando")}</h2>
+      <p class="note">${tr(`${ok} of ${n} right`,`${ok} von ${n} richtig`,`${ok} de ${n} correctas`)} · ⭐ ${UG.pts}${rec?" · "+tr("new best!","neuer Rekord!","¡nuevo récord!"):""} · 🔥 ${UG.best}</p>
+      <button class="btn primary" onclick="ugStart()">${tr("Play again","Nochmal","Otra vez")}</button>
+      <button class="btn secondary" style="margin-top:8px" onclick="UG.q=null;UG.done=false;xr()">${tr("Change level","Level wechseln","Cambiar nivel")}</button></div>
+      ${UG.miss.length?`<div class="card" style="text-align:start"><h3 style="margin:0 0 6px">🔁 ${tr("Review these","Nochmal ansehen","Repasa estas")}</h3>
+        ${UG.miss.map(c=>`<div class="mwrow"><div style="flex:1;min-width:0"><div lang="de" dir="ltr">${ugBuild(c)}</div><div class="note" style="margin:0" dir="auto">${esc(ugMean(c))}</div></div></div>`).join("")}</div>`:""}`; }
+  const c=UG.q[UG.i], a=UG.ans;
+  const ask=c.mode==="pl"?`<div class="rdsent" lang="de" dir="ltr">die ${esc(c.n)} → ?</div><p class="note center" style="margin:6px 0 0">${tr("What's the plural?","Wie ist der Plural?","¿Cuál es el plural?")}</p>`
+    :`<div class="rdsent" lang="de" dir="ltr">${esc(c.v)} → ?</div><p class="note center" style="margin:6px 0 0">${tr("Which noun comes from this verb?","Welches Nomen kommt von diesem Verb?","¿Qué sustantivo viene de este verbo?")}</p>`;
+  const opts=c.opts.map((o,k)=>`<button class="btn secondary" lang="de" dir="ltr" style="margin-top:8px" onclick="ugAns(${k})">${esc(o)}</button>`).join("");
+  if(!a) return top+`<div class="card"><div class="ecmeta">${tr("Verb → Noun","Verb → Nomen","Verbo → Sustantivo")}</div>${ask}</div>${opts}`;
+  return top+`<div class="card"><div class="ecmeta">${tr("Verb → Noun","Verb → Nomen","Verbo → Sustantivo")}</div>${ask}
+    <div class="rdfb ${a.right?"ok":"no"}">${a.right?"✅ "+tr("Nice!","Super!","¡Bien!"):`❌ ${tr("Not quite.","Nicht ganz.","No exactamente.")} <s lang="de" dir="ltr" style="font-weight:600">${esc(c.opts[a.k])}</s>`}</div>
+    <div class="sstfix" lang="de" dir="ltr">${ugBuild(c)}</div>
+    <p class="ssmean" dir="auto">${esc(ugMean(c))}</p>
+    <p style="margin:10px 0 0">💡 ${esc(ugTip(c))}</p></div>
+    <button class="btn primary" style="margin-top:12px" onclick="ugNext()">${UG.i+1<UG.q.length?tr("Next","Weiter","Siguiente")+" →":tr("Finish","Fertig","Terminar")}</button>`;
+};
+
 /* ===================== ✍️ Konjugier mal!: conjugate verbs, then build the question for an answer (solo, German only) ===================== */
 const KJ_P=["ich","du","er / sie / es","wir","ihr","sie / Sie"];
 const KJ_SEIN=["bin","bist","ist","sind","seid","sind"], KJ_HABEN=["habe","hast","hat","haben","habt","haben"];
@@ -14562,6 +14643,7 @@ function brSkill(s){ const L=a=>tr(a[0],a[1],a[2]);
   if(s.startsWith("bben:")){ const th=s.slice(5); if(!EN_TH[th]) return null; const L={ cafe:["-s, don't / doesn't, word order","-s, don't / doesn't, Satzstellung","-s, don't / doesn't, orden"], week:["go / play / can","go / play / can","go / play / can"], q:["Questions with Do / Does","Fragen mit Do / Does","Preguntas con Do / Does"], past:["Past tense","Vergangenheit","Pasado"], perf:["Present perfect","Present perfect","Present perfect"], cond:["because / when / if","because / when / if","because / when / if"], comp:["Comparatives","Vergleiche","Comparativos"] }[th]; return { k:"en:"+th, l:tr(...L), go:`EN.th='${th}';bbOpen('en')` }; }
   if(s.startsWith("bbes:")){ const th=s.slice(5), T=ES_TH[th]; if(!T) return null; const L={ cafe:["Verbs & word order","Verben & Satzstellung","Verbos y orden"], week:["ir / jugar + al","ir / jugar + al","ir / jugar + al"], gus:["me gusta / gustan","me gusta / gustan","me gusta / gustan"], ser:["ser or estar","ser oder estar","ser o estar"], past:["Past tense","Vergangenheit","Pasado"], pro:["lo / la","lo / la","lo / la"], two:["porque / cuando","porque / cuando","porque / cuando"], subj:["Subjunctive","Subjuntivo","Subjuntivo"] }[th]; return { k:"es:"+th, l:tr(...L), go:`ES.th='${th}';bbOpen('es')` }; }
   if(s==="split") return { k:"split", l:tr("Separable verbs","Trennbare Verben","Verbos separables"), go:"ssOpen()" };
+  if(s==="ung") return { k:"ung", l:tr("Verb → noun (-ung)","Verb → Nomen (-ung)","Verbo → sustantivo (-ung)"), go:"ugOpen()" };
   if(s==="conj"||s==="question") return { k:"conj", l:tr("Verb forms","Verbformen","Formas verbales"), go:"kjOpen()" };
   if(s==="spelling") return { k:"spell", l:tr("Spelling","Rechtschreibung","Ortografía"), go:"hmOpen()" };
   return null; }
@@ -15869,6 +15951,8 @@ VIEWS.games = function(){
     <button class="btn primary" onclick="bbOpen()">${playLbl()}</button></div>
   <div class="card"><h3>✂️ ${tr("Split or Stick?","Trennen oder kleben?","¿Se separa o se pega?")} <span class="note" style="font-weight:600">· 🇩🇪 ${tr("solo, German only","allein, nur Deutsch","solo, solo alemán")}</span></h3><p class="note">${tr("Prefix verbs like einsteigen, ankommen, besuchen: does the prefix split off or stay stuck? Swipe fast, 10 seconds per card.","Verben wie einsteigen, ankommen, besuchen: Wird das Präfix getrennt oder bleibt es dran? Schnell wischen, 10 Sekunden pro Karte.","Verbos como einsteigen, ankommen, besuchen: ¿el prefijo se separa o se queda pegado? Desliza rápido, 10 segundos por tarjeta.")}</p>
     <button class="btn primary" onclick="ssOpen()">${playLbl()}</button></div>
+  <div class="card"><h3>🔄 ${tr("Verb → Noun","Verb → Nomen","Verbo → Sustantivo")} <span class="note" style="font-weight:600">· 🇩🇪 ${tr("solo, German only","allein, nur Deutsch","solo, solo alemán")}</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New","Neu","Nuevo")}</span></h3><p class="note">${tr("Learn two words at once: bestellen → die Bestellung. Always die, plural -ungen, plus trap verbs that don't take -ung.","Zwei Wörter auf einmal: bestellen → die Bestellung. Immer die, Plural -ungen, dazu Fallen: Verben ohne -ung.","Dos palabras a la vez: bestellen → die Bestellung. Siempre die, plural -ungen, y trampas: verbos sin -ung.")}</p>
+    <button class="btn primary" onclick="ugOpen()">${playLbl()}</button></div>
   <div class="card"><h3>✍️ ${kjName()} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New: Spanish & English","Neu: Spanisch & Englisch","Nuevo: español e inglés")}</span></h3><p class="note">${tr("Conjugate verbs, then build the question for an answer. 5 levels in German, Spanish and English: from regular verbs to the past and perfect.","Verben konjugieren, dann die Frage zu einer Antwort bauen. 5 Level auf Deutsch, Spanisch und Englisch: von regelmäßigen Verben bis zu Vergangenheit und Perfekt.","Conjuga verbos y luego construye la pregunta para una respuesta. 5 niveles en alemán, español e inglés: de los verbos regulares al pasado y al perfecto.")}</p>
     <button class="btn primary" onclick="kjOpen()">${playLbl()}</button></div>
   <div class="card"><h3>🧱 ${tr("Sentence Builder","Satzbauer","Constructor de frases")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New: Spanish & English","Neu: Spanisch & Englisch","Nuevo: español e inglés")}</span></h3><p class="note">${tr("One sentence that grows step by step: Dativ, Akkusativ, bei, auf, weil… or the same sentence in past, present and future. With the sentence structure after every step.","Ein Satz, der Schritt für Schritt wächst: Dativ, Akkusativ, bei, auf, weil … oder derselbe Satz in Vergangenheit, Gegenwart und Zukunft. Mit Satzbau nach jedem Schritt.","Una frase que crece paso a paso: dativo, acusativo, bei, auf, weil… o la misma frase en pasado, presente y futuro. Con la estructura después de cada paso.")}</p>
