@@ -11569,6 +11569,22 @@ const BB_THEMES={
   ["und","J"],["aber","J"],["denn","J"],["oder","J"],
   ["weil","K"],["obwohl","K"],["bevor","K"],["falls","K"],["sobald","K"],["während","K"],["seit","K"],["damit","K"]],
   fit:{bleiben:[],sein:["adj"],haben:["time"],gehen:[],trinken:["drink"],kochen:["food"],lernen:["lang"],hören:["music"],frühstücken:[],leben:[],arbeiten:[],regnen:[]} },
+ wq:{ e:"❔", en:"I wonder why…: indirect questions", de:"Ich frage mich, warum …: indirekte Fragen", es:"Me pregunto por qué…: preguntas indirectas", lv:19, after:4, cf:"B1", reuse:true, wq:true, tiles:[
+  ["ich","S",{p:1}],["du","S",{p:2}],["er","S",{p:3}],["Lena","S",{p:3}],["wir","S",{p:4}],["das","S",{p:3}],["der Zug","S",{p:3}],["der Kurs","S",{p:3}],
+  ["frage","V",{p:1,v:"fragen"}],["fragst","V",{p:2,v:"fragen"}],["fragt","V",{p:3,v:"fragen"}],["fragen","V",{p:4,v:"fragen"}],
+  ["mich","O",{k:"self",pron:1,rf:1}],["dich","O",{k:"self",pron:1,rf:2}],["sich","O",{k:"self",pron:1,rf:3}],["uns","O",{k:"self",pron:1,rf:4}],
+  ["möchte","M",{p:1}],["möchtest","M",{p:2}],["möchten","M",{p:4}],["wissen","I",{v:"wissen"}],
+  ["warum","K"],["wieso","K"],["wann","K"],["wo","K"],["woher","K"],["wohin","K"],["wie","K"],["was","K"],["wie viel","K"],["wie lange","K"],
+  ["komme","V",{p:1,v:"kommen"}],["kommst","V",{p:2,v:"kommen"}],["kommt","V",{p:3,v:"kommen"}],["kommen","V",{p:4,v:"kommen"}],
+  ["bin","V",{p:1,v:"sein"}],["bist","V",{p:2,v:"sein"}],["ist","V",{p:3,v:"sein"}],["sind","V",{p:4,v:"sein"}],
+  ["wohne","V",{p:1,v:"wohnen"}],["wohnst","V",{p:2,v:"wohnen"}],["wohnt","V",{p:3,v:"wohnen"}],["wohnen","V",{p:4,v:"wohnen"}],
+  ["arbeite","V",{p:1,v:"arbeiten"}],["arbeitest","V",{p:2,v:"arbeiten"}],["arbeitet","V",{p:3,v:"arbeiten"}],["arbeiten","V",{p:4,v:"arbeiten"}],
+  ["mache","V",{p:1,v:"machen"}],["machst","V",{p:2,v:"machen"}],["macht","V",{p:3,v:"machen"}],["machen","V",{p:4,v:"machen"}],
+  ["lerne","V",{p:1,v:"lernen"}],["lernst","V",{p:2,v:"lernen"}],["lernt","V",{p:3,v:"lernen"}],["lernen","V",{p:4,v:"lernen"}],
+  ["fahre","V",{p:1,v:"fahren"}],["fährst","V",{p:2,v:"fahren"}],["fährt","V",{p:3,v:"fahren"}],["fahren","V",{p:4,v:"fahren"}],
+  ["anrufst","V",{p:2,v:"anrufen"}],["anruft","V",{p:3,v:"anrufen"}],["kostet","V",{p:3,v:"kosten"}],["dauert","V",{p:3,v:"dauern"}],["funktioniert","V",{p:3,v:"funktionieren"}],
+  ["Deutsch","O",{k:"lang"}],["heute","T"],["jetzt","T"],["gerade","T"],["so spät","T"],["am Wochenende","T"],["in Erfurt","P"],["nach Hause","P"],["nach Berlin","P"]],
+  fit:{fragen:["self"],kommen:[],sein:[],wohnen:[],arbeiten:[],machen:[],lernen:["lang"],fahren:[],anrufen:[],kosten:[],dauern:[],funktionieren:[]} },
  learn:{ e:"📚", en:"Learning German", de:"Deutsch lernen", es:"Aprender alemán", tiles:[
   ["ich","S",{p:1}],["du","S",{p:2}],["wir","S",{p:4}],["Sarah","S",{p:3}],
   ["lerne","V",{p:1,v:"lernen"}],["lernst","V",{p:2,v:"lernen"}],["lernen","V",{p:4,v:"lernen"}],["lernt","V",{p:3,v:"lernen"}],
@@ -11645,7 +11661,23 @@ const BB_CH=[
    ["She works although she is sick.","Trabaja aunque está enferma.",["sie arbeitet obwohl sie krank ist","obwohl sie krank ist arbeitet sie"]],
    ["I'm tired, but I learn German.","Estoy cansada, pero aprendo alemán.",["ich bin müde aber ich lerne Deutsch"]],
    ["We cook pasta or we go to the park.","Cocinamos pasta o vamos al parque.",["wir kochen Pasta oder wir gehen in den Park"]],
-   ["Lena drinks tea, because she is sick. (denn)","Lena toma té, porque está enferma. (denn)",["Lena trinkt Tee denn sie ist krank"]]] }
+   ["Lena drinks tea, because she is sick. (denn)","Lena toma té, porque está enferma. (denn)",["Lena trinkt Tee denn sie ist krank"]]] },
+ { lv:19, th:"wq", after:4, intro:"wq", items:[["I wonder why he calls so late.","Me pregunto por qué llama tan tarde.",["ich frage mich warum er so spät anruft","ich frage mich wieso er so spät anruft"]],
+   ["I'd like to know when the train comes.","Me gustaría saber cuándo viene el tren.",["ich möchte wissen wann der Zug kommt"]],
+   ["I wonder where Lena is right now.","Me pregunto dónde está Lena ahora mismo.",["ich frage mich wo Lena gerade ist"]],
+   ["I'd like to know how that works.","Me gustaría saber cómo funciona eso.",["ich möchte wissen wie das funktioniert"]],
+   ["I wonder what you're doing today.","Me pregunto qué haces hoy.",["ich frage mich was du heute machst"]],
+   ["I'd like to know where you come from.","Me gustaría saber de dónde eres.",["ich möchte wissen woher du kommst"]],
+   ["We wonder how much that costs.","Nos preguntamos cuánto cuesta eso.",["wir fragen uns wie viel das kostet"]],
+   ["Lena wonders how long the course lasts.","Lena se pregunta cuánto dura el curso.",["Lena fragt sich wie lange der Kurs dauert"]],
+   ["I'd like to know where you live.","Me gustaría saber dónde vives.",["ich möchte wissen wo du wohnst"]],
+   ["You wonder where we're going.","Te preguntas adónde vamos.",["du fragst dich wohin wir fahren"]],
+   ["I wonder why Lena is learning German.","Me pregunto por qué Lena aprende alemán.",["ich frage mich warum Lena Deutsch lernt","ich frage mich wieso Lena Deutsch lernt"]],
+   ["We'd like to know when you're coming home.","Queremos saber cuándo vuelves a casa.",["wir möchten wissen wann du nach Hause kommst"]],
+   ["I'd like to know where he works.","Me gustaría saber dónde trabaja.",["ich möchte wissen wo er arbeitet"]],
+   ["He wonders why you're coming so late.","Se pregunta por qué llegas tan tarde.",["er fragt sich warum du so spät kommst","er fragt sich wieso du so spät kommst"]],
+   ["I wonder when Lena will call.","Me pregunto cuándo llamará Lena.",["ich frage mich wann Lena anruft"]],
+   ["You'd like to know what we're doing at the weekend.","Quieres saber qué hacemos el fin de semana.",["du möchtest wissen was wir am Wochenende machen"]]] }
 ];
 const BB_LV=[0,40,110,220,360];  /* points needed for level 1..5 (levels 4+ are ranks for now) */
 const BB={ mode:"free", th:"cafe", row:[], res:null, ch:null, s:null };
@@ -11717,6 +11749,7 @@ const BB_SK={ 1:[["Verb in position 2","Verb auf Position 2","Verbo en posición
   16:[["Participle as adjective","Partizip als Adjektiv","Participio como adjetivo","das gestern gekaufte Auto"],["Ending -e or -en","Endung -e oder -en","Terminación -e o -en","das …-e Auto · den …-en Brief"]],
   17:[["Comparative: -er + als","Komparativ: -er + als","Comparativo: -er + als","größer als Bonn"],["so … wie · am -sten","so … wie · am -sten","so … wie · am -sten","so groß wie Berlin · am größten"]],
   18:[["und · aber · denn · oder: verb stays 2nd","und · aber · denn · oder: Verb bleibt auf 2","und · aber · denn · oder: verbo sigue 2º","…, denn es regnet"],["obwohl · bevor · falls · sobald …: verb to the end","obwohl · bevor · falls · sobald …: Verb ans Ende","obwohl · bevor · falls · sobald …: verbo al final","…, obwohl es regnet"]],
+  19:[["Question word sends the verb to the end","Fragewort schickt das Verb ans Ende","La palabra interrogativa manda el verbo al final","…, wo er wohnt"],["sich fragen: mich · dich · sich · uns","sich fragen: mich · dich · sich · uns","sich fragen: mich · dich · sich · uns","Ich frage mich, warum …"]],
   9:[["Relative clauses","Relativsätze","Oraciones de relativo","der Mann, der hier wohnt"],["der or den?","der oder den?","¿der o den?","der hier wohnt · den ich mag"]],
   5:[["Verb at the end after weil/dass","Verb am Ende nach weil/dass","Verbo al final tras weil/dass","…, weil ich hier lebe"],["weil or dass","weil oder dass","weil o dass","weil = because · dass = that"]] };
 function bbSkills(lv,only){ const L=only?[lv]:[1,2,3].filter(x=>x<=lv); return `<div class="bbsk">${L.flatMap(l=>BB_SK[l]).map(x=>`<span>${tr(x[0],x[1],x[2])}${x[3]?` <i lang="de" style="font-weight:500;opacity:.75">(${x[3]})</i>`:""}</span>`).join("")}</div>`; }
@@ -11785,7 +11818,8 @@ const BB_DNA={ v2:[["Verb in position 2","Verb auf Position 2","Verbo en posici�
   k1:[["Konjunktiv I","Konjunktiv I","Konjuntivo I"],["Reported speech uses Konjunktiv I: er habe, sie sei, er komme. Without dass the verb stays in position 2, with dass it goes to the end.","Indirekte Rede mit Konjunktiv I: er habe, sie sei, er komme. Ohne dass bleibt das Verb auf Position 2, mit dass geht es ans Ende.","El estilo indirecto usa Konjunktiv I: er habe, sie sei, er komme. Sin dass el verbo va en posición 2, con dass al final."],14],
   padj:[["Participle as adjective","Partizip als Adjektiv","Participio como adjetivo"],["Article, extra info, participle with ending, noun: das gestern gekaufte Auto · den von Lena geschriebenen Brief.","Artikel, Zusatzinfo, Partizip mit Endung, Nomen: das gestern gekaufte Auto · den von Lena geschriebenen Brief.","Artículo, información extra, participio con terminación, sustantivo: das gestern gekaufte Auto · den von Lena geschriebenen Brief."],15],
   gerne:[["Where gerne goes","Wohin gerne kommt","Dónde va gerne"],["gerne goes right after the verb: Ich trinke gerne Tee.","gerne steht direkt nach dem Verb: Ich trinke gerne Tee.","gerne va justo después del verbo: Ich trinke gerne Tee."],0],
-  vgl:[["Comparing","Vergleiche","Comparaciones"],["More: -er + als (größer als Bonn). The same: so … wie (so groß wie Berlin). The most: am -sten (am größten).","Mehr: -er + als (größer als Bonn). Gleich: so … wie (so groß wie Berlin). Am meisten: am -sten (am größten).","Más: -er + als (größer als Bonn). Igual: so … wie (so groß wie Berlin). Lo máximo: am -sten (am größten)."],16] };
+  vgl:[["Comparing","Vergleiche","Comparaciones"],["More: -er + als (größer als Bonn). The same: so … wie (so groß wie Berlin). The most: am -sten (am größten).","Mehr: -er + als (größer als Bonn). Gleich: so … wie (so groß wie Berlin). Am meisten: am -sten (am größten).","Más: -er + als (größer als Bonn). Igual: so … wie (so groß wie Berlin). Lo máximo: am -sten (am größten)."],16],
+  wq:[["Indirect questions","Indirekte Fragen","Preguntas indirectas"],["After Ich frage mich, / Ich möchte wissen, the question word acts like weil: subject next, verb at the very end: Ich frage mich, warum er so spät anruft.","Nach Ich frage mich, / Ich möchte wissen, wirkt das Fragewort wie weil: dann das Subjekt, das Verb ganz am Ende: Ich frage mich, warum er so spät anruft.","Tras Ich frage mich, / Ich möchte wissen, la palabra interrogativa funciona como weil: luego el sujeto y el verbo al final: Ich frage mich, warum er so spät anruft."],18] };
 function bbDnaAdd(res){ const D=BB.s.dna=BB.s.dna||{};
   if(res.ok) (res.used||[]).forEach(k=>{ D[k]=D[k]||[0,0]; D[k][0]++; });
   else if(res.k&&BB_DNA[res.k]){ D[res.k]=D[res.k]||[0,0]; D[res.k][1]++; } }
@@ -11905,6 +11939,18 @@ function bbCheck(ws, th){
   const m=bbCheck1(main,th,2,true); if(!m.ok) return m;
   const mv=main[1], kw=ws[k].t;
   if(mv.v==="glauben"&&kw!=="dass") return E("conj",k, tr("After glauben comes dass: Ich glaube, dass …","Nach glauben kommt dass: Ich glaube, dass …","Tras glauben va dass: Ich glaube, dass …"));
+  if(BB_THEMES[th].wq){ const WQ=tr("Start with Ich frage mich, … or Ich möchte wissen, …","Fang mit Ich frage mich, … oder Ich möchte wissen, … an","Empieza con Ich frage mich, … o Ich möchte wissen, …");
+    const isF=mv.v==="fragen", isW=mv.r==="M"&&main.some(w=>w.r==="I"&&w.v==="wissen");
+    if(!isF&&!isW) return E("wq",1,WQ);
+    if(isF){ const rf=main.find(w=>w.rf), ri=main.indexOf(rf);
+      if(!rf) return E("wq",[], tr("sich fragen needs mich/dich/sich/uns: Ich frage mich, …","sich fragen braucht mich/dich/sich/uns: Ich frage mich, …","sich fragen necesita mich/dich/sich/uns: Ich frage mich, …"));
+      if(rf.rf!==mv.p) return E("wq",ri, tr(`Match the person: ${["ich frage mich","du fragst dich","er/sie fragt sich","wir fragen uns"][mv.p-1]}`,`Passend zur Person: ${["ich frage mich","du fragst dich","er/sie fragt sich","wir fragen uns"][mv.p-1]}`,`Concuerda con la persona: ${["ich frage mich","du fragst dich","er/sie fragt sich","wir fragen uns"][mv.p-1]}`)); }
+    const FV=sub.findIndex(w=>["V","M","H"].includes(w.r));
+    if(FV>=0&&FV<sub.length-1){ const fx=[kw].concat(sub.filter((w,i)=>i!==FV).map(w=>w.t),[sub[FV].t]).join(" ");
+      return E("wq",FV+off, tr(`After ${kw} the verb jumps to the very end: …, ${fx}.`,`Nach ${kw} springt das Verb ganz ans Ende: …, ${fx}.`,`Tras ${kw} el verbo salta al final: …, ${fx}.`)); }
+    const se=bbSubErr(sub,off,E); if(se) return { ...se, k:se.k==="sub"?"wq":se.k, msg:se.msg.replace(/weil\/dass/g,kw).replace(/weil ich/g,kw+" er") };
+    const n=ws.length-1, sv=sub[sub.length-1], so=sub.find(w=>w.r==="O"), fit=BB_THEMES[th].fit[sv.v];
+    return { ok:true, pts:m.pts-main.length+n+8, why:[[tr(`${n} words`,`${n} Wörter`,`${n} palabras`),n],[tr(`Verb at the end after ${kw}`,`Verb am Ende nach ${kw}`,`Verbo al final tras ${kw}`),8]], funny:!!(so&&fit&&!fit.includes(so.k)), used:m.used.concat(["wq"]), inv:m.inv, modal:false, len:n }; }
   if(mv.v!=="glauben"&&!mv.say&&kw==="dass") return E("conj",k, tr("For a reason use weil: …, weil ich in Erfurt lebe.","Für einen Grund nimm weil: …, weil ich in Erfurt lebe.","Para una razón usa weil: …, weil ich in Erfurt lebe."));
   const se=bbSubErr(sub,off,E); if(se) return se; const sv=sub[sub.length-1];
   const ke=bbKonErr(kw,sv,ws.length-1,mv,1,E); if(ke) return ke;
@@ -12443,6 +12489,21 @@ const BB_INTRO={ konj:()=>{ const C=(t,c,fg)=>`<span lang="de" style="display:in
       <b lang="de">ob / wenn</b> · ${tr("ob = whether: Ich weiß nicht, ob er kommt.","ob = Ja-oder-nein-Frage: Ich weiß nicht, ob er kommt.","ob = si (pregunta sí/no): Ich weiß nicht, ob er kommt.")}</p></div>
     <div style="background:var(--coral-soft,#FFF1EC);border-radius:12px;padding:10px 12px;margin-top:6px;font-size:14px" lang="de">⚠️ <s>…, denn es heute regnet</s> → …, denn es <b>regnet</b> heute · <s>…, weil es regnet heute</s> → …, weil es heute <b>regnet</b></div>
     <button class="btn primary" style="width:100%;margin-top:14px" onclick="bbIntroGo('konj')">🌉 ${tr("Let's build sentences","Los, Sätze bauen","Vamos a construir frases")} →</button></div>`; },
+ wq:()=>{ const C=(t,c,fg)=>`<span lang="de" style="display:inline-block;background:${c};color:${fg||"#fff"};border-radius:8px;padding:2px 8px;font-weight:800;margin:2px 1px">${t}</span>`,
+    su=t=>`<span lang="de" style="display:inline-block;border:2px solid #2F4B7C;border-radius:8px;padding:0 7px;font-weight:700;margin:2px 1px">${t}</span>`,
+    vb=t=>C(t,"#F25C3B"), qw=t=>C(t,"#1E8E5A"),
+    row=(lab,html,note)=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="ecmeta">${lab}</div><div style="font-size:18px;margin:4px 0" lang="de">${html}</div>${note?`<p class="note" style="margin:2px 0 0">${note}</p>`:""}</div>`;
+  return `<div class="card"><div class="ecmeta">📖 ${tr("Learn first · Level 19 · B1","Erst lernen · Level 19 · B1","Aprende primero · Nivel 19 · B1")}</div>
+    <h2 style="margin:4px 0 6px">❔ ${tr("Indirect questions","Indirekte Fragen","Preguntas indirectas")}</h2>
+    <p class="note" style="margin:0 0 6px">${tr("You wrap a question inside a sentence, to sound polite or to say what you wonder. The question word works like weil: the verb jumps to the end.","Du packst eine Frage in einen Satz, um höflich zu klingen oder zu sagen, was du dich fragst. Das Fragewort funktioniert wie weil: Das Verb springt ans Ende.","Metes una pregunta dentro de una frase, para sonar educado o decir lo que te preguntas. La palabra interrogativa funciona como weil: el verbo salta al final.")}</p>
+    ${row(tr("DIRECT QUESTION · VERB IN POSITION 2","DIREKTE FRAGE · VERB AUF POSITION 2","PREGUNTA DIRECTA · VERBO EN POSICIÓN 2"),qw("Wo")+vb("wohnt")+su("er")+"?")}
+    ${row(tr("INDIRECT · VERB AT THE END","INDIREKT · VERB AM ENDE","INDIRECTA · VERBO AL FINAL"),su("Ich")+vb("möchte")+" wissen, "+qw("wo")+su("er")+vb("wohnt")+".",tr("Comma, question word, subject, … verb last. No question mark.","Komma, Fragewort, Subjekt, … Verb zuletzt. Kein Fragezeichen.","Coma, palabra interrogativa, sujeto, … verbo al final. Sin signo de interrogación."))}
+    ${row(tr("TWO GOOD STARTERS","ZWEI GUTE ANFÄNGE","DOS BUENOS COMIENZOS"),su("Ich")+vb("frage")+" mich, "+qw("warum")+su("er")+" so spät "+vb("anruft")+".",tr("sich fragen = to wonder: ich frage mich · du fragst dich · er fragt sich · wir fragen uns. Split verbs join up again at the end: anrufen → anruft.","sich fragen = sich überlegen: ich frage mich · du fragst dich · er fragt sich · wir fragen uns. Trennbare Verben kleben am Ende wieder zusammen: anrufen → anruft.","sich fragen = preguntarse: ich frage mich · du fragst dich · er fragt sich · wir fragen uns. Los verbos separables se juntan al final: anrufen → anruft."))}
+    <div style="padding:10px 0;border-top:1px solid var(--line)"><div class="ecmeta">${tr("THE QUESTION WORDS","DIE FRAGEWÖRTER","LAS PALABRAS INTERROGATIVAS")}</div>
+      <p lang="de" style="margin:4px 0 0;font-size:16px"><b>warum / wieso</b> · <b>wann</b> · <b>wo</b> · <b>woher</b> · <b>wohin</b> · <b>wie</b> · <b>was</b> · <b>wer</b> · <b>wie viel</b> · <b>wie lange</b> · <b>welche</b> · <b>wem</b></p>
+      <p class="note" style="margin:4px 0 0">${tr("Yes/no question? Use ob: Ich weiß nicht, ob er kommt.","Ja-/Nein-Frage? Dann ob: Ich weiß nicht, ob er kommt.","¿Pregunta de sí/no? Usa ob: Ich weiß nicht, ob er kommt.")}</p></div>
+    <div style="background:var(--coral-soft,#FFF1EC);border-radius:12px;padding:10px 12px;margin-top:6px;font-size:14px" lang="de">⚠️ <s>…, wo wohnt er</s> → …, wo er <b>wohnt</b> · <s>…, wann kommt der Zug?</s> → …, wann der Zug <b>kommt</b>.</div>
+    <button class="btn primary" style="width:100%;margin-top:14px" onclick="bbIntroGo('wq')">🌉 ${tr("Let's build 5 sentences","Los, 5 Sätze bauen","Vamos a construir 5 frases")} →</button></div>`; },
  vgl:()=>{ const C=(t,c,fg)=>`<span lang="de" style="display:inline-block;background:${c};color:${fg||"#fff"};border-radius:8px;padding:2px 8px;font-weight:800;margin:2px 1px">${t}</span>`,
     su=t=>`<span lang="de" style="display:inline-block;border:2px solid #2F4B7C;border-radius:8px;padding:0 7px;font-weight:700;margin:2px 1px">${t}</span>`,
     cp=t=>C(t,"#C2781A"), al=t=>C(t,"#E8A21A","#1B2A41"), vb=t=>C(t,"#F25C3B"), sp=t=>C(t,"#13806B"),
