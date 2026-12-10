@@ -1148,6 +1148,16 @@
   .legaltext h3{font-size:17px;margin-top:14px}
   .legaltext p{font-size:15px}
   .legaltext hr{border:none;border-top:2px solid var(--line);margin:16px 0}
+  /* 🌉 Bridge Race */
+  .bxteams{display:grid;gap:8px;margin:0 0 12px}.bxteam{border:2px solid;border-radius:16px;padding:10px;min-width:0}.bxp{display:flex;align-items:center;gap:6px;margin:6px 0;min-width:0;font-weight:600;font-size:15px}.bxp>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bxp .avatar{width:30px;height:30px;font-size:14px;flex:none}.bxfree{color:var(--muted);font-weight:500;font-size:13px;min-height:30px}.bxteam .chip{font-size:13px;padding:6px 10px}
+  .bxriver{background:linear-gradient(#BFE3F2,#8CC7E3);border-radius:18px;padding:12px 10px;margin:4px 0 10px;display:grid;gap:12px}
+  .bxlane{display:flex;align-items:center;gap:6px;font-size:18px}.bxlane>b{background:#fff;border-radius:999px;min-width:26px;text-align:center;font-size:14px;padding:1px 6px}.bxplanks{position:relative;flex:1;display:flex;gap:3px;height:20px;margin:0 10px}.bxplanks i{flex:1;border-radius:4px;background:rgba(255,255,255,.55)}.bxplanks i.nw{animation:bxpop .6s}
+  .bxtok{position:absolute;top:50%;transform:translate(-50%,-50%) scaleX(-1);font-size:24px;line-height:1;transition:left .6s}
+  @keyframes bxpop{0%{transform:scaleY(0)}60%{transform:scaleY(1.5)}100%{transform:none}}
+  .bxtimer .timer{font-size:34px;margin:0}.bxq{text-align:center;margin:10px 0}.bxq .prompt{margin:4px 0}.bxgap{color:var(--coral)}.bxans{font-weight:800;font-size:22px;color:var(--teal)}
+  .bxopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bxopts.two{grid-template-columns:1fr 1fr}.bxo{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:14px 6px;min-height:56px;font:700 19px 'Plus Jakarta Sans',Nunito,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}.bxopts.wide .bxo{font-size:16px}.bxo.ok{border-color:var(--teal);background:var(--teal-soft)}.bxo.no{border-color:#E5484D;background:#FDE7E7}.bxo:disabled{cursor:default}.bxwho{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+  .bxres{display:flex;gap:6px;margin:10px 0}.bxres>div{flex:1;border-radius:12px;padding:8px;font-size:14px;text-align:center}
+  @media (prefers-reduced-motion:reduce){.bxplanks i.nw{animation:none}.bxtok{transition:none}}
   .chatfab{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:none;background:var(--plum);color:#fff;font-size:26px;box-shadow:0 6px 16px rgba(108,74,182,.35);cursor:pointer;z-index:15}
   .chatbadge{position:absolute;top:-4px;right:-4px;background:var(--coral);color:#fff;font:800 12px 'Plus Jakarta Sans',Nunito,system-ui,sans-serif;border-radius:999px;padding:3px 7px;border:2px solid #fff}
   .chatpanel{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;height:min(46vh,420px);background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(43,33,64,.25);display:flex;flex-direction:column;z-index:16;padding-bottom:env(safe-area-inset-bottom)}
@@ -1725,7 +1735,7 @@ home(){
 
   ${homeRecs()}
   <button class="btn primary big-cta" onclick="go('setup')">▶ Play together<small>One phone, passed around · Ein Handy für alle</small></button>
-  <button class="btn secondary big-cta2" onclick="O.err='';go('online')">🌐 Play online<small>Everyone on their own phone · Jede/r am eigenen Handy</small></button>
+  <button class="btn secondary big-cta2" onclick="O.pre=null;O.err='';go('online')">🌐 Play online<small>Everyone on their own phone · Jede/r am eigenen Handy</small></button>
   <button class="btn secondary big-cta2" onclick="bOpen()">📅 Sessions<small>Find or host a language exchange · Sprachtreffen finden oder anbieten</small></button>
 
   <div class="peek" onclick="render()">
@@ -1760,7 +1770,7 @@ palmeet(){
   <div class="card"><div class="palpw">⚡ ${tr("My power","Meine Kraft","Mi poder")}</div><b style="font-size:17px">${palPower(k)}</b><div class="note" style="margin:4px 0 0">${tr("Use it once per game in Speak Up.","Einmal pro Spiel in Speak Up nutzbar.","Úsalo una vez por partida en Speak Up.")}</div></div>
   <p class="note">${tr("Play a language game with friends. When a game night starts, tap me on the host's phone and I join as you.","Spiel ein Sprachspiel mit Freunden. Wenn ein Spieleabend startet, halte mich ans Handy der Gastgeberin und ich spiele als du mit.","Juega a un juego de idiomas con amigos. Cuando empiece una noche de juegos, acércame al móvil del anfitrión y me uno como tú.")}</p>
   <button class="btn primary" onclick="S.players=[];palBoardOpen()">🎲 ${tr("Start a game night","Spieleabend starten","Empezar una noche de juegos")}</button>
-  <button class="btn secondary" onclick="go('online')">🌐 ${tr("Join an online game","Einem Online-Spiel beitreten","Unirse a un juego en línea")}<small>${tr("with the host's room code","mit dem Raumcode der Gastgeberin","con el código de sala del anfitrión")}</small></button>
+  <button class="btn secondary" onclick="O.pre=null;go('online')">🌐 ${tr("Join an online game","Einem Online-Spiel beitreten","Unirse a un juego en línea")}<small>${tr("with the host's room code","mit dem Raumcode der Gastgeberin","con el código de sala del anfitrión")}</small></button>
   <p class="note center" style="margin:14px 0 6px">${tr("Meet the other 9 Ponte Pals","Lerne die anderen 9 Ponte Pals kennen","Conoce a los otros 9 Ponte Pals")}</p>
   <div class="palrow">${others.map(x=>`<button class="palmini" onclick="S.palKey='${x}';render()" aria-label="${esc(PALS[x].n)}">${palAv(x,40)}</button>`).join("")}</div>`;
 },
@@ -2246,13 +2256,13 @@ function onlineConnect(role, code, resumeG){
   O.role=role; O.code=code; O.status="connecting"; O.err=""; O.online=[]; O.viewKey="";
   O.me={ id:myId(), name:S.draft.name.trim(), lang:S.draft.lang, level:S.draft.level, host:role==="host", uid:(A.user&&A.user.id)||null };
   if(role==="host"){
-    O.G = resumeG || { v:0, phase:"lobby", hostId:O.me.id, players:[], cat:"mix", rounds:2, time:90, video:oJitsi() };
+    O.G = resumeG || { v:0, phase:"lobby", hostId:O.me.id, players:[], cat:"mix", rounds:2, time:90, video:oJitsi(), ...(O.pre==="bridge"?{ game:"bridge", video:"" }:{}) };
     O.G.hostId = O.me.id;
     if(!O.G.players.some(p=>p.id===O.me.id)) O.G.players.unshift(newPlayer(O.me));
   } else { O.G=null; }
   saveSession();
   O.tr = makeTransport(code, O.me, {
-    onReady(){ O.status="live"; if(role==="host") pushState(); else O.tr.send({kind:"hello", from:O.me.id}); renderOnline(); },
+    onReady(){ O.status="live"; if(role==="host"){ pushState(); bxArm(); } else O.tr.send({kind:"hello", from:O.me.id}); renderOnline(); },
     onError(e){ O.status="error"; O.err = e==="lib" ? tr("Couldn't load the online module. Check your internet and reload.","Online-Modul konnte nicht laden. Prüfe dein Internet und lade neu.","No se pudo cargar el módulo online. Revisa tu internet y recarga.") : tr("Connection problem. Check your internet — retrying…","Verbindungsproblem. Prüfe dein Internet – neuer Versuch…","Problema de conexión. Revisa tu internet: reintentando…");
       renderOnline(); if(e!=="lib") setTimeout(()=>{ if(O.status==="error" && O.code) onlineConnect(O.role, O.code, O.role==="host"?O.G:null); }, 4000); },
     onPresence(list){ O.online=list; if(list.some(p=>p.id===(O.G&&O.G.hostId))) O.hostSeen=Date.now(); if(role==="host") hostPresence(list); renderOnline(); },
@@ -2266,7 +2276,7 @@ function onlineLeave(){
   if(O.tr){ O.tr.close(); O.tr=null; }
   if(O.hostTimeout){ clearTimeout(O.hostTimeout); O.hostTimeout=null; }
   stopOnlineTick(); clearSession();
-  O.role=null; O.code=""; O.G=null; O.status="idle";
+  O.pre=null; O.preJoin=false; O.role=null; O.code=""; O.G=null; O.status="idle";
   history.replaceState && history.replaceState(null,"",location.pathname);
   go("home");
 }
@@ -2287,9 +2297,9 @@ function handleMsg(m){
 }
 function act(a){ if(O.role==="host") applyAction(O.me.id, a); else if(O.tr) O.tr.send({kind:"action", from:O.me.id, a}); }
 function pushState(){
-  const G=O.G; G.v=(G.v||0)+1;
+  const G=O.G; G.v=(G.v||0)+1; if(G.game==="bridge") bxNorm();
   if(G.tp && G.tp.timer && !G.tp.timeUp) G.tp.timer.remainMs = Math.max(0, G.tp.timer.endsAt - Date.now());
-  if(O.tr) O.tr.send({kind:"state", G});
+  if(O.tr) O.tr.send({kind:"state", G:bxPublic(G)});
   syncTimer(); saveSession(); renderOnline();
 }
 
@@ -2367,6 +2377,7 @@ function applyAction(from, a){
   const G=O.G; if(!G || !a) return;
   const active = G.players[G.turn] || {}, isActive = from===active.id, isHost = from===G.hostId, tp=G.tp;
   if(!isHost && !G.players.some(p=>p.id===from)) return; // people waiting outside can't play
+  if(bxApply(from, a, isHost)){ pushState(); return; }
   if(oCApply(from, a, isActive, isHost)){ pushState(); return; }
   switch(a.type){
     case "lock": if(isHost){ G.locked=!G.locked; } break;
@@ -2416,7 +2427,7 @@ function stopOnlineTick(){ if(O.tickId){ clearInterval(O.tickId); O.tickId=null;
 function onlineTick(){
   const G=O.G, t=G&&G.tp&&G.tp.timer, el=$("otimer"); if(!t){ stopOnlineTick(); return; }
   const left = G.tp.timeUp ? 0 : Math.max(0, Math.ceil((O.localEnd-Date.now())/1000));
-  const timed = G.phase==="turn" || G.phase==="cturn";
+  const timed = G.phase==="turn" || G.phase==="cturn" || G.phase==="br";
   if(left===0 && beepArmed && timed){ beepArmed=false; beep(); }
   if(left>0 && left<=10 && timed && O.lastCount!==left+"|"+t.id){ O.lastCount=left+"|"+t.id; countdownSound(left); }
   if(!el) return;
@@ -2437,6 +2448,7 @@ function oForm(){
     <div class="row">${LVL_ORDER.map(i=>[LEVELS[i],i]).map(([l,i])=>`<button class="chip ${d.level===i?"on":""}" onclick="setDraft('level',${i})">${l.code} · ${T[d.lang].levels[i]}</button>`).join("")}</div>`;
 }
 VIEWS.online = function(){
+  if(O.pre==="bridge") return bxOnlineView();
   const ses = loadSession();
   return `
   <div class="topline"><button class="chip" onclick="go('home')">${uiBack()} ${tr("Back","Zurück","Atrás")}</button><span>🌐 Online</span></div>
@@ -2551,6 +2563,7 @@ function oVideoCard(){
 VIEWS.lobby = function(){
   const G=O.G;
   if(oOutsider()) return oWaitView();
+  if(G && G.game==="bridge"){ if(G.phase==="lobby") return bxLobby(); if(G.phase==="br"&&G.br) return bxView(); if(G.phase==="bres"&&G.br) return bxResults(); }
   if(!G || G.phase==="lobby"){
     const host=O.role==="host";
     return `
@@ -2771,7 +2784,7 @@ function renderOnline(force){
 // Re-check the host connection banner every few seconds.
 setInterval(()=>{ if(S.screen==="lobby" && O.role==="guest") renderOnline(); }, 4000);
 // Open the join screen straight from an invite link (?join=CODE).
-(function(){ try{ const c=new URLSearchParams(location.search).get("join"); if(c){ O.codeInput=c.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4); S.screen="online"; } }catch(e){} })();
+(function(){ try{ const c=new URLSearchParams(location.search).get("join"); if(c){ if(new URLSearchParams(location.search).get("g")==="br"){ O.pre="bridge"; O.preJoin=true; } O.codeInput=c.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4); S.screen="online"; } }catch(e){} })();
 
 /* =====================================================================
    CHARADES — the actor mimes, everyone guesses out loud in the language
@@ -2884,9 +2897,9 @@ function cDiffChips(cur, players, onclickFn){
 }
 function gameChips(cur, fn){
   return `<div class="row">
-    <button class="chip ${cur!=="charades"?"on":""}" onclick="${fn}('speak')">🗣️ Speak Up</button>
-    <button class="chip ${cur==="charades"?"on":""}" onclick="${fn}('charades')">🎭 ${tr("Charades","Pantomime","Mímica")}</button></div>
-    <p class="note" style="margin:6px 0 0">${cur==="charades"
+    <button class="chip ${cur!=="charades"&&cur!=="bridge"?"on":""}" onclick="${fn}('speak')">🗣️ Speak Up</button>
+    <button class="chip ${cur==="charades"?"on":""}" onclick="${fn}('charades')">🎭 ${tr("Charades","Pantomime","Mímica")}</button>${fn==="oSetGame"?`<button class="chip ${cur==="bridge"?"on":""}" onclick="${fn}('bridge')">🌉 ${tr("Bridge Race","Brückenrennen","Carrera del puente")}</button>`:""}</div>
+    <p class="note" style="margin:6px 0 0">${cur==="bridge"?tr("Race other teams across the bridge.","Renne gegen andere Teams über die Brücke.","Corre contra otros equipos por el puente."):cur==="charades"
       ? tr("Act out words without speaking — the others guess out loud in their practice language.","Wörter ohne Sprechen vorspielen — die anderen raten laut in ihrer Übungssprache.","Representa palabras sin hablar: los demás adivinan en voz alta en el idioma que practican.")
       : tr("Answer speaking challenges, get coached and scored.","Sprechaufgaben beantworten, Feedback und Punkte bekommen.","Responde retos orales, recibe consejos y puntos.")}</p>`;
 }
@@ -3150,6 +3163,290 @@ function oEmojiGuesser(G,a,tp,timer,myLang){
     ${oGuessFeed(tp,G)}${last}`;
 }
 
+/* =====================================================================
+   🌉 BRIDGE RACE — online team game (1v1 up to 3 teams of 3).
+   Everyone gets the same question; a right team answer moves the team one
+   plank. First across wins. Runs on the same rooms as Speak Up / Charades:
+   the host's phone is the referee, nothing is stored on a server.
+   ===================================================================== */
+const BX_T=[["🔴",["Red","Rot","Rojo"],"#E5484D","#FDE7E7"],["🔵",["Blue","Blau","Azul"],"#2F6FD1","#E3EDFB"],["🟢",["Green","Grün","Verde"],"#2A8C82","#DDF1EE"]];
+const BX_SUB={
+  de:{ akk:["🟦","Akkusativ","Akkusativ","Acusativo"], dat:["🟧","Dativ","Dativ","Dativo"], mix:["🧩","Akkusativ + Dativ","Akkusativ + Dativ","Acusativo + dativo"], ind:["🟪","ein · einen · einem"],
+       two:["📍","wo? / wohin?"], prep:["🔗","mit, für, zu …"], gender:["🎨","der · die · das"], past:["⏪","Past (Perfekt)","Vergangenheit (Perfekt)","Pasado (Perfekt)"], verb:["🏃","Verbs (now)","Verben (jetzt)","Verbos (presente)"], vocab:["🔤","Words","Wörter","Palabras"], all:["🎲","Everything mixed","Alles gemischt","Todo mezclado"] },
+  es:{ vocab:["🔤","Words","Wörter","Palabras"], verb:["🏃","Verbs (now)","Verben (jetzt)","Verbos (presente)"], past:["⏪","Past","Vergangenheit","Pasado"], all:["🎲","Everything mixed","Alles gemischt","Todo mezclado"] },
+  en:{ vocab:["🔤","Words","Wörter","Palabras"], verb:["🏃","Verbs (now)","Verben (jetzt)","Verbos (presente)"], past:["⏪","Past","Vergangenheit","Pasado"], all:["🎲","Everything mixed","Alles gemischt","Todo mezclado"] }
+};
+/* [sentence, answer, noun gender, noun, case, word that decides] */
+const BX_TWO=[
+  ["Ich gehe in ___ Park.","den","der","Park","akk","wohin?"],["Ich sitze in ___ Park.","dem","der","Park","dat","wo?"],
+  ["Ich stelle das Glas auf ___ Tisch.","den","der","Tisch","akk","wohin?"],["Das Glas steht auf ___ Tisch.","dem","der","Tisch","dat","wo?"],
+  ["Ich gehe in ___ Küche.","die","die","Küche","akk","wohin?"],["Ich bin in ___ Küche.","der","die","Küche","dat","wo?"],
+  ["Ich lege das Buch auf ___ Bett.","das","das","Bett","akk","wohin?"],["Das Buch liegt auf ___ Bett.","dem","das","Bett","dat","wo?"],
+  ["Ich hänge das Bild an ___ Wand.","die","die","Wand","akk","wohin?"],["Das Bild hängt an ___ Wand.","der","die","Wand","dat","wo?"],
+  ["Ich stelle die Milch in ___ Kühlschrank.","den","der","Kühlschrank","akk","wohin?"],["Die Milch steht in ___ Kühlschrank.","dem","der","Kühlschrank","dat","wo?"],
+  ["Er setzt sich auf ___ Stuhl.","den","der","Stuhl","akk","wohin?"],["Er sitzt auf ___ Stuhl.","dem","der","Stuhl","dat","wo?"],
+  ["Wir fahren in ___ Stadt.","die","die","Stadt","akk","wohin?"],["Wir wohnen in ___ Stadt.","der","die","Stadt","dat","wo?"],
+  ["Ich stelle die Lampe neben ___ Sofa.","das","das","Sofa","akk","wohin?"],["Die Lampe steht neben ___ Sofa.","dem","das","Sofa","dat","wo?"],
+  ["Sie hängt die Jacke in ___ Schrank.","den","der","Schrank","akk","wohin?"],["Die Jacke hängt in ___ Schrank.","dem","der","Schrank","dat","wo?"],
+  ["Ich lege die Tasche unter ___ Tisch.","den","der","Tisch","akk","wohin?"],["Die Katze schläft unter ___ Tisch.","dem","der","Tisch","dat","wo?"],
+  ["Ich gehe auf ___ Balkon.","den","der","Balkon","akk","wohin?"],["Das Auto steht vor ___ Haus.","dem","das","Haus","dat","wo?"],["Ich warte vor ___ Schule.","der","die","Schule","dat","wo?"]];
+const BX_PREP=[
+  ["Ich fahre mit ___ Bus.","dem","der","Bus","dat","mit"],["Ich fahre mit ___ Fahrrad.","dem","das","Fahrrad","dat","mit"],["Das Geschenk ist für ___ Mann.","den","der","Mann","akk","für"],
+  ["Die Blumen sind für ___ Lehrerin.","die","die","Lehrerin","akk","für"],["Sie kommt aus ___ Schweiz.","der","die","Schweiz","dat","aus"],["Ohne ___ Brille sehe ich nichts.","die","die","Brille","akk","ohne"],
+  ["Nach ___ Kurs trinken wir Kaffee.","dem","der","Kurs","dat","nach"],["Nach ___ Arbeit koche ich.","der","die","Arbeit","dat","nach"],["Wir laufen durch ___ Park.","den","der","Park","akk","durch"],
+  ["Das ist die Tasche von ___ Frau.","der","die","Frau","dat","von"],["Der Brief ist von ___ Chef.","dem","der","Chef","dat","von"],["Der Ball fliegt gegen ___ Tür.","die","die","Tür","akk","gegen"],
+  ["Wir sitzen um ___ Tisch.","den","der","Tisch","akk","um"],["Ich gehe zu ___ Ärztin.","der","die","Ärztin","dat","zu"],["Ich gehe nie ohne ___ Handy aus dem Haus.","das","das","Handy","akk","ohne"],
+  ["Er wohnt bei ___ Mutter.","der","die","Mutter","dat","bei"],["Ich spreche mit ___ Kind.","dem","das","Kind","dat","mit"],["Der Saft ist für ___ Kind.","das","das","Kind","akk","für"],
+  ["Sie kommt aus ___ Haus.","dem","das","Haus","dat","aus"],["Wir gehen durch ___ Stadt.","die","die","Stadt","akk","durch"]];
+const BX_SHOW=8;          // seconds to read the answer
+const BX={ scope:"team", loading:false };
+
+function bxSet(){ return (O.G&&O.G.bx)||{ lang:"de", subj:"akk", lvl:"A1", secs:30, len:8, rounds:15, tn:2, sz:1 }; }
+function bxOn(){ return !!(O.G&&O.G.game==="bridge"); }
+function bxTeam(id){ const p=O.G&&O.G.players.find(x=>x.id===id); return p&&p.tm>=0?p.tm:-1; }
+function bxName(t){ return `${BX_T[t][0]} ${tr(...BX_T[t][1])}`; }
+function bxSubj(s){ const x=(BX_SUB[s.lang]||BX_SUB.de)[s.subj]||BX_SUB.de.akk; return `${x[0]} ${x[2]?tr(x[1],x[2],x[3]):x[1]}`; }
+function bxFmt(s){ return Array(s.tn).fill(s.sz).join(" vs "); }
+/* host: everybody has a team if there is a free place; the rest watch */
+function bxNorm(){
+  const G=O.G; if(!G||G.game!=="bridge") return;
+  const s=G.bx=G.bx||bxSet(), n=Array(s.tn).fill(0);
+  for(const p of G.players){ if(!(p.tm>=0&&p.tm<s.tn&&n[p.tm]<s.sz)) p.tm=-1; else n[p.tm]++; }
+  for(const p of G.players) if(p.tm<0){ const m=Math.min(...n); if(m<s.sz){ p.tm=n.indexOf(m); n[p.tm]++; } }
+}
+function bxReady(){ const G=O.G, s=bxSet(); for(let t=0;t<s.tn;t++) if(!G.players.some(p=>p.tm===t)) return false; return true; }
+
+/* ---------- questions ---------- */
+function bxRnd(a){ return a[Math.floor(Math.random()*a.length)]; }
+function bxArt(x,k){ return { k, t:x[0], opts:["der","die","das","den","dem"], ans:x[1], g:x[2], noun:x[3], c:x[4], why:x[5], from:x[2] }; }
+function bxCase(lv){ const keep=VC.level; VC.level=bxSet().lvl; let l=[]; try{ l=csBuild(lv); }finally{ VC.level=keep; }
+  return l.filter(x=>["food","home","city","shop","people"].includes(VC.byId[x.id].t)).map(x=>{ const w=VC.byId[x.id], noun=w.w.replace(/^(der|die|das) /,""); return { k:"case", t:x.t.replace("{N}",noun), opts:x.opts, ans:x.ans, g:w.g, noun, c:x.c, why:x.why, from:CS_ART[x.k].nom[w.g] }; }); }
+function bxGender(){ const L=bxSet().lvl; return VC.d.words.filter(w=>vcNoun(w)&&w.lv===L).map(w=>({ k:"gender", t:"___ "+w.w.replace(/^(der|die|das) /,""), sub:w.tr.en+" · "+w.tr.es, opts:["der","die","das"], ans:w.g })); }
+function bxVocab(lang){
+  const L=bxSet().lvl, W=VC.d.words.filter(w=>w.lv===L&&w.tr&&w.tr.en&&w.tr.es), f=w=>lang==="de"?w.w:w.tr[lang];
+  return exShuffle(W).slice(0,40).map(w=>{
+    const bad=[], parts=x=>x.toLowerCase().split(/[,\/;]/).map(y=>y.replace(/\(.*?\)/g,"").trim()).filter(Boolean);
+    const mine={ en:parts(w.tr.en), es:parts(w.tr.es) }, clash=v=>["en","es"].some(l=>parts(v.tr[l]).some(y=>mine[l].includes(y)));
+    const same=W.filter(v=>!!v.g===!!w.g&&(v.tr.en||"").startsWith("to ")===w.tr.en.startsWith("to "));
+    for(const v of [...exShuffle(same.filter(v=>v.t===w.t)),...exShuffle(same),...exShuffle(W)]){ if(bad.length>=3) break; if(v.id!==w.id&&f(v)!==f(w)&&!bad.includes(f(v))&&!clash(v)) bad.push(f(v)); }
+    const t=lang==="de"?`🇬🇧 ${w.tr.en}  ·  🇪🇸 ${w.tr.es}`:lang==="es"?`🇬🇧 ${w.tr.en}  ·  🇩🇪 ${w.w}`:`🇪🇸 ${w.tr.es}  ·  🇩🇪 ${w.w}`;
+    return { k:"vocab", t, opts:exShuffle([f(w),...bad]), ans:f(w), note:lang==="de"?w.ex:"" }; }).filter(q=>q.opts.length===4); }
+function bxVerb(lang,past){
+  const LV=lang==="de"?KJ_LV:KJ_L[lang].LV, out=[], P=lang==="de"?KJ_P:KJ_L[lang].S;
+  const isPast=l=>lang==="de"?l.tense==="Perfekt":lang==="es"?/indefinido|perfecto/.test(l.tense):/Past|perfect/.test(l.tense);
+  const now=l=>!isPast(l)&&!(lang==="de"&&l.tense&&!/^Pr(ä|a)sens/.test(l.tense));
+  for(const l of LV.filter(past?isPast:now)) for(const [inf,F] of l.verbs){
+    const p=Math.floor(Math.random()*6), ans=F[p], bad=new Set();
+    if(lang==="de"&&past){ const i=ans.indexOf(" "), aux=ans.slice(0,i), part=ans.slice(i+1), H=["habe","hast","hat","haben","habt","haben"], Z=["bin","bist","ist","sind","seid","sind"];
+      bad.add((aux===H[p]?Z[p]:H[p])+" "+part); bad.add(aux+" "+inf); }
+    if(lang==="en"){ const b=inf; if(b==="be"){ ["is","are","am","were","was"].forEach(x=>{ if(!F.includes(ans)||x!==ans) bad.add(x); }); } else { [b,kjEn3(b),...(past&&!F[p].includes(" ")?[b.replace(/e$/,"")+"ing"]:[])].forEach(x=>bad.add(x)); } }
+    exShuffle(F).forEach(x=>bad.add(x)); bad.delete(ans);
+    if(bad.size<3&&lang==="en"&&inf!=="be") bad.add(inf.replace(/e$/,"")+"ing"); bad.delete(ans);
+    const o=[...bad].slice(0,3); if(o.length<2) continue;
+    out.push({ k:"verb", t:`${P[p]} ___`, sub:`${inf} · ${l.tense||"Präsens"}`, opts:exShuffle([ans,...o]), ans }); }
+  return exShuffle(out); }
+function bxPool(s,k){
+  const L=s.lang;
+  if(k==="akk"||k==="dat"||k==="mix"||k==="ind") return bxCase(k);
+  if(k==="two") return exShuffle(BX_TWO).map(x=>bxArt(x,"case")); if(k==="prep") return exShuffle(BX_PREP).map(x=>bxArt(x,"case"));
+  if(k==="gender") return exShuffle(bxGender()).slice(0,40); if(k==="vocab") return bxVocab(L);
+  if(k==="verb") return bxVerb(L,false); if(k==="past") return bxVerb(L,true); return []; }
+function bxBuild(){
+  const s=bxSet(), need=s.rounds+5, seen=new Set(), out=[], add=q=>{ const id=q.t+(q.sub||""); if(out.length<need&&!seen.has(id)){ seen.add(id); out.push(q); } };
+  if(s.subj==="all"){ const ks=Object.keys(BX_SUB[s.lang]).filter(k=>k!=="all"), pools=ks.map(k=>bxPool(s,k));
+    for(let i=0;i<60&&out.length<need;i++){ const n=exShuffle(pools.map((_,j)=>j)); for(const j of n){ const q=pools[j][i]; if(q) add(q); } } }
+  else for(let i=0;i<14&&out.length<need;i++) bxPool(s,s.subj).forEach(add);
+  for(let i=0;out.length&&out.length<need;i++) out.push(out[i]);      // tiny pools: start again from the top
+  return out; }
+
+/* ---------- host: the referee ---------- */
+let bxStarting=false;
+async function bxStart(){
+  if(O.role!=="host"||bxStarting) return; bxStarting=true; BX.loading=true; ensureAudio(); renderOnline();
+  try{ await vcLoadData(); }catch(e){ bxStarting=false; BX.loading=false; renderOnline(); bToast(tr("Couldn't load the questions. Check your connection.","Fragen konnten nicht geladen werden. Prüfe deine Verbindung.","No se pudieron cargar las preguntas. Revisa tu conexión.")); return; }
+  bxStarting=false; BX.loading=false;
+  const G=O.G; if(!G||G.game!=="bridge"||G.phase==="br"){ renderOnline(); return; }
+  bxNorm(); if(!bxReady()){ renderOnline(); return; }
+  const s=G.bx; BX.q=bxBuild(); try{ ostore().setItem("pt_bxq",JSON.stringify(BX.q)); }catch(e){}
+  G.gid=uid(); G.turn=0; G.round=0; G.br={ pos:Array(s.tn).fill(0), stat:{}, log:[], win:null, sud:0, total:BX.q.length }; G.phase="br";
+  bump("started"); bump("online"); logUsage("game_started",{ mode:"online", game:"bridge", langs:[s.lang], players:G.players.length, rounds:s.rounds });
+  bxNextQ();
+}
+function bxNextQ(){
+  const G=O.G; if(!BX.q){ try{ BX.q=JSON.parse(ostore().getItem("pt_bxq")); }catch(e){} }
+  const q=BX.q&&BX.q[G.round]; if(!q){ bxEnd(); pushState(); return; }
+  G.round++; const total=bxSet().secs;
+  Object.assign(G.br,{ stage:"q", q, votes:{}, at:{}, lock:{}, res:null });
+  G.tp={ timer:{ id:uid(), total, endsAt:Date.now()+total*1000, remainMs:total*1000 }, timeUp:false };
+  bxArm(); pushState();
+}
+/* one host timer; also re-armed when the host's phone wakes up */
+function bxArm(){
+  if(O.hostTimeout){ clearTimeout(O.hostTimeout); O.hostTimeout=null; }
+  const G=O.G; if(O.role!=="host"||!G||G.phase!=="br"||!G.br) return;
+  const n=G.round, st=G.br.stage, due=st==="q"?(G.tp&&G.tp.timer?G.tp.timer.endsAt+400:Date.now()):(G.br.showEnd||Date.now());
+  O.hostTimeout=setTimeout(()=>{ O.hostTimeout=null; const g=O.G; if(O.role!=="host"||!g||g.phase!=="br"||g.round!==n||g.br.stage!==st) return; if(st==="q"){ bxReveal(); pushState(); } else bxAfter(); }, Math.max(0,due-Date.now()));
+}
+function bxPick(t){ /* the team's answer: everyone agrees, or most votes when time is up (tie: first tap) */
+  const b=O.G.br, c={}; for(const p of O.G.players) if(p.tm===t&&b.votes[p.id]!==undefined){ const v=b.votes[p.id]; c[v]=c[v]||{ n:0, at:Infinity }; c[v].n++; c[v].at=Math.min(c[v].at,b.at[p.id]); }
+  const best=Object.entries(c).sort((x,y)=>y[1].n-x[1].n||x[1].at-y[1].at)[0]; return best?best[0]:null; }
+function bxCheckLocks(){
+  const G=O.G, b=G.br, s=bxSet(); if(b.stage!=="q") return; let all=true;
+  for(let t=0;t<s.tn;t++){ const on=G.players.filter(p=>p.tm===t&&isOnline(p.id));
+    b.lock[t]=!!on.length&&on.every(p=>b.votes[p.id]!==undefined&&b.votes[p.id]===b.votes[on[0].id]);
+    if(on.length&&!b.lock[t]) all=false; }
+  if(all&&Object.values(b.lock).some(Boolean)) bxReveal();
+}
+function bxReveal(){
+  const G=O.G, b=G.br, s=bxSet(), q=b.q; if(b.stage!=="q") return; b.stage="show"; b.res={};
+  for(let t=0;t<s.tn;t++){ const a=bxPick(t), ok=a===q.ans; b.res[t]={ a, ok }; if(ok) b.pos[t]++; }
+  for(const p of G.players) if(p.tm>=0){ const x=b.stat[p.id]=b.stat[p.id]||[0,0]; x[1]++; if(b.votes[p.id]===q.ans) x[0]++; }
+  b.log.push({ t:q.t, sub:q.sub||"", ans:q.ans, ok:Object.values(b.res).map(r=>r.ok) });
+  const mx=Math.max(...b.pos), lead=b.pos.map((v,i)=>v===mx?i:-1).filter(i=>i>=0), fin=mx>=s.len||G.round>=s.rounds;
+  if(fin){ if(lead.length===1||b.sud>=5||G.round>=b.total) b.win=lead; else b.sud++; }
+  G.tp={ timer:null }; b.showEnd=Date.now()+BX_SHOW*1000; bxArm();
+}
+function bxAfter(){ if(O.G.br.win){ bxEnd(); pushState(); } else bxNextQ(); }
+function bxEnd(){
+  const G=O.G, b=G.br; if(O.hostTimeout){ clearTimeout(O.hostTimeout); O.hostTimeout=null; }
+  if(!b.win){ const mx=Math.max(...b.pos); b.win=b.pos.map((v,i)=>v===mx?i:-1).filter(i=>i>=0); }
+  G.wins=G.wins||{}; if(b.win.length===1) G.wins[b.win[0]]=(G.wins[b.win[0]]||0)+1;
+  b.stage="end"; b.q=null; b.votes={}; G.tp=null; G.phase="bres"; bump("completed");
+}
+function bxApply(from,a,isHost){
+  const G=O.G; if(!G) return false;
+  if(G.game!=="bridge"){ if(a.type==="settings"&&a.game==="bridge"&&isHost&&G.phase==="lobby"){ G.game="bridge"; bxNorm(); return true; } return false; }
+  const s=G.bx=G.bx||bxSet();
+  switch(a.type){
+    case "bxset": if(isHost&&G.phase==="lobby"){
+        if(BX_SUB[a.lang]&&a.lang!==s.lang){ s.lang=a.lang; if(!BX_SUB[a.lang][s.subj]) s.subj="vocab"; }
+        if(BX_SUB[s.lang][a.subj]) s.subj=a.subj; if(["A1","A2","B1"].includes(a.lvl)) s.lvl=a.lvl;
+        if([15,20,30,45,60].includes(a.secs)) s.secs=a.secs; if([5,8,10].includes(a.len)) s.len=a.len; if([10,15,20].includes(a.rounds)) s.rounds=a.rounds;
+        if((a.tn===2||a.tn===3)&&a.sz>=1&&a.sz<=3){ if(a.tn!==s.tn||a.sz!==s.sz) G.wins={}; s.tn=a.tn; s.sz=a.sz; }
+        bxNorm(); } return true;
+    case "bxteam": if(G.phase==="lobby"){ const id=isHost&&a.id?a.id:from, p=G.players.find(x=>x.id===id); if(p&&a.t>=0&&a.t<s.tn&&p.tm!==a.t){
+        const there=G.players.filter(x=>x.tm===a.t); if(there.length<s.sz) p.tm=a.t; else if(isHost&&there.length){ const o=there[there.length-1], old=p.tm; p.tm=a.t; o.tm=old; } } } return true;
+    case "bxmix": if(isHost&&G.phase==="lobby"){ const ps=exShuffle(G.players); ps.forEach(p=>p.tm=-1); ps.forEach((p,i)=>{ if(i<s.tn*s.sz) p.tm=i%s.tn; }); G.wins={}; } return true;
+    case "bxvote": if(G.phase==="br"&&G.br.stage==="q"&&a.n===G.round&&G.br.q.opts.includes(a.v)){ const t=bxTeam(from); if(t>=0&&!G.br.lock[t]){ G.br.votes[from]=a.v; G.br.at[from]=Date.now(); bxCheckLocks(); } } return true;
+    case "bxnext": if(isHost&&G.phase==="br"&&a.n===G.round&&G.br.stage==="show"){ bxAfter(); } return true;
+    case "bxskip": if(isHost&&G.phase==="br"&&a.n===G.round&&G.br.stage==="q"){ bxReveal(); } return true;
+    case "bxend": if(isHost&&G.phase==="br") bxEnd(); return true;
+    case "start": case "skip": return true;      // Speak Up / Charades buttons don't apply here
+    case "lobby": if(isHost){ if(O.hostTimeout){ clearTimeout(O.hostTimeout); O.hostTimeout=null; } G.phase="lobby"; G.tp=null; G.br=null; bxNorm(); } return true;
+    case "settings": if(isHost&&G.phase==="lobby"&&a.game&&a.game!=="bridge"){ G.players.forEach(p=>delete p.tm); return false; } return a.game==="bridge";
+    case "chat": { if(a.tm){ const t=bxTeam(from), pl=G.players.find(p=>p.id===from), x=String(a.text||"").trim().slice(0,300); if(pl&&t>=0&&x) G.chat=(G.chat||[]).concat([{ id:uid(), pid:from, by:pl.name, text:x, t:Date.now(), tm:t }]).slice(-100); return true; } return false; }
+  }
+  return false;
+}
+/* what the other phones receive: never the right answer while the question is open */
+function bxPublic(G){ if(G.phase!=="br"||!G.br||G.br.stage!=="q"||!G.br.q) return G; const q=G.br.q; return { ...G, br:{ ...G.br, q:{ k:q.k, t:q.t, sub:q.sub, opts:q.opts } } }; }
+/* phones sleep when people switch to WhatsApp: catch up as soon as they come back */
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState!=="visible"||S.screen!=="lobby"||!O.tr||!bxOn()) return;
+  if(O.role==="host"){ pushState(); bxArm(); } else { O.tr.send({ kind:"hello", from:O.me.id }); } });
+
+/* ---------- screens ---------- */
+function bxLink(){ return roomLink()+"&g=br"; }
+function bxInvite(){ const s=bxSet(), what=bxSubj(s);
+  return tr(`🌉 I challenge you! PonteTalk Bridge Race: ${what}, ${bxFmt(s)}. First team across the bridge wins.`,`🌉 Ich fordere dich heraus! PonteTalk Brückenrennen: ${what}, ${bxFmt(s)}. Wer zuerst über die Brücke kommt, gewinnt.`,`🌉 ¡Te reto! Carrera del puente en PonteTalk: ${what}, ${bxFmt(s)}. Gana quien cruce primero.`)+`\n${bxLink()}`; }
+function bxWhats(){ window.open("https://wa.me/?text="+encodeURIComponent(bxInvite()),"_blank","noopener"); }
+async function bxCopy(){ try{ await navigator.clipboard.writeText(bxInvite()); bToast(tr("📋 Invite copied","📋 Einladung kopiert","📋 Invitación copiada")); }catch(e){ const m=$("roomMsg"); if(m) m.textContent=bxLink(); } }
+function bxOpen(){ O.pre="bridge"; O.err=""; O.codeInput=""; go("online"); }
+function bxOnlineView(){
+  const join=!!O.codeInput&&O.codeInput.length===4&&O.preJoin, ses=loadSession();
+  return `<div class="topline"><button class="chip" onclick="O.pre=null;O.preJoin=false;go('games')">${uiBack()} ${tr("Games","Spiele","Juegos")}</button><span>🌐 Online</span></div>
+    <h2>🌉 ${tr("Bridge Race","Brückenrennen","Carrera del puente")}</h2>
+    <p class="sub">${join?tr("You've been challenged! Type your name and join.","Du wurdest herausgefordert! Gib deinen Namen ein und mach mit.","¡Te han retado! Escribe tu nombre y entra."):tr("Challenge friends, 1 vs 1 or in teams. Right answers build your bridge. First team across wins.","Fordere Freunde heraus, 1 gegen 1 oder im Team. Richtige Antworten bauen deine Brücke. Wer zuerst drüben ist, gewinnt.","Reta a tus amigos, 1 contra 1 o en equipos. Cada acierto construye tu puente. Gana quien cruce primero.")}</p>
+    ${!join&&ses&&ses.code?`<div class="card resume"><button class="btn secondary" onclick="resumeOnline()">↩️ ${tr(`Rejoin ${esc(ses.code)}`,`${esc(ses.code)} wieder beitreten`,`Volver a ${esc(ses.code)}`)}</button></div>`:""}
+    <div class="card"><label class="lbl" style="margin-top:0">${tr("Your name","Dein Name","Tu nombre")}</label>
+      <input type="text" id="oname" maxlength="16" placeholder="${tr("e.g. Ana","z. B. Ana","p. ej. Ana")}" value="${esc(S.draft.name)}" autocomplete="off" oninput="S.draft.name=this.value">
+      <div class="err">${esc(O.err)}</div>
+      ${join?`<button class="btn primary" onclick="joinOnline()">⚔️ ${tr("Accept the challenge","Herausforderung annehmen","Aceptar el reto")}<small>${tr("Room","Raum","Sala")} ${esc(O.codeInput)}</small></button>`
+      :`<button class="btn primary" onclick="hostOnline()">⚔️ ${tr("Create a challenge","Herausforderung erstellen","Crear un reto")}<small>${tr("You choose the subject, then invite","Du wählst das Thema, dann lädst du ein","Eliges el tema y luego invitas")}</small></button>
+      <div class="or">— ${tr("or","oder","o")} —</div>
+      <input type="text" id="ocode" maxlength="4" placeholder="${tr("Room code","Raumcode","Código de sala")}" value="${esc(O.codeInput)}" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.2em;text-align:center" oninput="O.codeInput=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')">
+      <button class="btn secondary" onclick="joinOnline()">🚪 ${tr("Join with a code","Mit Code beitreten","Entrar con código")}</button>`}</div>`;
+}
+function bxLobby(){
+  const G=O.G, s=bxSet(), host=O.role==="host", ch=(on,l,o)=>`<button class="chip ${on?"on":""}" onclick="act({type:'bxset',${o}})">${l}</button>`;
+  const meT=bxTeam(O.me.id), ready=bxReady(), watch=G.players.filter(p=>!(p.tm>=0));
+  const team=t=>{ const ps=G.players.filter(p=>p.tm===t), T=BX_T[t];
+    return `<div class="bxteam" style="border-color:${T[2]};background:${T[3]}"><b style="color:${T[2]}">${bxName(t)}${(G.wins||{})[t]?` · 🏆${G.wins[t]}`:""}</b>
+      ${ps.map(p=>`<div class="bxp">${avatar(p,G.players.indexOf(p))}<span>${esc(p.name)}${p.id===O.me.id?` <small>(${tr("you","du","tú")})</small>`:""}</span>${host&&p.id!==G.hostId?`<button class="x" onclick="act({type:'kick',id:'${p.id}'})" aria-label="Remove">×</button>`:""}</div>`).join("")}
+      ${Array(Math.max(0,s.sz-ps.length)).fill(0).map(()=>`<div class="bxp bxfree">＋ ${tr("free place","freier Platz","lugar libre")}</div>`).join("")}
+      ${meT!==t&&(ps.length<s.sz||host)?`<button class="chip" onclick="act({type:'bxteam',t:${t}})">${tr("Switch here","Hierher wechseln","Cambiar aquí")}</button>`:""}</div>`; };
+  return `<div class="topline"><button class="chip" onclick="confirmLeave()">${uiBack()} ${tr("Leave","Verlassen","Salir")}</button><span class="row" style="gap:6px">${oLockBtn()}</span></div>${oStatusBar()}${oRequests()}
+    <h2 style="margin-bottom:2px">🌉 ${tr("Bridge Race","Brückenrennen","Carrera del puente")}</h2>
+    <p class="sub" style="margin:0 0 10px">${bxSubj(s)} · ${PT_FLAG[s.lang]} ${s.lvl} · ${bxFmt(s)} · ⏱️ ${s.secs}s</p>
+    <div class="card center"><div class="note">${tr("Room code","Raumcode","Código de sala")}</div><div class="roomcode">${esc(O.code)}</div>
+      <div class="exgrid"><button class="btn primary exb" style="background:#1FA855" onclick="bxWhats()">📲 WhatsApp</button><button class="btn secondary exb" onclick="bxCopy()">📋 ${tr("Copy invite","Einladung kopieren","Copiar invitación")}</button></div>
+      <p class="note" id="roomMsg" style="min-height:0;margin:6px 0 0"></p></div>
+    <div class="bxteams" style="grid-template-columns:${s.tn>2&&s.sz>1?"1fr":`repeat(${s.tn},1fr)`}">${Array.from({length:s.tn},(_,t)=>team(t)).join("")}</div>
+    ${watch.length?`<p class="note">👀 ${tr("Watching","Schauen zu","Mirando")}: ${watch.map(p=>esc(p.name)).join(", ")}</p>`:""}
+    ${host?`${s.sz>1||s.tn>2?`<button class="chip" style="margin:0 0 12px" onclick="act({type:'bxmix'})">🔀 ${tr("Shuffle teams","Teams mischen","Mezclar equipos")}</button>`:""}
+    <button class="btn primary" ${ready?"":'style="opacity:.45"'} onclick="${ready?"bxStart()":""}">⚔️ ${BX.loading?tr("Loading…","Lädt…","Cargando…"):tr("Start the race","Rennen starten","Empezar la carrera")}${ready?"":`<small>${tr("Every team needs at least 1 player","Jedes Team braucht mindestens 1 Person","Cada equipo necesita al menos 1 jugador")}</small>`}</button>
+    <p class="note center" style="margin:8px 0 12px">📱 ${tr("You're the host: keep PonteTalk open on your screen while you play.","Du bist Host: Lass PonteTalk beim Spielen auf dem Bildschirm offen.","Eres el anfitrión: deja PonteTalk abierto en pantalla mientras juegan.")}</p>
+    <div class="card">
+      <label class="lbl" style="margin-top:0">${tr("Teams","Teams","Equipos")}</label><div class="row">${[[2,1],[2,2],[2,3],[3,1],[3,2],[3,3]].map(([a,b])=>ch(s.tn===a&&s.sz===b,bxFmt({tn:a,sz:b}),`tn:${a},sz:${b}`)).join("")}</div>
+      <label class="lbl">${tr("Language","Sprache","Idioma")}</label><div class="row">${["de","es","en"].map(l=>ch(s.lang===l,PT_FLAG[l]+" "+T[l].name,`lang:'${l}'`)).join("")}</div>
+      <label class="lbl">${tr("Subject","Thema","Tema")}</label><div class="row">${Object.keys(BX_SUB[s.lang]).map(k=>ch(s.subj===k,bxSubj({lang:s.lang,subj:k}),`subj:'${k}'`)).join("")}</div>
+      ${["two","prep","verb","past"].includes(s.subj)?"":`<label class="lbl">${tr("Level","Niveau","Nivel")}</label><div class="row">${["A1","A2","B1"].map(l=>ch(s.lvl===l,l,`lvl:'${l}'`)).join("")}</div>`}
+      <label class="lbl">${tr("Time per question","Zeit pro Frage","Tiempo por pregunta")}</label><div class="row">${[15,20,30,45,60].map(n=>ch(s.secs===n,n+"s",`secs:${n}`)).join("")}</div>
+      <label class="lbl">${tr("Bridge length","Brückenlänge","Largo del puente")}</label><div class="row">${[5,8,10].map(n=>ch(s.len===n,`${n} ${tr("planks","Planken","tablas")}`,`len:${n}`)).join("")}</div>
+      <label class="lbl">${tr("Maximum rounds","Runden maximal","Rondas máximas")}</label><div class="row">${[10,15,20].map(n=>ch(s.rounds===n,n,`rounds:${n}`)).join("")}</div>
+    </div>
+    <details class="card"><summary>🎮 ${tr("Play a different game","Anderes Spiel","Otro juego")}</summary>${gameChips("bridge","oSetGame")}</details>`
+    :`<div class="card center"><div class="emoji">⏳</div><p>${tr("Waiting for the host to start…","Warte, bis der Host startet…","Esperando a que el anfitrión empiece…")}</p></div>`}`;
+}
+function bxBridge(){
+  const G=O.G, b=G.br, s=bxSet(), up=b.stage==="show"?b.res:{};
+  return `<div class="bxriver">${b.pos.map((v,t)=>{ const pos=Math.min(v,s.len), T=BX_T[t];
+    return `<div class="bxlane" role="img" aria-label="${bxName(t)}: ${pos} / ${s.len}"><span class="bxbank">${T[0]}</span><div class="bxplanks">${Array.from({length:s.len},(_,i)=>`<i class="${i<pos?"f":""} ${up[t]&&up[t].ok&&i===pos-1?"nw":""}" style="${i<pos?`background:${T[2]}`:""}"></i>`).join("")}<span class="bxtok" style="left:${pos/s.len*100}%">${pos>=s.len?"🎉":"🏃"}</span></div><span class="bxbank">🏁</span><b style="color:${T[2]}">${pos}</b></div>`; }).join("")}</div>`;
+}
+function bxWhy(q){
+  if(q.k==="case"){ const caseN=q.c==="nom"?"Nominativ":q.c==="akk"?"Akkusativ":"Dativ";
+    return `<p style="margin:6px 0 0">${q.c==="nom"?tr("It's the subject","Es ist das Subjekt","Es el sujeto"):`<b lang="de">${esc(q.why)}</b>`} → <b>${caseN}</b> · <span lang="de"><b style="color:${GT_COL[q.g]}">${q.g}</b> ${esc(q.noun)}: ${q.from} → <b>${esc(q.ans)}</b></span></p>`; }
+  return q.note?`<p class="note" style="margin:6px 0 0">${esc(q.note)}</p>`:""; }
+function bxView(){
+  const G=O.G, b=G.br, q=b.q, s=bxSet(), host=O.role==="host", mt=bxTeam(O.me.id), show=b.stage==="show", mine=b.votes[O.me.id], locked=mt>=0&&b.lock[mt];
+  const full=show?q.t.replace("___",q.ans):q.t;
+  return `<div class="topline"><span><b>${b.sud&&!show?"⚡ "+tr("Tie-break","Stechen","Desempate"):`${tr("Round","Runde","Ronda")} ${G.round}/${s.rounds}`}</b></span><span class="row" style="gap:6px">${oCallChip()}${host?`<button class="chip" onclick="bxMenu()" aria-label="Host">⚙️</button>`:""}<button class="chip" onclick="confirmLeave()" aria-label="Leave">✕</button></span></div>${oStatusBar()}${oRequests()}
+    ${bxBridge()}
+    ${show?"":`<div class="timerrow bxtimer"><div class="timer" id="otimer">…</div>${soundBtn()}</div><div class="bar" id="obar"><i id="obarFill"></i></div>`}
+    <div class="card bxq"><div class="prompt" dir="ltr">${esc(full).replace("___",'<span class="bxgap">___</span>')}</div>${q.sub?`<p class="note" style="margin:0 0 4px">${esc(q.sub)}</p>`:""}
+      ${show?`<div class="bxans">✓ ${esc(q.ans)}</div>${bxWhy(q)}`:""}</div>
+    <div class="bxopts ${q.opts.length===4||q.opts.some(o=>o.length>10)?"two":""} ${q.opts.some(o=>o.length>10)?"wide":""}">${q.opts.map((o,i)=>{
+      const who=mt>=0?G.players.filter(p=>p.tm===mt&&b.votes[p.id]===o):[], right=show&&o===q.ans, wrong=show&&mine===o&&!right;
+      return `<button class="bxo ${!show&&mine===o?"on":""} ${right?"ok":""} ${wrong?"no":""}" dir="auto" ${show||mt<0||locked?"disabled":`onclick="act({type:'bxvote',n:${G.round},v:O.G.br.q.opts[${i}]})"`} style="${!show&&mine===o&&mt>=0?`border-color:${BX_T[mt][2]};background:${BX_T[mt][3]}`:""}">${esc(o)}${s.sz>1&&who.length?`<span class="bxwho">${who.map(p=>esc(p.name.slice(0,8))).join(", ")}</span>`:""}</button>`; }).join("")}</div>
+    ${show?`<div class="bxres">${Object.keys(b.res).map(t=>{ const r=b.res[t]; return `<div style="background:${BX_T[t][3]}"><b>${bxName(t)}</b> ${r.ok?"✅ +1":r.a?"❌ "+esc(r.a):"⏰ –"}</div>`; }).join("")}</div>
+      ${host?`<button class="btn primary" onclick="act({type:'bxnext',n:${G.round}})">${b.win?tr("See the winner 🏆","Gewinner zeigen 🏆","Ver ganador 🏆"):tr("Next round →","Nächste Runde →","Siguiente ronda →")}</button>`:`<p class="note center">${tr("Next round in a moment…","Gleich geht's weiter…","Siguiente ronda en un momento…")}</p>`}`
+    :`<p class="note center" style="margin:10px 0 0">${mt<0?"👀 "+tr("You're watching this one.","Du schaust diesmal zu.","Esta vez estás mirando."):locked?"🔒 "+tr("Locked in! Waiting for the others…","Eingeloggt! Warte auf die anderen…","¡Respuesta fijada! Esperando a los demás…"):mine!==undefined?"💬 "+tr("Your whole team must pick the same answer. Use the team chat!","Euer ganzes Team muss dasselbe wählen. Nutzt den Team-Chat!","Todo el equipo debe elegir lo mismo. ¡Usad el chat del equipo!"):tr("Tap your answer","Tippe deine Antwort an","Toca tu respuesta")}</p>
+      <div class="bxres">${Array.from({length:s.tn},(_,t)=>`<div style="background:${BX_T[t][3]}"><b>${bxName(t)}</b> ${b.lock[t]?"🔒":"🤔"}</div>`).join("")}</div>`}`;
+}
+function bxResults(){
+  const G=O.G, b=G.br, s=bxSet(), host=O.role==="host", mt=bxTeam(O.me.id), tie=b.win.length>1, won=!tie&&b.win[0]===mt;
+  const miss=b.log.filter(x=>x.ok.some(v=>!v)).slice(0,8), ps=G.players.filter(p=>b.stat[p.id]).sort((x,y)=>b.stat[y.id][0]-b.stat[x.id][0]);
+  return `<div class="topline"><span>🌐 ${esc(O.code)}</span><span class="row" style="gap:6px">${oCallChip()}<button class="chip" onclick="confirmLeave()">✕</button></span></div>${oStatusBar()}${oRequests()}
+    <h1 class="center">${tie?"🤝":won?"🏆":"🌉"}</h1><h2 class="center">${tie?tr("It's a tie!","Unentschieden!","¡Empate!"):tr(`Team ${bxName(b.win[0])} wins!`,`Team ${bxName(b.win[0])} gewinnt!`,`¡Gana el equipo ${bxName(b.win[0])}!`)}</h2>
+    ${bxBridge()}
+    ${Object.keys(G.wins||{}).length?`<p class="center" style="margin:6px 0"><b>${tr("Races won","Gewonnene Rennen","Carreras ganadas")}:</b> ${Array.from({length:s.tn},(_,t)=>`${BX_T[t][0]} ${(G.wins||{})[t]||0}`).join(" · ")}</p>`:""}
+    <div class="card"><h3>${tr("Right answers","Richtige Antworten","Aciertos")}</h3>${ps.map(p=>`<div class="rank">${avatar(p,G.players.indexOf(p))}<div><div class="pname">${p.tm>=0?BX_T[p.tm][0]+" ":""}${esc(p.name)}</div></div><span class="pts">${b.stat[p.id][0]}/${b.stat[p.id][1]}</span></div>`).join("")}</div>
+    ${miss.length?`<div class="card"><h3>🔁 ${tr("Learn from these","Daraus lernen","Para repasar")}</h3>${miss.map(x=>`<p style="margin:6px 0" dir="ltr">${x.t.includes("___")?esc(x.t).replace("___",`<b style="color:var(--teal)">${esc(x.ans)}</b>`):`${esc(x.t)} → <b style="color:var(--teal)">${esc(x.ans)}</b>`}${x.sub?` <span class="note">(${esc(x.sub)})</span>`:""}</p>`).join("")}</div>`:""}
+    ${host?`<button class="btn primary" onclick="bxStart()">🔁 ${tr("Rematch!","Revanche!","¡Revancha!")}</button><button class="btn secondary" onclick="act({type:'lobby'})">👥 ${tr("Change teams or subject","Teams oder Thema ändern","Cambiar equipos o tema")}</button>`:`<p class="note center">${tr("The host can start a rematch","Der Host kann eine Revanche starten","El anfitrión puede empezar la revancha")}</p>`}`;
+}
+function bxMenu(){
+  const n=O.G.round, box=document.createElement("div"); box.className="sheet-bg";
+  box.innerHTML=`<div class="sheet"><div class="topline"><h3 style="margin:0">⚙️ Host</h3><button class="chip" id="bmX">✕</button></div>
+    <button class="btn secondary" id="bmS">⏭️ ${tr("Show the answer now","Antwort jetzt zeigen","Mostrar la respuesta")}</button><button class="btn secondary" id="bmE">🏁 ${tr("End the race","Rennen beenden","Terminar la carrera")}</button></div>`;
+  document.body.appendChild(box); const close=()=>box.remove();
+  $("bmX").onclick=close; box.addEventListener("click",e=>{ if(e.target===box) close(); });
+  $("bmS").onclick=()=>{ close(); act({type:"bxskip",n}); }; $("bmE").onclick=()=>{ close(); act({type:"bxend"}); };
+}
+/* chat: team tab + everyone tab */
+function bxScope(){ return bxOn()&&bxTeam(O.me.id)>=0&&bxSet().sz>1?BX.scope:"all"; }
+function chatVisible(){ const all=(O.G&&O.G.chat)||[]; if(!bxOn()) return all.filter(m=>m.tm===undefined); const t=bxTeam(O.me.id); return all.filter(m=>m.tm===undefined||m.tm===t); }
+function bxChatTabs(){ if(!(bxOn()&&bxTeam(O.me.id)>=0&&bxSet().sz>1)) return ""; const t=bxTeam(O.me.id);
+  return `<div class="row" style="gap:6px;padding:0 12px 4px">${[["team",`🔒 ${bxName(t)}`],["all","🌍 "+tr("Everyone","Alle","Todos")]].map(([k,l])=>`<button class="chip ${BX.scope===k?"on":""}" onclick="BX.scope='${k}';renderChat()">${l}</button>`).join("")}</div>`; }
+
 /* ---------- ROOM CHAT (only players who joined with the code) ---------- */
 function chatAllowed(){ return S.screen==="lobby" && O.G && O.status!=="idle" && !oOutsider() && O.G.players.some(p=>p.id===O.me.id); }
 function renderChat(){
@@ -3158,12 +3455,12 @@ function renderChat(){
   document.body.classList.toggle("chat-open", !!(chatAllowed() && O.chatOpen));
   if(!chatAllowed()){ if(box) box.remove(); return; }
   if(!box){ box=document.createElement("div"); box.id="ochat"; document.body.appendChild(box); }
-  const msgs=O.G.chat||[], unread=Math.max(0, msgs.length-(O.chatSeen||0));
+  const msgs=chatVisible(), unread=Math.max(0, msgs.length-(O.chatSeen||0));
   if(O.chatOpen){ O.chatSeen=msgs.length; }
   const keepVal = ($("chatin")||{}).value || O.chatDraft || "", hadFocus = document.activeElement && document.activeElement.id==="chatin";
   const list = msgs.length ? msgs.map(m=>{
       const mine=m.pid===O.me.id, idx=O.G.players.findIndex(p=>p.id===m.pid), col=COLORS[(idx<0?0:idx)%COLORS.length];
-      return `<div class="cm ${mine?"me":""}">${mine?"":`<div class="cmn" style="color:${col}">${esc(m.by)}</div>`}
+      return `<div class="cm ${mine?"me":""}">${mine?"":`<div class="cmn" style="color:${col}">${esc(m.by)}</div>`}${m.tm!==undefined?`<div class="cmn" style="opacity:.8">🔒 Team</div>`:""}
         <div class="cmb" dir="auto">${esc(m.text)}</div>
         ${O.role==="host"&&!mine?`<button class="cmdel" onclick="act({type:'chatdel',id:'${m.id}'})" aria-label="Delete">🗑️</button>`:""}</div>`; }).join("")
     : `<p class="note center" style="margin:30px 0">${tr(`No messages yet. Say hi! 👋`,`Noch keine Nachrichten. Sag Hallo! 👋`,`Aún no hay mensajes. ¡Saluda! 👋`)}</p>`;
@@ -3171,7 +3468,7 @@ function renderChat(){
     <div class="chatpanel">
       <div class="chathead"><b>💬 ${tr("Room chat","Raum-Chat","Chat de la sala")} · ${esc(O.code)}</b><span style="display:flex;gap:6px">${msgs.length?`<button class="chip" id="chatExport" onclick="exportChat()" aria-label="Export chat">📤 Export</button>`:""}<button class="chip" onclick="toggleChat()" aria-label="Close chat">✕</button></span></div>
       <p class="note" style="margin:0 12px 6px">${tr("Only players in this game can see it. Messages disappear when the game ends.","Nur Spieler dieses Spiels sehen das. Nachrichten verschwinden, wenn das Spiel endet.","Solo los jugadores de esta partida lo ven. Los mensajes desaparecen al terminar.")}</p>
-      <div class="chatlist" id="chatlist">${list}</div>
+      ${bxChatTabs()}<div class="chatlist" id="chatlist">${list}</div>
       <div class="chatquick">${["👋","👍","😂","❤️","🎉","👏","🙏"].map(e=>`<button onclick="sendChat('${e}')">${e}</button>`).join("")}</div>
       <div class="chatinrow"><input type="text" id="chatin" dir="auto" maxlength="300" placeholder="Write a message… · Nachricht…" autocomplete="off"
         oninput="O.chatDraft=this.value" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn primary" onclick="sendChat()">➤</button></div>
@@ -3183,7 +3480,7 @@ function renderChat(){
   }
 }
 function chatText(){
-  const msgs=(O.G&&O.G.chat)||[], pad=n=>String(n).padStart(2,"0");
+  const msgs=chatVisible(), pad=n=>String(n).padStart(2,"0");
   let out=`💬 PonteTalk – Room chat ${O.code} · ${today()}\n`;
   out+=`Players · Spieler: ${O.G.players.map(p=>p.name).join(", ")}\n\n`;
   msgs.forEach(m=>{ const d=new Date(m.t||Date.now()); out+=`[${pad(d.getHours())}:${pad(d.getMinutes())}] ${m.by}: ${m.text}\n`; });
@@ -3194,11 +3491,11 @@ function exportChat(){
   if(!(O.G&&(O.G.chat||[]).length)) return;
   openExport(-1, null, {text:chatText(), name:"chat-"+O.code, heading:"Room chat · "+esc(O.code), subject:"Room chat "+O.code});
 }
-function toggleChat(){ O.chatOpen=!O.chatOpen; if(O.chatOpen) O.chatSeen=(O.G.chat||[]).length; renderChat(); if(O.chatOpen){ const i=$("chatin"); if(i) i.focus(); } }
+function toggleChat(){ O.chatOpen=!O.chatOpen; if(O.chatOpen) O.chatSeen=chatVisible().length; renderChat(); if(O.chatOpen){ const i=$("chatin"); if(i) i.focus(); } }
 function sendChat(text){
   const inp=$("chatin"), t=(text!==undefined?text:(inp?inp.value:"")).trim();
   if(!t) return;
-  act({type:"chat", text:t.slice(0,300)});
+  act({type:"chat", text:t.slice(0,300), ...(bxScope()==="team"?{tm:1}:{})});
   if(text===undefined){ O.chatDraft=""; if(inp){ inp.value=""; inp.focus(); } }
 }
 
@@ -16007,8 +16304,10 @@ VIEWS.games = function(){
     <div class="card"><h3>▶ ${tr("Play together","Zusammen spielen","Jugar juntos")}</h3><p class="note">${tr("One phone, passed around the table.","Ein Handy, das am Tisch herumgeht.","Un móvil que pasa por la mesa.")}</p>
       <button class="btn primary" onclick="go('setup')">${tr("Start","Los geht's","Empezar")}</button></div>
     <div class="card"><h3>🌐 ${tr("Play online","Online spielen","Jugar online")}</h3><p class="note">${tr("Everyone on their own phone, with a room code.","Jede/r am eigenen Handy, mit Raumcode.","Cada uno en su móvil, con un código de sala.")}</p>
-      <button class="btn secondary" onclick="O.err='';go('online')">${tr("Create or join a room","Raum erstellen oder beitreten","Crear o unirse a una sala")}</button></div>
+      <button class="btn secondary" onclick="O.pre=null;O.err='';go('online')">${tr("Create or join a room","Raum erstellen oder beitreten","Crear o unirse a una sala")}</button></div>
   </div>
+  <div class="card" style="border-top:5px solid var(--coral)"><h3>⚔️ ${tr("Bridge Race","Brückenrennen","Carrera del puente")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧 ${tr("1 vs 1 or teams","1 gegen 1 oder Teams","1 contra 1 o equipos")}</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New","Neu","Nuevo")}</span></h3><p class="note">${tr("Pick a subject like Akkusativ or Dativ, challenge friends on WhatsApp, and race across the bridge.","Wähl ein Thema wie Akkusativ oder Dativ, fordere Freunde per WhatsApp heraus und renn über die Brücke.","Elige un tema como acusativo o dativo, reta a tus amigos por WhatsApp y cruza el puente.")}</p>
+    <button class="btn primary" onclick="bxOpen()">⚔️ ${tr("Challenge","Herausfordern","Retar")}</button></div>
   <div class="card"><h3>🌉 ${tr("Bridge Builder","Brückenbauer","Constructor de puentes")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧 ${tr("solo","allein","solo")}</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New: English","Neu: Englisch","Nuevo: inglés")}</span></h3><p class="note">${tr("Build German, Spanish or English sentences from word tiles. The better the word order and the longer the sentence, the more points.","Bau deutsche, spanische oder englische Sätze aus Wort-Kärtchen. Je besser die Satzstellung und je länger der Satz, desto mehr Punkte.","Construye frases en alemán, español o inglés con fichas. Cuanto mejor el orden y más larga la frase, más puntos.")}</p>
     <button class="btn primary" onclick="bbOpen()">${playLbl()}</button></div>
   <div class="card"><h3>✂️ ${tr("Split or Stick?","Trennen oder kleben?","¿Se separa o se pega?")} <span class="note" style="font-weight:600">· 🇩🇪 ${tr("solo, German only","allein, nur Deutsch","solo, solo alemán")}</span></h3><p class="note">${tr("Prefix verbs like einsteigen, ankommen, besuchen: does the prefix split off or stay stuck? Swipe fast, 10 seconds per card.","Verben wie einsteigen, ankommen, besuchen: Wird das Präfix getrennt oder bleibt es dran? Schnell wischen, 10 Sekunden pro Karte.","Verbos como einsteigen, ankommen, besuchen: ¿el prefijo se separa o se queda pegado? Desliza rápido, 10 segundos por tarjeta.")}</p>
