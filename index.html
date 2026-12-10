@@ -1149,6 +1149,7 @@
   .legaltext p{font-size:15px}
   .legaltext hr{border:none;border-top:2px solid var(--line);margin:16px 0}
   /* 🌉 Bridge Race */
+  .tlrow{display:flex;gap:10px;align-items:flex-start;padding:10px 8px;border-radius:12px;border-bottom:1px solid var(--line)}.tlrow.me{background:var(--plum-soft)}.tlrow .medal{min-width:26px;text-align:center}.tlm{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--muted);margin-top:2px}
   .bxteams{display:grid;gap:8px;margin:0 0 12px}.bxteam{border:2px solid;border-radius:16px;padding:10px;min-width:0}.bxp{display:flex;align-items:center;gap:6px;margin:6px 0;min-width:0;font-weight:600;font-size:15px}.bxp>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bxp .avatar{width:30px;height:30px;font-size:14px;flex:none}.bxfree{color:var(--muted);font-weight:500;font-size:13px;min-height:30px}.bxteam .chip{font-size:13px;padding:6px 10px}
   .bxriver{background:linear-gradient(#BFE3F2,#8CC7E3);border-radius:18px;padding:12px 10px;margin:4px 0 10px;display:grid;gap:12px}
   .bxlane{display:flex;align-items:center;gap:6px;font-size:18px}.bxlane>b{background:#fff;border-radius:999px;min-width:26px;text-align:center;font-size:14px;padding:1px 6px}.bxplanks{position:relative;flex:1;display:flex;gap:3px;height:20px;margin:0 10px}.bxplanks i{flex:1;border-radius:4px;background:rgba(255,255,255,.55)}.bxplanks i.nw{animation:bxpop .6s}
@@ -2256,7 +2257,7 @@ function onlineConnect(role, code, resumeG){
   O.role=role; O.code=code; O.status="connecting"; O.err=""; O.online=[]; O.viewKey="";
   O.me={ id:myId(), name:S.draft.name.trim(), lang:S.draft.lang, level:S.draft.level, host:role==="host", uid:(A.user&&A.user.id)||null };
   if(role==="host"){
-    O.G = resumeG || { v:0, phase:"lobby", hostId:O.me.id, players:[], cat:"mix", rounds:2, time:90, video:oJitsi(), ...(O.pre==="bridge"?{ game:"bridge", video:"" }:{}) };
+    O.G = resumeG || { v:0, phase:"lobby", hostId:O.me.id, players:[], cat:"mix", rounds:2, time:90, video:oJitsi(), ...(O.pre==="bridge"?{ game:"bridge", video:"", ...(O.lg?{ lg:O.lg, bx:{ ...bxSet(), ...O.lgSet } }:{}) }:{}) };
     O.G.hostId = O.me.id;
     if(!O.G.players.some(p=>p.id===O.me.id)) O.G.players.unshift(newPlayer(O.me));
   } else { O.G=null; }
@@ -2276,7 +2277,7 @@ function onlineLeave(){
   if(O.tr){ O.tr.close(); O.tr=null; }
   if(O.hostTimeout){ clearTimeout(O.hostTimeout); O.hostTimeout=null; }
   stopOnlineTick(); clearSession();
-  O.pre=null; O.preJoin=false; O.role=null; O.code=""; O.G=null; O.status="idle";
+  O.pre=null; O.preJoin=false; O.lg=null; O.lgSet=null; O.role=null; O.code=""; O.G=null; O.status="idle";
   history.replaceState && history.replaceState(null,"",location.pathname);
   go("home");
 }
@@ -2764,7 +2765,7 @@ function hostMenu(){
 /* ---------- render glue ---------- */
 function renderOnline(force){
   if(S.screen!=="lobby") return;
-  const G=O.G;
+  const G=O.G; tlRaceDone();
   renderChat();
   // During feedback, update only the live part so typing in the note boxes isn't interrupted.
   const key = G ? `${G.phase}|${G.round}|${G.turn}|${(G.pending||[]).length}|${G.locked?1:0}|${oOutsider()?1:0}` : "none";
@@ -3201,7 +3202,7 @@ const BX_PREP=[
 const BX_SHOW=8;          // seconds to read the answer
 const BX={ scope:"team", loading:false };
 
-function bxSet(){ return (O.G&&O.G.bx)||{ lang:"de", subj:"akk", lvl:"A1", secs:30, len:8, rounds:15, tn:2, sz:1 }; }
+function bxSet(){ return BX.force||(O.G&&O.G.bx)||{ lang:"de", subj:"akk", lvl:"A1", secs:30, len:8, rounds:15, tn:2, sz:1 }; }
 function bxOn(){ return !!(O.G&&O.G.game==="bridge"); }
 function bxTeam(id){ const p=O.G&&O.G.players.find(x=>x.id===id); return p&&p.tm>=0?p.tm:-1; }
 function bxName(t){ return `${BX_T[t][0]} ${tr(...BX_T[t][1])}`; }
@@ -3350,7 +3351,7 @@ function bxInvite(){ const s=bxSet(), what=bxSubj(s);
   return tr(`🌉 I challenge you! PonteTalk Bridge Race: ${what}, ${bxFmt(s)}. First team across the bridge wins.`,`🌉 Ich fordere dich heraus! PonteTalk Brückenrennen: ${what}, ${bxFmt(s)}. Wer zuerst über die Brücke kommt, gewinnt.`,`🌉 ¡Te reto! Carrera del puente en PonteTalk: ${what}, ${bxFmt(s)}. Gana quien cruce primero.`)+`\n${bxLink()}`; }
 function bxWhats(){ window.open("https://wa.me/?text="+encodeURIComponent(bxInvite()),"_blank","noopener"); }
 async function bxCopy(){ try{ await navigator.clipboard.writeText(bxInvite()); bToast(tr("📋 Invite copied","📋 Einladung kopiert","📋 Invitación copiada")); }catch(e){ const m=$("roomMsg"); if(m) m.textContent=bxLink(); } }
-function bxOpen(){ O.pre="bridge"; O.err=""; O.codeInput=""; go("online"); }
+function bxOpen(league){ if(league!==true){ O.lg=null; O.lgSet=null; } O.pre="bridge"; O.err=""; O.codeInput=""; go("online"); }
 function bxOnlineView(){
   const join=!!O.codeInput&&O.codeInput.length===4&&O.preJoin, ses=loadSession();
   return `<div class="topline"><button class="chip" onclick="O.pre=null;O.preJoin=false;go('games')">${uiBack()} ${tr("Games","Spiele","Juegos")}</button><span>🌐 Online</span></div>
@@ -3376,7 +3377,7 @@ function bxLobby(){
       ${meT!==t&&(ps.length<s.sz||host)?`<button class="chip" onclick="act({type:'bxteam',t:${t}})">${tr("Switch here","Hierher wechseln","Cambiar aquí")}</button>`:""}</div>`; };
   return `<div class="topline"><button class="chip" onclick="confirmLeave()">${uiBack()} ${tr("Leave","Verlassen","Salir")}</button><span class="row" style="gap:6px">${oLockBtn()}</span></div>${oStatusBar()}${oRequests()}
     <h2 style="margin-bottom:2px">🌉 ${tr("Bridge Race","Brückenrennen","Carrera del puente")}</h2>
-    <p class="sub" style="margin:0 0 10px">${bxSubj(s)} · ${PT_FLAG[s.lang]} ${s.lvl} · ${bxFmt(s)} · ⏱️ ${s.secs}s</p>
+    <p class="sub" style="margin:0 0 10px">${bxSubj(s)} · ${PT_FLAG[s.lang]} ${s.lvl} · ${bxFmt(s)} · ⏱️ ${s.secs}s</p>${G.lg?`<p class="note">🏆 ${tr("League race: sign in to count the +5 points.","Liga-Rennen: Melde dich an, damit die +5 Punkte zählen.","Carrera de liga: inicia sesión para sumar los +5 puntos.")} ${A.user?"✅":"⚠️"}</p>`:""}
     <div class="card center"><div class="note">${tr("Room code","Raumcode","Código de sala")}</div><div class="roomcode">${esc(O.code)}</div>
       <div class="exgrid"><button class="btn primary exb" style="background:#1FA855" onclick="bxWhats()">📲 WhatsApp</button><button class="btn secondary exb" onclick="bxCopy()">📋 ${tr("Copy invite","Einladung kopieren","Copiar invitación")}</button></div>
       <p class="note" id="roomMsg" style="min-height:0;margin:6px 0 0"></p></div>
@@ -3446,6 +3447,127 @@ function bxScope(){ return bxOn()&&bxTeam(O.me.id)>=0&&bxSet().sz>1?BX.scope:"al
 function chatVisible(){ const all=(O.G&&O.G.chat)||[]; if(!bxOn()) return all.filter(m=>m.tm===undefined); const t=bxTeam(O.me.id); return all.filter(m=>m.tm===undefined||m.tm===t); }
 function bxChatTabs(){ if(!(bxOn()&&bxTeam(O.me.id)>=0&&bxSet().sz>1)) return ""; const t=bxTeam(O.me.id);
   return `<div class="row" style="gap:6px;padding:0 12px 4px">${[["team",`🔒 ${bxName(t)}`],["all","🌍 "+tr("Everyone","Alle","Todos")]].map(([k,l])=>`<button class="chip ${BX.scope===k?"on":""}" onclick="BX.scope='${k}';renderChat()">${l}</button>`).join("")}</div>`; }
+
+/* =====================================================================
+   🏆 BRIDGE LEAGUE — weekly challenge for teams of 1 to 3.
+   Same 20 questions for everyone, Monday to Sunday. Database: sql/bridge_teams.sql (pt_tl_* functions).
+   ===================================================================== */
+const TL={ code:"", d:null, list:null, err:"", busy:false, form:null, team:null, play:null, edit:false, nm:"", tn:"" };
+const TL_N=20;
+function tlErr(e){ const m=String((e&&e.message)||e||"");
+  const x=[[/tl_missing/,"This league or team doesn't exist. Check the link.","Diese Liga oder dieses Team gibt es nicht. Prüfe den Link.","Esta liga o equipo no existe. Revisa el enlace."],
+    [/tl_full/,"That team is full (3 people). Join another one or make your own.","Das Team ist voll (3 Personen). Nimm ein anderes oder gründe ein eigenes.","Ese equipo está lleno (3 personas). Elige otro o crea el tuyo."],
+    [/tl_taken/,"That team name is taken. Try another one.","Der Teamname ist vergeben. Nimm einen anderen.","Ese nombre ya está en uso. Prueba otro."],
+    [/tl_name/,"Please type a name (at least 2 letters).","Bitte gib einen Namen ein (mindestens 2 Buchstaben).","Escribe un nombre (mínimo 2 letras)."],
+    [/tl_limit/,"You've reached the limit for leagues or teams.","Das Limit für Ligen oder Teams ist erreicht.","Llegaste al límite de ligas o equipos."],
+    [/tl_blocked/,"You can't join this league.","Du kannst dieser Liga nicht beitreten.","No puedes unirte a esta liga."],
+    [/tl_already/,"You're already in this league.","Du bist schon in dieser Liga.","Ya estás en esta liga."],
+    [/tl_week/,"A new week has started!","Eine neue Woche hat begonnen!","¡Empezó una semana nueva!"],
+    [/does not exist|schema cache|could not find/i,"The league isn't switched on yet. Please try again later.","Die Liga ist noch nicht aktiv. Versuch es später.","La liga aún no está activa. Inténtalo más tarde."]].find(y=>y[0].test(m));
+  return x?tr(x[1],x[2],x[3]):tr("Something went wrong. Check your connection and try again.","Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuch es nochmal.","Algo salió mal. Revisa tu conexión e inténtalo de nuevo."); }
+async function tlRpc(fn,a){ const { data, error }=await A.sb.rpc(fn,a||{}); if(error) throw error; return data; }
+function tlIn(){ return !!(A.user&&A.sb); }
+function tlOpen(code){ TL.code=String(code||"").toUpperCase(); TL.d=null; TL.err=""; TL.form=null; TL.team=null; TL.play=null; TL.edit=false;
+  if(!tlIn()){ A.ret="tleague"; try{ sessionStorage.setItem("pt_tl",TL.code||"-"); }catch(e){} A.err=""; A.msg=TL.code?tr("Sign in (free) to join the league. We save your team and points.","Melde dich an (kostenlos), um der Liga beizutreten. So speichern wir Team und Punkte.","Entra (gratis) para unirte a la liga. Así guardamos tu equipo y tus puntos."):tr("Sign in (free) to play in a league","Melde dich an (kostenlos), um in einer Liga zu spielen","Entra (gratis) para jugar en una liga"); go("account"); return; }
+  go("tleague"); tlLoad(); }
+async function tlLoad(keep){ const c=TL.code;
+  try{ if(c){ const d=await tlRpc("pt_tl_get",{ p_code:c }); if(TL.code!==c) return; TL.d=d; } else TL.list=await tlRpc("pt_tl_mine"); if(!keep) TL.err=""; }
+  catch(e){ if(TL.code!==c) return; TL.err=tlErr(e); if(!c) TL.list=TL.list||[]; }
+  if(S.screen==="tleague"&&!TL.play) tlDraw(); }
+function tlDraw(){ const keep={}; document.querySelectorAll("#app input[id^=tl]").forEach(i=>keep[i.id]=[i.value,document.activeElement===i]); xr(); for(const k in keep){ const i=$(k); if(i){ i.value=keep[k][0]; if(keep[k][1]) i.focus({ preventScroll:true }); } } }
+async function tlDo(fn,args,after){ if(TL.busy) return; TL.busy=true; TL.err=""; tlDraw();
+  try{ const r=await tlRpc(fn,args); TL.busy=false; after(r); } catch(e){ TL.busy=false; TL.err=tlErr(e); if(/tl_full|tl_taken|tl_already/.test(String(e&&e.message))) tlLoad(true); } if(S.screen==="tleague") tlDraw(); }
+function tlNew(){ TL.form={ lang:"de", lvl:"A1", subj:"auto" }; TL.err=""; xr(); window.scrollTo(0,0); }
+function tlSet(k,v){ TL.form[k]=v; if(k==="lang"&&!["auto",...tlSubs(v)].includes(TL.form.subj)) TL.form.subj="auto"; tlDraw(); }
+function tlSubs(l){ return l==="de"?["akk","gender","dat","past","two","verb","prep","vocab"]:["vocab","verb","past"]; }
+function tlCreate(){ const v=id=>(($(id)||{}).value||"").trim(), n=v("tlName"), t=v("tlTeam"); if(n.length<2||t.length<2){ TL.err=tlErr("tl_name"); tlDraw(); return; }
+  const f=TL.form; tlDo("pt_tl_create",{ p_name:n, p_lang:f.lang, p_lvl:f.lvl, p_subj:f.subj, p_team:t },d=>{ TL.form=null; TL.code=d.code; TL.d=d; window.scrollTo(0,0); bToast("🏆 "+tr("League created! Now invite the others.","Liga erstellt! Lade jetzt die anderen ein.","¡Liga creada! Ahora invita a los demás.")); }); }
+function tlJoin(id){ const n=id?null:(($("tlTeam2")||{}).value||"").trim(); tlDo("pt_tl_join",{ p_code:TL.code, p_team:id||null, p_name:n },d=>{ TL.d=d; window.scrollTo(0,0); bToast("🎉 "+tr("You're in!","Du bist dabei!","¡Ya estás dentro!")); }); }
+function tlAsk(msg,yes,fn){ const box=document.createElement("div"); box.className="sheet-bg"; box.innerHTML=`<div class="sheet"><h3>${msg}</h3><button class="btn primary" id="tlY">${yes}</button><button class="btn ghost" id="tlN">${tr("Cancel","Abbrechen","Cancelar")}</button></div>`; document.body.appendChild(box); $("tlN").onclick=()=>box.remove(); box.addEventListener("click",e=>{ if(e.target===box) box.remove(); }); $("tlY").onclick=()=>{ box.remove(); fn(); }; }
+function tlLeave(){ tlAsk(tr("Leave this league?","Diese Liga verlassen?","¿Salir de esta liga?"),tr("Leave","Verlassen","Salir"),()=>tlDo("pt_tl_leave",{ p_code:TL.code },()=>{ setTimeout(()=>tlOpen(""),0); })); }
+function tlDel(){ tlAsk(tr("Delete the league for everyone? This can't be undone.","Liga für alle löschen? Das geht nicht rückgängig.","¿Borrar la liga para todos? No se puede deshacer."),tr("Delete","Löschen","Borrar"),()=>tlDo("pt_tl_delete",{ p_code:TL.code },()=>{ setTimeout(()=>tlOpen(""),0); })); }
+function tlKick(id){ tlAsk(tr("Remove this person from the league?","Diese Person aus der Liga entfernen?","¿Quitar a esta persona de la liga?"),tr("Remove","Entfernen","Quitar"),()=>tlDo("pt_tl_kick",{ p_code:TL.code, p_user:id },d=>{ TL.d=d; })); }
+function tlEdit(k,v){ const d=TL.d; tlDo("pt_tl_edit",{ p_code:TL.code, p_lvl:k==="lvl"?v:d.own_lvl, p_subj:k==="subj"?v:d.own_subj },x=>{ TL.d=x; if((k==="subj"&&v!=="auto"&&x.subj!==v)||(k==="lvl"&&x.lvl!==v)) bToast(tr("Saved. It starts on Monday.","Gespeichert. Gilt ab Montag.","Guardado. Empieza el lunes.")); }); }
+function tlLink(){ return (location.protocol.startsWith("http")?location.origin:"https://pontetalk.setzio.com")+"/?league="+TL.code; }
+function tlSubName(l,s){ return s==="auto"?"🔄 "+tr("New one every week","Jede Woche ein neues","Uno nuevo cada semana"):bxSubj({ lang:l, subj:s }); }
+function tlWa(t){ window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener"); }
+function tlInvite(){ const d=TL.d; return tr(`🏆 Join my PonteTalk league “${d.name}”! This week: ${tlSubName(d.lang,d.subj)}. 20 questions, teams of 1 to 3.`,`🏆 Mach mit in meiner PonteTalk-Liga „${d.name}“! Diese Woche: ${tlSubName(d.lang,d.subj)}. 20 Fragen, Teams von 1 bis 3.`,`🏆 ¡Únete a mi liga de PonteTalk «${d.name}»! Esta semana: ${tlSubName(d.lang,d.subj)}. 20 preguntas, equipos de 1 a 3.`)+"\n"+tlLink(); }
+function tlTable(){ const d=TL.d; return `🏆 ${d.name}\n${tlSubName(d.lang,d.subj)}\n\n`+d.teams.map((t,i)=>`${["🥇","🥈","🥉"][i]||`${i+1}.`} ${t.name}: ${t.pts}${t.cups?` (🏆${t.cups})`:""}`).join("\n")+"\n\n"+tr("Play before Sunday night!","Spielt bis Sonntagabend!","¡Jueguen antes del domingo por la noche!")+"\n"+tlLink(); }
+async function tlCopy(){ try{ await navigator.clipboard.writeText(tlInvite()); bToast(tr("📋 Invite copied","📋 Einladung kopiert","📋 Invitación copiada")); }catch(e){ window.prompt("",tlLink()); } }
+/* ---- play ---- */
+/* the same questions on every phone: random numbers seeded by league + week */
+function tlSeeded(seed,fn){ let h=2166136261; for(const c of seed){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } let a=h>>>0; const o=Math.random;
+  Math.random=()=>{ a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; try{ return fn(); }finally{ Math.random=o; } }
+function tlQs(seed,s){ BX.force={ lang:s.lang, subj:s.subj, lvl:s.lvl, rounds:15 }; try{ const q=seed?tlSeeded(seed,bxBuild):bxBuild(); return q.slice(0,TL_N); }finally{ BX.force=null; } }
+async function tlPlay(practice){ if(TL.busy) return; TL.busy=true; TL.err=""; tlDraw(); ensureAudio();
+  try{ await vcLoadData(); const d=TL.d, s=practice?{ lang:d.lang, subj:d.subj, lvl:d.lvl, n:0, score:0 }:await tlRpc("pt_tl_start",{ p_code:TL.code });
+    TL.play={ qs:tlQs(practice?"":TL.code+"|"+s.week+"|"+s.subj+"|"+s.lvl,s), week:s.week, n:s.n, score:s.score, pick:null, practice:!!practice, miss:[], saved:true }; if(TL.play.n>=TL_N) TL.play=null; }
+  catch(e){ TL.err=tlErr(e); TL.play=null; }
+  TL.busy=false; if(S.screen==="tleague"){ xr(); window.scrollTo(0,0); } if(!TL.play&&!TL.err) tlLoad(); }
+async function tlPick(i){ const p=TL.play; if(!p||p.pick!==null) return; const q=p.qs[p.n]; p.pick=q.opts[i]; p.ok=p.pick===q.ans; if(p.ok) p.score++; else p.miss.push(q);
+  try{ if(navigator.vibrate) navigator.vibrate(p.ok?20:[40,40,40]); }catch(e){}
+  p.saved=p.practice; xr(); tlSave(); }
+async function tlSave(){ const p=TL.play; if(!p||p.practice||p.saved||p.saving) return; p.saving=true; p.err="";
+  try{ await tlRpc("pt_tl_save",{ p_code:TL.code, p_week:p.week, p_n:p.n+1, p_ok:p.ok }); p.saved=true; }
+  catch(e){ p.err=tlErr(e); if(/tl_week|tl_member|tl_invalid|tl_missing/.test(String(e&&e.message))){ if(TL.play===p){ TL.play=null; bToast(p.err); tlLoad(); } } }
+  p.saving=false; if(TL.play===p&&S.screen==="tleague") xr(); }
+function tlNext(){ const p=TL.play; if(!p||p.pick===null||!p.saved) return; p.n++; p.pick=null; xr(); window.scrollTo(0,0); if(p.n>=TL_N) tlLoad(); }
+function tlStop(){ TL.play=null; xr(); window.scrollTo(0,0); tlLoad(); }
+function tlRace(){ const d=TL.d; O.lg=TL.code; O.lgSet={ lang:d.lang, subj:d.subj, lvl:d.lvl }; bxOpen(true); }
+/* a live Bridge Race of this league ended: tell the league who won (each phone for itself) */
+let tlSent="";
+function tlRaceDone(){ const G=O.G; if(!G||G.phase!=="bres"||!G.lg||!G.br||!G.br.win||G.br.win.length!==1||!tlIn()) return; const t=bxTeam(O.me.id), key=G.gid+"|"+G.br.win[0]; if(t<0||tlSent===key) return; tlSent=key;
+  tlRpc("pt_tl_live",{ p_code:G.lg, p_gid:G.gid, p_won:G.br.win[0]===t }).catch(()=>{}); }
+/* ---- screens ---- */
+VIEWS.tleague=function(){
+  const top=(b,o)=>`<div class="topline"><button class="chip" onclick="${o}">${uiBack()} ${b}</button><span>🏆 ${tr("Bridge League","Brücken-Liga","Liga del puente")}</span></div>`, err=TL.err?`<div class="err">${esc(TL.err)}</div>`:"", ch=(on,l,o)=>`<button class="chip ${on?"on":""}" onclick="${o}">${l}</button>`;
+  if(TL.play) return tlPlayView();
+  if(TL.form){ const f=TL.form;
+    return top(tr("Back","Zurück","Atrás"),"TL.form=null;TL.err='';xr()")+`<h2>${tr("New league","Neue Liga","Liga nueva")}</h2><div class="card">
+      <label class="lbl" style="margin-top:0" for="tlName">${tr("League name","Name der Liga","Nombre de la liga")}</label><input type="text" id="tlName" maxlength="40" placeholder="${tr("e.g. Erfurt German A1","z. B. Deutsch A1 Erfurt","p. ej. Alemán A1 Erfurt")}" autocomplete="off">
+      <label class="lbl" for="tlTeam">${tr("Your team's name","Name deines Teams","Nombre de tu equipo")}</label><input type="text" id="tlTeam" maxlength="24" placeholder="${tr("e.g. Die Löwen","z. B. Die Löwen","p. ej. Los Leones")}" autocomplete="off">
+      <label class="lbl">${tr("Language","Sprache","Idioma")}</label><div class="row">${["de","es","en"].map(l=>ch(f.lang===l,PT_FLAG[l]+" "+T[l].name,`tlSet('lang','${l}')`)).join("")}</div>
+      <label class="lbl">${tr("Level","Niveau","Nivel")}</label><div class="row">${["A1","A2","B1"].map(l=>ch(f.lvl===l,l,`tlSet('lvl','${l}')`)).join("")}</div>
+      <label class="lbl">${tr("Subject","Thema","Tema")}</label><div class="row">${["auto",...tlSubs(f.lang)].map(k=>ch(f.subj===k,tlSubName(f.lang,k),`tlSet('subj','${k}')`)).join("")}</div>${err}
+      <button class="btn primary" style="margin-top:14px" onclick="tlCreate()" ${TL.busy?"disabled":""}>🏆 ${tr("Create league","Liga erstellen","Crear liga")}</button></div>`; }
+  if(!TL.code){
+    return top(tr("Games","Spiele","Juegos"),"go('games')")+`<h2>🏆 ${tr("Bridge League","Brücken-Liga","Liga del puente")}</h2><p class="sub">${tr("20 questions a week, the same for every team. Play when you have time. Best team on Sunday wins the cup.","20 Fragen pro Woche, für alle Teams gleich. Spielt, wann ihr Zeit habt. Das beste Team am Sonntag gewinnt den Pokal.","20 preguntas por semana, iguales para todos los equipos. Jueguen cuando puedan. El mejor equipo del domingo gana la copa.")}</p>${err}
+      ${TL.list===null?`<p class="note center">${tr("Loading…","Lädt…","Cargando…")}</p>`:TL.list.map(l=>`<button class="card rdcard" onclick="tlOpen('${l.code}')"><span style="font-size:28px">${PT_FLAG[l.lang]}</span><span style="flex:1;min-width:0;text-align:start"><b style="display:block">${esc(l.name)}</b><span class="note" style="margin:0">${esc(l.team)} · ${l.n>=TL_N?"✅ "+tr("played","gespielt","jugado"):`${l.n}/${TL_N} ${tr("this week","diese Woche","esta semana")}`}</span></span><span>›</span></button>`).join("")}
+      <button class="btn primary" onclick="tlNew()">＋ ${tr("Create a league","Liga erstellen","Crear una liga")}</button>
+      <p class="note center">${tr("Invited? Just open the link your friend sent you.","Eingeladen? Öffne einfach den Link von deiner Freundin oder deinem Freund.","¿Te invitaron? Abre el enlace que te enviaron.")}</p>`; }
+  const back=top(tr("My leagues","Meine Ligen","Mis ligas"),"tlOpen('')"), d=TL.d;
+  if(!d) return back+(TL.err?`${err}<button class="btn secondary" onclick="TL.err='';xr();tlLoad()">${tr("Try again","Nochmal versuchen","Intentar de nuevo")}</button>`:`<p class="note center">${tr("Loading…","Lädt…","Cargando…")}</p>`);
+  const left=Math.max(0,Math.ceil((Date.parse(d.ends_at)-Date.now())/36e5)), leftT=left>48?tr(`${Math.floor(left/24)} days left`,`noch ${Math.floor(left/24)} Tage`,`quedan ${Math.floor(left/24)} días`):tr(`${left} hours left`,`noch ${left} Stunden`,`quedan ${left} horas`);
+  const head=back+`<h2 style="margin-bottom:2px">${esc(d.name)}</h2><p class="sub" style="margin:0 0 12px">${PT_FLAG[d.lang]} ${tlSubName(d.lang,d.subj)} · ${d.lvl} · ⏳ ${leftT}</p>${err}${d.last?`<div class="card center" style="background:var(--sun-soft)">🏆 <b>${d.last.teams.map(esc).join(" + ")}</b> ${tr(`won the last round with ${d.last.pts} points`,`hat die letzte Runde mit ${d.last.pts} Punkten gewonnen`,`ganó la última ronda con ${d.last.pts} puntos`)}</div>`:""}`;
+  const me=d.my_team, pl=d.play, n=pl?pl.n:0;
+  const table=`<div class="card"><h3>${tr("This week","Diese Woche","Esta semana")}</h3>${d.teams.map((t,i)=>`<div class="tlrow ${t.id===me?"me":""}"><span class="medal">${["🥇","🥈","🥉"][i]||i+1}</span><div style="flex:1;min-width:0"><b>${esc(t.name)}</b>${t.cups?` <span title="${tr("Weeks won","Gewonnene Wochen","Semanas ganadas")}">🏆${t.cups}</span>`:""}${t.wins?` <span title="${tr("Live wins","Live-Siege","Victorias en vivo")}">⚔️+${t.wins*5}</span>`:""}
+      <div class="tlm">${t.members.map(m=>`<span>${m.n>=TL_N?"✅":m.n?"▶️":"⬜"} ${esc(m.name)}${m.n?` ${m.score}`:""}${d.owner&&!m.me&&TL.edit?` <button class="x" onclick="tlKick('${m.id}')" aria-label="${tr("Remove","Entfernen","Quitar")} ${esc(m.name)}">×</button>`:""}</span>`).join("")}</div>
+      ${!me&&t.members.length<3?`<button class="chip" style="margin-top:6px" onclick="tlJoin('${t.id}')">${tr("Join this team","Diesem Team beitreten","Unirme a este equipo")}</button>`:""}</div><div style="text-align:end"><b class="pts">${t.pts}</b><small class="note" style="display:block;margin:0">Σ ${t.total}</small></div></div>`).join("")}
+    <p class="note" style="margin:10px 0 0">${tr("Points = your team's average (max 100). Anyone who doesn't play counts as 0, except people who joined this week. Σ = all weeks.","Punkte = Durchschnitt eures Teams (max. 100). Wer nicht spielt, zählt 0, außer neu in dieser Woche. Σ = alle Wochen.","Puntos = promedio del equipo (máx. 100). Quien no juega cuenta 0, salvo quien entró esta semana. Σ = todas las semanas.")}</p></div>`;
+  if(!me) return head+`<div class="card" style="border-top:5px solid var(--coral)"><h3>${tr("Make your own team","Eigenes Team gründen","Crea tu equipo")}</h3><input type="text" id="tlTeam2" maxlength="24" placeholder="${tr("Team name","Teamname","Nombre del equipo")}" aria-label="${tr("Team name","Teamname","Nombre del equipo")}" autocomplete="off"><button class="btn primary" onclick="tlJoin(null)" ${TL.busy?"disabled":""}>${tr("Create team and join","Team gründen und mitmachen","Crear equipo y entrar")}</button><p class="note center" style="margin:6px 0 0">${tr("or join one below","oder tritt unten einem bei","o únete a uno abajo")}</p></div>`+table;
+  return head+`${n>=TL_N?`<div class="card center"><div style="font-size:34px">✅</div><h3>${tr(`Done! ${pl.score} of ${TL_N} right`,`Fertig! ${pl.score} von ${TL_N} richtig`,`¡Listo! ${pl.score} de ${TL_N} correctas`)}</h3><p class="note">${tr("Practice as much as you like. It doesn't change your points.","Übe, so viel du willst. Deine Punkte ändern sich nicht.","Practica todo lo que quieras. No cambia tus puntos.")}</p><button class="btn secondary" onclick="tlPlay(1)" ${TL.busy?"disabled":""}>🔁 ${tr("Practice","Üben","Practicar")}</button></div>`
+    :`<button class="btn primary" style="margin:0 0 16px" onclick="tlPlay()" ${TL.busy?"disabled":""}>▶ ${n?tr(`Continue (${n}/${TL_N})`,`Weiter (${n}/${TL_N})`,`Continuar (${n}/${TL_N})`):tr("Play this week's challenge","Wochen-Challenge spielen","Jugar el reto de la semana")}<small>${tr("First try counts","Der erste Versuch zählt","Cuenta el primer intento")}</small></button>`}
+    ${table}
+    <div class="exgrid"><button class="btn primary exb" style="background:#1FA855" onclick="tlWa(tlInvite())">📲 ${tr("Invite","Einladen","Invitar")}</button><button class="btn secondary exb" onclick="tlWa(tlTable())">📣 ${tr("Share table","Tabelle teilen","Enviar tabla")}</button></div>
+    <p class="center"><button class="linkbtn" onclick="tlCopy()">📋 ${tr("Copy the invite","Einladung kopieren","Copiar invitación")}</button></p>
+    <div class="card"><h3>⚔️ ${tr("Live race: +5 points","Live-Rennen: +5 Punkte","Carrera en vivo: +5 puntos")}</h3><p class="note">${tr("Beat another team of this league in a Bridge Race. Up to 2 wins a week count. Everyone must be signed in.","Besiegt ein anderes Team dieser Liga im Brückenrennen. Bis zu 2 Siege pro Woche zählen. Alle müssen angemeldet sein.","Ganen a otro equipo de esta liga en una carrera del puente. Cuentan hasta 2 victorias por semana. Todos deben haber iniciado sesión.")}</p><button class="btn secondary" onclick="tlRace()">⚔️ ${tr("Challenge a team","Team herausfordern","Retar a un equipo")}</button></div>
+    ${d.owner?`<details class="card" ${TL.edit?"open":""} ontoggle="if(TL.edit!==this.open){TL.edit=this.open;tlDraw()}"><summary>⚙️ ${tr("League settings","Liga-Einstellungen","Ajustes de la liga")}</summary>
+      <label class="lbl">${tr("Subject","Thema","Tema")}</label><div class="row">${["auto",...tlSubs(d.lang)].map(k=>ch(d.own_subj===k,tlSubName(d.lang,k),`tlEdit('subj','${k}')`)).join("")}</div>
+      <label class="lbl">${tr("Level","Niveau","Nivel")}</label><div class="row">${["A1","A2","B1"].map(l=>ch(d.own_lvl===l,l,`tlEdit('lvl','${l}')`)).join("")}</div>
+      <p class="note">${tr("If someone has already played this week, changes start on Monday. To remove a person, tap × next to their name.","Wenn diese Woche schon jemand gespielt hat, gelten Änderungen ab Montag. Um jemanden zu entfernen, tippe auf × neben dem Namen.","Si alguien ya jugó esta semana, los cambios empiezan el lunes. Para quitar a alguien, toca × junto a su nombre.")}</p>
+      <button class="btn ghost" onclick="tlDel()">🗑️ ${tr("Delete league","Liga löschen","Borrar liga")}</button></details>`:""}
+    <button class="btn ghost" onclick="tlLeave()">${tr("Leave league","Liga verlassen","Salir de la liga")}</button>`;
+};
+function tlPlayView(){
+  const p=TL.play, d=TL.d, top=`<div class="topline"><span><b>${p.practice?"🔁 "+tr("Practice","Üben","Práctica"):esc(d.name)}</b></span><button class="chip" onclick="tlStop()" aria-label="${tr("Close","Schließen","Cerrar")}">✕</button></div>`;
+  if(p.n>=TL_N) return top+`<div class="card center"><div style="font-size:48px">${p.score>=18?"🏆":p.score>=12?"🎉":"💪"}</div><h2>${p.score} / ${TL_N}</h2><p class="note">${p.practice?tr("Good practice!","Gut geübt!","¡Buena práctica!"):tr("Your points are saved for your team.","Deine Punkte zählen für dein Team.","Tus puntos ya cuentan para tu equipo.")}</p><button class="btn primary" onclick="tlStop()">${tr("See the table","Tabelle ansehen","Ver la tabla")}</button></div>
+    ${p.miss.length?`<div class="card"><h3>🔁 ${tr("Learn from these","Daraus lernen","Para repasar")}</h3>${p.miss.map(x=>`<p style="margin:6px 0" dir="ltr">${x.t.includes("___")?esc(x.t).replace("___",`<b style="color:var(--teal)">${esc(x.ans)}</b>`):`${esc(x.t)} → <b style="color:var(--teal)">${esc(x.ans)}</b>`}${x.sub?` <span class="note">(${esc(x.sub)})</span>`:""}</p>`).join("")}</div>`:""}`;
+  const q=p.qs[p.n], show=p.pick!==null, full=show?q.t.replace("___",q.ans):q.t;
+  return top+`<p class="note center" style="margin:0 0 4px">${p.n+1} / ${TL_N} · ⭐ ${p.score}</p><div class="bar"><i style="width:${(p.n+(show?1:0))/TL_N*100}%"></i></div>
+    <div class="card bxq"><div class="prompt" dir="ltr">${esc(full).replace("___",'<span class="bxgap">___</span>')}</div>${q.sub?`<p class="note" style="margin:0 0 4px">${esc(q.sub)}</p>`:""}${show?`<div class="bxans">✓ ${esc(q.ans)}</div>${bxWhy(q)}`:""}</div>
+    <div class="bxopts ${q.opts.length===4||q.opts.some(o=>o.length>10)?"two":""} ${q.opts.some(o=>o.length>10)?"wide":""}">${q.opts.map((o,i)=>`<button class="bxo ${show&&o===q.ans?"ok":""} ${show&&o===p.pick&&!p.ok?"no":""}" dir="auto" ${show?"disabled":`onclick="tlPick(${i})"`}>${esc(o)}</button>`).join("")}</div>
+    ${show?(p.err?`<div class="err">${esc(p.err)}</div><button class="btn secondary" onclick="tlSave()">🔄 ${tr("Save again","Nochmal speichern","Guardar otra vez")}</button>`:`<button class="btn primary" style="margin-top:12px" onclick="tlNext()" ${p.saved?"":"disabled"}>${p.n+1>=TL_N?tr("Finish 🏁","Fertig 🏁","Terminar 🏁"):tr("Next →","Weiter →","Siguiente →")}</button>`):""}`;
+}
 
 /* ---------- ROOM CHAT (only players who joined with the code) ---------- */
 function chatAllowed(){ return S.screen==="lobby" && O.G && O.status!=="idle" && !oOutsider() && O.G.players.some(p=>p.id===O.me.id); }
@@ -3623,6 +3745,7 @@ function authReturn(){
   else if(r==="xprofile") xOpen();
   else if(r==="xtimes") xOpenTimes();
   else if(r==="duel"){ let c=DU.code; try{ c=c||sessionStorage.getItem("pt_duel"); sessionStorage.removeItem("pt_duel"); }catch(e){} if(c) duOpen(c); else vcOpen(); }
+  else if(r==="tleague"){ let c=TL.code; try{ c=sessionStorage.getItem("pt_tl")||c; sessionStorage.removeItem("pt_tl"); }catch(e){} tlOpen(c==="-"?"":c); }
   else if(r==="lounges") luOpen();
   else if(r==="partners") ptOpen();
   else if(r==="partner"){ let id=PT.oneId; try{ id=id||sessionStorage.getItem("pt_partner"); }catch(e){} if(id) ptOneOpen(id); else ptOpen(); }
@@ -7751,7 +7874,7 @@ function homeRecs(){
 }
 
 /* ===================== BOTTOM BAR ===================== */
-const NAV_TAB = { desk:"home", news:"home", invite:"account", report:"home", sbuild:"games", sxb:"games", home:"home", bridge:"games", split:"games", ung:"games", conj:"games", board:"sessions", host:"sessions", session:"sessions", games:"games", account:"profile", xprofile:"profile" };
+const NAV_TAB = { desk:"home", news:"home", invite:"account", report:"home", sbuild:"games", sxb:"games", home:"home", bridge:"games", split:"games", ung:"games", conj:"games", tleague:"games", board:"sessions", host:"sessions", session:"sessions", games:"games", account:"profile", xprofile:"profile" };
 const WIDE = { desk:"xl", home:"xl", board:"xl", host:"md", session:"md", account:"md", xprofile:"md", games:"md" };
 const ICO = {
   home:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
@@ -7784,6 +7907,8 @@ function navSync(){
        else if(S.screen!=="lounge" && S.screen!=="account" && /[?&]lounge=/.test(location.search)) history.replaceState(null,"",location.pathname);
        if(S.screen==="duel" && DU.code && new URLSearchParams(location.search).get("duel")!==DU.code) history.replaceState(null,"",location.pathname+"?duel="+DU.code);
        else if(S.screen!=="duel" && S.screen!=="account" && /[?&]duel=/.test(location.search)) history.replaceState(null,"",location.pathname);
+       if(S.screen==="tleague" && (new URLSearchParams(location.search).get("league")||"")!==TL.code) history.replaceState(null,"",location.pathname+(TL.code?"?league="+TL.code:""));
+       else if(S.screen!=="tleague" && S.screen!=="account" && /[?&]league=/.test(location.search)) history.replaceState(null,"",location.pathname);
        if(S.screen==="cafes" && !/[?&]cafes/.test(location.search)) history.replaceState(null,"",location.pathname+"?cafes");
        else if(S.screen!=="cafes" && /[?&]cafes/.test(location.search)) history.replaceState(null,"",location.pathname); }catch(e){}
   let n=document.getElementById("bnav"), t=document.getElementById("tnav");
@@ -16307,7 +16432,7 @@ VIEWS.games = function(){
       <button class="btn secondary" onclick="O.pre=null;O.err='';go('online')">${tr("Create or join a room","Raum erstellen oder beitreten","Crear o unirse a una sala")}</button></div>
   </div>
   <div class="card" style="border-top:5px solid var(--coral)"><h3>⚔️ ${tr("Bridge Race","Brückenrennen","Carrera del puente")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧 ${tr("1 vs 1 or teams","1 gegen 1 oder Teams","1 contra 1 o equipos")}</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New","Neu","Nuevo")}</span></h3><p class="note">${tr("Pick a subject like Akkusativ or Dativ, challenge friends on WhatsApp, and race across the bridge.","Wähl ein Thema wie Akkusativ oder Dativ, fordere Freunde per WhatsApp heraus und renn über die Brücke.","Elige un tema como acusativo o dativo, reta a tus amigos por WhatsApp y cruza el puente.")}</p>
-    <button class="btn primary" onclick="bxOpen()">⚔️ ${tr("Challenge","Herausfordern","Retar")}</button></div>
+    <button class="btn primary" onclick="bxOpen()">⚔️ ${tr("Challenge","Herausfordern","Retar")}</button><button class="btn secondary" onclick="tlOpen('')">🏆 ${tr("Bridge League","Brücken-Liga","Liga del puente")}<small>${tr("Weekly challenge for teams","Wochen-Challenge für Teams","Reto semanal por equipos")}</small></button></div>
   <div class="card"><h3>🌉 ${tr("Bridge Builder","Brückenbauer","Constructor de puentes")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧 ${tr("solo","allein","solo")}</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New: English","Neu: Englisch","Nuevo: inglés")}</span></h3><p class="note">${tr("Build German, Spanish or English sentences from word tiles. The better the word order and the longer the sentence, the more points.","Bau deutsche, spanische oder englische Sätze aus Wort-Kärtchen. Je besser die Satzstellung und je länger der Satz, desto mehr Punkte.","Construye frases en alemán, español o inglés con fichas. Cuanto mejor el orden y más larga la frase, más puntos.")}</p>
     <button class="btn primary" onclick="bbOpen()">${playLbl()}</button></div>
   <div class="card"><h3>✂️ ${tr("Split or Stick?","Trennen oder kleben?","¿Se separa o se pega?")} <span class="note" style="font-weight:600">· 🇩🇪 ${tr("solo, German only","allein, nur Deutsch","solo, solo alemán")}</span></h3><p class="note">${tr("Prefix verbs like einsteigen, ankommen, besuchen: does the prefix split off or stay stuck? Swipe fast, 10 seconds per card.","Verben wie einsteigen, ankommen, besuchen: Wird das Präfix getrennt oder bleibt es dran? Schnell wischen, 10 Sekunden pro Karte.","Verbos como einsteigen, ankommen, besuchen: ¿el prefijo se separa o se queda pegado? Desliza rápido, 10 segundos por tarjeta.")}</p>
@@ -16359,6 +16484,7 @@ VIEWS.privacy = function(){
     <p><b>Anmeldung per E-Mail-Code:</b> Den Code versenden wir über Resend, Inc. (USA). Dabei wird deine E-Mail-Adresse übermittelt. Resend ist unter dem EU-US Data Privacy Framework zertifiziert bzw. es gelten Standardvertragsklauseln.</p>
     <p><b>Anmeldung mit Google:</b> Wenn du „Weiter mit Google“ wählst, wirst du zu Google (Google Ireland Ltd. / Google LLC) weitergeleitet. Wir erhalten von Google deine E-Mail-Adresse und deinen Namen. Es gelten zusätzlich die Datenschutzhinweise von Google.</p>
     <p><b>Tandem-Profil (freiwillig):</b> Wenn du es ausfüllst, speichern wir deine Sprachen und Niveaus, die Zeiten, zu denen du meistens Zeit hast, deine Interessen, deine Zeitzone, optional deine Stadt und deine Bestätigung, mindestens 18 Jahre alt zu sein. Deine Sprachen sind für andere angemeldete Mitglieder sichtbar, damit passende Partner gefunden werden; Zeiten und Stadt bleiben privat und werden nur für Vorschläge genutzt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Du kannst die Angaben jederzeit ändern; sie werden mit deinem Konto gelöscht.</p>
+    <p><b>Brücken-Liga (freiwillig):</b> Wenn du einer Liga beitrittst, speichern wir dein Team, deine Wochenpunkte und die Ergebnisse von Liga-Rennen. Dein Spielname, dein Team und deine Punkte sind für angemeldete Personen mit dem Liga-Link sichtbar. Du kannst die Liga jederzeit verlassen (Art. 6 Abs. 1 lit. b DSGVO).</p>
     <p><b>Teilnahme &amp; Zuverlässigkeit:</b> Wenn du an Sessions teilnimmst, speichern wir, ob und wann du eingecheckt hast und ob du laut Host da, zu spät oder nicht da warst. Daraus berechnen wir deine Zuverlässigkeit (z. B. „92 % erscheint“, Abzeichen wie „Zuverlässig“). Andere angemeldete Mitglieder sehen diesen Wert und die Abzeichen. Zweck: verlässliche Treffen und Schutz vor No-Shows (Art. 6 Abs. 1 lit. b und f DSGVO).</p>
     <p><b>PonteShop:</b> Zum Herunterladen von Materialien brauchst du ein Konto. Wir speichern bei Supabase (Frankfurt, EU), welches Material du wann heruntergeladen hast. Zweck: zählen, welche Materialien genutzt werden, und dir die Datei bereitstellen (Art. 6 Abs. 1 lit. b und f DSGVO). Nur die Betreiberin sieht diese Zahlen.</p>
     <p><b>Sprachcafés:</b> Wenn du ein Sprachcafé vorschlägst oder einen Link meldest, speichern wir deinen Vorschlag bzw. deine Meldung zusammen mit deinem Konto, damit wir sie prüfen können. Wir verlinken nur auf externe Seiten und sind für deren Inhalte nicht verantwortlich.</p>
@@ -16436,6 +16562,9 @@ try{ const lid=new URLSearchParams(location.search).get("lounge"); if(lid && /^[
 try{ const dc=new URLSearchParams(location.search).get("duel"); if(dc && /^[A-Za-z0-9]{6}$/.test(dc)){
   DU.code=dc.toUpperCase(); S.screen="duel"; try{ sessionStorage.setItem("pt_duel",DU.code); }catch(e){}
   let n=0; const w=setInterval(()=>{ n++; if(A.sb&&(A.status==="in"||A.status==="out"||n>20)){ clearInterval(w); duOpen(DU.code); } },300); } }catch(e){}
+try{ const lc=new URLSearchParams(location.search).get("league"); if(lc && /^[A-Za-z0-9]{6}$/.test(lc)){
+  TL.code=lc.toUpperCase(); S.screen="tleague"; try{ sessionStorage.setItem("pt_tl",TL.code); }catch(e){}
+  let n=0; const w=setInterval(()=>{ n++; if((A.status==="in"&&A.user&&A.sb)||(A.status==="out"&&n>2)||n>30){ clearInterval(w); if(S.screen==="tleague") tlOpen(TL.code); } },300); } }catch(e){}
 try{ if(new URLSearchParams(location.search).has("lid")) setTimeout(()=>exOpen(),0); }catch(e){}
 try{ if(new URLSearchParams(location.search).has("dtz")) setTimeout(()=>dtOpen(),0); }catch(e){}
 try{ if(new URLSearchParams(location.search).has("vocab")) setTimeout(()=>vcOpen(),0); }catch(e){}
