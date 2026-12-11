@@ -339,6 +339,7 @@
   .rdsofar{color:var(--muted,#6B7A8F);font-size:15px;line-height:1.5;margin:4px 2px 10px}.rddots{display:flex;gap:5px;margin:6px 0 10px}.rddots i{flex:1;height:6px;border-radius:9px;background:var(--line,#E8E2D8)}.rddots i.on{background:#2A8C82}.rddots i.cur{background:var(--coral,#F25C3B)}
   .ssbarw{height:6px;background:#EDE6DC;border-radius:6px;overflow:hidden;margin:0 0 12px}.ssbar{height:100%;width:100%;background:#F2B53A;transition:width .1s linear}.sscard{touch-action:pan-y;transition:transform .15s ease}.sshl{background:#F9DE8A;color:inherit;border-radius:5px;padding:0 3px}.sstfix{background:var(--soft,#F6F2EC);border-radius:12px;padding:10px 12px;font-weight:800;font-size:18px}
   .kjslots{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.kjtiles{display:flex;flex-wrap:wrap;gap:8px}.kjuml{display:flex;gap:8px;margin-top:10px}.kjuml .chip{flex:1;font-size:18px}
+  .rdmc{display:grid;gap:8px;margin-top:14px}.rdmc .bxo{font-size:17px;text-align:start;padding:12px 14px}
   .rdq{display:flex;gap:8px;margin-top:14px}.rdq .btn{flex:1}.rdfb{margin:14px 0 10px;padding:10px 12px;border-radius:12px;font-weight:700}.rdfb.ok{background:#E3F4EC;color:#1E7B52}.rdfb.no{background:#FDEBE7;color:#B3361C}
   .vcpx{text-align:start;margin:10px 0 0;border:1px solid var(--line);font-size:14px}.vcpx .bbwrow{margin-top:8px}.bbwhy{margin-top:10px;background:#fff;border-radius:16px;padding:10px 12px}.bbwhy summary{font-weight:800;cursor:pointer}
   .bbwrow{display:flex;flex-wrap:wrap;gap:12px 10px;margin-top:10px}
@@ -14637,7 +14638,7 @@ async function dtSSave(){
 /* ===================== GAMES ===================== */
 
 /* ---- 📖 Lesen: short stories by level, one sentence at a time ---- */
-const RD={ lang:null, dd:{}, d:null, s:null, cur:null, i:0, show:false, q:null, done:null, loading:false };
+const RD={ lang:null, dd:{}, nd:{}, nload:{}, d:null, s:null, cur:null, i:0, show:false, q:null, done:null, loading:false };
 const RD_V="2026-11-29b", RD_LV=["A1","A2","B1","B2","C1"];
 function rdLoad(){ if(!RD.lang){ let l=null; try{ l=localStorage.getItem("pt_rd_lang"); }catch(e){} const L=typeof ptLearning==="function"?ptLearning():[]; if(!l||!L.includes(l)){ const f=L.includes(ptFocus())?ptFocus():"de"; l=["de","es","en"].includes(f)?f:"de"; } RD.lang=l; RD.d=RD.dd[l]||null; }
   if(RD.s) return; try{ RD.s=JSON.parse(localStorage.getItem("pt_read")||"{}"); }catch(e){} RD.s=RD.s||{}; RD.s.done=RD.s.done||{}; RD.s.days=RD.s.days||[]; RD.s.lvs=RD.s.lvs||{}; }
@@ -14650,17 +14651,32 @@ function rdLangBar(){ return `<div class="bblang" role="tablist" aria-label="${t
 function rdTF(v){ return ({ de:["Richtig","Falsch"], es:["Verdadero","Falso"], en:["True","False"] })[RD.lang][v?0:1]; }
 function rdSay(key,text){ if(RD.lang==="de"){ exSay(key,text); return; } exHush(); try{ const u=new SpeechSynthesisUtterance(text.replace(/[«»“”„"]/g,"")); u.lang=RD.lang==="es"?"es-ES":"en-GB"; u.rate=.9; speechSynthesis.speak(u); }catch(e){} }
 function rdSave(){ try{ localStorage.setItem("pt_read",JSON.stringify(RD.s)); }catch(e){} }
-function rdData(){ rdLoad(); if(RD.d||RD.loading) return; const l=RD.lang; RD.loading=true; fetch(`stories/${l}.json?v=`+RD_V).then(r=>r.json()).then(d=>{ RD.dd[l]=d; }).catch(()=>{ RD.dd[l]={ stories:[] }; }).finally(()=>{ RD.loading=false; if(RD.lang===l) RD.d=RD.dd[l]; else rdData(); xr(); }); }
+/* 📰 news of the day: stories/news/<lang>.json, written each morning (tools/news_check.py checks it) */
+function rdNews(){ const l=RD.lang; if(RD.nd[l]||RD.nload[l]) return RD.nd[l]||[]; RD.nload[l]=true;
+  fetch(`stories/news/${l}.json?d=`+bbDs(new Date())).then(r=>r.ok?r.json():{ stories:[] }).then(d=>{ RD.nd[l]=(d&&d.stories)||[]; }).catch(()=>{ RD.nd[l]=[]; }).finally(()=>{ RD.nload[l]=false; if(["read","home"].includes(S.screen)&&RD.lang===l) xr(); });
+  return []; }
+function rdNewsFor(){ const N=rdNews(), lv=rdLv(), ok=["A1","A2","B1"].includes(lv)?lv:"B1"; return N.filter(x=>x.lv===ok); }
+function rdNewsToday(){ const L=rdNewsFor(), x=L[0]; if(!x) return null; return (Date.now()-Date.parse(x.date))/864e5<3?x:null; }
+function rdDate(x){ try{ return new Date(x+"T12:00:00").toLocaleDateString(UI==="de"?"de-DE":UI==="es"?"es-ES":"en-GB",{ weekday:"short", day:"numeric", month:"short" }); }catch(e){ return x; } }
+function rdData(){ rdLoad(); rdNews(); if(RD.d||RD.loading) return; const l=RD.lang; RD.loading=true; fetch(`stories/${l}.json?v=`+RD_V).then(r=>r.json()).then(d=>{ RD.dd[l]=d; }).catch(()=>{ RD.dd[l]={ stories:[] }; }).finally(()=>{ RD.loading=false; if(RD.lang===l) RD.d=RD.dd[l]; else rdData(); xr(); }); }
 function rdTr(o){ if(!o) return ""; if(RD.lang==="es") return (UI==="de"?o.de:o.en)||o.en||""; if(RD.lang==="en") return (UI==="es"?o.es:o.de)||o.de||""; const l=vcLang(); return o[l]||o.en||""; }
-function rdOpen(id){ rdLoad(); if(id&&RD.d){ rdStart(id); return; } RD.cur=null; go("read"); }
-function rdStart(id){ const st=RD.d&&RD.d.stories.find(x=>x.id===id); if(!st) return; RD.cur=st; RD.i=0; RD.show=false; RD.q=null; RD.done=null; exHush(); go("story"); }
+function rdOpen(id){ rdLoad(); if(id&&(RD.d||(RD.nd[RD.lang]||[]).length)){ rdStart(id); return; } RD.cur=null; go("read"); }
+function rdStart(id){ const st=(RD.d&&RD.d.stories.find(x=>x.id===id))||(RD.nd[RD.lang]||[]).find(x=>x.id===id); if(!st) return; RD.cur=st; RD.i=0; RD.show=false; RD.q=null; RD.done=null; exHush(); go("story"); }
 function rdStreak(){ const D=new Set(RD.s.days), d=new Date(); if(!D.has(bbDs(d))) d.setDate(d.getDate()-1); let n=0; while(D.has(bbDs(d))){ n++; d.setDate(d.getDate()-1); } return n; }
 function rdOfDay(){ if(!RD.d||!RD.d.stories.length) return null; rdLoad(); const all=RD.d.stories, lv=rdLv(), day=Math.floor(Date.now()/864e5);
   const pool=all.filter(x=>x.lv===lv&&!RD.s.done[x.id]); const list=pool.length?pool:all.filter(x=>!RD.s.done[x.id]); const L=list.length?list:all; return L[day%L.length]; }
-function rdDayCard(){ rdLoad(); if(!RD.d){ rdData(); return ""; } const st=rdOfDay(); if(!st) return "";
+function rdDayCard(){ rdLoad(); if(!RD.d){ rdData(); return ""; } const nw=rdNewsToday();
+  if(nw&&RD.s.done[nw.id]==null) return `<div class="card" style="margin:0"><div class="ecmeta">📰 ${tr("News of the day","Nachricht des Tages","Noticia del día")} · ${nw.lv}</div>
+    <div class="rdrow" style="margin:8px 0 10px">${palArt(nw.pal,48)}<div><b lang="${RD.lang}">${esc(rdT(nw.title))}</b><div class="note" style="margin:0">${esc(rdTr(nw.title))}</div></div></div>
+    <button class="btn primary" onclick="rdOpen('${nw.id}')">${tr("Read","Lesen","Leer")} →</button></div>`;
+  const st=rdOfDay(); if(!st) return "";
   return `<div class="card" style="margin:0"><div class="ecmeta">📖 ${tr("Story of the day","Geschichte des Tages","Historia del día")} · ${st.lv}</div>
     <div class="rdrow" style="margin:8px 0 10px">${palArt(st.pal,48)}<div><b lang="${RD.lang}">${RD.lang!=="de"?PT_FLAG[RD.lang]+" ":""}${esc(rdT(st.title))}</b><div class="note" style="margin:0">${esc(rdTr(st.title))}</div></div></div>
     <button class="btn primary" onclick="rdOpen('${st.id}')">${tr("Read","Lesen","Leer")} →</button></div>`; }
+function rdNewsCard(x,big){ const sc=RD.s.done[x.id]; return `<button class="card rdcard" ${big?'style="border:2px solid var(--coral)"':""} onclick="rdStart('${x.id}')">${palArt(x.pal,big?52:40)}<div style="flex:1;min-width:0;text-align:start"><div class="ecmeta">📰 ${big?tr("News of the day","Nachricht des Tages","Noticia del día"):rdDate(x.date)} · ${x.lv}</div><b lang="${RD.lang}">${esc(rdT(x.title))}</b><div class="note" style="margin:0">${esc(rdTr(x.title))}</div></div><span>${sc!=null?`✅ ${sc}/${x.q.length}`:"▶️"}</span></button>`; }
+function rdNewsBlock(){ const L=rdNewsFor(); if(!L.length) return ""; const t=rdNewsToday(), old=L.filter(x=>x!==t);
+  return `${t?rdNewsCard(t,true):""}${old.length?`<details class="card" style="padding:10px 14px"><summary>📰 ${tr("Earlier news","Frühere Nachrichten","Noticias anteriores")} (${old.length})</summary><div style="margin-top:10px">${old.map(x=>rdNewsCard(x)).join("")}</div></details>`:""}
+    <h3 style="margin:16px 0 8px">📖 ${tr("Stories","Geschichten","Historias")}</h3>`; }
 VIEWS.read = function(){
   rdLoad(); if(!RD.d){ rdData(); return `<p class="note center">…</p>`; }
   const lv=rdLv(), list=RD.d.stories.filter(x=>x.lv===lv), st=rdStreak();
@@ -14668,29 +14684,32 @@ VIEWS.read = function(){
   <h2 style="margin:4px 0">📖 ${tr("Easy reads","Lesen","Lecturas fáciles")} · ${PT_FLAG[RD.lang]||"🇩🇪"}</h2>
   <p class="sub" style="margin:0 0 10px">${tr("Short stories, one sentence at a time. Try to understand first, then tap to check.","Kurze Geschichten, Satz für Satz. Erst selbst verstehen, dann nachsehen.","Historias cortas, frase a frase. Intenta entender primero y luego comprueba.")}${st?` · 🔥 ${st}`:""}</p>
   <div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 12px">${rdLvs().map(l=>`<button class="chip ${l===lv?"on":""}" onclick="rdSetLv('${l}')">${l}</button>`).join("")}</div>
+  ${rdNewsBlock()}
   ${list.length?list.map(x=>{ const sc=RD.s.done[x.id]; return `<button class="card rdcard" onclick="rdStart('${x.id}')">${palArt(x.pal,52)}<div style="flex:1;min-width:0;text-align:start"><b lang="${RD.lang}">${esc(rdT(x.title))}</b><div class="note" style="margin:0">${esc(rdTr(x.title))} · ${x.s.length} ${tr("sentences","Sätze","frases")}</div></div><span>${sc!=null?`✅ ${sc}/${x.q.length}`:"▶️"}</span></button>`; }).join("")
     :`<div class="card center"><p class="note" style="margin:0">✨ ${tr("New stories for this level are coming soon.","Neue Geschichten für dieses Level kommen bald.","Pronto habrá historias para este nivel.")}</p></div>`}`;
 };
 VIEWS.story = function(){
   const st=RD.cur; if(!st) return VIEWS.read(); const dir=vcRtl()?"rtl":"auto";
   const top=`<div class="topline"><button class="chip" onclick="exHush();RD.cur=null;go('read')">${uiBack()} ${tr("Stories","Geschichten","Historias")}</button><span>${st.lv}</span></div>`;
-  if(RD.done){ const n=st.q.length, sc=RD.done.ok, idx=RD.d.stories.indexOf(st), nx=RD.d.stories.slice(idx+1).find(x=>x.lv===st.lv)||RD.d.stories[idx+1];
+  if(RD.done){ const n=st.q.length, sc=RD.done.ok, idx=RD.d.stories.indexOf(st), nx=st.date?null:(RD.d.stories.slice(idx+1).find(x=>x.lv===st.lv)||RD.d.stories[idx+1]);
     return top+`<div class="card center"><div style="font-size:44px">${sc===n?"🌟":sc>0?"⭐":"📖"}</div><h2 style="margin:4px 0">${sc===n?tr("Perfect!","Perfekt!","¡Perfecto!"):tr("Story done!","Geschichte geschafft!","¡Historia terminada!")}</h2>
       <p class="note">${tr(`${sc} of ${n} right.`,`${sc} von ${n} richtig.`,`${sc} de ${n} correctas.`)} ${rdStreak()?`🔥 ${rdStreak()}`:""}</p>
       ${nx?`<button class="btn primary" onclick="rdStart('${nx.id}')">${tr("Next story","Nächste Geschichte","Siguiente historia")} →</button>`:""}
-      <button class="btn secondary" style="margin-top:8px" onclick="RD.cur=null;go('read')">${tr("All stories","Alle Geschichten","Todas las historias")}</button></div>${rdWords(st)}`; }
+      <button class="btn secondary" style="margin-top:8px" onclick="RD.cur=null;go('read')">${tr("All stories","Alle Geschichten","Todas las historias")}</button>
+      ${st.src?`<p class="note" style="margin:12px 0 0">📰 ${tr("Written in easy German by PonteTalk. Facts from","In einfachem Deutsch von PonteTalk geschrieben. Fakten von","Escrito en alemán fácil por PonteTalk. Datos de")} ${st.src.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`).join(", ")}</p>`:""}</div>${rdWords(st)}`; }
   if(RD.q){ const q=st.q[RD.q.i], a=RD.q.ans;
     return top+`<div class="rdrow" style="margin:0 0 10px">${palArt(st.pal,40)}<b lang="${RD.lang}">${esc(rdT(st.title))}</b></div>
-      <div class="card"><div class="ecmeta">❓ ${tr("Right or wrong?","Richtig oder falsch?","¿Verdadero o falso?")} · ${RD.q.i+1} / ${st.q.length}</div>
+      <div class="card"><div class="ecmeta">❓ ${q.o?tr("Choose the answer","Wähle die Antwort","Elige la respuesta"):tr("Right or wrong?","Richtig oder falsch?","¿Verdadero o falso?")} · ${RD.q.i+1} / ${st.q.length}</div>
         <div class="rdsent" lang="${RD.lang}">${esc(rdT(q))}</div>
         ${RD.show?`<div class="rdmean" dir="${dir}">${esc(rdTr(q.tr))}</div>`:`<button class="linkbtn" onclick="RD.show=true;xr()">👁 ${tr("Show meaning","Bedeutung zeigen","Ver significado")}</button>`}
-        ${a==null?`<div class="rdq"><button class="btn primary" onclick="rdAns(true)">✅ ${rdTF(true)}</button><button class="btn secondary" onclick="rdAns(false)">❌ ${rdTF(false)}</button></div>`
-          :`<div class="rdfb ${a===q.ok?"ok":"no"}">${a===q.ok?tr("Correct!","Richtig!","¡Correcto!"):tr("Not quite.","Nicht ganz.","No exactamente.")} ${tr("The answer is","Die Antwort ist","La respuesta es")} <b>${rdTF(q.ok)}</b>.</div>
+        ${q.o?`<div class="rdmc">${q.o.map((o,k)=>`<button class="bxo ${a!=null&&k===q.ok?"ok":""} ${a===k&&k!==q.ok?"no":""}" ${a!=null?"disabled":`onclick="rdAns(${k})"`}><span lang="${RD.lang}">${esc(rdT(o))}</span>${RD.show||a!=null?`<small class="note" style="display:block;margin:2px 0 0;font-weight:500" dir="${dir}">${esc(rdTr(o.tr))}</small>`:""}</button>`).join("")}</div>`:""}
+        ${a==null?(q.o?"":`<div class="rdq"><button class="btn primary" onclick="rdAns(true)">✅ ${rdTF(true)}</button><button class="btn secondary" onclick="rdAns(false)">❌ ${rdTF(false)}</button></div>`)
+          :`<div class="rdfb ${a===q.ok?"ok":"no"}">${a===q.ok?tr("Correct!","Richtig!","¡Correcto!"):tr("Not quite.","Nicht ganz.","No exactamente.")}${q.o?"":` ${tr("The answer is","Die Antwort ist","La respuesta es")} <b>${rdTF(q.ok)}</b>.`}</div>
             <button class="btn primary" onclick="rdQNext()">${RD.q.i+1<st.q.length?tr("Next","Weiter","Siguiente")+" →":tr("Finish","Fertig","Terminar")}</button>`}</div>`; }
   const e=st.s[RD.i], last=RD.i===st.s.length-1;
   return top+`<div class="rdrow" style="margin:0 0 6px">${palArt(st.pal,44)}<div><b lang="${RD.lang}">${esc(rdT(st.title))}</b><div class="note" style="margin:0">${esc(rdTr(st.title))}</div></div></div>
     <div class="rddots">${st.s.map((x,k)=>`<i class="${k<RD.i?"on":k===RD.i?"cur":""}"></i>`).join("")}</div>
-    ${RD.i?`<p class="rdsofar" lang="${RD.lang}">${st.s.slice(0,RD.i).map(x=>esc(rdT(x))).join(" ")}</p>`:""}
+    ${RD.i?`<p class="rdsofar" lang="${RD.lang}">${st.s.slice(0,RD.i).map((x,k)=>(k&&x.p?"<br><br>":"")+esc(rdT(x))).join(" ")}</p>`:""}
     <div class="card"><div class="rdsent" lang="${RD.lang}">${esc(rdT(e))}</div>
       <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px">
         <button class="chip" onclick="rdSay('RD-${st.id}-${RD.i}',rdT(RD.cur.s[${RD.i}]))">🔊 ${tr("Listen","Anhören","Escuchar")}</button>
@@ -16445,7 +16464,7 @@ VIEWS.games = function(){
     <button class="btn primary" onclick="sxGo()">${playLbl()}</button></div>
   <div class="card"><h3>🌉 ${tr("Save the Pal","Rette den Pal","Salva al Pal")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New: Spanish & English","Neu: Spanisch & Englisch","Nuevo: español e inglés")}</span></h3><p class="note">${tr("Guess the word letter by letter in German, Spanish or English. Wrong letters drop planks from the bridge!","Errate das Wort Buchstabe für Buchstabe, auf Deutsch, Spanisch oder Englisch. Falsche Buchstaben lassen Bretter fallen!","Adivina la palabra letra por letra en alemán, español o inglés. ¡Las letras incorrectas quitan tablas del puente!")}</p>
     <button class="btn primary" onclick="hmOpen()">${playLbl()}</button></div>
-  <div class="card"><h3>📖 ${tr("Easy reads","Lesen","Lecturas fáciles")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">${tr("New: Spanish & English","Neu: Spanisch & Englisch","Nuevo: español e inglés")}</span></h3><p class="note">${tr("Short stories with Pía, Bruno and friends. One sentence at a time, with the meaning and sentence parts.","Kurze Geschichten mit Pía, Bruno und Freunden. Satz für Satz, mit Bedeutung und Satzteilen.","Historias cortas con Pía, Bruno y sus amigos. Frase a frase, con significado y partes de la frase.")}</p>
+  <div class="card"><h3>📖 ${tr("Easy reads","Lesen","Lecturas fáciles")} <span class="note" style="font-weight:600">· 🇩🇪 🇪🇸 🇬🇧</span> <span class="badge" style="background:var(--coral);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle">📰 ${tr("New: daily news","Neu: tägliche Nachrichten","Nuevo: noticias diarias")}</span></h3><p class="note">${tr("Short stories with Pía, Bruno and friends. One sentence at a time, with the meaning and sentence parts.","Kurze Geschichten mit Pía, Bruno und Freunden. Satz für Satz, mit Bedeutung und Satzteilen.","Historias cortas con Pía, Bruno y sus amigos. Frase a frase, con significado y partes de la frase.")}</p>
     <button class="btn primary" onclick="rdOpen()">${tr("Read","Lesen","Leer")}</button></div>
   <div class="card"><h3>📅 ${tr("Game nights","Spieleabende","Noches de juegos")}</h3><p class="note">${tr("Join a scheduled game session with people from around the world.","Mach bei einem geplanten Spieleabend mit Leuten aus aller Welt mit.","Únete a una sesión de juego programada con gente de todo el mundo.")}</p>
     <button class="btn secondary" onclick="bOpen()">${tr("See sessions","Sessions ansehen","Ver sesiones")}</button></div>
