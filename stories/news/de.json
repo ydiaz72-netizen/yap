@@ -1,0 +1,706 @@
+{
+ "v": "2026-12-11",
+ "stories": [
+  {
+   "id": "n-2026-12-11-a1",
+   "date": "2026-12-11",
+   "lv": "A1",
+   "pal": "otto",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/panorama/deutsche-bahn-neuer-fahrplan-ice-aenderungen-100.html"
+    },
+    {
+     "n": "GIGA",
+     "u": "https://www.giga.de/tech/stichtag-13-dezember-deutsche-bahn-verraet-was-sich-beim-fahrplan-aendert--01M9AE4SKXW8BSY4GA05EX9CQJ"
+    }
+   ],
+   "title": {
+    "de": "Neue Zeiten für die Züge",
+    "en": "New times for the trains",
+    "es": "Nuevos horarios para los trenes"
+   },
+   "s": [
+    {
+     "de": "Am Sonntag hat die Bahn einen neuen Fahrplan.",
+     "tr": {
+      "en": "On Sunday the railway has a new timetable.",
+      "es": "El domingo el tren tiene un horario nuevo."
+     }
+    },
+    {
+     "de": "Viele Züge fahren dann zu neuen Zeiten.",
+     "tr": {
+      "en": "Many trains then run at new times.",
+      "es": "Muchos trenes salen entonces a horas nuevas."
+     }
+    },
+    {
+     "de": "Das passiert jedes Jahr im Dezember.",
+     "tr": {
+      "en": "This happens every year in December.",
+      "es": "Esto pasa cada año en diciembre."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Tickets kosten aber nicht mehr.",
+     "tr": {
+      "en": "But the tickets don't cost more.",
+      "es": "Pero los billetes no cuestan más."
+     }
+    },
+    {
+     "de": "Es gibt neue schnelle Züge.",
+     "tr": {
+      "en": "There are new fast trains.",
+      "es": "Hay trenes rápidos nuevos."
+     },
+     "p": 1
+    },
+    {
+     "de": "Sie fahren von Hamburg nach München.",
+     "tr": {
+      "en": "They go from Hamburg to Munich.",
+      "es": "Van de Hamburgo a Múnich."
+     }
+    },
+    {
+     "de": "Tipp: Prüf deinen Zug vor der Reise!",
+     "tr": {
+      "en": "Tip: check your train before the trip!",
+      "es": "Consejo: ¡revisa tu tren antes del viaje!"
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wann kommt der neue Fahrplan?",
+     "tr": {
+      "en": "When does the new timetable come?",
+      "es": "¿Cuándo llega el horario nuevo?"
+     },
+     "o": [
+      {
+       "de": "am Sonntag",
+       "tr": {
+        "en": "on Sunday",
+        "es": "el domingo"
+       }
+      },
+      {
+       "de": "am Montag",
+       "tr": {
+        "en": "on Monday",
+        "es": "el lunes"
+       }
+      },
+      {
+       "de": "im Januar",
+       "tr": {
+        "en": "in January",
+        "es": "en enero"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie oft ändert die Bahn den Fahrplan?",
+     "tr": {
+      "en": "How often does the railway change the timetable?",
+      "es": "¿Cada cuánto cambia el tren el horario?"
+     },
+     "o": [
+      {
+       "de": "jeden Monat",
+       "tr": {
+        "en": "every month",
+        "es": "cada mes"
+       }
+      },
+      {
+       "de": "jedes Jahr",
+       "tr": {
+        "en": "every year",
+        "es": "cada año"
+       }
+      },
+      {
+       "de": "nie",
+       "tr": {
+        "en": "never",
+        "es": "nunca"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was ist mit den Tickets?",
+     "tr": {
+      "en": "What about the tickets?",
+      "es": "¿Qué pasa con los billetes?"
+     },
+     "o": [
+      {
+       "de": "Sie kosten mehr.",
+       "tr": {
+        "en": "They cost more.",
+        "es": "Cuestan más."
+       }
+      },
+      {
+       "de": "Sie sind gratis.",
+       "tr": {
+        "en": "They are free.",
+        "es": "Son gratis."
+       }
+      },
+      {
+       "de": "Sie kosten nicht mehr.",
+       "tr": {
+        "en": "They don't cost more.",
+        "es": "No cuestan más."
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wohin fahren die neuen schnellen Züge?",
+     "tr": {
+      "en": "Where do the new fast trains go?",
+      "es": "¿Adónde van los trenes rápidos nuevos?"
+     },
+     "o": [
+      {
+       "de": "von Hamburg nach München",
+       "tr": {
+        "en": "from Hamburg to Munich",
+        "es": "de Hamburgo a Múnich"
+       }
+      },
+      {
+       "de": "von Erfurt nach Berlin",
+       "tr": {
+        "en": "from Erfurt to Berlin",
+        "es": "de Erfurt a Berlín"
+       }
+      },
+      {
+       "de": "von Köln nach Paris",
+       "tr": {
+        "en": "from Cologne to Paris",
+        "es": "de Colonia a París"
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Fahrplan",
+     "tr": {
+      "en": "timetable",
+      "es": "el horario"
+     },
+     "ex": "Der neue Fahrplan kommt am Sonntag."
+    },
+    {
+     "w": "der Zug",
+     "tr": {
+      "en": "train",
+      "es": "el tren"
+     },
+     "ex": "Der Zug fährt nach München."
+    },
+    {
+     "w": "die Reise",
+     "tr": {
+      "en": "trip",
+      "es": "el viaje"
+     },
+     "ex": "Ich prüfe meinen Zug vor der Reise."
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-11-a2",
+   "date": "2026-12-11",
+   "lv": "A2",
+   "pal": "otto",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/panorama/deutsche-bahn-neuer-fahrplan-ice-aenderungen-100.html"
+    },
+    {
+     "n": "GIGA",
+     "u": "https://www.giga.de/tech/stichtag-13-dezember-deutsche-bahn-verraet-was-sich-beim-fahrplan-aendert--01M9AE4SKXW8BSY4GA05EX9CQJ"
+    }
+   ],
+   "title": {
+    "de": "Der neue Bahn-Fahrplan kommt",
+    "en": "The new train timetable is coming",
+    "es": "Llega el nuevo horario de trenes"
+   },
+   "s": [
+    {
+     "de": "Am 13. Dezember beginnt bei der Deutschen Bahn ein neuer Fahrplan.",
+     "tr": {
+      "en": "On 13 December a new timetable starts at Deutsche Bahn.",
+      "es": "El 13 de diciembre empieza un horario nuevo en la Deutsche Bahn."
+     }
+    },
+    {
+     "de": "Viele Züge fahren dann zu anderen Zeiten.",
+     "tr": {
+      "en": "Many trains then run at different times.",
+      "es": "Muchos trenes salen entonces a otras horas."
+     }
+    },
+    {
+     "de": "Normalerweise werden die Tickets im Dezember teurer.",
+     "tr": {
+      "en": "Usually tickets get more expensive in December.",
+      "es": "Normalmente los billetes suben en diciembre."
+     },
+     "p": 1
+    },
+    {
+     "de": "Dieses Jahr bleiben die Preise im Fernverkehr aber gleich.",
+     "tr": {
+      "en": "This year, though, long-distance prices stay the same.",
+      "es": "Pero este año los precios de larga distancia no cambian."
+     }
+    },
+    {
+     "de": "Zwischen Hamburg und München gibt es neue schnelle ICE-Züge.",
+     "tr": {
+      "en": "There are new fast ICE trains between Hamburg and Munich.",
+      "es": "Hay nuevos trenes rápidos ICE entre Hamburgo y Múnich."
+     },
+     "p": 1
+    },
+    {
+     "de": "Man kann auch wieder direkt nach Wien fahren.",
+     "tr": {
+      "en": "You can also go directly to Vienna again.",
+      "es": "También se puede volver a ir directo a Viena."
+     }
+    },
+    {
+     "de": "Wegen Bauarbeiten ändern sich aber manche Strecken.",
+     "tr": {
+      "en": "But some routes change because of construction work.",
+      "es": "Pero algunas rutas cambian por obras."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Was beginnt am 13. Dezember?",
+     "tr": {
+      "en": "What starts on 13 December?",
+      "es": "¿Qué empieza el 13 de diciembre?"
+     },
+     "o": [
+      {
+       "de": "ein neuer Fahrplan",
+       "tr": {
+        "en": "a new timetable",
+        "es": "un horario nuevo"
+       }
+      },
+      {
+       "de": "eine neue Bahn",
+       "tr": {
+        "en": "a new railway",
+        "es": "una nueva compañía de tren"
+       }
+      },
+      {
+       "de": "ein Streik",
+       "tr": {
+        "en": "a strike",
+        "es": "una huelga"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was passiert dieses Jahr mit den Preisen im Fernverkehr?",
+     "tr": {
+      "en": "What happens this year with long-distance prices?",
+      "es": "¿Qué pasa este año con los precios de larga distancia?"
+     },
+     "o": [
+      {
+       "de": "Sie werden teurer.",
+       "tr": {
+        "en": "They go up.",
+        "es": "Suben."
+       }
+      },
+      {
+       "de": "Sie bleiben gleich.",
+       "tr": {
+        "en": "They stay the same.",
+        "es": "Se quedan igual."
+       }
+      },
+      {
+       "de": "Sie werden billiger.",
+       "tr": {
+        "en": "They go down.",
+        "es": "Bajan."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wohin kann man wieder direkt fahren?",
+     "tr": {
+      "en": "Where can you go directly again?",
+      "es": "¿Adónde se puede volver a ir directo?"
+     },
+     "o": [
+      {
+       "de": "nach Paris",
+       "tr": {
+        "en": "to Paris",
+        "es": "a París"
+       }
+      },
+      {
+       "de": "nach Prag",
+       "tr": {
+        "en": "to Prague",
+        "es": "a Praga"
+       }
+      },
+      {
+       "de": "nach Wien",
+       "tr": {
+        "en": "to Vienna",
+        "es": "a Viena"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Warum ändern sich manche Strecken?",
+     "tr": {
+      "en": "Why do some routes change?",
+      "es": "¿Por qué cambian algunas rutas?"
+     },
+     "o": [
+      {
+       "de": "wegen Bauarbeiten",
+       "tr": {
+        "en": "because of construction work",
+        "es": "por obras"
+       }
+      },
+      {
+       "de": "wegen Schnee",
+       "tr": {
+        "en": "because of snow",
+        "es": "por la nieve"
+       }
+      },
+      {
+       "de": "wegen Weihnachten",
+       "tr": {
+        "en": "because of Christmas",
+        "es": "por Navidad"
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Fernverkehr",
+     "tr": {
+      "en": "long-distance travel",
+      "es": "el tráfico de larga distancia"
+     },
+     "ex": "Die Preise im Fernverkehr bleiben gleich."
+    },
+    {
+     "w": "die Strecke",
+     "tr": {
+      "en": "route",
+      "es": "la ruta, el trayecto"
+     },
+     "ex": "Manche Strecken ändern sich."
+    },
+    {
+     "w": "die Bauarbeiten",
+     "tr": {
+      "en": "construction work",
+      "es": "las obras"
+     },
+     "ex": "Wegen Bauarbeiten fährt der Zug anders."
+    },
+    {
+     "w": "teurer werden",
+     "tr": {
+      "en": "to get more expensive",
+      "es": "subir de precio"
+     },
+     "ex": "Die Tickets werden nicht teurer."
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-11-b1",
+   "date": "2026-12-11",
+   "lv": "B1",
+   "pal": "otto",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/panorama/deutsche-bahn-neuer-fahrplan-ice-aenderungen-100.html"
+    },
+    {
+     "n": "GIGA",
+     "u": "https://www.giga.de/tech/stichtag-13-dezember-deutsche-bahn-verraet-was-sich-beim-fahrplan-aendert--01M9AE4SKXW8BSY4GA05EX9CQJ"
+    }
+   ],
+   "title": {
+    "de": "Fahrplanwechsel: Was sich bei der Bahn ändert",
+    "en": "Timetable change: what changes at the railway",
+    "es": "Cambio de horario: lo que cambia en el tren"
+   },
+   "s": [
+    {
+     "de": "Wie jedes Jahr im Dezember stellt die Deutsche Bahn ihren Fahrplan um.",
+     "tr": {
+      "en": "As every year in December, Deutsche Bahn changes its timetable.",
+      "es": "Como cada año en diciembre, la Deutsche Bahn cambia su horario."
+     }
+    },
+    {
+     "de": "Der neue Fahrplan gilt ab Sonntag, dem 13. Dezember.",
+     "tr": {
+      "en": "The new timetable applies from Sunday, 13 December.",
+      "es": "El nuevo horario rige desde el domingo 13 de diciembre."
+     }
+    },
+    {
+     "de": "Eine gute Nachricht für Reisende: Die Ticketpreise im Fernverkehr steigen diesmal nicht.",
+     "tr": {
+      "en": "Good news for travellers: long-distance ticket prices don't rise this time.",
+      "es": "Una buena noticia para los viajeros: esta vez no suben los billetes de larga distancia."
+     },
+     "p": 1
+    },
+    {
+     "de": "Früher hat die Bahn die Preise oft genau zu diesem Termin erhöht.",
+     "tr": {
+      "en": "In the past, the railway often raised prices exactly on this date.",
+      "es": "Antes, el tren solía subir los precios justo en esta fecha."
+     }
+    },
+    {
+     "de": "Auf wichtigen Strecken zwischen großen Städten soll es mehr Verbindungen geben.",
+     "tr": {
+      "en": "There should be more connections on important routes between big cities.",
+      "es": "Debería haber más conexiones en las rutas importantes entre grandes ciudades."
+     },
+     "p": 1
+    },
+    {
+     "de": "Zum Beispiel fahren neue ICE-Sprinter zwischen Hamburg und München.",
+     "tr": {
+      "en": "For example, new ICE Sprinters run between Hamburg and Munich.",
+      "es": "Por ejemplo, nuevos ICE Sprinter van entre Hamburgo y Múnich."
+     }
+    },
+    {
+     "de": "Wegen Baustellen müssen Fahrgäste auf manchen Strecken aber öfter umsteigen.",
+     "tr": {
+      "en": "Because of construction sites, passengers must change trains more often on some routes.",
+      "es": "Pero por las obras, en algunas rutas los pasajeros tendrán que hacer más transbordos."
+     }
+    },
+    {
+     "de": "Deshalb lohnt es sich, die Verbindung vor der Reise genau zu prüfen.",
+     "tr": {
+      "en": "That's why it's worth checking the connection carefully before the trip.",
+      "es": "Por eso vale la pena revisar bien la conexión antes del viaje."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Ab wann gilt der neue Fahrplan?",
+     "tr": {
+      "en": "From when does the new timetable apply?",
+      "es": "¿Desde cuándo rige el nuevo horario?"
+     },
+     "o": [
+      {
+       "de": "ab dem 1. Januar",
+       "tr": {
+        "en": "from 1 January",
+        "es": "desde el 1 de enero"
+       }
+      },
+      {
+       "de": "ab Sonntag, dem 13. Dezember",
+       "tr": {
+        "en": "from Sunday, 13 December",
+        "es": "desde el domingo 13 de diciembre"
+       }
+      },
+      {
+       "de": "ab Weihnachten",
+       "tr": {
+        "en": "from Christmas",
+        "es": "desde Navidad"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was ist dieses Jahr anders als früher?",
+     "tr": {
+      "en": "What is different this year compared to before?",
+      "es": "¿Qué es distinto este año comparado con antes?"
+     },
+     "o": [
+      {
+       "de": "Die Preise im Fernverkehr steigen nicht.",
+       "tr": {
+        "en": "Long-distance prices don't rise.",
+        "es": "No suben los precios de larga distancia."
+       }
+      },
+      {
+       "de": "Es gibt keinen neuen Fahrplan.",
+       "tr": {
+        "en": "There is no new timetable.",
+        "es": "No hay horario nuevo."
+       }
+      },
+      {
+       "de": "Alle Züge sind schneller.",
+       "tr": {
+        "en": "All trains are faster.",
+        "es": "Todos los trenes son más rápidos."
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wo soll es mehr Verbindungen geben?",
+     "tr": {
+      "en": "Where should there be more connections?",
+      "es": "¿Dónde debería haber más conexiones?"
+     },
+     "o": [
+      {
+       "de": "auf dem Land",
+       "tr": {
+        "en": "in the countryside",
+        "es": "en el campo"
+       }
+      },
+      {
+       "de": "nur in Berlin",
+       "tr": {
+        "en": "only in Berlin",
+        "es": "solo en Berlín"
+       }
+      },
+      {
+       "de": "zwischen großen Städten",
+       "tr": {
+        "en": "between big cities",
+        "es": "entre grandes ciudades"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was ist das Problem auf manchen Strecken?",
+     "tr": {
+      "en": "What is the problem on some routes?",
+      "es": "¿Cuál es el problema en algunas rutas?"
+     },
+     "o": [
+      {
+       "de": "Man muss öfter umsteigen.",
+       "tr": {
+        "en": "You have to change trains more often.",
+        "es": "Hay que hacer más transbordos."
+       }
+      },
+      {
+       "de": "Es gibt keine Tickets.",
+       "tr": {
+        "en": "There are no tickets.",
+        "es": "No hay billetes."
+       }
+      },
+      {
+       "de": "Die Züge sind zu voll.",
+       "tr": {
+        "en": "The trains are too full.",
+        "es": "Los trenes van demasiado llenos."
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "umsteigen",
+     "tr": {
+      "en": "to change trains",
+      "es": "hacer transbordo"
+     },
+     "ex": "In Leipzig muss ich umsteigen."
+    },
+    {
+     "w": "gelten",
+     "tr": {
+      "en": "to apply, be valid",
+      "es": "regir, ser válido"
+     },
+     "ex": "Der Fahrplan gilt ab Sonntag."
+    },
+    {
+     "w": "erhöhen",
+     "tr": {
+      "en": "to raise",
+      "es": "subir, aumentar"
+     },
+     "ex": "Die Bahn erhöht die Preise nicht."
+    },
+    {
+     "w": "sich lohnen",
+     "tr": {
+      "en": "to be worth it",
+      "es": "valer la pena"
+     },
+     "ex": "Es lohnt sich, die Verbindung zu prüfen."
+    }
+   ]
+  }
+ ]
+}
