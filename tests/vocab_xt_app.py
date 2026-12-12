@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 BASE=f"http://localhost:{sys.argv[1] if len(sys.argv)>1 else 8799}/"; SHOT=os.environ.get("SHOT"); bad=[]; n=0
 def ok(c,m):
     global n; n+=1; print("✅" if c else "❌",m); (None if c else bad.append(m))
-for lv in ["a1","a2"]:
+for lv in ["a1","a2","b1","b2","c1"]:
     w=json.load(open(f"vocab/de-{lv}.json",encoding="utf8"))["words"]
     ok(all(x.get("xt",{}).get("en") and x["xt"].get("es") for x in w),f"{lv}: every example has en + es")
 with sync_playwright() as p:
