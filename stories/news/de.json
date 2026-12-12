@@ -1,6 +1,738 @@
 {
- "v": "2026-12-11",
+ "v": "2026-12-12",
  "stories": [
+  {
+   "id": "n-2026-12-12-a1",
+   "date": "2026-12-12",
+   "lv": "A1",
+   "pal": "pia",
+   "title": {
+    "de": "Schnee zum dritten Advent",
+    "en": "Snow for the third Sunday of Advent",
+    "es": "Nieve para el tercer domingo de Adviento"
+   },
+   "s": [
+    {
+     "de": "Am Sonntag ist der dritte Advent.",
+     "tr": {
+      "en": "Sunday is the third Sunday of Advent.",
+      "es": "El domingo es el tercer domingo de Adviento."
+     }
+    },
+    {
+     "de": "In Berlin und Brandenburg kommt der Winter.",
+     "tr": {
+      "en": "Winter is coming to Berlin and Brandenburg.",
+      "es": "El invierno llega a Berlín y Brandeburgo."
+     }
+    },
+    {
+     "de": "Es gibt Schnee und Schneeregen.",
+     "tr": {
+      "en": "There is snow and sleet.",
+      "es": "Hay nieve y aguanieve."
+     }
+    },
+    {
+     "de": "Am Samstag sind es nur 1 bis 3 Grad.",
+     "tr": {
+      "en": "On Saturday it is only 1 to 3 degrees.",
+      "es": "El sábado hace solo de 1 a 3 grados."
+     },
+     "p": 1
+    },
+    {
+     "de": "In der Nacht ist es noch kälter.",
+     "tr": {
+      "en": "At night it is even colder.",
+      "es": "Por la noche hace aún más frío."
+     }
+    },
+    {
+     "de": "Dann sind die Straßen oft glatt.",
+     "tr": {
+      "en": "Then the roads are often slippery.",
+      "es": "Entonces las calles a menudo están resbaladizas."
+     }
+    },
+    {
+     "de": "Am Sonntag kommt Schnee aus dem Westen.",
+     "tr": {
+      "en": "On Sunday snow comes from the west.",
+      "es": "El domingo llega nieve del oeste."
+     },
+     "p": 1
+    },
+    {
+     "de": "Zieh warme Schuhe und eine Jacke an!",
+     "tr": {
+      "en": "Put on warm shoes and a jacket!",
+      "es": "¡Ponte zapatos calientes y una chaqueta!"
+     }
+    },
+    {
+     "de": "Fahr langsam und lauf vorsichtig!",
+     "tr": {
+      "en": "Drive slowly and walk carefully!",
+      "es": "¡Conduce despacio y camina con cuidado!"
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Welcher Advent ist am Sonntag?",
+     "tr": {
+      "en": "Which Sunday of Advent is on Sunday?",
+      "es": "¿Qué domingo de Adviento es el domingo?"
+     },
+     "o": [
+      {
+       "de": "der erste",
+       "tr": {
+        "en": "the first",
+        "es": "el primero"
+       }
+      },
+      {
+       "de": "der zweite",
+       "tr": {
+        "en": "the second",
+        "es": "el segundo"
+       }
+      },
+      {
+       "de": "der dritte",
+       "tr": {
+        "en": "the third",
+        "es": "el tercero"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie warm ist es am Samstag?",
+     "tr": {
+      "en": "How warm is it on Saturday?",
+      "es": "¿Qué temperatura hace el sábado?"
+     },
+     "o": [
+      {
+       "de": "10 bis 12 Grad",
+       "tr": {
+        "en": "10 to 12 degrees",
+        "es": "de 10 a 12 grados"
+       }
+      },
+      {
+       "de": "1 bis 3 Grad",
+       "tr": {
+        "en": "1 to 3 degrees",
+        "es": "de 1 a 3 grados"
+       }
+      },
+      {
+       "de": "20 Grad",
+       "tr": {
+        "en": "20 degrees",
+        "es": "20 grados"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie sind die Straßen in der Nacht?",
+     "tr": {
+      "en": "What are the roads like at night?",
+      "es": "¿Cómo están las calles por la noche?"
+     },
+     "o": [
+      {
+       "de": "glatt",
+       "tr": {
+        "en": "slippery",
+        "es": "resbaladizas"
+       }
+      },
+      {
+       "de": "warm",
+       "tr": {
+        "en": "warm",
+        "es": "calientes"
+       }
+      },
+      {
+       "de": "trocken",
+       "tr": {
+        "en": "dry",
+        "es": "secas"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Woher kommt der Schnee am Sonntag?",
+     "tr": {
+      "en": "Where does the snow come from on Sunday?",
+      "es": "¿De dónde llega la nieve el domingo?"
+     },
+     "o": [
+      {
+       "de": "aus dem Osten",
+       "tr": {
+        "en": "from the east",
+        "es": "del este"
+       }
+      },
+      {
+       "de": "aus dem Westen",
+       "tr": {
+        "en": "from the west",
+        "es": "del oeste"
+       }
+      },
+      {
+       "de": "aus dem Süden",
+       "tr": {
+        "en": "from the south",
+        "es": "del sur"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Schnee",
+     "tr": {
+      "en": "snow",
+      "es": "la nieve"
+     },
+     "ex": "Der Schnee ist weiß."
+    },
+    {
+     "w": "glatt",
+     "tr": {
+      "en": "slippery",
+      "es": "resbaladizo"
+     },
+     "ex": "Die Straße ist glatt."
+    },
+    {
+     "w": "der Advent",
+     "tr": {
+      "en": "Advent",
+      "es": "el Adviento"
+     },
+     "ex": "Im Advent gibt es viele Weihnachtsmärkte."
+    },
+    {
+     "w": "kalt",
+     "tr": {
+      "en": "cold",
+      "es": "frío"
+     },
+     "ex": "Im Dezember ist es oft kalt."
+    }
+   ],
+   "src": [
+    {
+     "n": "Tagesspiegel (dpa)",
+     "u": "https://www.tagesspiegel.de/berlin/dpa-schnee-und-schneeregen-zum-dritten-advent-16394556.html"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-12-a2",
+   "date": "2026-12-12",
+   "lv": "A2",
+   "pal": "pia",
+   "title": {
+    "de": "Der Winter kommt zum dritten Advent",
+    "en": "Winter arrives for the third Sunday of Advent",
+    "es": "El invierno llega para el tercer domingo de Adviento"
+   },
+   "s": [
+    {
+     "de": "Am Wochenende wird es in Berlin und Brandenburg richtig winterlich.",
+     "tr": {
+      "en": "At the weekend it gets really wintry in Berlin and Brandenburg.",
+      "es": "El fin de semana hará un tiempo muy invernal en Berlín y Brandeburgo."
+     }
+    },
+    {
+     "de": "Das sagt der Deutsche Wetterdienst, kurz DWD.",
+     "tr": {
+      "en": "That's what the German Weather Service, DWD for short, says.",
+      "es": "Eso dice el Servicio Meteorológico Alemán, DWD en corto."
+     }
+    },
+    {
+     "de": "Am Samstag gibt es viele Wolken, Schneeregen und Schneeschauer.",
+     "tr": {
+      "en": "On Saturday there are lots of clouds, sleet and snow showers.",
+      "es": "El sábado hay muchas nubes, aguanieve y chubascos de nieve."
+     }
+    },
+    {
+     "de": "Die Temperaturen liegen am Tag nur bei 1 bis 3 Grad.",
+     "tr": {
+      "en": "During the day temperatures are only 1 to 3 degrees.",
+      "es": "De día las temperaturas son solo de 1 a 3 grados."
+     },
+     "p": 1
+    },
+    {
+     "de": "In der Nacht kann es bis minus 3 Grad kalt werden.",
+     "tr": {
+      "en": "At night it can get as cold as minus 3 degrees.",
+      "es": "Por la noche puede bajar hasta 3 grados bajo cero."
+     }
+    },
+    {
+     "de": "Deshalb können Straßen und Gehwege glatt werden.",
+     "tr": {
+      "en": "That's why roads and pavements can get slippery.",
+      "es": "Por eso las calles y aceras pueden ponerse resbaladizas."
+     }
+    },
+    {
+     "de": "Am Sonntag ist der dritte Advent.",
+     "tr": {
+      "en": "Sunday is the third Sunday of Advent.",
+      "es": "El domingo es el tercer domingo de Adviento."
+     },
+     "p": 1
+    },
+    {
+     "de": "Dann kommen Schneeregen und Schnee aus dem Westen.",
+     "tr": {
+      "en": "Then sleet and snow come from the west.",
+      "es": "Entonces llegan aguanieve y nieve del oeste."
+     }
+    },
+    {
+     "de": "Wer zum Weihnachtsmarkt geht, sollte warme Schuhe tragen.",
+     "tr": {
+      "en": "Anyone going to the Christmas market should wear warm shoes.",
+      "es": "Quien vaya al mercado navideño debería llevar zapatos calientes."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wer macht die Wettervorhersage?",
+     "tr": {
+      "en": "Who makes the weather forecast?",
+      "es": "¿Quién hace el pronóstico del tiempo?"
+     },
+     "o": [
+      {
+       "de": "die Bahn",
+       "tr": {
+        "en": "the railway",
+        "es": "el tren"
+       }
+      },
+      {
+       "de": "der Deutsche Wetterdienst",
+       "tr": {
+        "en": "the German Weather Service",
+        "es": "el Servicio Meteorológico Alemán"
+       }
+      },
+      {
+       "de": "die Stadt Berlin",
+       "tr": {
+        "en": "the city of Berlin",
+        "es": "la ciudad de Berlín"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie kalt kann es in der Nacht werden?",
+     "tr": {
+      "en": "How cold can it get at night?",
+      "es": "¿Cuánto frío puede hacer por la noche?"
+     },
+     "o": [
+      {
+       "de": "plus 10 Grad",
+       "tr": {
+        "en": "plus 10 degrees",
+        "es": "10 grados sobre cero"
+       }
+      },
+      {
+       "de": "minus 20 Grad",
+       "tr": {
+        "en": "minus 20 degrees",
+        "es": "20 grados bajo cero"
+       }
+      },
+      {
+       "de": "minus 3 Grad",
+       "tr": {
+        "en": "minus 3 degrees",
+        "es": "3 grados bajo cero"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was kann in der Nacht passieren?",
+     "tr": {
+      "en": "What can happen at night?",
+      "es": "¿Qué puede pasar por la noche?"
+     },
+     "o": [
+      {
+       "de": "Die Straßen werden glatt.",
+       "tr": {
+        "en": "The roads get slippery.",
+        "es": "Las calles se ponen resbaladizas."
+       }
+      },
+      {
+       "de": "Es wird sehr heiß.",
+       "tr": {
+        "en": "It gets very hot.",
+        "es": "Hace mucho calor."
+       }
+      },
+      {
+       "de": "Die Sonne scheint.",
+       "tr": {
+        "en": "The sun shines.",
+        "es": "Brilla el sol."
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was ist am Sonntag?",
+     "tr": {
+      "en": "What is on Sunday?",
+      "es": "¿Qué es el domingo?"
+     },
+     "o": [
+      {
+       "de": "Weihnachten",
+       "tr": {
+        "en": "Christmas",
+        "es": "Navidad"
+       }
+      },
+      {
+       "de": "der dritte Advent",
+       "tr": {
+        "en": "the third Sunday of Advent",
+        "es": "el tercer domingo de Adviento"
+       }
+      },
+      {
+       "de": "Silvester",
+       "tr": {
+        "en": "New Year's Eve",
+        "es": "Nochevieja"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Wetterdienst",
+     "tr": {
+      "en": "weather service",
+      "es": "el servicio meteorológico"
+     },
+     "ex": "Der Wetterdienst sagt Schnee voraus."
+    },
+    {
+     "w": "die Temperatur",
+     "tr": {
+      "en": "temperature",
+      "es": "la temperatura"
+     },
+     "ex": "Die Temperatur liegt bei 2 Grad."
+    },
+    {
+     "w": "der Gehweg",
+     "tr": {
+      "en": "pavement, sidewalk",
+      "es": "la acera"
+     },
+     "ex": "Der Gehweg ist heute glatt."
+    },
+    {
+     "w": "winterlich",
+     "tr": {
+      "en": "wintry",
+      "es": "invernal"
+     },
+     "ex": "Draußen ist es schon sehr winterlich."
+    }
+   ],
+   "src": [
+    {
+     "n": "Tagesspiegel (dpa)",
+     "u": "https://www.tagesspiegel.de/berlin/dpa-schnee-und-schneeregen-zum-dritten-advent-16394556.html"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-12-b1",
+   "date": "2026-12-12",
+   "lv": "B1",
+   "pal": "pia",
+   "title": {
+    "de": "Schneeregen und Glätte: Der Winter kommt zum dritten Advent",
+    "en": "Sleet and icy roads: winter arrives for the third Sunday of Advent",
+    "es": "Aguanieve y hielo: el invierno llega para el tercer domingo de Adviento"
+   },
+   "s": [
+    {
+     "de": "Pünktlich zum dritten Advent zeigt sich der Winter in Berlin und Brandenburg von seiner kalten Seite.",
+     "tr": {
+      "en": "Right on time for the third Sunday of Advent, winter is showing its cold side in Berlin and Brandenburg.",
+      "es": "Justo para el tercer domingo de Adviento, el invierno muestra su lado frío en Berlín y Brandeburgo."
+     }
+    },
+    {
+     "de": "Nach Angaben des Deutschen Wetterdienstes (DWD) bringt der Samstag viele Wolken sowie Schneeregen und Schneeschauer.",
+     "tr": {
+      "en": "According to the German Weather Service (DWD), Saturday brings lots of clouds as well as sleet and snow showers.",
+      "es": "Según el Servicio Meteorológico Alemán (DWD), el sábado trae muchas nubes, además de aguanieve y chubascos de nieve."
+     }
+    },
+    {
+     "de": "Die Höchstwerte liegen dabei nur zwischen 1 und 3 Grad.",
+     "tr": {
+      "en": "Highs are only between 1 and 3 degrees.",
+      "es": "Las máximas están solo entre 1 y 3 grados."
+     }
+    },
+    {
+     "de": "Besonders in den Nächten sinken die Temperaturen unter den Gefrierpunkt, teilweise bis auf minus 3 Grad.",
+     "tr": {
+      "en": "Especially at night, temperatures drop below freezing, in places down to minus 3 degrees.",
+      "es": "Sobre todo por la noche, las temperaturas bajan de cero, en parte hasta 3 grados bajo cero."
+     },
+     "p": 1
+    },
+    {
+     "de": "Der DWD rechnet deshalb mit Glätte auf Straßen und Gehwegen.",
+     "tr": {
+      "en": "The DWD therefore expects icy conditions on roads and pavements.",
+      "es": "Por eso el DWD espera hielo en calles y aceras."
+     }
+    },
+    {
+     "de": "Autofahrer sowie Fußgängerinnen und Fußgänger sollten also mehr Zeit einplanen und vorsichtig unterwegs sein.",
+     "tr": {
+      "en": "So drivers and pedestrians should allow more time and move around carefully.",
+      "es": "Así que conductores y peatones deberían prever más tiempo y moverse con cuidado."
+     }
+    },
+    {
+     "de": "Am Sonntag zieht von Westen her Schneeregen, stellenweise auch Schnee auf.",
+     "tr": {
+      "en": "On Sunday sleet, and in places snow, moves in from the west.",
+      "es": "El domingo llega desde el oeste aguanieve y, en algunos lugares, también nieve."
+     },
+     "p": 1
+    },
+    {
+     "de": "Mit Höchstwerten zwischen 0 und 3 Grad bleibt es den ganzen Tag über kalt.",
+     "tr": {
+      "en": "With highs between 0 and 3 degrees, it stays cold all day.",
+      "es": "Con máximas entre 0 y 3 grados, hace frío todo el día."
+     }
+    },
+    {
+     "de": "Wer einen Weihnachtsmarkt besuchen möchte, sollte sich warm anziehen und an rutschfeste Schuhe denken.",
+     "tr": {
+      "en": "Anyone who wants to visit a Christmas market should dress warmly and remember non-slip shoes.",
+      "es": "Quien quiera visitar un mercado navideño debería abrigarse bien y pensar en zapatos antideslizantes."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Woher stammen die Informationen zum Wetter?",
+     "tr": {
+      "en": "Where does the weather information come from?",
+      "es": "¿De dónde viene la información sobre el tiempo?"
+     },
+     "o": [
+      {
+       "de": "von der Deutschen Bahn",
+       "tr": {
+        "en": "from Deutsche Bahn",
+        "es": "de la Deutsche Bahn"
+       }
+      },
+      {
+       "de": "von einem Weihnachtsmarkt",
+       "tr": {
+        "en": "from a Christmas market",
+        "es": "de un mercado navideño"
+       }
+      },
+      {
+       "de": "vom Deutschen Wetterdienst",
+       "tr": {
+        "en": "from the German Weather Service",
+        "es": "del Servicio Meteorológico Alemán"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie hoch sind die Temperaturen am Samstag höchstens?",
+     "tr": {
+      "en": "What are the highest temperatures on Saturday?",
+      "es": "¿Cuál es la temperatura máxima el sábado?"
+     },
+     "o": [
+      {
+       "de": "zwischen 1 und 3 Grad",
+       "tr": {
+        "en": "between 1 and 3 degrees",
+        "es": "entre 1 y 3 grados"
+       }
+      },
+      {
+       "de": "zwischen 8 und 10 Grad",
+       "tr": {
+        "en": "between 8 and 10 degrees",
+        "es": "entre 8 y 10 grados"
+       }
+      },
+      {
+       "de": "über 15 Grad",
+       "tr": {
+        "en": "over 15 degrees",
+        "es": "más de 15 grados"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Warum sollte man nachts vorsichtig sein?",
+     "tr": {
+      "en": "Why should you be careful at night?",
+      "es": "¿Por qué hay que tener cuidado por la noche?"
+     },
+     "o": [
+      {
+       "de": "wegen starker Hitze",
+       "tr": {
+        "en": "because of strong heat",
+        "es": "por el calor intenso"
+       }
+      },
+      {
+       "de": "weil es glatt werden kann",
+       "tr": {
+        "en": "because it can get icy",
+        "es": "porque puede haber hielo"
+       }
+      },
+      {
+       "de": "weil keine Busse fahren",
+       "tr": {
+        "en": "because no buses run",
+        "es": "porque no circulan autobuses"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was zieht am Sonntag von Westen auf?",
+     "tr": {
+      "en": "What moves in from the west on Sunday?",
+      "es": "¿Qué llega desde el oeste el domingo?"
+     },
+     "o": [
+      {
+       "de": "Sonne und Wärme",
+       "tr": {
+        "en": "sun and warmth",
+        "es": "sol y calor"
+       }
+      },
+      {
+       "de": "dichter Nebel",
+       "tr": {
+        "en": "thick fog",
+        "es": "niebla espesa"
+       }
+      },
+      {
+       "de": "Schneeregen und Schnee",
+       "tr": {
+        "en": "sleet and snow",
+        "es": "aguanieve y nieve"
+       }
+      }
+     ],
+     "ok": 2
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Gefrierpunkt",
+     "tr": {
+      "en": "freezing point",
+      "es": "el punto de congelación"
+     },
+     "ex": "Nachts sinkt die Temperatur unter den Gefrierpunkt."
+    },
+    {
+     "w": "die Glätte",
+     "tr": {
+      "en": "icy conditions",
+      "es": "el hielo en la calzada"
+     },
+     "ex": "Wegen der Glätte fahren viele Autos langsam."
+    },
+    {
+     "w": "aufziehen",
+     "tr": {
+      "en": "to move in (weather)",
+      "es": "acercarse (el tiempo)"
+     },
+     "ex": "Am Abend zieht Regen auf."
+    },
+    {
+     "w": "der Höchstwert",
+     "tr": {
+      "en": "high (temperature)",
+      "es": "la máxima"
+     },
+     "ex": "Der Höchstwert liegt heute bei 2 Grad."
+    }
+   ],
+   "src": [
+    {
+     "n": "Tagesspiegel (dpa)",
+     "u": "https://www.tagesspiegel.de/berlin/dpa-schnee-und-schneeregen-zum-dritten-advent-16394556.html"
+    }
+   ]
+  },
   {
    "id": "n-2026-12-11-a1",
    "date": "2026-12-11",
