@@ -2254,6 +2254,7 @@ function makeTransport(code, me, h){
 }
 
 /* ---------- connect / leave ---------- */
+O.tab=Math.random().toString(36).slice(2,10);
 function onlineConnect(role, code, resumeG){
   if(O.tr){ O.tr.close(); O.tr=null; }
   O.role=role; O.code=code; O.status="connecting"; O.err=""; O.online=[]; O.viewKey="";
@@ -2265,7 +2266,7 @@ function onlineConnect(role, code, resumeG){
   } else { O.G=null; }
   saveSession();
   O.tr = makeTransport(code, O.me, {
-    onReady(){ O.status="live"; if(role==="host"){ pushState(); bxArm(); } else O.tr.send({kind:"hello", from:O.me.id}); renderOnline(); },
+    onReady(){ O.status="live"; if(role==="host"){ if(O.takeover){ O.takeover=false; O.tr.send({ kind:"takeover", from:O.me.id, tab:O.tab }); } pushState(); bxArm(); } else O.tr.send({kind:"hello", from:O.me.id}); renderOnline(); },
     onError(e){ O.status="error"; O.err = e==="lib" ? tr("Couldn't load the online module. Check your internet and reload.","Online-Modul konnte nicht laden. Prüfe dein Internet und lade neu.","No se pudo cargar el módulo online. Revisa tu internet y recarga.") : tr("Connection problem. Check your internet — retrying…","Verbindungsproblem. Prüfe dein Internet – neuer Versuch…","Problema de conexión. Revisa tu internet: reintentando…");
       renderOnline(); if(e!=="lib") setTimeout(()=>{ if(O.status==="error" && O.code) onlineConnect(O.role, O.code, O.role==="host"?O.G:null); }, 4000); },
     onPresence(list){ O.online=list; if(list.some(p=>p.id===(O.G&&O.G.hostId))) O.hostSeen=Date.now(); if(role==="host") hostPresence(list); renderOnline(); },
@@ -2288,6 +2289,7 @@ function newPlayer(m){ return { id:m.id, name:m.name, lang:m.lang, level:m.level
 /* ---------- messages ---------- */
 function handleMsg(m){
   if(!m || !m.kind) return;
+  if(m.kind==="takeover" && m.from===O.me.id && m.tab!==O.tab && O.role==="host"){ if(O.hostTimeout){ clearTimeout(O.hostTimeout); O.hostTimeout=null; } O.role="guest"; O.me.host=false; renderOnline(); return; }
   if(O.role==="host"){
     if(m.kind==="hello"){ pushState(); }
     else if(m.kind==="action"){ applyAction(m.from, m.a); }
@@ -2474,8 +2476,11 @@ function hostOnline(){ if(!oCheckName()) return; onlineConnect("host", newCode()
 function joinOnline(){
   if(!oCheckName()) return;
   const c=(O.codeInput||"").toUpperCase(); if(c.length!==4){ O.err=tr("Type the 4-letter room code","4-stelligen Raumcode eingeben","Escribe el código de sala de 4 letras"); render(); return; }
+  const sv=loadSession(); if(sv&&sv.role==="host"&&sv.code===c&&sv.G){ sv.G.v=(sv.G.v||0)+100; S.draft.name=sv.me.name; O.takeover=true; onlineConnect("host", c, sv.G); return; }   // opened your own invite link
   onlineConnect("guest", c, null);
 }
+/* this phone created the room in another tab: carry on as host here (the other tab hands over) */
+function oTakeHost(){ const G=O.G; if(!G||G.hostId!==O.me.id) return; G.v=(G.v||0)+100; O.takeover=true; onlineConnect("host", O.code, G); }
 function resumeOnline(){
   const s=loadSession(); if(!s) return render();
   S.draft.name=s.me.name; S.draft.lang=s.me.lang; S.draft.level=s.me.level;
@@ -2486,6 +2491,7 @@ function oStatusBar(){
   const G=O.G, hostGone = O.role==="guest" && G && !O.online.some(p=>p.id===G.hostId) && Date.now()-O.hostSeen>6000;
   if(O.status==="connecting") return `<div class="obanner">${tr(`🔌 Connecting…`,`🔌 Verbinde…`,`🔌 Conectando…`)}</div>`;
   if(O.status==="error") return `<div class="obanner bad">⚠️ ${esc(O.err)}</div>`;
+  if(O.role==="guest" && G && G.hostId===O.me.id) return `<div class="obanner bad">👑 ${tr("You're the host of this room, and it's open in another tab. Go back to that tab to start, or tap “Be the host here”.","Du bist der Host dieses Raums, und er ist in einem anderen Tab offen. Geh zurück zu diesem Tab oder tippe auf „Hier Host sein“.","Eres el anfitrión de esta sala y está abierta en otra pestaña. Vuelve a esa pestaña o toca «Ser anfitrión aquí».")}<br><button class="chip" style="margin-top:8px" onclick="oTakeHost()">👑 ${tr("Be the host here","Hier Host sein","Ser anfitrión aquí")}</button></div>`;
   if(O.role==="guest" && !G) return `<div class="obanner">⏳ ${tr(`Looking for room ${esc(O.code)}… Make sure the host has created it.`,`Suche Raum ${esc(O.code)}… Hat der Host ihn erstellt?`,`Buscando la sala ${esc(O.code)}… Comprueba que el anfitrión la creó.`)}</div>`;
   if(hostGone) return `<div class="obanner bad">${tr(`📴 The host seems offline. Waiting for them to come back…`,`📴 Der Host scheint offline. Warte, bis er zurückkommt…`,`📴 El anfitrión parece desconectado. Esperando a que vuelva…`)}</div>`;
   return "";
