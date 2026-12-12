@@ -11619,7 +11619,7 @@ VIEWS.vocabq = function(){
     const sent=esc(c.t).replace("___",gap).replace("{N}",`<span class="csn">${esc(noun)}</span>`);
     h+=`<div class="vccard" style="min-height:190px"><div class="ecmeta">${lab[1]} ${tr("Which article?","Welcher Artikel?","¿Qué artículo?")} · ${VC.csLv==="dat"||VC.csLv==="mix"?tr(`${lab[2]} round (mixed)`,`${lab[3]}-Runde (gemischt)`,`Ronda ${lab[4]} (mezclada)`):tr(lab[2],lab[3],lab[4])}</div>
       <div class="cssent" lang="de" dir="ltr">${sent.charAt(0)==="<"?sent:sent}</div>
-      <div class="note" style="margin-top:6px">💡 <span lang="de" dir="ltr" style="unicode-bidi:isolate">${vcWordHtml(w)}</span> · <span dir="${dir}">${esc(vcTr(w))}</span></div></div>
+      <div class="note" style="margin-top:6px">💡 <span lang="de" dir="ltr" style="unicode-bidi:isolate">${vcWordHtml(w)}</span> · <span dir="${dir}">${esc(vcTr(w))}</span></div>${csXt(c,w,dir)}</div>
       ${done?"":csHint(c,w)}
       <div class="csopts">${c.opts.map((o,k)=>{ let cl=""; if(done){ if(o===c.ans) cl="ok"; else if(k===r.pick) cl="no"; } return `<button class="exopt ${cl}" ${done?"disabled":""} onclick="vcPick(${k})" lang="de">${o}</button>`; }).join("")}</div>
       ${done?`<div class="${okk?"ok":"err"}" style="margin-top:10px">${okk?"✅ Richtig!":"❌ "+tr("Not quite","Nicht ganz","Casi")}</div>
@@ -11697,6 +11697,25 @@ function csHint(c,w){ const r=VC.run, g=w.g, ind=c.k==="ind", lv=r.hint||0, A=CS
     :`<div class="note" style="margin:6px 0 0">🔎 ${c.c==="nom"?tr("It's the subject","Es ist das Subjekt","Es el sujeto"):`<b lang="de">${esc(c.why)}</b>`} → <b>${caseN}</b></div>`;
   return `<div class="card cshint" style="margin:10px 0 0;padding:10px 12px"><div style="overflow-x:auto"><table class="cstab" lang="de" dir="ltr" style="min-width:0"><thead><tr><th></th><th>Nom<small>${tr("who?","wer?","¿quién?")}</small></th><th>Akk<small>${tr("whom/what?","wen?","¿qué?")}</small></th><th>Dat<small>${tr("to whom?","wem?","¿a quién?")}</small></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="note" style="margin:6px 0 0;font-size:13px">🟦 Akk: <span lang="de">sehen, haben, brauchen, mögen, finden, es gibt, für, ohne</span> · 🟧 Dat: <span lang="de">mit, bei, von, zu, aus, helfen, danken, gehören</span></div>${step2}</div>`; }
+/* 👁 meaning of the case sentence in the app language (English for languages without a sentence list), hidden until tapped */
+const CS_XT={
+  "___ {N} ist neu.":["The {N} is new.","{N} es {nuevo}."], "Wo ist ___ {N}?":["Where is the {N}?","¿Dónde está {N}?"], "___ {N} gefällt mir.":["I like the {N}.","Me gusta {N}."],
+  "Ich finde ___ {N} gut.":["I think the {N} is good.","{N} me parece bien."], "Kennst du ___ {N}?":["Do you know the {N}?","¿Conoces {N}?"], "Ich mag ___ {N}.":["I like the {N}.","Me gusta {N}."],
+  "Wir brauchen ___ {N}.":["We need the {N}.","Necesitamos {N}."], "Ich sehe ___ {N}.":["I see the {N}.","Veo {N}."], "Das ist für ___ {N}.":["That's for the {N}.","Eso es para {N}."],
+  "Es gibt ___ {N}.":["There is the {N}.","Hay {N}."], "Ich besuche ___ {N}.":["I visit the {N}.","Visito a {N}."],
+  "Ich spreche mit ___ {N}.":["I talk to the {N}.","Hablo con {N}."], "Was machst du mit ___ {N}?":["What are you doing with the {N}?","¿Qué haces con {N}?"],
+  "Ich bin zufrieden mit ___ {N}.":["I'm happy with the {N}.","Estoy contento/a con {N}."], "Ich helfe ___ {N}.":["I help the {N}.","Ayudo a {N}."],
+  "Ich danke ___ {N}.":["I thank the {N}.","Le doy las gracias a {N}."], "Das gehört ___ {N}.":["That belongs to the {N}.","Eso es de {N}."] };
+function csXtText(c,w){ const x=CS_XT[c.t]; if(!x) return ""; const es=vcLang()==="es", ind=c.k==="ind";
+  let t;
+  if(es){ let n=((w.tr&&w.tr.es)||"").trim(); if(!n) return ""; const fem=/^(la|una|las) /i.test(n);
+    if(ind) n=n.replace(/^el /i,"un ").replace(/^la /i,"una ").replace(/^los /i,"unos ").replace(/^las /i,"unas ");
+    t=x[1].replace("{nuevo}",fem?"nueva":"nuevo").replace("{N}",n).replace(/\ba el /g,"al ").replace(/\bde el /g,"del ");
+  } else { const n=((w.tr&&w.tr.en)||"").trim(); if(!n) return "";
+    t=x[0].replace("the {N}",ind?(/^[aeiou]/i.test(n)?"an ":"a ")+n:"the "+n).replace("{N}",n); }
+  return t.charAt(0)==="¿"?"¿"+t.charAt(1).toUpperCase()+t.slice(2):t.charAt(0).toUpperCase()+t.slice(1); }
+function csXt(c,w,dir){ const t=csXtText(c,w); if(!t) return "";
+  return `<details class="vcxt" style="margin-top:8px"><summary>👁 ${tr("Show the meaning","Bedeutung zeigen","Ver el significado")}</summary><div dir="${dir}">${esc(t)}</div></details>`; }
 function csWhy(c){ const n=c.c, w=VC.byId[c.id], noun=(w.w||"").replace(/^(der|die|das) /,""), g=w.g, from=CS_ART[c.k].nom[g];
   const caseN=n==="nom"?"Nominativ":n==="akk"?"Akkusativ":"Dativ", q=n==="nom"?tr("Who/what?","Wer/Was?","¿Quién/qué?"):n==="akk"?tr("Whom/what?","Wen/Was?","¿A quién/qué?"):tr("To/with whom?","Wem?","¿A/con quién?");
   const trig=n==="nom"?tr("It's the subject","Es ist das Subjekt","Es el sujeto"):`<b lang="de">${esc(c.why)}</b>`;
