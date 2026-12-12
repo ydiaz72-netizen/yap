@@ -11,9 +11,9 @@ for f in sorted(glob.glob('tools/stories_[c-z].py')): exec(open(f).read())
 out=[]; miss=0
 for st in S:
   o={"id":st["id"],"lv":st["lv"],"pal":st["pal"],"title":dict(zip(L,st["title"])),"s":[],"q":[]}
-  for row in st["s"]:
+  for i,row in enumerate(st["s"]):
     assert len(row)==8,row
-    exec(open('tools/stories_fix.py').read(),globals())
+    exec(open('tools/stories_fix.py').read(),globals()); FIX.update(globals().get('FIX_F',{}))
     if row[0] in FIX:
       p=[]
       for a,b in (x.rsplit(':',1) for x in FIX[row[0]].split('|')):
@@ -24,6 +24,8 @@ for st in S:
     if p and p[0][1] in("V","M","H") and not p[0][2]: p[0]=p[0][:3]+["q"]
     e={"de":row[0],"tr":dict(zip(L[1:],row[1:]))}
     if p: e["px"]=p
+    if st.get("sp") and st["sp"][i]: e["sp"]=st["sp"][i]   # dialogue: which Pal says this line
+    if i in st.get("pp",[]): e["p"]=True                     # new paragraph
     o["s"].append(e)
   for q in st["q"]:
     assert len(q)==9,q

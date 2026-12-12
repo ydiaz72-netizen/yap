@@ -336,7 +336,7 @@
   .mwrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.mwrow:first-of-type{border-top:0}
   .rdrow{display:flex;align-items:center;gap:10px}.rdcard{display:flex;align-items:center;gap:12px;width:100%;font:inherit;cursor:pointer;margin-bottom:10px;border:1px solid var(--line)}
   .rdsent{font-size:24px;font-weight:800;line-height:1.3;text-align:center;margin:6px 0}.rdmean{background:var(--soft,#F6F2EC);border-radius:14px;padding:10px 12px;text-align:center;font-size:17px;color:#2A8C82;font-weight:700;margin-top:8px}
-  .rdsofar{color:var(--muted,#6B7A8F);font-size:15px;line-height:1.5;margin:4px 2px 10px}.rddots{display:flex;gap:5px;margin:6px 0 10px}.rddots i{flex:1;height:6px;border-radius:9px;background:var(--line,#E8E2D8)}.rddots i.on{background:#2A8C82}.rddots i.cur{background:var(--coral,#F25C3B)}
+  .rdsp{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;margin:0 0 2px}.rdsofar{color:var(--muted,#6B7A8F);font-size:15px;line-height:1.5;margin:4px 2px 10px}.rddots{display:flex;gap:5px;margin:6px 0 10px}.rddots i{flex:1;height:6px;border-radius:9px;background:var(--line,#E8E2D8)}.rddots i.on{background:#2A8C82}.rddots i.cur{background:var(--coral,#F25C3B)}
   .ssbarw{height:6px;background:#EDE6DC;border-radius:6px;overflow:hidden;margin:0 0 12px}.ssbar{height:100%;width:100%;background:#F2B53A;transition:width .1s linear}.sscard{touch-action:pan-y;transition:transform .15s ease}.sshl{background:#F9DE8A;color:inherit;border-radius:5px;padding:0 3px}.sstfix{background:var(--soft,#F6F2EC);border-radius:12px;padding:10px 12px;font-weight:800;font-size:18px}
   .kjslots{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.kjtiles{display:flex;flex-wrap:wrap;gap:8px}.kjuml{display:flex;gap:8px;margin-top:10px}.kjuml .chip{flex:1;font-size:18px}
   .rdmc{display:grid;gap:8px;margin-top:14px}.rdmc .bxo{font-size:17px;text-align:start;padding:12px 14px}
@@ -14657,7 +14657,7 @@ async function dtSSave(){
 
 /* ---- 📖 Lesen: short stories by level, one sentence at a time ---- */
 const RD={ lang:null, dd:{}, nd:{}, nload:{}, d:null, s:null, cur:null, i:0, show:false, q:null, done:null, loading:false };
-const RD_V="2026-12-12", RD_LV=["A1","A2","B1","B2","C1"];
+const RD_V="2026-12-12b", RD_LV=["A1","A2","B1","B2","C1"];
 function rdLoad(){ if(!RD.lang){ let l=null; try{ l=localStorage.getItem("pt_rd_lang"); }catch(e){} const L=typeof ptLearning==="function"?ptLearning():[]; if(!l||!L.includes(l)){ const f=L.includes(ptFocus())?ptFocus():"de"; l=["de","es","en"].includes(f)?f:"de"; } RD.lang=l; RD.d=RD.dd[l]||null; }
   if(RD.s) return; try{ RD.s=JSON.parse(localStorage.getItem("pt_read")||"{}"); }catch(e){} RD.s=RD.s||{}; RD.s.done=RD.s.done||{}; RD.s.days=RD.s.days||[]; RD.s.lvs=RD.s.lvs||{}; }
 function rdT(o){ return (o&&o[RD.lang])||""; }
@@ -14727,8 +14727,8 @@ VIEWS.story = function(){
   const e=st.s[RD.i], last=RD.i===st.s.length-1;
   return top+`<div class="rdrow" style="margin:0 0 6px">${palArt(st.pal,44)}<div><b lang="${RD.lang}">${esc(rdT(st.title))}</b><div class="note" style="margin:0">${esc(rdTr(st.title))}</div></div></div>
     <div class="rddots">${st.s.map((x,k)=>`<i class="${k<RD.i?"on":k===RD.i?"cur":""}"></i>`).join("")}</div>
-    ${RD.i?`<p class="rdsofar" lang="${RD.lang}">${st.s.slice(0,RD.i).map((x,k)=>(k&&x.p?"<br><br>":"")+esc(rdT(x))).join(" ")}</p>`:""}
-    <div class="card"><div class="rdsent" lang="${RD.lang}">${esc(rdT(e))}</div>
+    ${RD.i?`<p class="rdsofar" lang="${RD.lang}">${st.s.slice(0,RD.i).map((x,k)=>(k&&x.p?"<br><br>":k&&rdSp(x)?"<br>":"")+(rdSp(x)?`<b>${esc(PALS[x.sp].n)}:</b> `:"")+esc(rdT(x))).join(" ")}</p>`:""}
+    <div class="card">${rdSp(e)?`<div class="rdsp">${palAv(e.sp,30)}<b>${esc(PALS[e.sp].n)}</b></div>`:""}<div class="rdsent" lang="${RD.lang}">${esc(rdT(e))}</div>
       <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px">
         <button class="chip" onclick="rdSay('RD-${st.id}-${RD.i}',rdT(RD.cur.s[${RD.i}]))">🔊 ${tr("Listen","Anhören","Escuchar")}</button>
         <button class="chip ${RD.show?"on":""}" onclick="RD.show=!RD.show;xr()">👁 ${tr("Meaning","Bedeutung","Significado")}</button></div>
@@ -14737,6 +14737,8 @@ VIEWS.story = function(){
     <div class="row" style="gap:8px;margin-top:10px"><button class="btn secondary" style="flex:1" ${RD.i?"":"disabled"} onclick="exHush();RD.i--;RD.show=false;xr()">← ${tr("Back","Zurück","Atrás")}</button>
       <button class="btn primary" style="flex:2" onclick="exHush();${last?"RD.q={ i:0, ok:0, ans:null };":"RD.i++;"}RD.show=false;xr()">${last?tr("Quiz","Quiz","Quiz")+" ❓":tr("Next","Weiter","Siguiente")+" →"}</button></div>`;
 };
+/* dialogue stories: a line can say which Pal is speaking */
+function rdSp(x){ return !!(x&&x.sp&&PALS[x.sp]); }
 function rdAns(v){ const q=RD.cur.q[RD.q.i]; if(RD.q.ans!=null) return; RD.q.ans=v; if(v===q.ok) RD.q.ok++; xr(); }
 function rdQNext(){ const st=RD.cur; RD.show=false;
   if(RD.q.i+1<st.q.length){ RD.q.i++; RD.q.ans=null; xr(); return; }
