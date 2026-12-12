@@ -4568,7 +4568,8 @@ async function ndSend(){ const R=ndSel(); if(!R.length||ND.busy||ndOld()) return
 function ndKind(k){ if(ND.kind===k) return; ND.kind=k; ND.list=null; ND.stats=null; ND.off={}; xr(); ndLoad(); }
 function ndOpen(){ ND.list=null; go("nudge"); ndLoad(); }
 async function ndLoad(){ try{ const [a,b]=await Promise.all([A.sb.rpc("pt_admin_incomplete",{ p_kind:ND.kind }),A.sb.rpc("pt_admin_nudge_stats",{ p_kind:ND.kind })]); if(a.error) throw a.error;
-    ND.list=a.data||[]; ND.stats=(b&&b.data&&b.data[0])||null; }catch(e){ ND.list=[]; bToast(bErr(e)); } if(S.screen==="nudge") xr(); }
+    ND.list=a.data||[]; ND.stats=(b&&b.data&&b.data[0])||null;
+    if(ND.kind==="teach") ND.list.forEach(r=>{ if(!(r.user_id in ND.off)) ND.off[r.user_id]=true; }); /* teachers: nobody ticked until Yvette picks them */ }catch(e){ ND.list=[]; bToast(bErr(e)); } if(S.screen==="nudge") xr(); }
 function ndRows(){ return (ND.list||[]).filter(r=>!ND.hideDone||!r.nudged_at||Date.now()-new Date(r.nudged_at)>14*864e5); }
 /* 🎓 Teachers: personal message for people outside the app (sent from Yvette's own WhatsApp / email) */
 function ndTeachLink(){ const c=RF.d&&RF.d.code; return "https://pontetalk.setzio.com/?go=tutor"+(c?"&i="+c:""); }

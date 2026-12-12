@@ -35,10 +35,12 @@ async def main():
         ok("5. WhatsApp opens with the message", u.startswith("https://wa.me/?text=") and "go%3Dtutor" in u, u[:120])
         await pg.click("button.chip:has-text('Español') >> nth=0"); await pg.wait_for_timeout(300)
         ok("6. Spanish message", "¿Enseñas idiomas?" in await pg.inner_text("#ndTeachTxt"))
-        ok("7. Email preview + send button for Ana", await pg.locator("button:has-text('Send to 1 person'):not([disabled])").count() == 1)
+        ok("7a. Nobody ticked at first", await pg.locator("button:has-text('Send to 0 people')[disabled]").count() == 1)
+        await pg.click(".mwrow input[type=checkbox]"); await pg.wait_for_timeout(200)
+        ok("7. Tick Ana → send button for 1 person", await pg.locator("button:has-text('Send to 1 person'):not([disabled])").count() == 1)
         # old edge function: must not send the wrong email
         await pg.evaluate(SETUP, "old"); await pg.wait_for_timeout(500)
-        ok("8. Old send-nudge: warning and sending is blocked", "old version" in await pg.inner_text("body") and await pg.locator("button:has-text('Send to 1 person')[disabled]").count() == 1)
+        ok("8. Old send-nudge: warning and sending is blocked", "old version" in await pg.inner_text("body") and await pg.locator("button:has-text('Send to')[disabled]").count() == 1)
         # other tabs still fine
         await pg.click("button:has-text('No free times')"); await pg.wait_for_timeout(400)
         ok("9. No free times tab unchanged (no share card)", await pg.locator("#ndTeachTxt").count() == 0 and "Added times since" in await pg.inner_text("body"))
