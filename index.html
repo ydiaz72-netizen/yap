@@ -11617,9 +11617,10 @@ VIEWS.vocabq = function(){
     const noun=w.w.replace(/^(der|die|das) /,""), done=r.pick!==null, okk=done&&c.opts[r.pick]===c.ans, lab=(CS_LV.find(x=>x[0]===VC.csLv)||CS_LV[0]);
     const gap=done?`<b class="csans" style="color:${GT_COL[w.g]}">${c.ans}</b>`:`<span class="csgap">___</span>`;
     const sent=esc(c.t).replace("___",gap).replace("{N}",`<span class="csn">${esc(noun)}</span>`);
-    h+=`<div class="vccard" style="min-height:190px"><div class="ecmeta">${lab[1]} ${tr("Which article?","Welcher Artikel?","¿Qué artículo?")} · ${tr(lab[2],lab[3],lab[4])}</div>
+    h+=`<div class="vccard" style="min-height:190px"><div class="ecmeta">${lab[1]} ${tr("Which article?","Welcher Artikel?","¿Qué artículo?")} · ${VC.csLv==="dat"||VC.csLv==="mix"?tr(`${lab[2]} round (mixed)`,`${lab[3]}-Runde (gemischt)`,`Ronda ${lab[4]} (mezclada)`):tr(lab[2],lab[3],lab[4])}</div>
       <div class="cssent" lang="de" dir="ltr">${sent.charAt(0)==="<"?sent:sent}</div>
       <div class="note" style="margin-top:6px">💡 <span lang="de" dir="ltr" style="unicode-bidi:isolate">${vcWordHtml(w)}</span> · <span dir="${dir}">${esc(vcTr(w))}</span></div></div>
+      ${done?"":csHint(c,w)}
       <div class="csopts">${c.opts.map((o,k)=>{ let cl=""; if(done){ if(o===c.ans) cl="ok"; else if(k===r.pick) cl="no"; } return `<button class="exopt ${cl}" ${done?"disabled":""} onclick="vcPick(${k})" lang="de">${o}</button>`; }).join("")}</div>
       ${done?`<div class="${okk?"ok":"err"}" style="margin-top:10px">${okk?"✅ Richtig!":"❌ "+tr("Not quite","Nicht ganz","Casi")}</div>
         <div class="cswhy">${csWhy(c)}<div class="note" style="margin-top:4px">${csRule(c)}</div></div>
@@ -11643,7 +11644,7 @@ function vcPick(k){ const r=VC.run, c=r.list[r.i], w=VC.byId[c.id]; if(r.pick!==
   if(r.mode==="gender"||r.mode==="case"){ r.n++; if(ok) r.ok++; const t=vcToday(), dd=VC.days[t]||(VC.days[t]={ n:0,c:0,w:0 }); dd.n++; if(ok) dd.c++; VC.dayDirty=true; }
   else { vcGrade(c.id, ok?2:0); r.n++; if(ok) r.ok++; if(!ok&&!r.seen[c.id]){ r.seen[c.id]=1; r.list.splice(Math.min(r.list.length, r.i+4), 0, { id:c.id, type:"flip" }); } }
   if(ok&&vcClip(w)) vcSay(w); xr(); }
-function vcNext(){ const r=VC.run; exHush(); r.i++; r.show=false; r.pick=null; if(r.i>=r.list.length){ vcFinish(); return; } xr(); }
+function vcNext(){ const r=VC.run; exHush(); r.i++; r.show=false; r.pick=null; r.hint=0; if(r.i>=r.list.length){ vcFinish(); return; } xr(); }
 function vcQuit(){ exHush(); const r=VC.run; if(r&&r.n) vcFinish(); else { VC.run=null; go("vocab"); } }
 async function vcFinish(){ const r=VC.run; recMark(r.mode==="tricky"?"tricky":r.mode==="gender"?"gender":r.mode==="case"?"case":r.mode==="extra"?"extra":"vc"); VC.res={ n:r.n, ok:r.ok, mode:r.mode }; VC.run=null; go("vocabr"); await vcFlush(); }
 VIEWS.vocabr = function(){
@@ -11686,6 +11687,16 @@ function csBuild(lv){ const W=VC.d.words, lvs=VC_LEVELS.slice(0,Math.max(1,VC_LE
     out.push({ id:w.id, type:"case", c, k, t:t.t, why:t.w, ans:CS_ART[k][c][w.g], opts }); }
   return out; }
 function csStart(lv){ if(!VC.d) return; VC.csLv=lv||VC.csLv||"akk"; vcStart("case"); }
+/* 💡 Hint: the article table (this noun's row lit up) and, one more tap, which case + why. No answer given away. */
+function csHint(c,w){ const r=VC.run, g=w.g, ind=c.k==="ind", lv=r.hint||0, A=CS_ART[ind?"ind":"def"];
+  if(!lv) return `<button class="chip" style="margin:10px auto 0;display:flex" onclick="VC.run.hint=1;xr()">💡 ${tr("Hint: show the table","Tipp: Tabelle zeigen","Pista: ver la tabla")}</button>`;
+  const cell=(gg,cs)=>{ const v=A[cs][gg]; return `<td${gg===g?` style="background:${GT_COL[gg]}1f;font-weight:800"`:""}>${v}</td>`; };
+  const rows=["der","die","das"].map(gg=>`<tr><th scope="row" style="color:${GT_COL[gg]}">${gg}${gg===g?" 👈":""}</th>${["nom","akk","dat"].map(cs=>cell(gg,cs)).join("")}</tr>`).join("")+(ind?"":`<tr><th scope="row">Plural</th><td>die</td><td>die</td><td>den (+n)</td></tr>`);
+  const caseN=c.c==="nom"?"Nominativ":c.c==="akk"?"Akkusativ":"Dativ";
+  const step2=lv<2?`<button class="linkbtn" style="margin-top:6px" onclick="VC.run.hint=2;xr()">🔎 ${tr("Which case is it?","Welcher Fall ist es?","¿Qué caso es?")}</button>`
+    :`<div class="note" style="margin:6px 0 0">🔎 ${c.c==="nom"?tr("It's the subject","Es ist das Subjekt","Es el sujeto"):`<b lang="de">${esc(c.why)}</b>`} → <b>${caseN}</b></div>`;
+  return `<div class="card cshint" style="margin:10px 0 0;padding:10px 12px"><div style="overflow-x:auto"><table class="cstab" lang="de" dir="ltr" style="min-width:0"><thead><tr><th></th><th>Nom<small>${tr("who?","wer?","¿quién?")}</small></th><th>Akk<small>${tr("whom/what?","wen?","¿qué?")}</small></th><th>Dat<small>${tr("to whom?","wem?","¿a quién?")}</small></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="note" style="margin:6px 0 0;font-size:13px">🟦 Akk: <span lang="de">sehen, haben, brauchen, mögen, finden, es gibt, für, ohne</span> · 🟧 Dat: <span lang="de">mit, bei, von, zu, aus, helfen, danken, gehören</span></div>${step2}</div>`; }
 function csWhy(c){ const n=c.c, w=VC.byId[c.id], noun=(w.w||"").replace(/^(der|die|das) /,""), g=w.g, from=CS_ART[c.k].nom[g];
   const caseN=n==="nom"?"Nominativ":n==="akk"?"Akkusativ":"Dativ", q=n==="nom"?tr("Who/what?","Wer/Was?","¿Quién/qué?"):n==="akk"?tr("Whom/what?","Wen/Was?","¿A quién/qué?"):tr("To/with whom?","Wem?","¿A/con quién?");
   const trig=n==="nom"?tr("It's the subject","Es ist das Subjekt","Es el sujeto"):`<b lang="de">${esc(c.why)}</b>`;
