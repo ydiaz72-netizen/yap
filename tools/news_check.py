@@ -44,7 +44,7 @@ for i, s in enumerate(d["stories"]):
         if len({x.get("de") for x in o}) != len(o): err.append(f"{w} question {j+1}: options must differ")
         if not isinstance(q.get("ok"), int) or isinstance(q.get("ok"), bool) or not 0 <= q["ok"] < len(o): err.append(f"{w} question {j+1}: ok = index of the right option (0, 1 or 2)")
     for j, k in enumerate(s.get("kw") or []):
-        clean(k.get("w"), f"{w} word {j+1}"); need_tr(k.get("tr"), f"{w} word {j+1}"); clean(k.get("ex"), f"{w} word {j+1} example")
+        clean(k.get("w"), f"{w} word {j+1}"); need_tr(k.get("tr"), f"{w} word {j+1}"); clean(k.get("ex"), f"{w} word {j+1} example"); need_tr(k.get("xt"), f"{w} word {j+1} example meaning (xt)")
     if not 2 <= len(s.get("kw") or []) <= 5: err.append(f"{w}: 2 to 5 key words")
     src = s.get("src") or []
     if not src or not all(isinstance(x, dict) and x.get("n") and str(x.get("u", "")).startswith("https://") for x in src): err.append(f"{w}: src needs at least one source with name and https link")

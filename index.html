@@ -11507,7 +11507,14 @@ function vcWordHtml(w){ const m=(w.w||"").match(/^(der|die|das) (.*)$/); return 
 function vcSize(w){ const t=w.w||"", L=Math.max(...t.split(" ").map(x=>x.length)); return L>17||t.length>34?" vcxl":L>13||t.length>24?" vcl":""; }
 function vcSay(w){ const id=vcClip(w); if(id) exSay(id, w.w); }
 /* meaning of the example sentence in the app language, hidden until tapped */
-function vcXt(w,dir){ if(!w.xt) return ""; const l=vcLang(), t=w.xt[l]||w.xt.en;
+/* words saved from a story or the news: find the example's meaning in those files */
+const VXT={ m:null, busy:false };
+function vcXtFind(w){ if(w.xt) return w.xt; if(!w.own||!w.ex) return null;
+  if(!VXT.m&&!VXT.busy){ VXT.busy=true; const d=bbDs(new Date());
+    Promise.all([`stories/de.json?v=${RD_V}`,`stories/news/de.json?d=${d}`].map(u=>fetch(u).then(r=>r.ok?r.json():{ stories:[] }).catch(()=>({ stories:[] }))))
+      .then(fs=>{ VXT.m={}; for(const f of fs) for(const st of f.stories||[]) for(const k of st.kw||[]) if(k.ex&&k.xt) VXT.m[k.ex]=k.xt; VXT.busy=false; if(S.screen==="vocabq") xr(); }); }
+  return VXT.m&&VXT.m[w.ex]||null; }
+function vcXt(w,dir){ const x=vcXtFind(w); if(!x) return ""; const l=vcLang(), t=x[l]||x.en;
   return `<details class="vcxt"><summary>👁 ${tr("Show the meaning","Bedeutung zeigen","Ver el significado")}</summary><div dir="${dir}">${esc(t)}</div></details>`; }
 function vcSpk(w){ return vcClip(w)?`<button class="linkbtn" style="font-size:22px;text-decoration:none" onclick="vcSay(VC.byId['${w.id}'])" aria-label="Listen">🔊</button>`:""; }
 VIEWS.vocabq = function(){
@@ -14650,7 +14657,7 @@ async function dtSSave(){
 
 /* ---- 📖 Lesen: short stories by level, one sentence at a time ---- */
 const RD={ lang:null, dd:{}, nd:{}, nload:{}, d:null, s:null, cur:null, i:0, show:false, q:null, done:null, loading:false };
-const RD_V="2026-11-29b", RD_LV=["A1","A2","B1","B2","C1"];
+const RD_V="2026-12-12", RD_LV=["A1","A2","B1","B2","C1"];
 function rdLoad(){ if(!RD.lang){ let l=null; try{ l=localStorage.getItem("pt_rd_lang"); }catch(e){} const L=typeof ptLearning==="function"?ptLearning():[]; if(!l||!L.includes(l)){ const f=L.includes(ptFocus())?ptFocus():"de"; l=["de","es","en"].includes(f)?f:"de"; } RD.lang=l; RD.d=RD.dd[l]||null; }
   if(RD.s) return; try{ RD.s=JSON.parse(localStorage.getItem("pt_read")||"{}"); }catch(e){} RD.s=RD.s||{}; RD.s.done=RD.s.done||{}; RD.s.days=RD.s.days||[]; RD.s.lvs=RD.s.lvs||{}; }
 function rdT(o){ return (o&&o[RD.lang])||""; }

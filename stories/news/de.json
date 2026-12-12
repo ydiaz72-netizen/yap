@@ -211,7 +211,11 @@
       "en": "snow",
       "es": "la nieve"
      },
-     "ex": "Der Schnee ist weiß."
+     "ex": "Der Schnee ist weiß.",
+     "xt": {
+      "en": "The snow is white.",
+      "es": "La nieve es blanca."
+     }
     },
     {
      "w": "glatt",
@@ -219,7 +223,11 @@
       "en": "slippery",
       "es": "resbaladizo"
      },
-     "ex": "Die Straße ist glatt."
+     "ex": "Die Straße ist glatt.",
+     "xt": {
+      "en": "The road is slippery.",
+      "es": "La calle resbala."
+     }
     },
     {
      "w": "der Advent",
@@ -227,7 +235,11 @@
       "en": "Advent",
       "es": "el Adviento"
      },
-     "ex": "Im Advent gibt es viele Weihnachtsmärkte."
+     "ex": "Im Advent gibt es viele Weihnachtsmärkte.",
+     "xt": {
+      "en": "During Advent there are lots of Christmas markets.",
+      "es": "En Adviento hay muchos mercadillos navideños."
+     }
     },
     {
      "w": "kalt",
@@ -235,7 +247,11 @@
       "en": "cold",
       "es": "frío"
      },
-     "ex": "Im Dezember ist es oft kalt."
+     "ex": "Im Dezember ist es oft kalt.",
+     "xt": {
+      "en": "In December it's often cold.",
+      "es": "En diciembre suele hacer frío."
+     }
     }
    ],
    "src": [
@@ -455,7 +471,11 @@
       "en": "weather service",
       "es": "el servicio meteorológico"
      },
-     "ex": "Der Wetterdienst sagt Schnee voraus."
+     "ex": "Der Wetterdienst sagt Schnee voraus.",
+     "xt": {
+      "en": "The weather service is forecasting snow.",
+      "es": "El servicio meteorológico anuncia nieve."
+     }
     },
     {
      "w": "die Temperatur",
@@ -463,7 +483,11 @@
       "en": "temperature",
       "es": "la temperatura"
      },
-     "ex": "Die Temperatur liegt bei 2 Grad."
+     "ex": "Die Temperatur liegt bei 2 Grad.",
+     "xt": {
+      "en": "The temperature is around 2 degrees.",
+      "es": "La temperatura ronda los 2 grados."
+     }
     },
     {
      "w": "der Gehweg",
@@ -471,7 +495,11 @@
       "en": "pavement, sidewalk",
       "es": "la acera"
      },
-     "ex": "Der Gehweg ist heute glatt."
+     "ex": "Der Gehweg ist heute glatt.",
+     "xt": {
+      "en": "The pavement is slippery today.",
+      "es": "Hoy la acera resbala."
+     }
     },
     {
      "w": "winterlich",
@@ -479,7 +507,11 @@
       "en": "wintry",
       "es": "invernal"
      },
-     "ex": "Draußen ist es schon sehr winterlich."
+     "ex": "Draußen ist es schon sehr winterlich.",
+     "xt": {
+      "en": "Outside it already feels very wintry.",
+      "es": "Fuera ya hace un tiempo muy invernal."
+     }
     }
    ],
    "src": [
@@ -699,7 +731,11 @@
       "en": "freezing point",
       "es": "el punto de congelación"
      },
-     "ex": "Nachts sinkt die Temperatur unter den Gefrierpunkt."
+     "ex": "Nachts sinkt die Temperatur unter den Gefrierpunkt.",
+     "xt": {
+      "en": "At night the temperature drops below freezing.",
+      "es": "Por la noche la temperatura baja de cero."
+     }
     },
     {
      "w": "die Glätte",
@@ -707,7 +743,11 @@
       "en": "icy conditions",
       "es": "el hielo en la calzada"
      },
-     "ex": "Wegen der Glätte fahren viele Autos langsam."
+     "ex": "Wegen der Glätte fahren viele Autos langsam.",
+     "xt": {
+      "en": "Because of the icy roads many cars drive slowly.",
+      "es": "Por el hielo muchos coches van despacio."
+     }
     },
     {
      "w": "aufziehen",
@@ -715,7 +755,11 @@
       "en": "to move in (weather)",
       "es": "acercarse (el tiempo)"
      },
-     "ex": "Am Abend zieht Regen auf."
+     "ex": "Am Abend zieht Regen auf.",
+     "xt": {
+      "en": "In the evening rain moves in.",
+      "es": "Por la noche llega la lluvia."
+     }
     },
     {
      "w": "der Höchstwert",
@@ -723,7 +767,11 @@
       "en": "high (temperature)",
       "es": "la máxima"
      },
-     "ex": "Der Höchstwert liegt heute bei 2 Grad."
+     "ex": "Der Höchstwert liegt heute bei 2 Grad.",
+     "xt": {
+      "en": "Today's high is 2 degrees.",
+      "es": "La máxima de hoy es de 2 grados."
+     }
     }
    ],
    "src": [
@@ -939,7 +987,11 @@
       "en": "timetable",
       "es": "el horario"
      },
-     "ex": "Der neue Fahrplan kommt am Sonntag."
+     "ex": "Der neue Fahrplan kommt am Sonntag.",
+     "xt": {
+      "en": "The new timetable comes on Sunday.",
+      "es": "El horario nuevo llega el domingo."
+     }
     },
     {
      "w": "der Zug",
@@ -947,7 +999,11 @@
       "en": "train",
       "es": "el tren"
      },
-     "ex": "Der Zug fährt nach München."
+     "ex": "Der Zug fährt nach München.",
+     "xt": {
+      "en": "The train goes to Munich.",
+      "es": "El tren va a Múnich."
+     }
     },
     {
      "w": "die Reise",
@@ -955,7 +1011,11 @@
       "en": "trip",
       "es": "el viaje"
      },
-     "ex": "Ich prüfe meinen Zug vor der Reise."
+     "ex": "Ich prüfe meinen Zug vor der Reise.",
+     "xt": {
+      "en": "I check my train before the trip.",
+      "es": "Reviso mi tren antes del viaje."
+     }
     }
    ]
   },
@@ -1165,7 +1225,11 @@
       "en": "long-distance travel",
       "es": "el tráfico de larga distancia"
      },
-     "ex": "Die Preise im Fernverkehr bleiben gleich."
+     "ex": "Die Preise im Fernverkehr bleiben gleich.",
+     "xt": {
+      "en": "Long-distance prices stay the same.",
+      "es": "Los precios de larga distancia no cambian."
+     }
     },
     {
      "w": "die Strecke",
@@ -1173,7 +1237,11 @@
       "en": "route",
       "es": "la ruta, el trayecto"
      },
-     "ex": "Manche Strecken ändern sich."
+     "ex": "Manche Strecken ändern sich.",
+     "xt": {
+      "en": "Some routes are changing.",
+      "es": "Algunas rutas cambian."
+     }
     },
     {
      "w": "die Bauarbeiten",
@@ -1181,7 +1249,11 @@
       "en": "construction work",
       "es": "las obras"
      },
-     "ex": "Wegen Bauarbeiten fährt der Zug anders."
+     "ex": "Wegen Bauarbeiten fährt der Zug anders.",
+     "xt": {
+      "en": "Because of construction work the train takes a different route.",
+      "es": "Por las obras el tren va por otro sitio."
+     }
     },
     {
      "w": "teurer werden",
@@ -1189,7 +1261,11 @@
       "en": "to get more expensive",
       "es": "subir de precio"
      },
-     "ex": "Die Tickets werden nicht teurer."
+     "ex": "Die Tickets werden nicht teurer.",
+     "xt": {
+      "en": "The tickets aren't getting more expensive.",
+      "es": "Los billetes no suben de precio."
+     }
     }
    ]
   },
@@ -1406,7 +1482,11 @@
       "en": "to change trains",
       "es": "hacer transbordo"
      },
-     "ex": "In Leipzig muss ich umsteigen."
+     "ex": "In Leipzig muss ich umsteigen.",
+     "xt": {
+      "en": "In Leipzig I have to change trains.",
+      "es": "En Leipzig tengo que hacer transbordo."
+     }
     },
     {
      "w": "gelten",
@@ -1414,7 +1494,11 @@
       "en": "to apply, be valid",
       "es": "regir, ser válido"
      },
-     "ex": "Der Fahrplan gilt ab Sonntag."
+     "ex": "Der Fahrplan gilt ab Sonntag.",
+     "xt": {
+      "en": "The timetable applies from Sunday.",
+      "es": "El horario rige a partir del domingo."
+     }
     },
     {
      "w": "erhöhen",
@@ -1422,7 +1506,11 @@
       "en": "to raise",
       "es": "subir, aumentar"
      },
-     "ex": "Die Bahn erhöht die Preise nicht."
+     "ex": "Die Bahn erhöht die Preise nicht.",
+     "xt": {
+      "en": "The railway isn't raising prices.",
+      "es": "El tren no sube los precios."
+     }
     },
     {
      "w": "sich lohnen",
@@ -1430,7 +1518,11 @@
       "en": "to be worth it",
       "es": "valer la pena"
      },
-     "ex": "Es lohnt sich, die Verbindung zu prüfen."
+     "ex": "Es lohnt sich, die Verbindung zu prüfen.",
+     "xt": {
+      "en": "It's worth checking the connection.",
+      "es": "Vale la pena revisar la conexión."
+     }
     }
    ]
   }
