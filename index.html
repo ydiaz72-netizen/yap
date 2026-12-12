@@ -364,6 +364,7 @@
   .vcw .der{color:#2F6FD1}.vcw .die{color:#D9466A}.vcw .das{color:#2A8C82}
   .vcpl{font-size:15px;color:var(--muted);font-weight:600}
   .vcmean{font-size:22px;font-weight:800;color:var(--teal)}
+  .vcxt{margin:6px 0 0;font-size:15px}.vcxt summary{cursor:pointer;color:var(--teal);font-weight:700;list-style:none;display:inline-block;padding:6px 12px;border-radius:999px;background:var(--teal-soft)}.vcxt summary::-webkit-details-marker{display:none}.vcxt[open] summary{display:none}.vcxt div{background:var(--teal-soft);border-radius:14px;padding:10px 12px;color:var(--ink)}
   .vcex{font-size:16px;color:var(--ink);background:#F7F4EE;border-radius:14px;padding:10px 12px;margin-top:6px}
   .vcrate{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
   .vcrate button{border:0;border-radius:14px;padding:12px 4px;font:800 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;color:#fff}
@@ -11330,7 +11331,7 @@ async function nbReadAll(){
 /* ===================== VOCABULARY FLASHCARDS (spaced repetition) ===================== */
 /* Words: /vocab/de-a1.json (original list). Progress: sql/vocab.sql when signed in, this phone otherwise.
    🔊 appears only for words that have a recorded clip (Admin → Audio studio), never the phone voice. */
-const VC_V="2026-12-09b";
+const VC_V="2026-12-12";
 const VC_LEVELS=["A1","A2","B1","B2","C1"];
 const VC_DECK="de";
 const VC_LANGS=[["en","English"],["es","Español"],["tr","Türkçe"],["uk","Українська"],["ar","العربية"],["fa","فارسی / دری"],["ur","اردو"]];
@@ -11505,6 +11506,9 @@ function vcWordHtml(w){ const m=(w.w||"").match(/^(der|die|das) (.*)$/); return 
 /* long B2/C1 words and idioms: smaller text so they fit a phone */
 function vcSize(w){ const t=w.w||"", L=Math.max(...t.split(" ").map(x=>x.length)); return L>17||t.length>34?" vcxl":L>13||t.length>24?" vcl":""; }
 function vcSay(w){ const id=vcClip(w); if(id) exSay(id, w.w); }
+/* meaning of the example sentence in the app language, hidden until tapped */
+function vcXt(w,dir){ if(!w.xt) return ""; const l=vcLang(), t=w.xt[l]||w.xt.en;
+  return `<details class="vcxt"><summary>👁 ${tr("Show the meaning","Bedeutung zeigen","Ver el significado")}</summary><div dir="${dir}">${esc(t)}</div></details>`; }
 function vcSpk(w){ return vcClip(w)?`<button class="linkbtn" style="font-size:22px;text-decoration:none" onclick="vcSay(VC.byId['${w.id}'])" aria-label="Listen">🔊</button>`:""; }
 VIEWS.vocabq = function(){
   const r=VC.run; if(!r) return `<p class="note center">…</p>`;
@@ -11513,7 +11517,7 @@ VIEWS.vocabq = function(){
   const back=`<div class="topline"><button class="chip" onclick="vcQuit()">✕ ${tr("Stop","Stopp","Parar")}</button><span class="ecmeta"><button class="linkbtn" style="margin-inline-end:8px" onclick="vcHow()">ℹ️ ${tr("How it works","So funktioniert's","Cómo funciona")}</button>${r.i+1} / ${r.list.length}</span></div>
     <div class="exbar" style="margin:0 0 12px"><i style="width:${Math.round((r.i)/r.list.length*100)}%;background:var(--coral)"></i></div>`;
   const xid="VX-"+w.id, xv=DT.man&&DT.man.clips&&DT.man.clips[xid];
-  const reveal=`<div class="vcmean" dir="${dir}">${esc(vcTr(w))}</div>${w.pl?`<div class="vcpl">Plural: ${esc(w.pl)}</div>`:""}<div class="vcex" lang="de">${esc(w.ex)}${xv?` <button class="linkbtn" style="text-decoration:none" onclick="exSay('${xid}',VC.byId['${w.id}'].ex)" aria-label="Listen">🔊</button>`:""}</div>${vcParts(w)}`;
+  const reveal=`<div class="vcmean" dir="${dir}">${esc(vcTr(w))}</div>${w.pl?`<div class="vcpl">Plural: ${esc(w.pl)}</div>`:""}<div class="vcex" lang="de">${esc(w.ex)}${xv?` <button class="linkbtn" style="text-decoration:none" onclick="exSay('${xid}',VC.byId['${w.id}'].ex)" aria-label="Listen">🔊</button>`:""}</div>${vcXt(w,dir)}${vcParts(w)}`;
   const rate=`<div class="vcrate">${[["Again","Nochmal","#D9466A",0,"Otra vez"],["Hard","Schwer","#E59A2F",1,"Difícil"],["Good","Gut","#2A8C82",2,"Bien"],["Easy","Leicht","#2F6FD1",3,"Fácil"]].map(([a,b,col,g,e])=>`<button style="background:${col}" onclick="vcRate(${g})">${tr(a,b,e)}${UI==="de"?"":`<small>${b}</small>`}</button>`).join("")}</div>`;
   let h=back;
   if(c.type==="new"||c.type==="flip"){
