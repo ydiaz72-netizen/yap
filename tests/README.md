@@ -49,3 +49,4 @@ The midnight limit QA-01 found is fixed by `sql/trust_fixes.sql`.
 | `news_app.py` | 📰 News of the day | News card at my level, paragraphs, 3-choice questions, sources, old stories keep true/false, missing file | `python3 -m http.server 8799 &` then `python3 tests/news_app.py` |
 | `split_gehen_app.py` | ✂️ Split or Stick: gehen family | 31 cards, rule table, round of 15, best score, Easy/Mix unchanged | `python3 -m http.server 8799 &` then `python3 tests/split_gehen_app.py` |
 | `own_invite_app.py` | Online rooms | Host opens their own invite link: comes back as host; or a banner + "Be the host here" takes over; the other tab steps back | `python3 -m http.server 8799 &` then `python3 tests/own_invite_app.py` |
+| `vocab_xt_app.py` | 🃏 Flashcards | Example sentence meaning: every A1/A2 example has en + es, hidden until tapped, app language (others: English) | `python3 -m http.server 8799 &` then `python3 tests/vocab_xt_app.py` |
