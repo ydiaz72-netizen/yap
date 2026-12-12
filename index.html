@@ -3753,6 +3753,7 @@ function authReturn(){
   else if(r==="bridge") bbOpen();
   else if(r==="xprofile") xOpen();
   else if(r==="xtimes") xOpenTimes();
+  else if(r==="tutorgo") tuOpen();
   else if(r==="duel"){ let c=DU.code; try{ c=c||sessionStorage.getItem("pt_duel"); sessionStorage.removeItem("pt_duel"); }catch(e){} if(c) duOpen(c); else vcOpen(); }
   else if(r==="tleague"){ let c=TL.code; try{ c=sessionStorage.getItem("pt_tl")||c; sessionStorage.removeItem("pt_tl"); }catch(e){} tlOpen(c==="-"?"":c); }
   else if(r==="lounges") luOpen();
@@ -4556,11 +4557,12 @@ function raCard(){
 }
 /* ---------- 📧 Admin: members without languages. The app prepares the email (you send it from your own email, BCC) and sends each a 🔔. ---------- */
 const ND = { list:null, stats:null, hideDone:true, lang:"en", off:{}, prev:{}, subj:{}, busy:false, kind:"langs" };
+function ndOld(){ const h=ND.prev[ND.kind+"-"+ND.lang]; return ND.kind==="teach"&&!!h&&h!=="…"&&!h.startsWith("ERR:")&&!/Tutor Studio/.test(h); }
 function ndSel(){ return ndRows().filter(r=>!ND.off[r.user_id]); }
 async function ndFn(body){ const { data, error }=await A.sb.functions.invoke("send-nudge",{ body }); if(error){ let m=error.message; try{ const j=await error.context.json(); m=j.error||m; }catch(e){} throw new Error(m); } if(data&&data.error) throw new Error(data.error); return data; }
 async function ndPreview(){ const l=ND.kind+"-"+ND.lang; if(ND.prev[l]) return; ND.prev[l]="…"; try{ const d=await ndFn({ preview:true, lang:ND.lang, kind:ND.kind }); ND.prev[l]=d.html; ND.subj[l]=d.subject; }catch(e){ ND.prev[l]="ERR:"+e.message; } if(S.screen==="nudge") xr(); }
-async function ndTest(){ if(ND.busy) return; ND.busy=true; xr(); try{ const d=await ndFn({ test:true, lang:ND.lang, kind:ND.kind }); bToast("📬 Test sent to "+d.to); }catch(e){ bToast("⚠️ "+e.message); } ND.busy=false; xr(); }
-async function ndSend(){ const R=ndSel(); if(!R.length||ND.busy) return;
+async function ndTest(){ if(ND.busy||ndOld()) return; ND.busy=true; xr(); try{ const d=await ndFn({ test:true, lang:ND.lang, kind:ND.kind }); bToast("📬 Test sent to "+d.to); }catch(e){ bToast("⚠️ "+e.message); } ND.busy=false; xr(); }
+async function ndSend(){ const R=ndSel(); if(!R.length||ND.busy||ndOld()) return;
   if(!confirm(`Send the ${ {en:"English",es:"Spanish",de:"German"}[ND.lang] } email to ${R.length} ${R.length===1?"person":"people"}?`)) return;
   ND.busy=true; xr(); try{ const d=await ndFn({ lang:ND.lang, kind:ND.kind, ids:R.map(r=>r.user_id) }); bToast(`✅ ${d.sent} sent · 🔔 bell sent too`); ND.off={}; await ndLoad(); }catch(e){ bToast("⚠️ "+e.message); } ND.busy=false; xr(); }
 function ndKind(k){ if(ND.kind===k) return; ND.kind=k; ND.list=null; ND.stats=null; ND.off={}; xr(); ndLoad(); }
@@ -4568,23 +4570,41 @@ function ndOpen(){ ND.list=null; go("nudge"); ndLoad(); }
 async function ndLoad(){ try{ const [a,b]=await Promise.all([A.sb.rpc("pt_admin_incomplete",{ p_kind:ND.kind }),A.sb.rpc("pt_admin_nudge_stats",{ p_kind:ND.kind })]); if(a.error) throw a.error;
     ND.list=a.data||[]; ND.stats=(b&&b.data&&b.data[0])||null; }catch(e){ ND.list=[]; bToast(bErr(e)); } if(S.screen==="nudge") xr(); }
 function ndRows(){ return (ND.list||[]).filter(r=>!ND.hideDone||!r.nudged_at||Date.now()-new Date(r.nudged_at)>14*864e5); }
-VIEWS.nudge = function(){ const L=ND.list, R=ndRows(), PK=ND.kind+"-"+ND.lang, tm=ND.kind==="times", st=ND.stats;
+/* 🎓 Teachers: personal message for people outside the app (sent from Yvette's own WhatsApp / email) */
+function ndTeachLink(){ const c=RF.d&&RF.d.code; return "https://pontetalk.setzio.com/?go=tutor"+(c?"&i="+c:""); }
+function ndTeachMsg(){ const n=meName().split(" ")[0]||"", L=ndTeachLink();
+  return { en:`Hi! 👋 Do you teach languages? I built PonteTalk, a language exchange app, and it has a free Tutor Studio for teachers:\n\n📊 See your students' practice, weak topics and mistakes (plus a printable review sheet)\n📝 Assign practice games, reminders and announcements\n📒 Host calls and lessons in the app with a shared lesson board\n🧑‍🏫 Your own tutor page so learners can find you\n\nIt's free during the beta. Take a look and apply in 1 minute: ${L}\n\n${n}`,
+    es:`¡Hola! 👋 ¿Enseñas idiomas? Creé PonteTalk, una app de intercambio de idiomas, y tiene un Tutor Studio gratis para profes:\n\n📊 Ve la práctica de tus alumnos, sus temas débiles y errores (y una hoja de repaso para imprimir)\n📝 Asigna juegos de práctica, recordatorios y avisos\n📒 Da clases y llamadas en la app con una pizarra compartida\n🧑‍🏫 Tu propia página de profe para que te encuentren\n\nEs gratis durante la beta. Échale un vistazo y solicítalo en 1 minuto: ${L}\n\n${n}`,
+    de:`Hallo! 👋 Unterrichtest du Sprachen? Ich habe PonteTalk gebaut, eine Sprachtausch-App, und dort gibt es ein kostenloses Tutor Studio für Lehrkräfte:\n\n📊 Sieh das Üben deiner Lernenden, schwache Themen und Fehler (dazu ein Übungsblatt zum Drucken)\n📝 Weise Übungsspiele, Erinnerungen und Ankündigungen zu\n📒 Halte Stunden und Calls in der App mit einem gemeinsamen Lesson Board\n🧑‍🏫 Deine eigene Lehrkraft-Seite, damit Lernende dich finden\n\nIn der Beta kostenlos. Schau es dir an und bewirb dich in 1 Minute: ${L}\n\n${n}` }[ND.lang]; }
+function ndTeachShare(how){ const t=ndTeachMsg();
+  if(how==="wa") window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener");
+  else if(how==="mail") location.href="mailto:?subject="+encodeURIComponent({ en:"Tutor Studio on PonteTalk 🎓", es:"Tutor Studio en PonteTalk 🎓", de:"Tutor Studio auf PonteTalk 🎓" }[ND.lang])+"&body="+encodeURIComponent(t);
+  else if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>bToast("📋 Copied"),()=>bToast("Copy not allowed")); }
+VIEWS.nudge = function(){ const L=ND.list, R=ndRows(), PK=ND.kind+"-"+ND.lang, tm=ND.kind==="times", te=ND.kind==="teach", st=ND.stats;
+  if(te&&!RF.d&&typeof rfLoad==="function") setTimeout(rfLoad,0);
   const chip=(k,l)=>`<button class="chip ${ND.lang===k?"on":""}" onclick="ND.lang='${k}';xr()">${l}</button>`;
   return `<div class="topline"><button class="chip" onclick="go('account')">${uiBack()} Profile</button><span>📧 Nudge</span></div>
   <h2>📧 Incomplete profiles</h2>
-  <div class="row" style="gap:6px;margin:0 0 10px"><button class="chip ${tm?"":"on"}" onclick="ndKind('langs')">🗣️ No languages</button><button class="chip ${tm?"on":""}" onclick="ndKind('times')">🕒 No free times</button></div>
-  <p class="sub">${tm?"Members who added languages but <b>no free times</b>. Partners can't find a time with them.":"Members with <b>no languages</b> yet. They get no matches, partners or lounge until they add them."}</p>
-  ${st?`<div class="card" style="display:flex;gap:16px;flex-wrap:wrap"><span>📨 Nudged so far: <b>${st.nudged}</b></span><span>✅ Added ${tm?"times":"languages"} since: <b>${st.completed}</b>${st.nudged?` (${Math.round(st.completed/st.nudged*100)}%)`:""}</span></div>`:""}
-  ${L===null?`<p class="note center">Loading…</p>`:!L.length?`<div class="card center"><div style="font-size:40px">🎉</div><p class="note">${tm?"Everyone with languages has free times too!":"Everyone has languages!"}</p></div>`:`
+  <div class="row" style="gap:6px;margin:0 0 10px"><button class="chip ${tm||te?"":"on"}" onclick="ndKind('langs')">🗣️ No languages</button><button class="chip ${tm?"on":""}" onclick="ndKind('times')">🕒 No free times</button><button class="chip ${te?"on":""}" onclick="ndKind('teach')">🎓 Teachers</button></div>
+  <p class="sub">${te?"Invite people who <b>teach languages</b> to Tutor Studio. Only tick the people you know teach.":tm?"Members who added languages but <b>no free times</b>. Partners can't find a time with them.":"Members with <b>no languages</b> yet. They get no matches, partners or lounge until they add them."}</p>
+  ${te?`<div class="card"><h3 style="margin:0 0 6px">💬 Know a teacher who isn't on PonteTalk?</h3>
+    <p class="note" style="margin:0 0 8px">Send them this from your own WhatsApp or email. It has your invite link, so it counts for your 🤝 invites.</p>
+    <div class="row" style="gap:6px;margin-bottom:8px">${[["en","🇬🇧 English"],["es","🇪🇸 Español"],["de","🇩🇪 Deutsch"]].map(([k,l])=>`<button class="chip ${ND.lang===k?"on":""}" onclick="ND.lang='${k}';xr()">${l}</button>`).join("")}</div>
+    <div id="ndTeachTxt" style="white-space:pre-wrap;background:var(--cream,#FAF7F2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5">${esc(ndTeachMsg())}</div>
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" onclick="ndTeachShare('wa')">💬 WhatsApp</button><button class="btn secondary" onclick="ndTeachShare('mail')">✉️ Email</button><button class="btn secondary" onclick="ndTeachShare('copy')">📋 Copy</button></div></div>
+  <h3 style="margin:16px 0 8px">👥 Members who aren't tutors yet</h3>`:""}
+  ${st?`<div class="card" style="display:flex;gap:16px;flex-wrap:wrap"><span>📨 Nudged so far: <b>${st.nudged}</b></span><span>✅ ${te?"Applied for Tutor Studio":`Added ${tm?"times":"languages"}`} since: <b>${st.completed}</b>${st.nudged?` (${Math.round(st.completed/st.nudged*100)}%)`:""}</span></div>`:""}
+  ${L===null?`<p class="note center">Loading…</p>`:!L.length?`<div class="card center"><div style="font-size:40px">🎉</div><p class="note">${te?"Every member is already a tutor or has applied!":tm?"Everyone with languages has free times too!":"Everyone has languages!"}</p></div>`:`
   <div class="card"><h3 style="margin:0 0 6px">✉️ The email</h3>
     <div class="row" style="gap:6px;margin-bottom:8px">${chip("en","🇬🇧 English")}${chip("es","🇪🇸 Español")}${chip("de","🇩🇪 Deutsch")}</div>
     ${(()=>{ const h=ND.prev[PK]; if(!h){ setTimeout(ndPreview,0); return `<p class="note">Loading preview…</p>`; }
       if(h==="…") return `<p class="note">Loading preview…</p>`;
       if(h.startsWith("ERR:")) return `<p class="note" style="color:var(--coral)">⚠️ Preview not available: ${esc(h.slice(4))}<br>Is the <b>send-nudge</b> function set up in Supabase?</p><button class="chip" onclick="ND.prev={};xr()">↻ Try again</button>`;
+      if(ndOld()) return `<p class="note" style="color:var(--coral)">⚠️ The <b>send-nudge</b> function in Supabase is the old version, so it would send the wrong email. Update it first (Edge Functions → send-nudge → paste the new code → Deploy).</p><button class="chip" onclick="ND.prev={};xr()">↻ Check again</button>`;
       return `<div class="note" style="margin:0 0 4px"><b>Subject:</b> ${esc(ND.subj[PK]||"")}</div><iframe class="ndframe" sandbox srcdoc="${esc(h)}"></iframe>`; })()}
     <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
-      <button class="btn secondary" ${ND.busy?"disabled":""} onclick="ndTest()">📬 Send a test to me</button>
-      <button class="btn primary" ${ND.busy||!ndSel().length?"disabled":""} onclick="ndSend()">${ND.busy?"Sending…":`🚀 Send to ${ndSel().length} ${ndSel().length===1?"person":"people"}`}</button></div>
+      <button class="btn secondary" ${ND.busy||ndOld()?"disabled":""} onclick="ndTest()">📬 Send a test to me</button>
+      <button class="btn primary" ${ND.busy||!ndSel().length||ndOld()?"disabled":""} onclick="ndSend()">${ND.busy?"Sending…":`🚀 Send to ${ndSel().length} ${ndSel().length===1?"person":"people"}`}</button></div>
     <p class="note" style="margin:8px 0 0">Each person gets their own email (“Hi Lena,”) from PonteTalk. Replies go to yvette@setzio.com. They also get a 🔔 in the app.</p></div>
   <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">👥 ${R.length} of ${L.length}</h3>
     <label class="note" style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" ${ND.hideDone?"checked":""} onchange="ND.hideDone=this.checked;xr()"> Hide people nudged in the last 14 days</label></div>
@@ -11270,6 +11290,7 @@ function nbText(n){
     case "reminder_15m": return "⏰ "+tr(`${t} starts in 15 minutes.`,`${t} beginnt in 15 Minuten.`,`${t} empieza en 15 minutos.`);
     case "new_member":   { const nm=n.from_name&&n.from_name!=="Member"?esc(n.from_name):esc(d.email||tr("someone","jemand","alguien"));
                            return "👋 "+tr(`New member: ${nm}`,`Neues Mitglied: ${nm}`,`Nuevo miembro: ${nm}`)+(d.total?` · ${tr(`${d.total} accounts in total`,`${d.total} Konten insgesamt`,`${d.total} cuentas en total`)}`:""); }
+    case "teach_nudge": return "🎓 "+tr("Do you teach languages? Tutor Studio helps you track and teach your students, free in the beta.","Unterrichtest du Sprachen? Mit Tutor Studio begleitest du deine Lernenden, kostenlos in der Beta.","¿Enseñas idiomas? Tutor Studio te ayuda a seguir y enseñar a tus alumnos, gratis en la beta.");
     case "times_nudge": return "🕒 "+tr("Add your free times so partners can find a time that works for you both.","Trag deine freien Zeiten ein, damit Partner einen passenden Termin finden.","Añade tus horas libres para que tus compañeros encuentren un momento para los dos.");
     case "ref_joined":  { const c=d.count||1, nx=RF_TIERS.find(x=>c<x[0]), tt=rfTier(c);
                            return "🎉 "+tr(`${esc(d.name||"A friend")} joined with your invite!`,`${esc(d.name||"Ein Freund")} ist über deine Einladung dabei!`,`¡${esc(d.name||"Un amigo")} se unió con tu invitación!`)+" "+(tt&&tt[0]===c?tr(`You're now ${tt[1]} ${tt[2][0]}!`,`Du bist jetzt ${tt[1]} ${tt[2][1]}!`,`¡Ahora eres ${tt[1]} ${tt[2][2]}!`):nx?tr(`${nx[0]-c} more to ${nx[1]} ${nx[2][0]}.`,`Noch ${nx[0]-c} bis ${nx[1]} ${nx[2][1]}.`,`${nx[0]-c} más para ${nx[1]} ${nx[2][2]}.`):""); }
@@ -11345,6 +11366,7 @@ async function nbTap(id){
   if(n.kind==="feedback"){ fbAdminOpen(); return; }
   if(n.kind==="profile_nudge"){ xOpen(); return; }
   if(n.kind==="times_nudge"){ xOpenTimes(); return; }
+  if(n.kind==="teach_nudge"){ tuOpen(); return; }
   if(n.kind==="tutor_invite"||(n.kind==="tutor_yes"&&d0(n).role==="tutor")){ tuMine(); return; }
   if(n.kind==="tutor_request"||n.kind==="tutor_yes"||n.kind==="tutor_decided"){ tuOpen(); return; }
   if(n.kind==="tutor_apply"){ taaOpen(); return; }
@@ -16677,6 +16699,8 @@ try{ const sid=new URLSearchParams(location.search).get("s"); if(sid && /^[0-9a-
   if(L){ S.players=L.players||[]; const had=S.players.find(p=>p.pal===k); S.screen="paljoin"; S.draft.name=had?had.name:""; }
   else S.screen="palmeet"; }catch(e){} })();
 try{ const q=new URLSearchParams(location.search); if(q.has("impressum")||q.has("datenschutz")){ S.screen=q.has("impressum")?"impressum":"privacy"; history.replaceState(null,"",location.pathname); } }catch(e){}
+try{ if(new URLSearchParams(location.search).get("go")==="tutor"){ const q=new URLSearchParams(location.search); q.delete("go"); history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")); let n=0; const w=setInterval(()=>{ n++;
+    if(A.status==="in"&&A.user){ clearInterval(w); tuOpen(); } else if((A.status==="out"&&n>2)||n>20){ clearInterval(w); A.ret="tutorgo"; go("account"); } },400); } }catch(e){}
 try{ const g=new URLSearchParams(location.search).get("go"); if(g==="languages"||g==="times"){ history.replaceState(null,"",location.pathname); let n=0; const w=setInterval(()=>{ n++;
     if(A.status==="in"&&A.user){ clearInterval(w); g==="times"?xOpenTimes():xOpen(); } else if((A.status==="out"&&n>2)||n>20){ clearInterval(w); A.ret=g==="times"?"xtimes":"xprofile"; go("account"); } },400); } }catch(e){}
 try{ if(new URLSearchParams(location.search).has("bb")){ document.addEventListener("DOMContentLoaded",()=>{ const v=new URLSearchParams(location.search).get("bb"); bbOpen(["es","de","en"].includes(v)?v:null); history.replaceState(null,"",location.pathname); }); } }catch(e){}

@@ -2,10 +2,10 @@
 // Sends the branded "add your languages" email through Resend.
 // Only admins can use it: the admin check happens in the database (pt_admin_incomplete / pt_admin_nudge).
 // Secret needed in Supabase → Edge Functions → Secrets:  RESEND_API_KEY = re_...
-// Body: { kind?: "langs"|"times", lang: "en"|"es"|"de", ids?: string[], preview?: true, test?: true }
+// Body: { kind?: "langs"|"times"|"teach", lang: "en"|"es"|"de", ids?: string[], preview?: true, test?: true }
 
 const APP = "https://pontetalk.setzio.com";
-const LINKS: Record<string, string> = { langs: APP + "/?go=languages", times: APP + "/?go=times" };
+const LINKS: Record<string, string> = { langs: APP + "/?go=languages", times: APP + "/?go=times", teach: APP + "/?go=tutor" };
 const FROM = "PonteTalk <noreply@setzio.com>";
 const REPLY = "yvette@setzio.com";
 const cors = {
@@ -90,7 +90,37 @@ const TIMES: Record<string, any> = {
         p2: "Noch ein kleiner Schritt: <b>Wann hast du meistens Zeit?</b> Partner sehen nur Leute, deren Zeiten passen, also kann gerade niemand einen Termin mit dir finden.",
         btn: "Meine freien Zeiten eintragen", time: "Einfach ein paar Zeiten antippen, etwa 20 Sekunden", emoji: "🕒" },
 };
-const tpl = (kind: string, lang: string) => ({ ...(T[lang] || T.en), emoji: "🗣️", ...(kind === "times" ? TIMES[lang] || TIMES.en : {}) });
+// 🎓 third email: invite members who teach languages to Tutor Studio (admin picks who)
+const TEACH: Record<string, any> = {
+  en: { subject: "Do you teach languages? Tutor Studio is for you 🎓", pre: "Track your students' practice, assign games and host calls on PonteTalk, free during the beta.",
+        p1: "Quick question: <b>do you teach languages?</b> 🎓",
+        p2: "Then you'll love <b>Tutor Studio</b>, our free space for teachers on PonteTalk. Your students practise in the app, and you see exactly where they need help.",
+        btn: "See Tutor Studio", time: "Free during the beta · apply in 1 minute", emoji: "🎓", after: "What Tutor Studio can do for you:",
+        b: [["📊", "See their progress", "practice time, weak topics and mistakes, plus a printable review sheet"],
+            ["📝", "Assign practice", "real PonteTalk games, reminders and announcements to your students"],
+            ["📒", "Host calls & sessions", "run lessons in the app with a shared lesson board"],
+            ["🧑‍🏫", "Your tutor page", "a profile so learners can find you and connect"]],
+        why: "You're getting this email because you have a PonteTalk account and we thought you might teach." },
+  es: { subject: "¿Enseñas idiomas? Tutor Studio es para ti 🎓", pre: "Sigue la práctica de tus alumnos, asigna juegos y da clases en PonteTalk, gratis durante la beta.",
+        p1: "Una pregunta rápida: <b>¿enseñas idiomas?</b> 🎓",
+        p2: "Entonces te va a encantar <b>Tutor Studio</b>, nuestro espacio gratis para profes en PonteTalk. Tus alumnos practican en la app y tú ves justo dónde necesitan ayuda.",
+        btn: "Ver Tutor Studio", time: "Gratis durante la beta · solicítalo en 1 minuto", emoji: "🎓", after: "Lo que Tutor Studio puede hacer por ti:",
+        b: [["📊", "Ve su progreso", "tiempo de práctica, temas débiles y errores, y una hoja de repaso para imprimir"],
+            ["📝", "Asigna práctica", "juegos reales de PonteTalk, recordatorios y avisos para tus alumnos"],
+            ["📒", "Da clases y sesiones", "clases en la app con una pizarra compartida"],
+            ["🧑‍🏫", "Tu página de profe", "un perfil para que los alumnos te encuentren y conecten contigo"]],
+        why: "Recibes este email porque tienes una cuenta en PonteTalk y pensamos que quizá enseñas." },
+  de: { subject: "Unterrichtest du Sprachen? Tutor Studio ist für dich 🎓", pre: "Verfolge das Üben deiner Lernenden, weise Spiele zu und halte Stunden auf PonteTalk, kostenlos in der Beta.",
+        p1: "Kurze Frage: <b>Unterrichtest du Sprachen?</b> 🎓",
+        p2: "Dann wirst du <b>Tutor Studio</b> lieben, unseren kostenlosen Bereich für Lehrkräfte auf PonteTalk. Deine Lernenden üben in der App, und du siehst genau, wo sie Hilfe brauchen.",
+        btn: "Tutor Studio ansehen", time: "Kostenlos in der Beta · Bewerbung in 1 Minute", emoji: "🎓", after: "Das kann Tutor Studio für dich tun:",
+        b: [["📊", "Fortschritt sehen", "Übungszeit, schwache Themen und Fehler, dazu ein Übungsblatt zum Drucken"],
+            ["📝", "Übungen zuweisen", "echte PonteTalk-Spiele, Erinnerungen und Ankündigungen für deine Lernenden"],
+            ["📒", "Stunden & Sessions halten", "Unterricht in der App mit einem gemeinsamen Lesson Board"],
+            ["🧑‍🏫", "Deine Lehrkraft-Seite", "ein Profil, damit Lernende dich finden und sich verbinden"]],
+        why: "Du bekommst diese E-Mail, weil du ein PonteTalk-Konto hast und wir dachten, du unterrichtest vielleicht." },
+};
+const tpl = (kind: string, lang: string) => ({ ...(T[lang] || T.en), emoji: "🗣️", ...(kind === "times" ? TIMES[lang] || TIMES.en : kind === "teach" ? TEACH[lang] || TEACH.en : {}) });
 
 export function emailHtml(lang: string, name: string, kind = "langs"): string {
   const t = tpl(kind, lang), LINK = LINKS[kind] || LINKS.langs;
@@ -152,7 +182,7 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json().catch(() => ({}));
     const lang = ["en", "es", "de"].includes(body.lang) ? body.lang : "en";
-    const kind = body.kind === "times" ? "times" : "langs";
+    const kind = body.kind === "times" || body.kind === "teach" ? body.kind : "langs";
     const auth = req.headers.get("Authorization") || "";
     const apikey = req.headers.get("apikey") || Deno.env.get("SUPABASE_ANON_KEY") || "";
     const base = Deno.env.get("SUPABASE_URL")!;
