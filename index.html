@@ -9720,12 +9720,13 @@ VIEWS.tstud = function(){
       <div style="font-size:13px;opacity:.85">${b.last_at?tr(`Last practice ${tuWhen(b.last_at)}`,`Zuletzt geübt ${tuWhen(b.last_at)}`,`Última práctica ${tuWhen(b.last_at)}`):tr("No practice yet","Noch nicht geübt","Aún sin práctica")}</div>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
         <button class="brshare" style="position:static;background:#F25C3B" onclick="tuAssignFor(${b.id})">📝 ${tr("Assign practice","Übung zuweisen","Asignar práctica")}</button>
+        <button class="brshare" style="position:static" onclick="tuExport(${b.id})">📄 ${tr("Export mistakes","Fehler exportieren","Exportar errores")}</button>
         ${nud?`<span style="font-size:13px;opacity:.85;align-self:center">🔔 ${tr(`Nudged ${tuWhen(nud)}`,`Erinnert am ${tuWhen(nud)}`,`Recordado el ${tuWhen(nud)}`)}</span>`:`<button class="brshare" style="position:static" onclick="tuNudge([${b.id}])">🔔 ${tr("Nudge","Erinnern","Recordar")}</button>`}</div></div>
     ${tuStatTiles([["🔥","#FCE6DF",(b.days||[]).length,tr("days","Tage","días")],["⏱️","#FDF2D8",Math.round((b.secs||0)/60),tr("minutes","Minuten","minutos")],["💬","#E7EDF6",b.n||0,tr("answers","Antworten","respuestas")],["📝","#DDEFEC",tasks.length?`${td}/${tasks.length}`:"0",tr("tasks done","Aufgaben fertig","tareas hechas")]])}
     <div class="tsx-g2" style="margin-top:12px"><div>
     <div class="card"><h3>🎯 ${tr("Needs work","Braucht Übung","Necesita práctica")}</h3>${hard.length?hard.map(o=>topic(o,1)).join(""):`<p class="note" style="margin:0">${tr("Nothing stands out this week.","Diese Woche fällt nichts auf.","Nada destaca esta semana.")}</p>`}</div>
     ${good.length?`<div class="card"><h3>💪 ${tr("Going well","Läuft gut","Va bien")}</h3>${good.map(o=>topic(o)).join("")}</div>`:""}
-    ${(b.mist||[]).length?`<div class="card"><h3>✏️ ${tr("Latest mistakes","Letzte Fehler","Últimos errores")}</h3>${b.mist.map(m=>`<div style="padding:8px 0;border-top:1px solid var(--line);font-size:15px"><s style="color:#B8371C">${esc(m.w||"")}</s><br><b style="color:#1E6B63">✓ ${esc(m.r||"")}</b></div>`).join("")}</div>`:""}
+    ${(b.mist||[]).length?`<div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">✏️ ${tr("Latest mistakes","Letzte Fehler","Últimos errores")}<button class="chip" onclick="tuExport(${b.id})">📄 ${tr("Export","Exportieren","Exportar")}</button></h3>${b.mist.map(m=>`<div style="padding:8px 0;border-top:1px solid var(--line);font-size:15px"><s style="color:#B8371C">${esc(m.w||"")}</s><br><b style="color:#1E6B63">✓ ${esc(m.r||"")}</b></div>`).join("")}</div>`:""}
     </div><div>
     <div class="card"><h3>📝 ${tr("Practice assigned","Zugewiesene Übungen","Práctica asignada")}</h3>${tasks.length?tasks.map(t=>taRow(t,`<button class="chip" aria-label="${tr("Cancel","Abbrechen","Cancelar")}" onclick="if(confirm('${tr("Cancel this practice?","Diese Übung zurücknehmen?","¿Cancelar esta práctica?")}')) tuRpc('pt_tutor_task_cancel',{p_id:${t.id}}).then(tuTasksLoad).catch(e=>bToast(tuErr(e)))">✕</button>`)).join(""):`<p class="note" style="margin:0">${tr("Nothing assigned yet.","Noch nichts zugewiesen.","Nada asignado aún.")}</p>`}</div>
     <div class="card"><h3>🏷️ ${tr("Group","Gruppe","Grupo")}</h3><p class="note" style="margin-top:0">${tr("Put this student in one of your classes, or keep them 1-to-1.","Ordne die Person einer Klasse zu oder lass sie im Einzelunterricht.","Pon a este alumno en una de tus clases o déjalo individual.")}</p>${tgPicker(b)}</div>
@@ -9733,6 +9734,58 @@ VIEWS.tstud = function(){
     <p class="note center" style="margin:6px 0 10px">🔒 ${tr("You see practice results only. Never chats, notes or partners.","Du siehst nur Übungsergebnisse. Nie Chats, Notizen oder Partner.","Solo ves resultados de práctica. Nunca chats, notas ni compañeros.")}</p>
     <button class="btn ghost" onclick="if(confirm(tuEndTxt())) tuRpc('pt_tutor_end',{p_id:${b.id}}).then(()=>{ bToast('${tr("Connection ended","Verbindung beendet","Conexión terminada")}'); TU.board=null; TU.busy=false; tuOpen(); }).catch(e=>bToast(tuErr(e)))">${tr("End connection","Verbindung beenden","Terminar conexión")}</button>${tqStudHtml(b.id)}`);
 };
+/* ---- 📄 Export a student's mistakes as a review sheet (sql/tutor_mistakes.sql) ---- */
+const TX={ days:14, busy:false };
+function tuExport(id){ TX.id=id; const old=$("txSheet"); if(old) old.remove();
+  const box=document.createElement("div"); box.className="sheet-bg"; box.id="txSheet"; box.addEventListener("click",e=>{ if(e.target===box) box.remove(); }); document.body.appendChild(box); txRender(); }
+function txRender(){ const box=$("txSheet"); if(!box) return; const b=(TU.board||[]).find(x=>x.id===TX.id)||{};
+  box.innerHTML=`<div class="sheet"><div class="topline"><h3 style="margin:0">📄 ${tr("Review sheet","Übungsblatt","Hoja de repaso")}</h3><button class="chip" onclick="$('txSheet').remove()" aria-label="${tr("Close","Schließen","Cerrar")}">✕</button></div>
+    <p class="note" style="margin-top:4px">${tr(`${esc(b.name||"")}'s mistakes, ready to review: try again first, answers at the end.`,`Die Fehler von ${esc(b.name||"")} zum Wiederholen: erst selbst versuchen, Lösungen am Ende.`,`Los errores de ${esc(b.name||"")} para repasar: primero intentarlo, respuestas al final.`)}</p>
+    <label class="lbl">${tr("Mistakes from the last","Fehler der letzten","Errores de los últimos")}</label>
+    <div class="row">${[7,14,30].map(d=>`<button class="chip ${TX.days===d?"on":""}" onclick="TX.days=${d};txRender()">${d} ${tr("days","Tage","días")}</button>`).join("")}</div>
+    <button class="btn primary" style="margin-top:14px" ${TX.busy?"disabled":""} onclick="txGo('pdf')">📄 ${tr("Open review sheet (PDF / print)","Übungsblatt öffnen (PDF / Drucken)","Abrir hoja de repaso (PDF / imprimir)")}</button>
+    <button class="btn secondary" ${TX.busy?"disabled":""} onclick="txGo('txt')">💬 ${tr("Send as text (WhatsApp…)","Als Text senden (WhatsApp …)","Enviar como texto (WhatsApp…)")}</button>
+    <p class="note" style="margin:8px 0 0">🔒 ${tr("Only practice answers. Share it with your student only.","Nur Übungsantworten. Teile es nur mit deiner Lernperson.","Solo respuestas de práctica. Compártelo solo con tu alumno.")}</p></div>`; }
+async function txData(){ const b=(TU.board||[]).find(x=>x.id===TX.id); let m=null;
+  try{ m=await tuRpc("pt_tutor_mistakes",{ p_id:TX.id, p_days:TX.days, p_lang:null }); }catch(e){ if(!/does not exist|schema cache|could not find/i.test(String(e&&e.message))) throw e; }
+  return { b, m:(m||(b&&b.mist)||[]).filter(x=>x&&x.r) }; }
+function txTopic(s){ try{ const g=brSkill(s); return g?g.l:""; }catch(e){ return ""; } }
+async function txGo(kind){ if(TX.busy) return; let w=null;
+  if(kind==="pdf"){ w=window.open("","_blank"); if(!w){ bToast(tr("Allow pop-ups to open the sheet","Erlaube Pop-ups für das Blatt","Permite ventanas emergentes para la hoja")); return; } w.document.write(`<p style="font:16px sans-serif;padding:20px">${tr("Loading…","Lädt…","Cargando…")}</p>`); }
+  TX.busy=true; txRender(); let d;
+  try{ d=await txData(); }catch(e){ TX.busy=false; txRender(); if(w) w.close(); bToast(tuErr(e)); return; }
+  TX.busy=false; txRender();
+  if(!d.m.length){ if(w) w.close(); bToast(tr("No mistakes in this time. 🎉","Keine Fehler in diesem Zeitraum. 🎉","Sin errores en este periodo. 🎉")); return; }
+  if(kind==="txt") return txText(d);
+  w.document.open(); w.document.write(txHtml(d)); w.document.close(); }
+function txText(d){ const name=(d.b&&d.b.name)||"", L=d.m.map((x,i)=>`${i+1}. ${x.i&&x.i!==x.r?x.i+": ":""}${x.w?"✗ "+x.w+" → ":""}✓ ${x.r}`);
+  const t=tr(`📝 Review for ${name}: your mistakes from the last ${TX.days} days. Cover the ✓ and try again!`,`📝 Wiederholung für ${name}: deine Fehler der letzten ${TX.days} Tage. Deck das ✓ ab und versuch es nochmal!`,`📝 Repaso para ${name}: tus errores de los últimos ${TX.days} días. ¡Tapa el ✓ e inténtalo otra vez!`)+"\n\n"+L.join("\n")+"\n\n🌉 pontetalk.setzio.com";
+  if(navigator.share){ navigator.share({ text:t }).catch(()=>{}); } else window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener"); }
+function txHtml(d){ const b=d.b||{}, M=d.m, now=new Date(), from=new Date(Date.now()-TX.days*864e5), fmt=x=>x.toLocaleDateString(uiLoc(),{ day:"numeric", month:"short" });
+  const hard=tuTopics([b]).filter(o=>o.n>=2&&o.ok/o.n<.8).sort((a,c)=>a.ok/a.n-c.ok/c.n).slice(0,5), me=meName()||"";
+  const row=(x,i)=>{ const top=txTopic(x.s), q=x.i&&x.i!==x.r?x.i:""; return `<div class="q"><span class="no">${i+1}</span><div style="flex:1">${top?`<div class="tp">${esc(top)}</div>`:""}${q?`<div class="it" lang="${esc(x.lang||"de")}">${esc(q)}</div>`:""}
+    ${x.w?`<div class="was">${tr("You wrote","Du hast geschrieben","Escribiste")}: <s>${esc(x.w)}</s></div>`:""}<div class="ln">✍️</div></div></div>`; };
+  return `<!DOCTYPE html><html lang="${UI}"><head><meta charset="utf-8"><title>PonteTalk · ${esc(b.name||"")} · ${tr("Review sheet","Übungsblatt","Hoja de repaso")}</title><style>
+  @font-face{font-family:PJ;font-weight:200 800;src:url(${location.origin}/fonts/plus-jakarta-sans-latin-wght-normal.woff2)}
+  @page{size:A4;margin:14mm} *{box-sizing:border-box} html{background:#E9E3DA} body{font-family:PJ,Helvetica,Arial,sans-serif;color:#1B2A41;margin:24px auto;max-width:720px;background:#fff;padding:32px 36px;border-radius:10px;box-shadow:0 10px 30px #0002;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @media print{ html{background:#fff} body{margin:0;max-width:none;padding:0;box-shadow:none;border-radius:0} .noprint{display:none!important} }
+  @media (max-width:760px){ body{margin:0;border-radius:0;padding:20px 16px} }
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #F25C3B;padding-bottom:10px;margin-bottom:14px} h1{margin:2px 0;font-size:26px} .k{font-size:11px;font-weight:800;color:#5B6474;letter-spacing:.6px} .n{color:#5B6474;font-size:13px}
+  .card{border:1px solid #E6E0D7;border-radius:14px;padding:12px 14px;margin-bottom:12px;break-inside:avoid} h2{font-size:18px;margin:16px 0 8px} .fx{border-left:5px solid #F25C3B}
+  .q{display:flex;gap:10px;padding:10px 0;border-top:1px solid #F0EBE3;break-inside:avoid} .q:first-child{border-top:0} .no{width:26px;height:26px;border-radius:50%;background:#F25C3B;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+  .tp{font-size:11px;font-weight:800;color:#7B5BC4;text-transform:uppercase;letter-spacing:.4px} .it{font-size:17px;font-weight:700;margin:2px 0} .was{font-size:14px;color:#5B6474} s{color:#B8371C;text-decoration-thickness:2px}
+  .ln{border-bottom:2px dotted #C9BFAB;height:30px;margin-top:4px;font-size:14px;color:#C9BFAB}
+  .key{page-break-before:always} .kr{display:flex;gap:10px;font-size:14px;padding:5px 0;border-top:1px solid #F0EBE3;break-inside:avoid} .kr b{color:#1E6B63}
+  .bt{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 20px;background:#F25C3B;color:#fff;cursor:pointer}
+  </style></head><body>
+  <div class="hd"><div><div class="k">PONTETALK · ${tr("REVIEW SHEET","ÜBUNGSBLATT","HOJA DE REPASO")} · ${fmt(from)} – ${fmt(now)} ${now.getFullYear()}</div><h1>${esc(b.name||"")}</h1><div class="n">${b.group?esc(b.group)+" · ":""}${M.length} ${tr("mistakes to review","Fehler zum Wiederholen","errores para repasar")}${me?" · "+tr("from","von","de")+" "+esc(me):""}</div></div><div style="font-size:34px">🌉</div></div>
+  ${hard.length?`<div class="card fx"><h3 style="margin:0 0 6px">🎯 ${tr("Practise these topics","Übe diese Themen","Practica estos temas")}</h3>${hard.map(o=>`<div class="n" style="font-size:14px;padding:2px 0">${PT_FLAG[o.lang]||""} <b style="color:#1B2A41">${esc(o.l)}</b> · ${o.ok}/${o.n} ${tr("right","richtig","bien")}</div>`).join("")}</div>`:""}
+  <h2>✍️ ${tr("Try again","Versuch es nochmal","Inténtalo otra vez")}</h2><p class="n" style="margin-top:-4px">${tr("Write the right answer on the line. Then check the answers at the end.","Schreib die richtige Antwort auf die Linie. Dann prüf die Lösungen am Ende.","Escribe la respuesta correcta en la línea. Luego revisa las respuestas al final.")}</p>
+  <div class="card">${M.map(row).join("")}</div>
+  <div class="key"><h2>✅ ${tr("Answers","Lösungen","Respuestas")}</h2><div class="card">${M.map((x,i)=>`<div class="kr"><b style="color:#F25C3B;min-width:22px">${i+1}.</b><span>${x.i&&x.i!==x.r?esc(x.i)+" → ":""}<b>${esc(x.r)}</b>${x.w?` <span class="n">(${tr("not","nicht","no")} <s>${esc(x.w)}</s>)</span>`:""}</span></div>`).join("")}</div>
+  <p class="n" style="text-align:center">💡 ${tr("Practise more in PonteTalk: Games and Flashcards","Mehr üben in PonteTalk: Spiele und Karteikarten","Practica más en PonteTalk: Juegos y Tarjetas")} · pontetalk.setzio.com</p></div>
+  <div class="noprint" style="text-align:center;margin-top:16px"><button class="bt" onclick="window.print()">📄 ${tr("Save as PDF / Print","Als PDF speichern / Drucken","Guardar como PDF / Imprimir")}</button></div>
+  </body></html>`; }
 /* ---- 📝 Assign practice (step 3: Engage) · real PonteTalk games only ---- */
 const TG={
   sb:{ e:"🧱", n:()=>"Sentence Builder", L:["de","es","en"] },
