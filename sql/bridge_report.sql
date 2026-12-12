@@ -2,6 +2,7 @@
 -- PonteTalk · 🌉 Bridge Report, step 2: the numbers for "my report"
 -- Needs: learn_log.sql. Run once in Supabase → SQL Editor. Safe to run again.
 -- Returns this week (last 7 days) and the week before, for the signed-in learner only.
+-- Update (mistakes): each mistake now has tries (x), misses (m), fixed (f) and your wrong answers (ws).
 -- Update (languages): p_lang picks the language (de, es, en). Answers saved before languages existed count as German.
 -- =====================================================================
 drop function if exists public.pt_bridge_report(text);
@@ -25,8 +26,22 @@ begin
              from wk where w='prev'),
     'skills', coalesce((select jsonb_agg(jsonb_build_object('s', skill, 'w', w, 'n', n, 'ok', k))
              from (select skill, w, count(*) n, count(*) filter (where ok) k from wk group by skill, w) x), '[]'::jsonb),
-    'mist', coalesce((select jsonb_agg(jsonb_build_object('s', skill, 'g', game, 'i', item, 'w', wrong, 'r', right_a) order by at desc)
-             from (select distinct on (coalesce(item,'')) * from wk where w='cur' and not ok order by coalesce(item,''), at desc) m), '[]'::jsonb),
+    -- every item you got wrong this week: tries, misses, your wrong answers, and whether you fixed it later
+    'mist', coalesce((select jsonb_agg(jsonb_build_object('s', s, 'g', g, 'i', i, 'w', w, 'r', r, 'x', x, 'm', m, 'f', f, 'ws', ws, 'at', at)
+               order by f, m desc, at desc)
+             from (select (array_agg(skill order by at desc))[1] s, (array_agg(game order by at desc))[1] g,
+                          (array_agg(item order by at desc) filter (where item is not null))[1] i,
+                          (array_agg(wrong order by at desc) filter (where not ok and wrong is not null))[1] w,
+                          (array_agg(right_a order by at desc) filter (where right_a is not null))[1] r,
+                          count(*)::int x, count(*) filter (where not ok)::int m,
+                          (array_agg(ok order by at desc))[1] f,
+                          (select coalesce(jsonb_agg(v), '[]'::jsonb) from (select distinct unnest(array_agg(wrong) filter (where not ok and wrong is not null)) v limit 3) z) ws,
+                          max(at) at
+                     from wk where w = 'cur' and coalesce(nullif(item,''), right_a) is not null
+                    group by skill, coalesce(nullif(item,''), right_a)
+                   having count(*) filter (where not ok) > 0
+                    order by bool_or(ok) , count(*) filter (where not ok) desc, max(at) desc
+                    limit 20) m), '[]'::jsonb),
     'total', (select count(*) from learn_log where user_id = me and coalesce(lang,'de') = lg)
   ) into res;
   return res;
