@@ -1,6 +1,798 @@
 {
- "v": "2026-12-12",
+ "v": "2026-12-14",
  "stories": [
+  {
+   "id": "n-2026-12-14-a1",
+   "date": "2026-12-14",
+   "lv": "A1",
+   "pal": "pia",
+   "src": [
+    {
+     "n": "t-online (dpa)",
+     "u": "https://www.t-online.de/finanzen/aktuelles/id_101575260/eisvogel-oder-maria-callas-ezb-zeigt-neue-euro-banknoten.html"
+    },
+    {
+     "n": "Handelsblatt (dpa)",
+     "u": "https://www.handelsblatt.com/politik/deutschland/gemeinschaftswaehrung-eisvogel-oder-maria-callas-ezb-zeigt-neue-euro-banknoten/100277436.html"
+    }
+   ],
+   "title": {
+    "de": "Neues Geld für Europa",
+    "en": "New money for Europe",
+    "es": "Dinero nuevo para Europa"
+   },
+   "s": [
+    {
+     "de": "Der Euro bekommt neue Geldscheine.",
+     "tr": {
+      "en": "The euro is getting new banknotes.",
+      "es": "El euro va a tener billetes nuevos."
+     }
+    },
+    {
+     "de": "Heute zeigt die Europäische Zentralbank das neue Design.",
+     "tr": {
+      "en": "Today the European Central Bank shows the new design.",
+      "es": "Hoy el Banco Central Europeo muestra el nuevo diseño."
+     }
+    },
+    {
+     "de": "Rund 358 Millionen Menschen in 21 Ländern bezahlen mit Euro.",
+     "tr": {
+      "en": "About 358 million people in 21 countries pay with euros.",
+      "es": "Unos 358 millones de personas en 21 países pagan con euros."
+     }
+    },
+    {
+     "de": "Es gibt zwei Themen.",
+     "tr": {
+      "en": "There are two themes.",
+      "es": "Hay dos temas."
+     },
+     "p": 1
+    },
+    {
+     "de": "Ein Thema ist Kultur, zum Beispiel Beethoven und Marie Curie.",
+     "tr": {
+      "en": "One theme is culture, for example Beethoven and Marie Curie.",
+      "es": "Un tema es la cultura, por ejemplo Beethoven y Marie Curie."
+     }
+    },
+    {
+     "de": "Das andere Thema sind Flüsse und Vögel.",
+     "tr": {
+      "en": "The other theme is rivers and birds.",
+      "es": "El otro tema son los ríos y los pájaros."
+     }
+    },
+    {
+     "de": "Die neuen Scheine kommen erst in ein paar Jahren.",
+     "tr": {
+      "en": "The new notes only come in a few years.",
+      "es": "Los billetes nuevos no llegan hasta dentro de unos años."
+     },
+     "p": 1
+    },
+    {
+     "de": "Sie sind sicherer und halten länger.",
+     "tr": {
+      "en": "They are safer and last longer.",
+      "es": "Son más seguros y duran más."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Was bekommt der Euro?",
+     "tr": {
+      "en": "What is the euro getting?",
+      "es": "¿Qué va a tener el euro?"
+     },
+     "o": [
+      {
+       "de": "neue Münzen",
+       "tr": {
+        "en": "new coins",
+        "es": "monedas nuevas"
+       }
+      },
+      {
+       "de": "neue Geldscheine",
+       "tr": {
+        "en": "new banknotes",
+        "es": "billetes nuevos"
+       }
+      },
+      {
+       "de": "einen neuen Namen",
+       "tr": {
+        "en": "a new name",
+        "es": "un nombre nuevo"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wer zeigt heute das Design?",
+     "tr": {
+      "en": "Who shows the design today?",
+      "es": "¿Quién muestra hoy el diseño?"
+     },
+     "o": [
+      {
+       "de": "die Europäische Zentralbank",
+       "tr": {
+        "en": "the European Central Bank",
+        "es": "el Banco Central Europeo"
+       }
+      },
+      {
+       "de": "ein Museum",
+       "tr": {
+        "en": "a museum",
+        "es": "un museo"
+       }
+      },
+      {
+       "de": "die Deutsche Bahn",
+       "tr": {
+        "en": "Deutsche Bahn",
+        "es": "la Deutsche Bahn"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was ist ein Thema?",
+     "tr": {
+      "en": "What is one theme?",
+      "es": "¿Cuál es uno de los temas?"
+     },
+     "o": [
+      {
+       "de": "Autos und Straßen",
+       "tr": {
+        "en": "cars and roads",
+        "es": "coches y calles"
+       }
+      },
+      {
+       "de": "Sport und Musik",
+       "tr": {
+        "en": "sport and music",
+        "es": "deporte y música"
+       }
+      },
+      {
+       "de": "Flüsse und Vögel",
+       "tr": {
+        "en": "rivers and birds",
+        "es": "ríos y pájaros"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wann kommen die neuen Scheine?",
+     "tr": {
+      "en": "When will the new notes come?",
+      "es": "¿Cuándo llegan los billetes nuevos?"
+     },
+     "o": [
+      {
+       "de": "morgen",
+       "tr": {
+        "en": "tomorrow",
+        "es": "mañana"
+       }
+      },
+      {
+       "de": "in ein paar Jahren",
+       "tr": {
+        "en": "in a few years",
+        "es": "dentro de unos años"
+       }
+      },
+      {
+       "de": "nächste Woche",
+       "tr": {
+        "en": "next week",
+        "es": "la semana que viene"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Geldschein",
+     "tr": {
+      "en": "banknote",
+      "es": "el billete"
+     },
+     "ex": "Ich habe einen Geldschein.",
+     "xt": {
+      "en": "I have a banknote.",
+      "es": "Tengo un billete."
+     }
+    },
+    {
+     "w": "zeigen",
+     "tr": {
+      "en": "to show",
+      "es": "mostrar"
+     },
+     "ex": "Die Bank zeigt das Design.",
+     "xt": {
+      "en": "The bank shows the design.",
+      "es": "El banco muestra el diseño."
+     }
+    },
+    {
+     "w": "bezahlen",
+     "tr": {
+      "en": "to pay",
+      "es": "pagar"
+     },
+     "ex": "Ich bezahle mit Euro.",
+     "xt": {
+      "en": "I pay with euros.",
+      "es": "Pago con euros."
+     }
+    },
+    {
+     "w": "der Vogel",
+     "tr": {
+      "en": "bird",
+      "es": "el pájaro"
+     },
+     "ex": "Der Vogel ist blau.",
+     "xt": {
+      "en": "The bird is blue.",
+      "es": "El pájaro es azul."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-14-a2",
+   "date": "2026-12-14",
+   "lv": "A2",
+   "pal": "pia",
+   "src": [
+    {
+     "n": "t-online (dpa)",
+     "u": "https://www.t-online.de/finanzen/aktuelles/id_101575260/eisvogel-oder-maria-callas-ezb-zeigt-neue-euro-banknoten.html"
+    },
+    {
+     "n": "Handelsblatt (dpa)",
+     "u": "https://www.handelsblatt.com/politik/deutschland/gemeinschaftswaehrung-eisvogel-oder-maria-callas-ezb-zeigt-neue-euro-banknoten/100277436.html"
+    }
+   ],
+   "title": {
+    "de": "Wie sehen die neuen Euro-Scheine aus?",
+    "en": "What will the new euro notes look like?",
+    "es": "¿Cómo serán los nuevos billetes de euro?"
+   },
+   "s": [
+    {
+     "de": "Die Europäische Zentralbank stellt heute in Frankfurt neue Euro-Scheine vor.",
+     "tr": {
+      "en": "The European Central Bank presents new euro notes in Frankfurt today.",
+      "es": "El Banco Central Europeo presenta hoy en Fráncfort nuevos billetes de euro."
+     }
+    },
+    {
+     "de": "EZB-Chefin Christine Lagarde zeigt am Abend, welches Design gewonnen hat.",
+     "tr": {
+      "en": "ECB head Christine Lagarde shows in the evening which design has won.",
+      "es": "La presidenta del BCE, Christine Lagarde, muestra por la tarde qué diseño ha ganado."
+     }
+    },
+    {
+     "de": "Rund 358 Millionen Menschen in 21 EU-Ländern bezahlen mit dem Euro.",
+     "tr": {
+      "en": "About 358 million people in 21 EU countries pay with the euro.",
+      "es": "Unos 358 millones de personas en 21 países de la UE pagan con el euro."
+     }
+    },
+    {
+     "de": "Zur Wahl stehen zehn Entwürfe zu zwei Themen.",
+     "tr": {
+      "en": "There are ten designs on two themes to choose from.",
+      "es": "Hay diez diseños sobre dos temas para elegir."
+     },
+     "p": 1
+    },
+    {
+     "de": "Beim Thema „Europäische Kultur“ sieht man zum Beispiel Beethoven oder Maria Callas.",
+     "tr": {
+      "en": "In the theme “European culture” you see, for example, Beethoven or Maria Callas.",
+      "es": "En el tema «Cultura europea» se ve, por ejemplo, a Beethoven o a Maria Callas."
+     }
+    },
+    {
+     "de": "Das andere Thema zeigt Flüsse und Vögel, zum Beispiel einen Eisvogel.",
+     "tr": {
+      "en": "The other theme shows rivers and birds, for example a kingfisher.",
+      "es": "El otro tema muestra ríos y pájaros, por ejemplo un martín pescador."
+     }
+    },
+    {
+     "de": "Fast zehn Millionen Menschen haben online ihre Meinung gesagt.",
+     "tr": {
+      "en": "Almost ten million people gave their opinion online.",
+      "es": "Casi diez millones de personas han dado su opinión en internet."
+     }
+    },
+    {
+     "de": "Die neuen Scheine sollen schwerer zu fälschen sein und länger halten.",
+     "tr": {
+      "en": "The new notes should be harder to fake and last longer.",
+      "es": "Los billetes nuevos deben ser más difíciles de falsificar y durar más."
+     },
+     "p": 1
+    },
+    {
+     "de": "Man bekommt sie aber erst ab Anfang der 2030er-Jahre.",
+     "tr": {
+      "en": "But you will only get them from the early 2030s.",
+      "es": "Pero no se tendrán hasta principios de la década de 2030."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wo stellt die EZB die neuen Scheine vor?",
+     "tr": {
+      "en": "Where does the ECB present the new notes?",
+      "es": "¿Dónde presenta el BCE los nuevos billetes?"
+     },
+     "o": [
+      {
+       "de": "in Berlin",
+       "tr": {
+        "en": "in Berlin",
+        "es": "en Berlín"
+       }
+      },
+      {
+       "de": "in Paris",
+       "tr": {
+        "en": "in Paris",
+        "es": "en París"
+       }
+      },
+      {
+       "de": "in Frankfurt",
+       "tr": {
+        "en": "in Frankfurt",
+        "es": "en Fráncfort"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie viele Entwürfe gibt es?",
+     "tr": {
+      "en": "How many designs are there?",
+      "es": "¿Cuántos diseños hay?"
+     },
+     "o": [
+      {
+       "de": "zehn",
+       "tr": {
+        "en": "ten",
+        "es": "diez"
+       }
+      },
+      {
+       "de": "zwei",
+       "tr": {
+        "en": "two",
+        "es": "dos"
+       }
+      },
+      {
+       "de": "fünfzig",
+       "tr": {
+        "en": "fifty",
+        "es": "cincuenta"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie viele Menschen haben online ihre Meinung gesagt?",
+     "tr": {
+      "en": "How many people gave their opinion online?",
+      "es": "¿Cuántas personas han dado su opinión en internet?"
+     },
+     "o": [
+      {
+       "de": "21 Millionen",
+       "tr": {
+        "en": "21 million",
+        "es": "21 millones"
+       }
+      },
+      {
+       "de": "fast zehn Millionen",
+       "tr": {
+        "en": "almost ten million",
+        "es": "casi diez millones"
+       }
+      },
+      {
+       "de": "358 Millionen",
+       "tr": {
+        "en": "358 million",
+        "es": "358 millones"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wann bekommt man die neuen Scheine?",
+     "tr": {
+      "en": "When will you get the new notes?",
+      "es": "¿Cuándo se tendrán los billetes nuevos?"
+     },
+     "o": [
+      {
+       "de": "noch heute",
+       "tr": {
+        "en": "later today",
+        "es": "hoy mismo"
+       }
+      },
+      {
+       "de": "nächstes Jahr",
+       "tr": {
+        "en": "next year",
+        "es": "el año que viene"
+       }
+      },
+      {
+       "de": "ab Anfang der 2030er-Jahre",
+       "tr": {
+        "en": "from the early 2030s",
+        "es": "a partir de principios de la década de 2030"
+       }
+      }
+     ],
+     "ok": 2
+    }
+   ],
+   "kw": [
+    {
+     "w": "vorstellen",
+     "tr": {
+      "en": "to present",
+      "es": "presentar"
+     },
+     "ex": "Die Bank stellt heute neue Scheine vor.",
+     "xt": {
+      "en": "The bank is presenting new notes today.",
+      "es": "El banco presenta hoy billetes nuevos."
+     }
+    },
+    {
+     "w": "der Entwurf",
+     "tr": {
+      "en": "design, draft",
+      "es": "el diseño, el boceto"
+     },
+     "ex": "Mir gefällt der zweite Entwurf.",
+     "xt": {
+      "en": "I like the second design.",
+      "es": "Me gusta el segundo diseño."
+     }
+    },
+    {
+     "w": "fälschen",
+     "tr": {
+      "en": "to fake, counterfeit",
+      "es": "falsificar"
+     },
+     "ex": "Man kann die Scheine nicht leicht fälschen.",
+     "xt": {
+      "en": "You can't easily fake the notes.",
+      "es": "Los billetes no se pueden falsificar fácilmente."
+     }
+    },
+    {
+     "w": "die Meinung",
+     "tr": {
+      "en": "opinion",
+      "es": "la opinión"
+     },
+     "ex": "Ich sage meine Meinung.",
+     "xt": {
+      "en": "I say what I think.",
+      "es": "Digo mi opinión."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-14-b1",
+   "date": "2026-12-14",
+   "lv": "B1",
+   "pal": "pia",
+   "src": [
+    {
+     "n": "t-online (dpa)",
+     "u": "https://www.t-online.de/finanzen/aktuelles/id_101575260/eisvogel-oder-maria-callas-ezb-zeigt-neue-euro-banknoten.html"
+    },
+    {
+     "n": "Handelsblatt (dpa)",
+     "u": "https://www.handelsblatt.com/politik/deutschland/gemeinschaftswaehrung-eisvogel-oder-maria-callas-ezb-zeigt-neue-euro-banknoten/100277436.html"
+    }
+   ],
+   "title": {
+    "de": "Kultur oder Natur: Das neue Gesicht der Euro-Scheine",
+    "en": "Culture or nature: the new face of the euro notes",
+    "es": "Cultura o naturaleza: la nueva cara de los billetes de euro"
+   },
+   "s": [
+    {
+     "de": "Die Europäische Zentralbank präsentiert am Montagabend in Frankfurt das Design für eine neue Serie von Euro-Banknoten.",
+     "tr": {
+      "en": "On Monday evening in Frankfurt, the European Central Bank presents the design for a new series of euro banknotes.",
+      "es": "El lunes por la tarde, en Fráncfort, el Banco Central Europeo presenta el diseño de una nueva serie de billetes de euro."
+     }
+    },
+    {
+     "de": "Die Vorstellung durch EZB-Präsidentin Christine Lagarde wird live im Internet übertragen.",
+     "tr": {
+      "en": "The presentation by ECB President Christine Lagarde is streamed live online.",
+      "es": "La presentación de la presidenta del BCE, Christine Lagarde, se transmite en directo por internet."
+     }
+    },
+    {
+     "de": "Mit dem Euro bezahlen inzwischen rund 358 Millionen Menschen in 21 Ländern der EU.",
+     "tr": {
+      "en": "By now, about 358 million people in 21 EU countries pay with the euro.",
+      "es": "Hoy en día, unos 358 millones de personas en 21 países de la UE pagan con el euro."
+     }
+    },
+    {
+     "de": "In der Endrunde sind zehn Entwürfe, die zu zwei verschiedenen Themen gehören.",
+     "tr": {
+      "en": "The final round has ten designs belonging to two different themes.",
+      "es": "En la ronda final hay diez diseños de dos temas distintos."
+     },
+     "p": 1
+    },
+    {
+     "de": "Beim Thema „Europäische Kultur“ sind berühmte Personen wie Marie Curie, Leonardo da Vinci oder Ludwig van Beethoven zu sehen.",
+     "tr": {
+      "en": "The theme “European culture” shows famous people such as Marie Curie, Leonardo da Vinci or Ludwig van Beethoven.",
+      "es": "En el tema «Cultura europea» aparecen personajes famosos como Marie Curie, Leonardo da Vinci o Ludwig van Beethoven."
+     }
+    },
+    {
+     "de": "Das zweite Thema, „Flüsse und Vögel“, zeigt die Vielfalt der Natur in Europa, etwa mit einem Eisvogel.",
+     "tr": {
+      "en": "The second theme, “Rivers and birds”, shows the variety of nature in Europe, for example with a kingfisher.",
+      "es": "El segundo tema, «Ríos y pájaros», muestra la diversidad de la naturaleza en Europa, por ejemplo con un martín pescador."
+     }
+    },
+    {
+     "de": "An einer Online-Umfrage dazu hatten sich fast zehn Millionen Menschen beteiligt.",
+     "tr": {
+      "en": "Almost ten million people had taken part in an online survey about it.",
+      "es": "Casi diez millones de personas habían participado en una encuesta en internet sobre ello."
+     }
+    },
+    {
+     "de": "Die neuen Scheine sollen besser vor Fälschungen geschützt sein und länger halten, was auch die Umwelt schont.",
+     "tr": {
+      "en": "The new notes are meant to be better protected against counterfeits and to last longer, which also helps the environment.",
+      "es": "Los billetes nuevos deben estar mejor protegidos contra falsificaciones y durar más, lo que también cuida el medio ambiente."
+     },
+     "p": 1
+    },
+    {
+     "de": "Außerdem sollen Menschen mit einer Sehbehinderung sie leichter erkennen können.",
+     "tr": {
+      "en": "In addition, people with a visual impairment should be able to recognise them more easily.",
+      "es": "Además, las personas con discapacidad visual deberían poder reconocerlos más fácilmente."
+     }
+    },
+    {
+     "de": "Bis die ersten neuen Scheine im Umlauf sind, dauert es allerdings noch bis Anfang der 2030er-Jahre.",
+     "tr": {
+      "en": "However, it will take until the early 2030s before the first new notes are in circulation.",
+      "es": "Sin embargo, los primeros billetes nuevos no circularán hasta principios de la década de 2030."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wer stellt das neue Design vor?",
+     "tr": {
+      "en": "Who presents the new design?",
+      "es": "¿Quién presenta el nuevo diseño?"
+     },
+     "o": [
+      {
+       "de": "die Präsidentin der EZB, Christine Lagarde",
+       "tr": {
+        "en": "the ECB President, Christine Lagarde",
+        "es": "la presidenta del BCE, Christine Lagarde"
+       }
+      },
+      {
+       "de": "der deutsche Finanzminister",
+       "tr": {
+        "en": "the German finance minister",
+        "es": "el ministro de Finanzas alemán"
+       }
+      },
+      {
+       "de": "eine Künstlerin aus Paris",
+       "tr": {
+        "en": "an artist from Paris",
+        "es": "una artista de París"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Welche Personen gehören zum Thema „Europäische Kultur“?",
+     "tr": {
+      "en": "Which people belong to the theme “European culture”?",
+      "es": "¿Qué personas forman parte del tema «Cultura europea»?"
+     },
+     "o": [
+      {
+       "de": "bekannte Fußballspieler",
+       "tr": {
+        "en": "famous football players",
+        "es": "futbolistas famosos"
+       }
+      },
+      {
+       "de": "Marie Curie und Beethoven",
+       "tr": {
+        "en": "Marie Curie and Beethoven",
+        "es": "Marie Curie y Beethoven"
+       }
+      },
+      {
+       "de": "Politiker der EU",
+       "tr": {
+        "en": "EU politicians",
+        "es": "políticos de la UE"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Warum gibt es neue Scheine?",
+     "tr": {
+      "en": "Why are there new notes?",
+      "es": "¿Por qué hay billetes nuevos?"
+     },
+     "o": [
+      {
+       "de": "Die alten Scheine sind zu groß.",
+       "tr": {
+        "en": "The old notes are too big.",
+        "es": "Los billetes viejos son demasiado grandes."
+       }
+      },
+      {
+       "de": "Der Euro bekommt einen neuen Namen.",
+       "tr": {
+        "en": "The euro is getting a new name.",
+        "es": "El euro va a tener un nombre nuevo."
+       }
+      },
+      {
+       "de": "Sie sollen sicherer sein und länger halten.",
+       "tr": {
+        "en": "They should be safer and last longer.",
+        "es": "Deben ser más seguros y durar más."
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie viele Menschen haben bei der Online-Umfrage mitgemacht?",
+     "tr": {
+      "en": "How many people took part in the online survey?",
+      "es": "¿Cuántas personas participaron en la encuesta en internet?"
+     },
+     "o": [
+      {
+       "de": "21 Millionen",
+       "tr": {
+        "en": "21 million",
+        "es": "21 millones"
+       }
+      },
+      {
+       "de": "fast zehn Millionen",
+       "tr": {
+        "en": "almost ten million",
+        "es": "casi diez millones"
+       }
+      },
+      {
+       "de": "358 Millionen",
+       "tr": {
+        "en": "358 million",
+        "es": "358 millones"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Banknote",
+     "tr": {
+      "en": "banknote",
+      "es": "el billete"
+     },
+     "ex": "Die neue Banknote hat einen Vogel auf der Vorderseite.",
+     "xt": {
+      "en": "The new banknote has a bird on the front.",
+      "es": "El nuevo billete tiene un pájaro en el anverso."
+     }
+    },
+    {
+     "w": "die Fälschung",
+     "tr": {
+      "en": "counterfeit, fake",
+      "es": "la falsificación"
+     },
+     "ex": "Diese Fälschung erkennt man sofort.",
+     "xt": {
+      "en": "You can spot this fake straight away.",
+      "es": "Esta falsificación se reconoce enseguida."
+     }
+    },
+    {
+     "w": "im Umlauf sein",
+     "tr": {
+      "en": "to be in circulation",
+      "es": "estar en circulación"
+     },
+     "ex": "Die alten D-Mark-Scheine sind nicht mehr im Umlauf.",
+     "xt": {
+      "en": "The old Deutschmark notes are no longer in circulation.",
+      "es": "Los antiguos billetes de marco alemán ya no están en circulación."
+     }
+    },
+    {
+     "w": "die Vielfalt",
+     "tr": {
+      "en": "variety, diversity",
+      "es": "la diversidad"
+     },
+     "ex": "Europa ist bekannt für seine kulturelle Vielfalt.",
+     "xt": {
+      "en": "Europe is known for its cultural diversity.",
+      "es": "Europa es conocida por su diversidad cultural."
+     }
+    }
+   ]
+  },
   {
    "id": "n-2026-12-12-a1",
    "date": "2026-12-12",
