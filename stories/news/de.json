@@ -1,6 +1,784 @@
 {
- "v": "2026-12-14",
+ "v": "2026-12-15",
  "stories": [
+  {
+   "id": "n-2026-12-15-a1",
+   "date": "2026-12-15",
+   "lv": "A1",
+   "pal": "kiko",
+   "src": [
+    {
+     "n": "Tagesspiegel (dpa)",
+     "u": "https://www.tagesspiegel.de/wirtschaft/dpa-bahn-reserviert-ice-wagen-fur-passagiere-der-lufthansa-16406201.html"
+    },
+    {
+     "n": "Deutsche Bahn",
+     "u": "https://www.deutschebahn.com/de/presse/pressestart_zentrales_uebersicht/25-Jahre-Deutsche-Bahn-und-Lufthansa-Partnerschaft-startet-mit-Lufthansa-Premium-Air-Rail-in-die-naechste-Etappe-14115078"
+    }
+   ],
+   "title": {
+    "de": "Mit dem Zug zum Flugzeug",
+    "en": "By train to the plane",
+    "es": "En tren al avión"
+   },
+   "s": [
+    {
+     "de": "Die Bahn und Lufthansa arbeiten zusammen.",
+     "tr": {
+      "en": "The railway and Lufthansa work together.",
+      "es": "El tren y Lufthansa trabajan juntos."
+     }
+    },
+    {
+     "de": "Ab dem 12. Januar gibt es etwas Neues.",
+     "tr": {
+      "en": "From 12 January there is something new.",
+      "es": "A partir del 12 de enero hay algo nuevo."
+     }
+    },
+    {
+     "de": "Der Zug fährt von Stuttgart zum Flughafen Frankfurt.",
+     "tr": {
+      "en": "The train goes from Stuttgart to Frankfurt Airport.",
+      "es": "El tren va de Stuttgart al aeropuerto de Fráncfort."
+     },
+     "p": 1
+    },
+    {
+     "de": "Ein Wagen im ICE ist nur für Fluggäste.",
+     "tr": {
+      "en": "One car in the ICE is only for air passengers.",
+      "es": "Un vagón del ICE es solo para pasajeros de avión."
+     }
+    },
+    {
+     "de": "Es ist ein Wagen der ersten Klasse.",
+     "tr": {
+      "en": "It is a first-class car.",
+      "es": "Es un vagón de primera clase."
+     }
+    },
+    {
+     "de": "Es gibt fünf Züge am Tag in jede Richtung.",
+     "tr": {
+      "en": "There are five trains a day in each direction.",
+      "es": "Hay cinco trenes al día en cada dirección."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Fahrt dauert etwa eine Stunde und zwanzig Minuten.",
+     "tr": {
+      "en": "The trip takes about one hour and twenty minutes.",
+      "es": "El viaje dura más o menos una hora y veinte minutos."
+     }
+    },
+    {
+     "de": "Flüge von Stuttgart nach Frankfurt gibt es nicht mehr.",
+     "tr": {
+      "en": "There are no more flights from Stuttgart to Frankfurt.",
+      "es": "Ya no hay vuelos de Stuttgart a Fráncfort."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wer arbeitet zusammen?",
+     "tr": {
+      "en": "Who works together?",
+      "es": "¿Quién trabaja junto?"
+     },
+     "o": [
+      {
+       "de": "zwei Busfirmen",
+       "tr": {
+        "en": "two bus companies",
+        "es": "dos empresas de autobuses"
+       }
+      },
+      {
+       "de": "die Bahn und Lufthansa",
+       "tr": {
+        "en": "the railway and Lufthansa",
+        "es": "el tren y Lufthansa"
+       }
+      },
+      {
+       "de": "zwei Städte",
+       "tr": {
+        "en": "two cities",
+        "es": "dos ciudades"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wohin fährt der Zug?",
+     "tr": {
+      "en": "Where does the train go?",
+      "es": "¿Adónde va el tren?"
+     },
+     "o": [
+      {
+       "de": "zum Flughafen Frankfurt",
+       "tr": {
+        "en": "to Frankfurt Airport",
+        "es": "al aeropuerto de Fráncfort"
+       }
+      },
+      {
+       "de": "nach Berlin",
+       "tr": {
+        "en": "to Berlin",
+        "es": "a Berlín"
+       }
+      },
+      {
+       "de": "nach München",
+       "tr": {
+        "en": "to Munich",
+        "es": "a Múnich"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Für wen ist der Wagen?",
+     "tr": {
+      "en": "Who is the car for?",
+      "es": "¿Para quién es el vagón?"
+     },
+     "o": [
+      {
+       "de": "für Kinder",
+       "tr": {
+        "en": "for children",
+        "es": "para niños"
+       }
+      },
+      {
+       "de": "für Studenten",
+       "tr": {
+        "en": "for students",
+        "es": "para estudiantes"
+       }
+      },
+      {
+       "de": "für Fluggäste",
+       "tr": {
+        "en": "for air passengers",
+        "es": "para pasajeros de avión"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie viele Züge fahren am Tag in jede Richtung?",
+     "tr": {
+      "en": "How many trains run per day in each direction?",
+      "es": "¿Cuántos trenes van al día en cada dirección?"
+     },
+     "o": [
+      {
+       "de": "drei",
+       "tr": {
+        "en": "three",
+        "es": "tres"
+       }
+      },
+      {
+       "de": "fünf",
+       "tr": {
+        "en": "five",
+        "es": "cinco"
+       }
+      },
+      {
+       "de": "zehn",
+       "tr": {
+        "en": "ten",
+        "es": "diez"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Flughafen",
+     "tr": {
+      "en": "airport",
+      "es": "el aeropuerto"
+     },
+     "ex": "Der Flughafen ist groß.",
+     "xt": {
+      "en": "The airport is big.",
+      "es": "El aeropuerto es grande."
+     }
+    },
+    {
+     "w": "der Wagen",
+     "tr": {
+      "en": "(train) car",
+      "es": "el vagón"
+     },
+     "ex": "Der Wagen ist voll.",
+     "xt": {
+      "en": "The car is full.",
+      "es": "El vagón está lleno."
+     }
+    },
+    {
+     "w": "die Fahrt",
+     "tr": {
+      "en": "trip, ride",
+      "es": "el viaje"
+     },
+     "ex": "Die Fahrt ist kurz.",
+     "xt": {
+      "en": "The trip is short.",
+      "es": "El viaje es corto."
+     }
+    },
+    {
+     "w": "dauern",
+     "tr": {
+      "en": "to take (time), to last",
+      "es": "durar"
+     },
+     "ex": "Der Film dauert zwei Stunden.",
+     "xt": {
+      "en": "The film lasts two hours.",
+      "es": "La película dura dos horas."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-15-a2",
+   "date": "2026-12-15",
+   "lv": "A2",
+   "pal": "kiko",
+   "src": [
+    {
+     "n": "Tagesspiegel (dpa)",
+     "u": "https://www.tagesspiegel.de/wirtschaft/dpa-bahn-reserviert-ice-wagen-fur-passagiere-der-lufthansa-16406201.html"
+    },
+    {
+     "n": "Deutsche Bahn",
+     "u": "https://www.deutschebahn.com/de/presse/pressestart_zentrales_uebersicht/25-Jahre-Deutsche-Bahn-und-Lufthansa-Partnerschaft-startet-mit-Lufthansa-Premium-Air-Rail-in-die-naechste-Etappe-14115078"
+    }
+   ],
+   "title": {
+    "de": "Mit dem ICE zum Flug",
+    "en": "Taking the ICE to your flight",
+    "es": "En ICE hacia el vuelo"
+   },
+   "s": [
+    {
+     "de": "Die Deutsche Bahn und Lufthansa haben einen neuen Service vorgestellt.",
+     "tr": {
+      "en": "Deutsche Bahn and Lufthansa have presented a new service.",
+      "es": "La Deutsche Bahn y Lufthansa han presentado un nuevo servicio."
+     }
+    },
+    {
+     "de": "Ab dem 12. Januar 2027 bekommen Fluggäste einen eigenen Wagen im ICE.",
+     "tr": {
+      "en": "From 12 January 2027, air passengers get their own car in the ICE.",
+      "es": "A partir del 12 de enero de 2027, los pasajeros de avión tendrán su propio vagón en el ICE."
+     }
+    },
+    {
+     "de": "Der Wagen fährt zwischen Stuttgart und dem Flughafen Frankfurt.",
+     "tr": {
+      "en": "The car runs between Stuttgart and Frankfurt Airport.",
+      "es": "El vagón va entre Stuttgart y el aeropuerto de Fráncfort."
+     },
+     "p": 1
+    },
+    {
+     "de": "Es ist ein ganzer Wagen der ersten Klasse.",
+     "tr": {
+      "en": "It is a whole first-class car.",
+      "es": "Es un vagón entero de primera clase."
+     }
+    },
+    {
+     "de": "Einsteigen dürfen nur Reisende mit einem Ticket für Zug und Flug.",
+     "tr": {
+      "en": "Only travellers with a ticket for train and flight may get on.",
+      "es": "Solo pueden subir los viajeros con un billete para tren y vuelo."
+     }
+    },
+    {
+     "de": "Jeden Tag gibt es fünf Fahrten in jede Richtung.",
+     "tr": {
+      "en": "Every day there are five trips in each direction.",
+      "es": "Cada día hay cinco viajes en cada dirección."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Fahrt dauert ungefähr eine Stunde und zwanzig Minuten.",
+     "tr": {
+      "en": "The trip takes about one hour and twenty minutes.",
+      "es": "El viaje dura aproximadamente una hora y veinte minutos."
+     }
+    },
+    {
+     "de": "Flüge zwischen Stuttgart und Frankfurt bietet Lufthansa nicht mehr an.",
+     "tr": {
+      "en": "Lufthansa no longer offers flights between Stuttgart and Frankfurt.",
+      "es": "Lufthansa ya no ofrece vuelos entre Stuttgart y Fráncfort."
+     }
+    },
+    {
+     "de": "Man kann die neuen Tickets schon jetzt buchen.",
+     "tr": {
+      "en": "You can already book the new tickets now.",
+      "es": "Ya se pueden reservar los nuevos billetes."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Ab wann gibt es den neuen Service?",
+     "tr": {
+      "en": "From when is the new service available?",
+      "es": "¿Desde cuándo existe el nuevo servicio?"
+     },
+     "o": [
+      {
+       "de": "ab Weihnachten",
+       "tr": {
+        "en": "from Christmas",
+        "es": "desde Navidad"
+       }
+      },
+      {
+       "de": "ab dem 12. Januar 2027",
+       "tr": {
+        "en": "from 12 January 2027",
+        "es": "desde el 12 de enero de 2027"
+       }
+      },
+      {
+       "de": "ab dem Sommer",
+       "tr": {
+        "en": "from the summer",
+        "es": "desde el verano"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wer darf in den Wagen einsteigen?",
+     "tr": {
+      "en": "Who may get on the car?",
+      "es": "¿Quién puede subir al vagón?"
+     },
+     "o": [
+      {
+       "de": "Reisende mit einem Ticket für Zug und Flug",
+       "tr": {
+        "en": "travellers with a ticket for train and flight",
+        "es": "viajeros con un billete para tren y vuelo"
+       }
+      },
+      {
+       "de": "alle Reisenden",
+       "tr": {
+        "en": "all travellers",
+        "es": "todos los viajeros"
+       }
+      },
+      {
+       "de": "nur Kinder",
+       "tr": {
+        "en": "only children",
+        "es": "solo niños"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie lange dauert die Fahrt?",
+     "tr": {
+      "en": "How long does the trip take?",
+      "es": "¿Cuánto dura el viaje?"
+     },
+     "o": [
+      {
+       "de": "etwa 30 Minuten",
+       "tr": {
+        "en": "about 30 minutes",
+        "es": "unos 30 minutos"
+       }
+      },
+      {
+       "de": "etwa drei Stunden",
+       "tr": {
+        "en": "about three hours",
+        "es": "unas tres horas"
+       }
+      },
+      {
+       "de": "etwa eine Stunde und 20 Minuten",
+       "tr": {
+        "en": "about one hour and 20 minutes",
+        "es": "aproximadamente una hora y 20 minutos"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was bietet Lufthansa nicht mehr an?",
+     "tr": {
+      "en": "What does Lufthansa no longer offer?",
+      "es": "¿Qué ya no ofrece Lufthansa?"
+     },
+     "o": [
+      {
+       "de": "Flüge nach Amerika",
+       "tr": {
+        "en": "flights to America",
+        "es": "vuelos a América"
+       }
+      },
+      {
+       "de": "Flüge zwischen Stuttgart und Frankfurt",
+       "tr": {
+        "en": "flights between Stuttgart and Frankfurt",
+        "es": "vuelos entre Stuttgart y Fráncfort"
+       }
+      },
+      {
+       "de": "Tickets für die erste Klasse",
+       "tr": {
+        "en": "first-class tickets",
+        "es": "billetes de primera clase"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "einsteigen",
+     "tr": {
+      "en": "to get on (a train)",
+      "es": "subir (al tren)"
+     },
+     "ex": "Bitte schnell einsteigen!",
+     "xt": {
+      "en": "Please get on quickly!",
+      "es": "¡Por favor, suban rápido!"
+     }
+    },
+    {
+     "w": "buchen",
+     "tr": {
+      "en": "to book",
+      "es": "reservar"
+     },
+     "ex": "Ich buche ein Ticket für Montag.",
+     "xt": {
+      "en": "I'm booking a ticket for Monday.",
+      "es": "Reservo un billete para el lunes."
+     }
+    },
+    {
+     "w": "die Richtung",
+     "tr": {
+      "en": "direction",
+      "es": "la dirección"
+     },
+     "ex": "Der Bus fährt in die andere Richtung.",
+     "xt": {
+      "en": "The bus is going in the other direction.",
+      "es": "El autobús va en la otra dirección."
+     }
+    },
+    {
+     "w": "anbieten",
+     "tr": {
+      "en": "to offer",
+      "es": "ofrecer"
+     },
+     "ex": "Das Café bietet heute Kuchen an.",
+     "xt": {
+      "en": "The café is offering cake today.",
+      "es": "El café ofrece pastel hoy."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-15-b1",
+   "date": "2026-12-15",
+   "lv": "B1",
+   "pal": "kiko",
+   "src": [
+    {
+     "n": "Tagesspiegel (dpa)",
+     "u": "https://www.tagesspiegel.de/wirtschaft/dpa-bahn-reserviert-ice-wagen-fur-passagiere-der-lufthansa-16406201.html"
+    },
+    {
+     "n": "Deutsche Bahn",
+     "u": "https://www.deutschebahn.com/de/presse/pressestart_zentrales_uebersicht/25-Jahre-Deutsche-Bahn-und-Lufthansa-Partnerschaft-startet-mit-Lufthansa-Premium-Air-Rail-in-die-naechste-Etappe-14115078"
+    }
+   ],
+   "title": {
+    "de": "Erste Klasse für Fluggäste: Ein eigener ICE-Wagen zum Flughafen",
+    "en": "First class for air passengers: a dedicated ICE car to the airport",
+    "es": "Primera clase para pasajeros de avión: un vagón de ICE propio hacia el aeropuerto"
+   },
+   "s": [
+    {
+     "de": "Die Deutsche Bahn und Lufthansa arbeiten seit 25 Jahren zusammen und starten jetzt ein neues Angebot.",
+     "tr": {
+      "en": "Deutsche Bahn and Lufthansa have worked together for 25 years and are now launching a new offer.",
+      "es": "La Deutsche Bahn y Lufthansa colaboran desde hace 25 años y ahora lanzan una nueva oferta."
+     }
+    },
+    {
+     "de": "Ab dem 12. Januar 2027 reservieren sie in einigen ICE-Zügen einen ganzen Wagen der ersten Klasse für Fluggäste.",
+     "tr": {
+      "en": "From 12 January 2027 they will reserve a whole first-class car for air passengers in some ICE trains.",
+      "es": "A partir del 12 de enero de 2027 reservarán en algunos trenes ICE un vagón entero de primera clase para pasajeros de avión."
+     }
+    },
+    {
+     "de": "Das Angebot gilt auf der Strecke zwischen dem Stuttgarter Hauptbahnhof und dem Fernbahnhof am Frankfurter Flughafen.",
+     "tr": {
+      "en": "The offer applies on the route between Stuttgart main station and the long-distance station at Frankfurt Airport.",
+      "es": "La oferta rige en la ruta entre la estación central de Stuttgart y la estación de larga distancia del aeropuerto de Fráncfort."
+     },
+     "p": 1
+    },
+    {
+     "de": "Pro Richtung gibt es täglich fünf Verbindungen, und die Fahrt dauert etwa eine Stunde und zwanzig Minuten.",
+     "tr": {
+      "en": "There are five connections a day in each direction, and the trip takes about one hour and twenty minutes.",
+      "es": "Hay cinco conexiones diarias en cada dirección, y el viaje dura más o menos una hora y veinte minutos."
+     }
+    },
+    {
+     "de": "Den Wagen dürfen nur Reisende nutzen, die ein gemeinsames Ticket für Zug und Flug gekauft haben.",
+     "tr": {
+      "en": "Only travellers who have bought a combined ticket for train and flight may use the car.",
+      "es": "Solo pueden usar el vagón los viajeros que han comprado un billete combinado de tren y vuelo."
+     }
+    },
+    {
+     "de": "Kurze Flüge zwischen Stuttgart und Frankfurt bietet Lufthansa schon seit dem Sommer nicht mehr an.",
+     "tr": {
+      "en": "Lufthansa has not offered short flights between Stuttgart and Frankfurt since the summer.",
+      "es": "Desde el verano, Lufthansa ya no ofrece vuelos cortos entre Stuttgart y Fráncfort."
+     },
+     "p": 1
+    },
+    {
+     "de": "Bis Ende März sollen außerdem eine Reisebegleitung im Zug und ein Gepäckservice am Frankfurter Fernbahnhof dazukommen.",
+     "tr": {
+      "en": "By the end of March, a travel escort on the train and a baggage service at Frankfurt's long-distance station are also due to be added.",
+      "es": "Además, hasta finales de marzo se añadirán un acompañante de viaje en el tren y un servicio de equipaje en la estación de larga distancia de Fráncfort."
+     }
+    },
+    {
+     "de": "Die Tickets für die neuen Verbindungen kann man ab sofort buchen.",
+     "tr": {
+      "en": "Tickets for the new connections can be booked starting now.",
+      "es": "Los billetes para las nuevas conexiones ya se pueden reservar desde ahora."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wie lange arbeiten die Bahn und Lufthansa schon zusammen?",
+     "tr": {
+      "en": "How long have the railway and Lufthansa been working together?",
+      "es": "¿Cuánto tiempo llevan colaborando el tren y Lufthansa?"
+     },
+     "o": [
+      {
+       "de": "seit 5 Jahren",
+       "tr": {
+        "en": "for 5 years",
+        "es": "desde hace 5 años"
+       }
+      },
+      {
+       "de": "seit 25 Jahren",
+       "tr": {
+        "en": "for 25 years",
+        "es": "desde hace 25 años"
+       }
+      },
+      {
+       "de": "seit 50 Jahren",
+       "tr": {
+        "en": "for 50 years",
+        "es": "desde hace 50 años"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wo gilt das neue Angebot?",
+     "tr": {
+      "en": "Where does the new offer apply?",
+      "es": "¿Dónde rige la nueva oferta?"
+     },
+     "o": [
+      {
+       "de": "zwischen Stuttgart und dem Frankfurter Flughafen",
+       "tr": {
+        "en": "between Stuttgart and Frankfurt Airport",
+        "es": "entre Stuttgart y el aeropuerto de Fráncfort"
+       }
+      },
+      {
+       "de": "zwischen Berlin und Hamburg",
+       "tr": {
+        "en": "between Berlin and Hamburg",
+        "es": "entre Berlín y Hamburgo"
+       }
+      },
+      {
+       "de": "zwischen München und Wien",
+       "tr": {
+        "en": "between Munich and Vienna",
+        "es": "entre Múnich y Viena"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wer darf den reservierten Wagen nutzen?",
+     "tr": {
+      "en": "Who may use the reserved car?",
+      "es": "¿Quién puede usar el vagón reservado?"
+     },
+     "o": [
+      {
+       "de": "alle Fahrgäste mit einer BahnCard",
+       "tr": {
+        "en": "all passengers with a BahnCard",
+        "es": "todos los pasajeros con una BahnCard"
+       }
+      },
+      {
+       "de": "nur Mitarbeiter der Bahn",
+       "tr": {
+        "en": "only railway employees",
+        "es": "solo empleados del tren"
+       }
+      },
+      {
+       "de": "Reisende mit einem gemeinsamen Ticket für Zug und Flug",
+       "tr": {
+        "en": "travellers with a combined ticket for train and flight",
+        "es": "viajeros con un billete combinado de tren y vuelo"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was soll bis Ende März dazukommen?",
+     "tr": {
+      "en": "What is due to be added by the end of March?",
+      "es": "¿Qué se añadirá hasta finales de marzo?"
+     },
+     "o": [
+      {
+       "de": "eine Reisebegleitung und ein Gepäckservice",
+       "tr": {
+        "en": "a travel escort and a baggage service",
+        "es": "un acompañante de viaje y un servicio de equipaje"
+       }
+      },
+      {
+       "de": "ein Restaurant am Flughafen",
+       "tr": {
+        "en": "a restaurant at the airport",
+        "es": "un restaurante en el aeropuerto"
+       }
+      },
+      {
+       "de": "billigere Tickets",
+       "tr": {
+        "en": "cheaper tickets",
+        "es": "billetes más baratos"
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "das Angebot",
+     "tr": {
+      "en": "offer",
+      "es": "la oferta"
+     },
+     "ex": "Das neue Angebot ist für Fluggäste.",
+     "xt": {
+      "en": "The new offer is for air passengers.",
+      "es": "La nueva oferta es para pasajeros de avión."
+     }
+    },
+    {
+     "w": "reservieren",
+     "tr": {
+      "en": "to reserve",
+      "es": "reservar"
+     },
+     "ex": "Wir reservieren einen Tisch für vier Personen.",
+     "xt": {
+      "en": "We're reserving a table for four people.",
+      "es": "Reservamos una mesa para cuatro personas."
+     }
+    },
+    {
+     "w": "die Verbindung",
+     "tr": {
+      "en": "connection",
+      "es": "la conexión"
+     },
+     "ex": "Diese Verbindung ist schneller als das Auto.",
+     "xt": {
+      "en": "This connection is faster than the car.",
+      "es": "Esta conexión es más rápida que el coche."
+     }
+    },
+    {
+     "w": "ab sofort",
+     "tr": {
+      "en": "starting now, effective immediately",
+      "es": "a partir de ahora"
+     },
+     "ex": "Ab sofort kann man die Tickets online kaufen.",
+     "xt": {
+      "en": "Starting now, you can buy the tickets online.",
+      "es": "A partir de ahora se pueden comprar los billetes en línea."
+     }
+    }
+   ]
+  },
   {
    "id": "n-2026-12-14-a1",
    "date": "2026-12-14",
