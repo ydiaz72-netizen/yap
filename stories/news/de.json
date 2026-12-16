@@ -1,6 +1,781 @@
 {
- "v": "2026-12-15",
+ "v": "2026-12-16",
  "stories": [
+  {
+   "id": "n-2026-12-16-a1",
+   "date": "2026-12-16",
+   "lv": "A1",
+   "pal": "tomo",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/sport/handball/em-frauen-2026-kroatien-deutschland-halbfinal-einzug-tore-ergebnis-100.html"
+    }
+   ],
+   "title": {
+    "de": "Deutschland im Halbfinale",
+    "en": "Germany in the semifinal",
+    "es": "Alemania en la semifinal"
+   },
+   "s": [
+    {
+     "de": "Die deutschen Handballerinnen spielen bei der EM.",
+     "tr": {
+      "en": "The German women's handball players are playing at the European Championship.",
+      "es": "Las jugadoras alemanas de balonmano juegan en el Europeo."
+     }
+    },
+    {
+     "de": "Am Dienstag spielen sie gegen Kroatien.",
+     "tr": {
+      "en": "On Tuesday they play against Croatia.",
+      "es": "El martes juegan contra Croacia."
+     }
+    },
+    {
+     "de": "Deutschland gewinnt 38 zu 20.",
+     "tr": {
+      "en": "Germany wins 38 to 20.",
+      "es": "Alemania gana 38 a 20."
+     }
+    },
+    {
+     "de": "Das Spiel ist in Kattowitz in Polen.",
+     "tr": {
+      "en": "The game is in Katowice in Poland.",
+      "es": "El partido es en Katowice, en Polonia."
+     },
+     "p": 1
+    },
+    {
+     "de": "Annika Lott wirft sieben Tore.",
+     "tr": {
+      "en": "Annika Lott scores seven goals.",
+      "es": "Annika Lott marca siete goles."
+     }
+    },
+    {
+     "de": "Die Torhüterin Sarah Wachter hält viele Bälle.",
+     "tr": {
+      "en": "The goalkeeper Sarah Wachter saves many balls.",
+      "es": "La portera Sarah Wachter para muchos balones."
+     }
+    },
+    {
+     "de": "Jetzt ist das Team im Halbfinale.",
+     "tr": {
+      "en": "Now the team is in the semifinal.",
+      "es": "Ahora el equipo está en la semifinal."
+     },
+     "p": 1
+    },
+    {
+     "de": "Das ist das erste Mal seit 18 Jahren.",
+     "tr": {
+      "en": "That is the first time in 18 years.",
+      "es": "Es la primera vez en 18 años."
+     }
+    },
+    {
+     "de": "Am Mittwoch spielt Deutschland gegen die Niederlande.",
+     "tr": {
+      "en": "On Wednesday Germany plays against the Netherlands.",
+      "es": "El miércoles Alemania juega contra los Países Bajos."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Gegen wen spielt Deutschland am Dienstag?",
+     "tr": {
+      "en": "Who does Germany play against on Tuesday?",
+      "es": "¿Contra quién juega Alemania el martes?"
+     },
+     "o": [
+      {
+       "de": "gegen Frankreich",
+       "tr": {
+        "en": "against France",
+        "es": "contra Francia"
+       }
+      },
+      {
+       "de": "gegen Kroatien",
+       "tr": {
+        "en": "against Croatia",
+        "es": "contra Croacia"
+       }
+      },
+      {
+       "de": "gegen Norwegen",
+       "tr": {
+        "en": "against Norway",
+        "es": "contra Noruega"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie viele Tore wirft Annika Lott?",
+     "tr": {
+      "en": "How many goals does Annika Lott score?",
+      "es": "¿Cuántos goles marca Annika Lott?"
+     },
+     "o": [
+      {
+       "de": "sieben",
+       "tr": {
+        "en": "seven",
+        "es": "siete"
+       }
+      },
+      {
+       "de": "drei",
+       "tr": {
+        "en": "three",
+        "es": "tres"
+       }
+      },
+      {
+       "de": "zwanzig",
+       "tr": {
+        "en": "twenty",
+        "es": "veinte"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wo ist das Spiel?",
+     "tr": {
+      "en": "Where is the game?",
+      "es": "¿Dónde es el partido?"
+     },
+     "o": [
+      {
+       "de": "in Deutschland",
+       "tr": {
+        "en": "in Germany",
+        "es": "en Alemania"
+       }
+      },
+      {
+       "de": "in Kroatien",
+       "tr": {
+        "en": "in Croatia",
+        "es": "en Croacia"
+       }
+      },
+      {
+       "de": "in Polen",
+       "tr": {
+        "en": "in Poland",
+        "es": "en Polonia"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Gegen wen spielt Deutschland am Mittwoch?",
+     "tr": {
+      "en": "Who does Germany play against on Wednesday?",
+      "es": "¿Contra quién juega Alemania el miércoles?"
+     },
+     "o": [
+      {
+       "de": "gegen Polen",
+       "tr": {
+        "en": "against Poland",
+        "es": "contra Polonia"
+       }
+      },
+      {
+       "de": "gegen die Niederlande",
+       "tr": {
+        "en": "against the Netherlands",
+        "es": "contra los Países Bajos"
+       }
+      },
+      {
+       "de": "gegen Ungarn",
+       "tr": {
+        "en": "against Hungary",
+        "es": "contra Hungría"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "das Tor",
+     "tr": {
+      "en": "goal",
+      "es": "el gol"
+     },
+     "ex": "Annika wirft ein Tor.",
+     "xt": {
+      "en": "Annika scores a goal.",
+      "es": "Annika marca un gol."
+     }
+    },
+    {
+     "w": "das Halbfinale",
+     "tr": {
+      "en": "semifinal",
+      "es": "la semifinal"
+     },
+     "ex": "Das Team ist im Halbfinale.",
+     "xt": {
+      "en": "The team is in the semifinal.",
+      "es": "El equipo está en la semifinal."
+     }
+    },
+    {
+     "w": "gewinnen",
+     "tr": {
+      "en": "to win",
+      "es": "ganar"
+     },
+     "ex": "Deutschland gewinnt das Spiel.",
+     "xt": {
+      "en": "Germany wins the game.",
+      "es": "Alemania gana el partido."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-16-a2",
+   "date": "2026-12-16",
+   "lv": "A2",
+   "pal": "pia",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/sport/handball/em-frauen-2026-kroatien-deutschland-halbfinal-einzug-tore-ergebnis-100.html"
+    }
+   ],
+   "title": {
+    "de": "Handball-EM: Deutschlands Frauen im Halbfinale",
+    "en": "Handball Euros: Germany's women in the semifinal",
+    "es": "Europeo de balonmano: las mujeres de Alemania en la semifinal"
+   },
+   "s": [
+    {
+     "de": "Die deutschen Handballerinnen haben bei der Europameisterschaft das Halbfinale erreicht.",
+     "tr": {
+      "en": "The German women's handball players have reached the semifinal at the European Championship.",
+      "es": "Las jugadoras alemanas de balonmano han llegado a la semifinal del Campeonato de Europa."
+     }
+    },
+    {
+     "de": "Am Dienstag haben sie in Kattowitz klar gegen Kroatien gewonnen.",
+     "tr": {
+      "en": "On Tuesday they won clearly against Croatia in Katowice.",
+      "es": "El martes ganaron claramente contra Croacia en Katowice."
+     }
+    },
+    {
+     "de": "Am Ende stand es 38 zu 20 für Deutschland.",
+     "tr": {
+      "en": "In the end it was 38 to 20 for Germany.",
+      "es": "Al final quedó 38 a 20 para Alemania."
+     }
+    },
+    {
+     "de": "Schon zur Halbzeit hat das Team mit 22 zu 10 geführt.",
+     "tr": {
+      "en": "Already at half-time the team was leading 22 to 10.",
+      "es": "Ya en el descanso el equipo ganaba 22 a 10."
+     },
+     "p": 1
+    },
+    {
+     "de": "Annika Lott war mit sieben Toren die beste deutsche Torschützin.",
+     "tr": {
+      "en": "With seven goals, Annika Lott was the best German scorer.",
+      "es": "Con siete goles, Annika Lott fue la mejor goleadora alemana."
+     }
+    },
+    {
+     "de": "Auch die Torhüterin Sarah Wachter hat sehr gut gehalten.",
+     "tr": {
+      "en": "The goalkeeper Sarah Wachter also made very good saves.",
+      "es": "La portera Sarah Wachter también paró muy bien."
+     }
+    },
+    {
+     "de": "Vor 18 Jahren stand Deutschland zum letzten Mal in einem EM-Halbfinale.",
+     "tr": {
+      "en": "18 years ago Germany was in a European Championship semifinal for the last time.",
+      "es": "Hace 18 años Alemania estuvo por última vez en una semifinal del Europeo."
+     },
+     "p": 1
+    },
+    {
+     "de": "Am Mittwoch spielt das Team noch gegen die Niederlande.",
+     "tr": {
+      "en": "On Wednesday the team still plays against the Netherlands.",
+      "es": "El miércoles el equipo todavía juega contra los Países Bajos."
+     }
+    },
+    {
+     "de": "Ein Unentschieden reicht für den ersten Platz in der Gruppe.",
+     "tr": {
+      "en": "A draw is enough for first place in the group.",
+      "es": "Un empate basta para el primer puesto del grupo."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Gegen wen hat Deutschland am Dienstag gewonnen?",
+     "tr": {
+      "en": "Who did Germany beat on Tuesday?",
+      "es": "¿Contra quién ganó Alemania el martes?"
+     },
+     "o": [
+      {
+       "de": "gegen Kroatien",
+       "tr": {
+        "en": "against Croatia",
+        "es": "contra Croacia"
+       }
+      },
+      {
+       "de": "gegen Frankreich",
+       "tr": {
+        "en": "against France",
+        "es": "contra Francia"
+       }
+      },
+      {
+       "de": "gegen Ungarn",
+       "tr": {
+        "en": "against Hungary",
+        "es": "contra Hungría"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie stand es zur Halbzeit?",
+     "tr": {
+      "en": "What was the score at half-time?",
+      "es": "¿Cómo iba el marcador en el descanso?"
+     },
+     "o": [
+      {
+       "de": "38 zu 20",
+       "tr": {
+        "en": "38 to 20",
+        "es": "38 a 20"
+       }
+      },
+      {
+       "de": "20 zu 22",
+       "tr": {
+        "en": "20 to 22",
+        "es": "20 a 22"
+       }
+      },
+      {
+       "de": "22 zu 10",
+       "tr": {
+        "en": "22 to 10",
+        "es": "22 a 10"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wann war Deutschland zuletzt in einem EM-Halbfinale?",
+     "tr": {
+      "en": "When was Germany last in a European Championship semifinal?",
+      "es": "¿Cuándo estuvo Alemania por última vez en una semifinal del Europeo?"
+     },
+     "o": [
+      {
+       "de": "vor acht Jahren",
+       "tr": {
+        "en": "eight years ago",
+        "es": "hace ocho años"
+       }
+      },
+      {
+       "de": "vor 18 Jahren",
+       "tr": {
+        "en": "18 years ago",
+        "es": "hace 18 años"
+       }
+      },
+      {
+       "de": "letztes Jahr",
+       "tr": {
+        "en": "last year",
+        "es": "el año pasado"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was reicht am Mittwoch für den ersten Platz?",
+     "tr": {
+      "en": "What is enough for first place on Wednesday?",
+      "es": "¿Qué basta el miércoles para el primer puesto?"
+     },
+     "o": [
+      {
+       "de": "ein Unentschieden",
+       "tr": {
+        "en": "a draw",
+        "es": "un empate"
+       }
+      },
+      {
+       "de": "nur ein hoher Sieg",
+       "tr": {
+        "en": "only a big win",
+        "es": "solo una victoria amplia"
+       }
+      },
+      {
+       "de": "ein Spiel ohne Gegentor",
+       "tr": {
+        "en": "a game without conceding a goal",
+        "es": "un partido sin recibir goles"
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Europameisterschaft (EM)",
+     "tr": {
+      "en": "European Championship",
+      "es": "el Campeonato de Europa"
+     },
+     "ex": "Die EM ist dieses Jahr in Polen.",
+     "xt": {
+      "en": "The European Championship is in Poland this year.",
+      "es": "El Europeo es este año en Polonia."
+     }
+    },
+    {
+     "w": "die Halbzeit",
+     "tr": {
+      "en": "half-time",
+      "es": "el descanso / la media parte"
+     },
+     "ex": "Zur Halbzeit trinken die Spielerinnen Wasser.",
+     "xt": {
+      "en": "At half-time the players drink water.",
+      "es": "En el descanso las jugadoras beben agua."
+     }
+    },
+    {
+     "w": "das Unentschieden",
+     "tr": {
+      "en": "draw, tie",
+      "es": "el empate"
+     },
+     "ex": "Das Spiel endet mit einem Unentschieden.",
+     "xt": {
+      "en": "The game ends in a draw.",
+      "es": "El partido termina en empate."
+     }
+    },
+    {
+     "w": "erreichen",
+     "tr": {
+      "en": "to reach",
+      "es": "alcanzar, llegar a"
+     },
+     "ex": "Wir haben unser Ziel erreicht.",
+     "xt": {
+      "en": "We have reached our goal.",
+      "es": "Hemos alcanzado nuestra meta."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-16-b1",
+   "date": "2026-12-16",
+   "lv": "B1",
+   "pal": "otto",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/sport/handball/em-frauen-2026-kroatien-deutschland-halbfinal-einzug-tore-ergebnis-100.html"
+    }
+   ],
+   "title": {
+    "de": "Handball-EM: Deutschlands Frauen nach 18 Jahren wieder im Halbfinale",
+    "en": "Handball Euros: Germany's women back in the semifinal after 18 years",
+    "es": "Europeo de balonmano: las mujeres de Alemania vuelven a la semifinal tras 18 años"
+   },
+   "s": [
+    {
+     "de": "Die deutsche Handball-Nationalmannschaft der Frauen steht bei der Europameisterschaft im Halbfinale.",
+     "tr": {
+      "en": "The German women's national handball team is in the semifinal of the European Championship.",
+      "es": "La selección alemana femenina de balonmano está en la semifinal del Campeonato de Europa."
+     }
+    },
+    {
+     "de": "Zum ersten Mal seit 18 Jahren hat das Team die Runde der letzten vier erreicht.",
+     "tr": {
+      "en": "For the first time in 18 years the team has reached the last four.",
+      "es": "Por primera vez en 18 años el equipo ha llegado a la ronda de los cuatro mejores."
+     }
+    },
+    {
+     "de": "Am Dienstagabend gewann Deutschland in Kattowitz in Polen deutlich mit 38:20 gegen Kroatien.",
+     "tr": {
+      "en": "On Tuesday evening Germany won clearly 38:20 against Croatia in Katowice, Poland.",
+      "es": "El martes por la noche Alemania ganó con claridad 38:20 a Croacia en Katowice, Polonia."
+     }
+    },
+    {
+     "de": "Die Mannschaft von Bundestrainer Markus Gaugisch lag schon zur Pause mit 22:10 vorne.",
+     "tr": {
+      "en": "National coach Markus Gaugisch's team was already ahead 22:10 at the break.",
+      "es": "El equipo del seleccionador Markus Gaugisch ya ganaba 22:10 en el descanso."
+     },
+     "p": 1
+    },
+    {
+     "de": "Mit 38 Treffern erzielte Deutschland so viele Tore wie noch nie in einem EM-Spiel.",
+     "tr": {
+      "en": "With 38 goals, Germany scored more goals than ever before in a European Championship game.",
+      "es": "Con 38 goles, Alemania marcó más goles que nunca en un partido del Europeo."
+     }
+    },
+    {
+     "de": "Beste deutsche Torschützin war Annika Lott, die siebenmal traf.",
+     "tr": {
+      "en": "The best German scorer was Annika Lott, who scored seven times.",
+      "es": "La mejor goleadora alemana fue Annika Lott, que marcó siete veces."
+     }
+    },
+    {
+     "de": "Sorgen macht dem Trainer nur Alina Grijseels, die sich vielleicht am Fuß verletzt hat.",
+     "tr": {
+      "en": "The coach is only worried about Alina Grijseels, who may have injured her foot.",
+      "es": "Al entrenador solo le preocupa Alina Grijseels, que quizá se ha lesionado el pie."
+     }
+    },
+    {
+     "de": "In der Hauptrunde hat Deutschland bisher kein Spiel verloren.",
+     "tr": {
+      "en": "Germany has not lost a game in the main round so far.",
+      "es": "En la ronda principal Alemania no ha perdido ningún partido hasta ahora."
+     },
+     "p": 1
+    },
+    {
+     "de": "Am Mittwochabend trifft das Team im letzten Gruppenspiel auf die Niederlande.",
+     "tr": {
+      "en": "On Wednesday evening the team meets the Netherlands in the last group game.",
+      "es": "El miércoles por la noche el equipo se enfrenta a los Países Bajos en el último partido del grupo."
+     }
+    },
+    {
+     "de": "Schon ein Unentschieden würde reichen, um Gruppenerster zu werden und Favorit Norwegen im Halbfinale zu vermeiden.",
+     "tr": {
+      "en": "Even a draw would be enough to finish first in the group and avoid favourite Norway in the semifinal.",
+      "es": "Bastaría un empate para ser primero del grupo y evitar a la favorita Noruega en la semifinal."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Was ist das Besondere an diesem Halbfinale?",
+     "tr": {
+      "en": "What is special about this semifinal?",
+      "es": "¿Qué tiene de especial esta semifinal?"
+     },
+     "o": [
+      {
+       "de": "Es findet in Deutschland statt.",
+       "tr": {
+        "en": "It takes place in Germany.",
+        "es": "Se juega en Alemania."
+       }
+      },
+      {
+       "de": "Es ist das erste EM-Halbfinale überhaupt.",
+       "tr": {
+        "en": "It is the first European Championship semifinal ever.",
+        "es": "Es la primera semifinal del Europeo de la historia."
+       }
+      },
+      {
+       "de": "Es ist das erste seit 18 Jahren.",
+       "tr": {
+        "en": "It is the first in 18 years.",
+        "es": "Es la primera en 18 años."
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie stand es zur Pause?",
+     "tr": {
+      "en": "What was the score at the break?",
+      "es": "¿Cómo iba el marcador en el descanso?"
+     },
+     "o": [
+      {
+       "de": "20:10",
+       "tr": {
+        "en": "20:10",
+        "es": "20:10"
+       }
+      },
+      {
+       "de": "22:10",
+       "tr": {
+        "en": "22:10",
+        "es": "22:10"
+       }
+      },
+      {
+       "de": "38:20",
+       "tr": {
+        "en": "38:20",
+        "es": "38:20"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Welche Sorge hat der Trainer?",
+     "tr": {
+      "en": "What is the coach worried about?",
+      "es": "¿Qué le preocupa al entrenador?"
+     },
+     "o": [
+      {
+       "de": "Alina Grijseels hat sich vielleicht am Fuß verletzt.",
+       "tr": {
+        "en": "Alina Grijseels may have hurt her foot.",
+        "es": "Alina Grijseels quizá se ha lesionado el pie."
+       }
+      },
+      {
+       "de": "Annika Lott hat zu wenig getroffen.",
+       "tr": {
+        "en": "Annika Lott scored too little.",
+        "es": "Annika Lott marcó muy poco."
+       }
+      },
+      {
+       "de": "Die Torhüterin ist krank.",
+       "tr": {
+        "en": "The goalkeeper is ill.",
+        "es": "La portera está enferma."
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Warum ist das Spiel gegen die Niederlande wichtig?",
+     "tr": {
+      "en": "Why is the game against the Netherlands important?",
+      "es": "¿Por qué es importante el partido contra los Países Bajos?"
+     },
+     "o": [
+      {
+       "de": "Es entscheidet, ob Deutschland ins Halbfinale kommt.",
+       "tr": {
+        "en": "It decides whether Germany reaches the semifinal.",
+        "es": "Decide si Alemania llega a la semifinal."
+       }
+      },
+      {
+       "de": "Es ist das Finale der EM.",
+       "tr": {
+        "en": "It is the final of the European Championship.",
+        "es": "Es la final del Europeo."
+       }
+      },
+      {
+       "de": "Als Gruppenerster spielt Deutschland im Halbfinale nicht gegen Norwegen.",
+       "tr": {
+        "en": "As group winner, Germany does not play Norway in the semifinal.",
+        "es": "Como primera del grupo, Alemania no juega contra Noruega en la semifinal."
+       }
+      }
+     ],
+     "ok": 2
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Bundestrainer",
+     "tr": {
+      "en": "national coach",
+      "es": "el seleccionador nacional"
+     },
+     "ex": "Der Bundestrainer lobt seine Spielerinnen.",
+     "xt": {
+      "en": "The national coach praises his players.",
+      "es": "El seleccionador elogia a sus jugadoras."
+     }
+    },
+    {
+     "w": "die Torschützin",
+     "tr": {
+      "en": "(female) goalscorer",
+      "es": "la goleadora"
+     },
+     "ex": "Sie war die beste Torschützin des Turniers.",
+     "xt": {
+      "en": "She was the best scorer of the tournament.",
+      "es": "Fue la mejor goleadora del torneo."
+     }
+    },
+    {
+     "w": "vermeiden",
+     "tr": {
+      "en": "to avoid",
+      "es": "evitar"
+     },
+     "ex": "Wir wollen Fehler vermeiden.",
+     "xt": {
+      "en": "We want to avoid mistakes.",
+      "es": "Queremos evitar errores."
+     }
+    },
+    {
+     "w": "die Hauptrunde",
+     "tr": {
+      "en": "main round",
+      "es": "la ronda principal"
+     },
+     "ex": "Nach der Vorrunde beginnt die Hauptrunde.",
+     "xt": {
+      "en": "After the preliminary round, the main round begins.",
+      "es": "Después de la fase de grupos empieza la ronda principal."
+     }
+    }
+   ]
+  },
   {
    "id": "n-2026-12-15-a1",
    "date": "2026-12-15",
