@@ -1,6 +1,798 @@
 {
- "v": "2026-12-16",
+ "v": "2026-12-18",
  "stories": [
+  {
+   "id": "n-2026-12-18-a1",
+   "date": "2026-12-18",
+   "lv": "A1",
+   "pal": "fina",
+   "src": [
+    {
+     "n": "dpa / AD HOC NEWS",
+     "u": "https://www.ad-hoc-news.de/unterhaltung/kultur/weihnachtsreiseverkehr-staugefahr-steigt-am-freitag-und-samstag/70684585"
+    },
+    {
+     "n": "ADAC",
+     "u": "https://www.adac.de/news/reise-weihnachten-stauprognose-2026/"
+    },
+    {
+     "n": "dpa / t-online",
+     "u": "https://www.t-online.de/mobilitaet/aktuelles/id_101554358/weihnachtsreisen-mit-der-bahn-an-diesen-tagen-wird-es-in-den-zuegen-voll.html"
+    }
+   ],
+   "title": {
+    "de": "Viele Autos vor Weihnachten",
+    "en": "Lots of cars before Christmas",
+    "es": "Muchos coches antes de Navidad"
+   },
+   "s": [
+    {
+     "de": "Bald ist Weihnachten.",
+     "tr": {
+      "en": "It is Christmas soon.",
+      "es": "Pronto es Navidad."
+     }
+    },
+    {
+     "de": "Viele Menschen fahren jetzt zu ihrer Familie.",
+     "tr": {
+      "en": "Many people are now travelling to their families.",
+      "es": "Muchas personas viajan ahora a casa de su familia."
+     }
+    },
+    {
+     "de": "In fünf Bundesländern beginnen die Ferien.",
+     "tr": {
+      "en": "In five federal states the holidays are starting.",
+      "es": "En cinco estados federados empiezan las vacaciones."
+     }
+    },
+    {
+     "de": "Heute und am Samstag sind die Straßen voll.",
+     "tr": {
+      "en": "Today and on Saturday the roads are full.",
+      "es": "Hoy y el sábado las carreteras están llenas."
+     },
+     "p": 1
+    },
+    {
+     "de": "Am Sonntag ist es ruhiger.",
+     "tr": {
+      "en": "On Sunday it is quieter.",
+      "es": "El domingo hay más tranquilidad."
+     }
+    },
+    {
+     "de": "Am Mittwoch gibt es wieder viele Staus.",
+     "tr": {
+      "en": "On Wednesday there are many traffic jams again.",
+      "es": "El miércoles hay otra vez muchos atascos."
+     }
+    },
+    {
+     "de": "Viele Leute nehmen auch den Zug.",
+     "tr": {
+      "en": "Many people also take the train.",
+      "es": "Mucha gente también toma el tren."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Züge sind am Dienstag und Mittwoch sehr voll.",
+     "tr": {
+      "en": "The trains are very full on Tuesday and Wednesday.",
+      "es": "Los trenes están muy llenos el martes y el miércoles."
+     }
+    },
+    {
+     "de": "Ein reservierter Platz ist dann gut.",
+     "tr": {
+      "en": "A reserved seat is a good idea then.",
+      "es": "Entonces es bueno tener un asiento reservado."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wohin fahren viele Menschen?",
+     "tr": {
+      "en": "Where are many people travelling?",
+      "es": "¿Adónde viajan muchas personas?"
+     },
+     "o": [
+      {
+       "de": "zur Arbeit",
+       "tr": {
+        "en": "to work",
+        "es": "al trabajo"
+       }
+      },
+      {
+       "de": "zur Schule",
+       "tr": {
+        "en": "to school",
+        "es": "a la escuela"
+       }
+      },
+      {
+       "de": "zu ihrer Familie",
+       "tr": {
+        "en": "to their families",
+        "es": "a casa de su familia"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wann sind die Straßen voll?",
+     "tr": {
+      "en": "When are the roads full?",
+      "es": "¿Cuándo están llenas las carreteras?"
+     },
+     "o": [
+      {
+       "de": "heute und am Samstag",
+       "tr": {
+        "en": "today and on Saturday",
+        "es": "hoy y el sábado"
+       }
+      },
+      {
+       "de": "nur am Sonntag",
+       "tr": {
+        "en": "only on Sunday",
+        "es": "solo el domingo"
+       }
+      },
+      {
+       "de": "nur am Montag",
+       "tr": {
+        "en": "only on Monday",
+        "es": "solo el lunes"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie ist es am Sonntag?",
+     "tr": {
+      "en": "What is it like on Sunday?",
+      "es": "¿Cómo es el domingo?"
+     },
+     "o": [
+      {
+       "de": "sehr voll",
+       "tr": {
+        "en": "very full",
+        "es": "muy lleno"
+       }
+      },
+      {
+       "de": "ruhiger",
+       "tr": {
+        "en": "quieter",
+        "es": "más tranquilo"
+       }
+      },
+      {
+       "de": "sehr laut",
+       "tr": {
+        "en": "very loud",
+        "es": "muy ruidoso"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was ist im Zug gut?",
+     "tr": {
+      "en": "What is a good idea on the train?",
+      "es": "¿Qué es bueno en el tren?"
+     },
+     "o": [
+      {
+       "de": "ein großer Koffer",
+       "tr": {
+        "en": "a big suitcase",
+        "es": "una maleta grande"
+       }
+      },
+      {
+       "de": "ein reservierter Platz",
+       "tr": {
+        "en": "a reserved seat",
+        "es": "un asiento reservado"
+       }
+      },
+      {
+       "de": "ein neues Auto",
+       "tr": {
+        "en": "a new car",
+        "es": "un coche nuevo"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Stau",
+     "tr": {
+      "en": "traffic jam",
+      "es": "el atasco"
+     },
+     "ex": "Wir stehen im Stau.",
+     "xt": {
+      "en": "We are stuck in a traffic jam.",
+      "es": "Estamos en un atasco."
+     }
+    },
+    {
+     "w": "die Ferien (Plural)",
+     "tr": {
+      "en": "(school) holidays",
+      "es": "las vacaciones"
+     },
+     "ex": "Die Kinder haben jetzt Ferien.",
+     "xt": {
+      "en": "The children are on holiday now.",
+      "es": "Los niños tienen vacaciones ahora."
+     }
+    },
+    {
+     "w": "voll",
+     "tr": {
+      "en": "full",
+      "es": "lleno"
+     },
+     "ex": "Der Zug ist heute voll.",
+     "xt": {
+      "en": "The train is full today.",
+      "es": "El tren está lleno hoy."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-18-a2",
+   "date": "2026-12-18",
+   "lv": "A2",
+   "pal": "kiko",
+   "src": [
+    {
+     "n": "dpa / AD HOC NEWS",
+     "u": "https://www.ad-hoc-news.de/unterhaltung/kultur/weihnachtsreiseverkehr-staugefahr-steigt-am-freitag-und-samstag/70684585"
+    },
+    {
+     "n": "ADAC",
+     "u": "https://www.adac.de/news/reise-weihnachten-stauprognose-2026/"
+    },
+    {
+     "n": "dpa / t-online",
+     "u": "https://www.t-online.de/mobilitaet/aktuelles/id_101554358/weihnachtsreisen-mit-der-bahn-an-diesen-tagen-wird-es-in-den-zuegen-voll.html"
+    }
+   ],
+   "title": {
+    "de": "Weihnachten: Wann gibt es viel Stau?",
+    "en": "Christmas: when will there be lots of traffic?",
+    "es": "Navidad: ¿cuándo habrá muchos atascos?"
+   },
+   "s": [
+    {
+     "de": "Kurz vor Weihnachten sind in Deutschland wieder sehr viele Menschen unterwegs.",
+     "tr": {
+      "en": "Shortly before Christmas, a great many people are on the move in Germany again.",
+      "es": "Poco antes de Navidad, muchísimas personas vuelven a estar de viaje en Alemania."
+     }
+    },
+    {
+     "de": "In fünf Bundesländern ist heute der letzte Schultag.",
+     "tr": {
+      "en": "In five federal states today is the last day of school.",
+      "es": "En cinco estados federados hoy es el último día de clase."
+     }
+    },
+    {
+     "de": "Deshalb erwartet der ADAC am Freitag und am Samstag lange Staus.",
+     "tr": {
+      "en": "That is why the ADAC expects long traffic jams on Friday and Saturday.",
+      "es": "Por eso el ADAC espera largos atascos el viernes y el sábado."
+     }
+    },
+    {
+     "de": "Am Sonntag und am Montag soll es auf den Autobahnen ruhiger sein.",
+     "tr": {
+      "en": "On Sunday and Monday the motorways are expected to be quieter.",
+      "es": "Se espera que el domingo y el lunes las autopistas estén más tranquilas."
+     },
+     "p": 1
+    },
+    {
+     "de": "Am Mittwoch, dem 23. Dezember, wird es aber besonders voll.",
+     "tr": {
+      "en": "But on Wednesday, 23 December, it will be especially busy.",
+      "es": "Pero el miércoles 23 de diciembre habrá muchísimo tráfico."
+     }
+    },
+    {
+     "de": "An Heiligabend sind die Straßen dann meistens frei.",
+     "tr": {
+      "en": "On Christmas Eve the roads are then mostly clear.",
+      "es": "En Nochebuena las carreteras suelen estar despejadas."
+     }
+    },
+    {
+     "de": "Auch in den Zügen gibt es nicht immer genug Platz.",
+     "tr": {
+      "en": "On the trains, too, there is not always enough room.",
+      "es": "Tampoco en los trenes hay siempre sitio suficiente."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Bahn rechnet am 22., 23. und 27. Dezember mit besonders vielen Fahrgästen.",
+     "tr": {
+      "en": "The railway expects especially many passengers on 22, 23 and 27 December.",
+      "es": "La compañía de trenes espera muchísimos pasajeros el 22, 23 y 27 de diciembre."
+     }
+    },
+    {
+     "de": "Sie empfiehlt, einen Sitzplatz zu reservieren.",
+     "tr": {
+      "en": "It recommends reserving a seat.",
+      "es": "Recomienda reservar un asiento."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Was ist heute in fünf Bundesländern?",
+     "tr": {
+      "en": "What is happening today in five federal states?",
+      "es": "¿Qué pasa hoy en cinco estados federados?"
+     },
+     "o": [
+      {
+       "de": "der letzte Schultag",
+       "tr": {
+        "en": "the last day of school",
+        "es": "el último día de clase"
+       }
+      },
+      {
+       "de": "der erste Schultag",
+       "tr": {
+        "en": "the first day of school",
+        "es": "el primer día de clase"
+       }
+      },
+      {
+       "de": "ein Feiertag",
+       "tr": {
+        "en": "a public holiday",
+        "es": "un día festivo"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wann soll es auf den Autobahnen ruhiger sein?",
+     "tr": {
+      "en": "When are the motorways expected to be quieter?",
+      "es": "¿Cuándo se espera que las autopistas estén más tranquilas?"
+     },
+     "o": [
+      {
+       "de": "am Freitag und am Samstag",
+       "tr": {
+        "en": "on Friday and Saturday",
+        "es": "el viernes y el sábado"
+       }
+      },
+      {
+       "de": "am Mittwoch",
+       "tr": {
+        "en": "on Wednesday",
+        "es": "el miércoles"
+       }
+      },
+      {
+       "de": "am Sonntag und am Montag",
+       "tr": {
+        "en": "on Sunday and Monday",
+        "es": "el domingo y el lunes"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie sind die Straßen an Heiligabend?",
+     "tr": {
+      "en": "What are the roads like on Christmas Eve?",
+      "es": "¿Cómo están las carreteras en Nochebuena?"
+     },
+     "o": [
+      {
+       "de": "besonders voll",
+       "tr": {
+        "en": "especially busy",
+        "es": "especialmente llenas"
+       }
+      },
+      {
+       "de": "meistens frei",
+       "tr": {
+        "en": "mostly clear",
+        "es": "casi siempre despejadas"
+       }
+      },
+      {
+       "de": "alle geschlossen",
+       "tr": {
+        "en": "all closed",
+        "es": "todas cerradas"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was empfiehlt die Bahn?",
+     "tr": {
+      "en": "What does the railway recommend?",
+      "es": "¿Qué recomienda la compañía de trenes?"
+     },
+     "o": [
+      {
+       "de": "mit dem Auto zu fahren",
+       "tr": {
+        "en": "travelling by car",
+        "es": "viajar en coche"
+       }
+      },
+      {
+       "de": "zu Hause zu bleiben",
+       "tr": {
+        "en": "staying at home",
+        "es": "quedarse en casa"
+       }
+      },
+      {
+       "de": "einen Sitzplatz zu reservieren",
+       "tr": {
+        "en": "reserving a seat",
+        "es": "reservar un asiento"
+       }
+      }
+     ],
+     "ok": 2
+    }
+   ],
+   "kw": [
+    {
+     "w": "unterwegs sein",
+     "tr": {
+      "en": "to be on the move, travelling",
+      "es": "estar de viaje, estar en camino"
+     },
+     "ex": "Wir sind seit acht Uhr unterwegs.",
+     "xt": {
+      "en": "We have been on the road since eight o'clock.",
+      "es": "Estamos de viaje desde las ocho."
+     }
+    },
+    {
+     "w": "die Autobahn",
+     "tr": {
+      "en": "motorway",
+      "es": "la autopista"
+     },
+     "ex": "Auf der Autobahn fahren viele Autos.",
+     "xt": {
+      "en": "There are many cars on the motorway.",
+      "es": "En la autopista circulan muchos coches."
+     }
+    },
+    {
+     "w": "der Heiligabend",
+     "tr": {
+      "en": "Christmas Eve",
+      "es": "la Nochebuena"
+     },
+     "ex": "An Heiligabend essen wir zusammen.",
+     "xt": {
+      "en": "On Christmas Eve we eat together.",
+      "es": "En Nochebuena cenamos juntos."
+     }
+    },
+    {
+     "w": "der Sitzplatz",
+     "tr": {
+      "en": "seat",
+      "es": "el asiento"
+     },
+     "ex": "Ich habe einen Sitzplatz am Fenster.",
+     "xt": {
+      "en": "I have a window seat.",
+      "es": "Tengo un asiento junto a la ventana."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-18-b1",
+   "date": "2026-12-18",
+   "lv": "B1",
+   "pal": "rosa",
+   "src": [
+    {
+     "n": "dpa / AD HOC NEWS",
+     "u": "https://www.ad-hoc-news.de/unterhaltung/kultur/weihnachtsreiseverkehr-staugefahr-steigt-am-freitag-und-samstag/70684585"
+    },
+    {
+     "n": "ADAC",
+     "u": "https://www.adac.de/news/reise-weihnachten-stauprognose-2026/"
+    },
+    {
+     "n": "dpa / t-online",
+     "u": "https://www.t-online.de/mobilitaet/aktuelles/id_101554358/weihnachtsreisen-mit-der-bahn-an-diesen-tagen-wird-es-in-den-zuegen-voll.html"
+    }
+   ],
+   "title": {
+    "de": "Reisen vor dem Fest: An diesen Tagen wird es voll",
+    "en": "Travelling before Christmas: these are the busy days",
+    "es": "Viajar antes de Navidad: estos son los días con más tráfico"
+   },
+   "s": [
+    {
+     "de": "Wer über Weihnachten verreist, sollte den Tag der Abfahrt gut planen.",
+     "tr": {
+      "en": "Anyone travelling over Christmas should plan their day of departure carefully.",
+      "es": "Quien viaje en Navidad debería planear bien el día de salida."
+     }
+    },
+    {
+     "de": "Heute endet in fünf Bundesländern der Unterricht, darunter Hamburg, Schleswig-Holstein und das Saarland.",
+     "tr": {
+      "en": "Today lessons end in five federal states, including Hamburg, Schleswig-Holstein and Saarland.",
+      "es": "Hoy terminan las clases en cinco estados federados, entre ellos Hamburgo, Schleswig-Holstein y Sarre."
+     }
+    },
+    {
+     "de": "Der Automobilclub ADAC warnt deshalb vor Staus am Freitagnachmittag und am gesamten Samstag.",
+     "tr": {
+      "en": "The automobile club ADAC is therefore warning of traffic jams on Friday afternoon and all day Saturday.",
+      "es": "Por eso el club automovilístico ADAC advierte de atascos el viernes por la tarde y todo el sábado."
+     }
+    },
+    {
+     "de": "Entspannter dürfte die Fahrt am Sonntag oder am Montag werden.",
+     "tr": {
+      "en": "The journey is likely to be more relaxed on Sunday or Monday.",
+      "es": "El viaje será probablemente más tranquilo el domingo o el lunes."
+     },
+     "p": 1
+    },
+    {
+     "de": "Den Höhepunkt des Reiseverkehrs erwartet der Club am Mittwoch, dem 23. Dezember.",
+     "tr": {
+      "en": "The club expects holiday traffic to peak on Wednesday, 23 December.",
+      "es": "El club espera el punto máximo del tráfico el miércoles 23 de diciembre."
+     }
+    },
+    {
+     "de": "An Heiligabend und am ersten Weihnachtstag sind die Autobahnen dagegen meist ziemlich leer.",
+     "tr": {
+      "en": "On Christmas Eve and Christmas Day, by contrast, the motorways are usually fairly empty.",
+      "es": "En Nochebuena y el día de Navidad, en cambio, las autopistas suelen estar bastante vacías."
+     }
+    },
+    {
+     "de": "Auch die Bahn bereitet sich auf volle Züge vor, vor allem am 22., 23. und 27. Dezember.",
+     "tr": {
+      "en": "The railway is also preparing for full trains, especially on 22, 23 and 27 December.",
+      "es": "La compañía de trenes también se prepara para trenes llenos, sobre todo el 22, 23 y 27 de diciembre."
+     },
+     "p": 1
+    },
+    {
+     "de": "Besonders beliebt sind die Strecken von Berlin nach Köln und nach München.",
+     "tr": {
+      "en": "The routes from Berlin to Cologne and to Munich are especially popular.",
+      "es": "Son especialmente populares las rutas de Berlín a Colonia y a Múnich."
+     }
+    },
+    {
+     "de": "Wer keinen Sitzplatz reserviert hat, kann in der App nachsehen, welche Züge weniger voll sind.",
+     "tr": {
+      "en": "Anyone who has not reserved a seat can check in the app which trains are less full.",
+      "es": "Quien no haya reservado asiento puede mirar en la aplicación qué trenes van menos llenos."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Warum warnt der ADAC vor Staus an diesem Wochenende?",
+     "tr": {
+      "en": "Why is the ADAC warning of traffic jams this weekend?",
+      "es": "¿Por qué advierte el ADAC de atascos este fin de semana?"
+     },
+     "o": [
+      {
+       "de": "Viele Autobahnen sind gesperrt.",
+       "tr": {
+        "en": "Many motorways are closed.",
+        "es": "Muchas autopistas están cerradas."
+       }
+      },
+      {
+       "de": "In fünf Bundesländern endet der Unterricht.",
+       "tr": {
+        "en": "Lessons are ending in five federal states.",
+        "es": "En cinco estados federados terminan las clases."
+       }
+      },
+      {
+       "de": "Die Bahn fährt nicht.",
+       "tr": {
+        "en": "The trains are not running.",
+        "es": "Los trenes no circulan."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wann erwartet der ADAC den meisten Reiseverkehr?",
+     "tr": {
+      "en": "When does the ADAC expect the most holiday traffic?",
+      "es": "¿Cuándo espera el ADAC el mayor tráfico?"
+     },
+     "o": [
+      {
+       "de": "am 23. Dezember",
+       "tr": {
+        "en": "on 23 December",
+        "es": "el 23 de diciembre"
+       }
+      },
+      {
+       "de": "an Heiligabend",
+       "tr": {
+        "en": "on Christmas Eve",
+        "es": "en Nochebuena"
+       }
+      },
+      {
+       "de": "am ersten Weihnachtstag",
+       "tr": {
+        "en": "on Christmas Day",
+        "es": "el día de Navidad"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Welche Strecke ist bei der Bahn besonders beliebt?",
+     "tr": {
+      "en": "Which rail route is especially popular?",
+      "es": "¿Qué ruta de tren es especialmente popular?"
+     },
+     "o": [
+      {
+       "de": "von Hamburg nach Kiel",
+       "tr": {
+        "en": "from Hamburg to Kiel",
+        "es": "de Hamburgo a Kiel"
+       }
+      },
+      {
+       "de": "von Dresden nach Leipzig",
+       "tr": {
+        "en": "from Dresden to Leipzig",
+        "es": "de Dresde a Leipzig"
+       }
+      },
+      {
+       "de": "von Berlin nach Köln",
+       "tr": {
+        "en": "from Berlin to Cologne",
+        "es": "de Berlín a Colonia"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was können Reisende ohne Reservierung tun?",
+     "tr": {
+      "en": "What can travellers without a reservation do?",
+      "es": "¿Qué pueden hacer los viajeros sin reserva?"
+     },
+     "o": [
+      {
+       "de": "in der App einen weniger vollen Zug suchen",
+       "tr": {
+        "en": "look for a less full train in the app",
+        "es": "buscar en la aplicación un tren menos lleno"
+       }
+      },
+      {
+       "de": "ihr Ticket kostenlos zurückgeben",
+       "tr": {
+        "en": "return their ticket free of charge",
+        "es": "devolver su billete gratis"
+       }
+      },
+      {
+       "de": "in der ersten Klasse sitzen",
+       "tr": {
+        "en": "sit in first class",
+        "es": "sentarse en primera clase"
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Höhepunkt",
+     "tr": {
+      "en": "peak, high point",
+      "es": "el punto máximo, el punto culminante"
+     },
+     "ex": "Das Feuerwerk war der Höhepunkt des Abends.",
+     "xt": {
+      "en": "The fireworks were the high point of the evening.",
+      "es": "Los fuegos artificiales fueron el punto culminante de la noche."
+     }
+    },
+    {
+     "w": "die Strecke",
+     "tr": {
+      "en": "route, stretch",
+      "es": "la ruta, el trayecto"
+     },
+     "ex": "Auf dieser Strecke fahren viele Züge.",
+     "xt": {
+      "en": "Many trains run on this route.",
+      "es": "En este trayecto circulan muchos trenes."
+     }
+    },
+    {
+     "w": "warnen vor (+ Dativ)",
+     "tr": {
+      "en": "to warn of",
+      "es": "advertir de"
+     },
+     "ex": "Der Wetterdienst warnt vor dem Sturm.",
+     "xt": {
+      "en": "The weather service is warning of the storm.",
+      "es": "El servicio meteorológico advierte de la tormenta."
+     }
+    },
+    {
+     "w": "verreisen",
+     "tr": {
+      "en": "to go on a trip",
+      "es": "irse de viaje"
+     },
+     "ex": "Im Sommer verreisen wir für zwei Wochen.",
+     "xt": {
+      "en": "In summer we go away for two weeks.",
+      "es": "En verano nos vamos de viaje dos semanas."
+     }
+    }
+   ]
+  },
   {
    "id": "n-2026-12-16-a1",
    "date": "2026-12-16",
