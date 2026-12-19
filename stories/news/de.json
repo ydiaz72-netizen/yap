@@ -1,6 +1,779 @@
 {
- "v": "2026-12-18",
+ "v": "2026-12-19",
  "stories": [
+  {
+   "id": "n-2026-12-19-a1",
+   "date": "2026-12-19",
+   "lv": "A1",
+   "pal": "otto",
+   "src": [
+    {
+     "n": "AFP / Yahoo Finanzen",
+     "u": "https://de.finance.yahoo.com/nachrichten/bundesrat-beschlie%C3%9Ft-stromsteuersenkung-zuckersteuer-131238221.html"
+    },
+    {
+     "n": "Bundeskanzler.de",
+     "u": "https://www.bundeskanzler.de/bk-de/aktuelles/stromsteuer-spritpreisdeckel-2461514"
+    }
+   ],
+   "title": {
+    "de": "Strom kostet bald weniger",
+    "en": "Electricity will soon cost less",
+    "es": "La luz pronto costará menos"
+   },
+   "s": [
+    {
+     "de": "Alle Menschen brauchen zu Hause Strom.",
+     "tr": {
+      "en": "Everyone needs electricity at home.",
+      "es": "Todas las personas necesitan electricidad en casa."
+     }
+    },
+    {
+     "de": "In Deutschland bezahlen sie dafür auch eine Steuer.",
+     "tr": {
+      "en": "In Germany they also pay a tax on it.",
+      "es": "En Alemania pagan también un impuesto por ella."
+     }
+    },
+    {
+     "de": "Diese Steuer ist bald sehr klein.",
+     "tr": {
+      "en": "This tax will soon be very small.",
+      "es": "Este impuesto pronto será muy pequeño."
+     }
+    },
+    {
+     "de": "Das neue Gesetz beginnt am 1. Januar.",
+     "tr": {
+      "en": "The new law starts on 1 January.",
+      "es": "La nueva ley empieza el 1 de enero."
+     },
+     "p": 1
+    },
+    {
+     "de": "Es gilt für ein Jahr.",
+     "tr": {
+      "en": "It applies for one year.",
+      "es": "Es válida durante un año."
+     }
+    },
+    {
+     "de": "Eine Person spart dann vielleicht 35 Euro.",
+     "tr": {
+      "en": "One person may then save 35 euros.",
+      "es": "Una persona ahorra entonces quizás 35 euros."
+     }
+    },
+    {
+     "de": "Im Jahr 2028 kommt auch eine neue Steuer.",
+     "tr": {
+      "en": "In 2028 there will also be a new tax.",
+      "es": "En 2028 llega también un impuesto nuevo."
+     },
+     "p": 1
+    },
+    {
+     "de": "Sie ist für Getränke mit viel Zucker.",
+     "tr": {
+      "en": "It is for drinks with a lot of sugar.",
+      "es": "Es para bebidas con mucho azúcar."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Was brauchen alle Menschen zu Hause?",
+     "tr": {
+      "en": "What does everyone need at home?",
+      "es": "¿Qué necesitan todas las personas en casa?"
+     },
+     "o": [
+      {
+       "de": "Strom",
+       "tr": {
+        "en": "electricity",
+        "es": "electricidad"
+       }
+      },
+      {
+       "de": "ein Auto",
+       "tr": {
+        "en": "a car",
+        "es": "un coche"
+       }
+      },
+      {
+       "de": "Zucker",
+       "tr": {
+        "en": "sugar",
+        "es": "azúcar"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wann beginnt das neue Gesetz?",
+     "tr": {
+      "en": "When does the new law start?",
+      "es": "¿Cuándo empieza la nueva ley?"
+     },
+     "o": [
+      {
+       "de": "heute",
+       "tr": {
+        "en": "today",
+        "es": "hoy"
+       }
+      },
+      {
+       "de": "im Sommer",
+       "tr": {
+        "en": "in summer",
+        "es": "en verano"
+       }
+      },
+      {
+       "de": "am 1. Januar",
+       "tr": {
+        "en": "on 1 January",
+        "es": "el 1 de enero"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie lange gilt das Gesetz?",
+     "tr": {
+      "en": "How long does the law apply?",
+      "es": "¿Cuánto tiempo es válida la ley?"
+     },
+     "o": [
+      {
+       "de": "einen Monat",
+       "tr": {
+        "en": "one month",
+        "es": "un mes"
+       }
+      },
+      {
+       "de": "ein Jahr",
+       "tr": {
+        "en": "one year",
+        "es": "un año"
+       }
+      },
+      {
+       "de": "zehn Jahre",
+       "tr": {
+        "en": "ten years",
+        "es": "diez años"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wofür ist die Steuer im Jahr 2028?",
+     "tr": {
+      "en": "What is the tax in 2028 for?",
+      "es": "¿Para qué es el impuesto de 2028?"
+     },
+     "o": [
+      {
+       "de": "für Brot und Käse",
+       "tr": {
+        "en": "for bread and cheese",
+        "es": "para el pan y el queso"
+       }
+      },
+      {
+       "de": "für Wasser",
+       "tr": {
+        "en": "for water",
+        "es": "para el agua"
+       }
+      },
+      {
+       "de": "für Getränke mit viel Zucker",
+       "tr": {
+        "en": "for drinks with a lot of sugar",
+        "es": "para bebidas con mucho azúcar"
+       }
+      }
+     ],
+     "ok": 2
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Strom",
+     "tr": {
+      "en": "electricity",
+      "es": "la electricidad, la luz"
+     },
+     "ex": "Der Computer braucht Strom.",
+     "xt": {
+      "en": "The computer needs electricity.",
+      "es": "El ordenador necesita electricidad."
+     }
+    },
+    {
+     "w": "die Steuer",
+     "tr": {
+      "en": "tax",
+      "es": "el impuesto"
+     },
+     "ex": "Die Steuer ist hoch.",
+     "xt": {
+      "en": "The tax is high.",
+      "es": "El impuesto es alto."
+     }
+    },
+    {
+     "w": "sparen",
+     "tr": {
+      "en": "to save (money)",
+      "es": "ahorrar"
+     },
+     "ex": "Wir sparen Geld für den Urlaub.",
+     "xt": {
+      "en": "We are saving money for our holiday.",
+      "es": "Ahorramos dinero para las vacaciones."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-19-a2",
+   "date": "2026-12-19",
+   "lv": "A2",
+   "pal": "pia",
+   "src": [
+    {
+     "n": "AFP / Yahoo Finanzen",
+     "u": "https://de.finance.yahoo.com/nachrichten/bundesrat-beschlie%C3%9Ft-stromsteuersenkung-zuckersteuer-131238221.html"
+    },
+    {
+     "n": "Bundeskanzler.de",
+     "u": "https://www.bundeskanzler.de/bk-de/aktuelles/stromsteuer-spritpreisdeckel-2461514"
+    }
+   ],
+   "title": {
+    "de": "Ab Januar wird Strom billiger",
+    "en": "Electricity gets cheaper from January",
+    "es": "Desde enero la electricidad será más barata"
+   },
+   "s": [
+    {
+     "de": "Viele Haushalte in Deutschland können 2027 beim Strom etwas Geld sparen.",
+     "tr": {
+      "en": "Many households in Germany can save some money on electricity in 2027.",
+      "es": "Muchos hogares en Alemania pueden ahorrar algo de dinero en electricidad en 2027."
+     }
+    },
+    {
+     "de": "Am Freitag hat der Bundesrat eine niedrigere Stromsteuer beschlossen.",
+     "tr": {
+      "en": "On Friday the Bundesrat approved a lower electricity tax.",
+      "es": "El viernes el Bundesrat aprobó un impuesto más bajo sobre la electricidad."
+     }
+    },
+    {
+     "de": "Im Bundesrat sitzen Politiker aus allen 16 Bundesländern.",
+     "tr": {
+      "en": "The Bundesrat is made up of politicians from all 16 federal states.",
+      "es": "En el Bundesrat hay políticos de los 16 estados federados."
+     }
+    },
+    {
+     "de": "Die neue Regel gilt vom 1. Januar bis zum 31. Dezember 2027.",
+     "tr": {
+      "en": "The new rule applies from 1 January to 31 December 2027.",
+      "es": "La nueva regla es válida del 1 de enero al 31 de diciembre de 2027."
+     },
+     "p": 1
+    },
+    {
+     "de": "Eine Kilowattstunde kostet dann ungefähr zwei Cent weniger.",
+     "tr": {
+      "en": "A kilowatt hour will then cost about two cents less.",
+      "es": "Un kilovatio hora costará entonces unos dos céntimos menos."
+     }
+    },
+    {
+     "de": "Wer allein wohnt, spart so im Jahr rund 35 Euro.",
+     "tr": {
+      "en": "Someone who lives alone saves around 35 euros a year this way.",
+      "es": "Quien vive solo ahorra así unos 35 euros al año."
+     }
+    },
+    {
+     "de": "Im selben Gesetz steht auch eine neue Steuer auf süße Getränke.",
+     "tr": {
+      "en": "The same law also includes a new tax on sweet drinks.",
+      "es": "La misma ley incluye también un impuesto nuevo sobre las bebidas dulces."
+     },
+     "p": 1
+    },
+    {
+     "de": "Sie beginnt aber erst im Jahr 2028.",
+     "tr": {
+      "en": "But it does not start until 2028.",
+      "es": "Pero no empieza hasta 2028."
+     }
+    },
+    {
+     "de": "Für Saft ohne extra Zucker muss man diese Steuer nicht bezahlen.",
+     "tr": {
+      "en": "You do not have to pay this tax on juice without added sugar.",
+      "es": "No hay que pagar este impuesto por el zumo sin azúcar añadido."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Was hat der Bundesrat am Freitag beschlossen?",
+     "tr": {
+      "en": "What did the Bundesrat approve on Friday?",
+      "es": "¿Qué aprobó el Bundesrat el viernes?"
+     },
+     "o": [
+      {
+       "de": "eine höhere Miete",
+       "tr": {
+        "en": "a higher rent",
+        "es": "un alquiler más alto"
+       }
+      },
+      {
+       "de": "eine niedrigere Stromsteuer",
+       "tr": {
+        "en": "a lower electricity tax",
+        "es": "un impuesto más bajo sobre la electricidad"
+       }
+      },
+      {
+       "de": "einen neuen Feiertag",
+       "tr": {
+        "en": "a new public holiday",
+        "es": "un nuevo día festivo"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie lange gilt die neue Regel für den Strom?",
+     "tr": {
+      "en": "How long does the new electricity rule apply?",
+      "es": "¿Cuánto tiempo es válida la nueva regla para la electricidad?"
+     },
+     "o": [
+      {
+       "de": "das ganze Jahr 2027",
+       "tr": {
+        "en": "the whole of 2027",
+        "es": "todo el año 2027"
+       }
+      },
+      {
+       "de": "nur im Januar",
+       "tr": {
+        "en": "only in January",
+        "es": "solo en enero"
+       }
+      },
+      {
+       "de": "bis zum Jahr 2030",
+       "tr": {
+        "en": "until 2030",
+        "es": "hasta el año 2030"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie viel spart eine Person, die allein wohnt?",
+     "tr": {
+      "en": "How much does a person living alone save?",
+      "es": "¿Cuánto ahorra una persona que vive sola?"
+     },
+     "o": [
+      {
+       "de": "zwei Euro im Jahr",
+       "tr": {
+        "en": "two euros a year",
+        "es": "dos euros al año"
+       }
+      },
+      {
+       "de": "rund 350 Euro im Jahr",
+       "tr": {
+        "en": "around 350 euros a year",
+        "es": "unos 350 euros al año"
+       }
+      },
+      {
+       "de": "rund 35 Euro im Jahr",
+       "tr": {
+        "en": "around 35 euros a year",
+        "es": "unos 35 euros al año"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was stimmt für die Steuer auf süße Getränke?",
+     "tr": {
+      "en": "What is true about the tax on sweet drinks?",
+      "es": "¿Qué es cierto sobre el impuesto a las bebidas dulces?"
+     },
+     "o": [
+      {
+       "de": "Sie beginnt im Jahr 2028.",
+       "tr": {
+        "en": "It starts in 2028.",
+        "es": "Empieza en 2028."
+       }
+      },
+      {
+       "de": "Sie gilt seit Freitag.",
+       "tr": {
+        "en": "It has applied since Friday.",
+        "es": "Es válida desde el viernes."
+       }
+      },
+      {
+       "de": "Sie gilt für jeden Saft.",
+       "tr": {
+        "en": "It applies to every juice.",
+        "es": "Es válida para todos los zumos."
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Haushalt",
+     "tr": {
+      "en": "household",
+      "es": "el hogar"
+     },
+     "ex": "In unserem Haushalt leben vier Personen.",
+     "xt": {
+      "en": "Four people live in our household.",
+      "es": "En nuestro hogar viven cuatro personas."
+     }
+    },
+    {
+     "w": "beschließen",
+     "tr": {
+      "en": "to decide, to approve",
+      "es": "decidir, aprobar"
+     },
+     "ex": "Das Team beschließt einen neuen Plan.",
+     "xt": {
+      "en": "The team decides on a new plan.",
+      "es": "El equipo aprueba un nuevo plan."
+     }
+    },
+    {
+     "w": "gelten",
+     "tr": {
+      "en": "to apply, to be valid",
+      "es": "ser válido, aplicarse"
+     },
+     "ex": "Das Ticket gilt bis morgen.",
+     "xt": {
+      "en": "The ticket is valid until tomorrow.",
+      "es": "El billete es válido hasta mañana."
+     }
+    },
+    {
+     "w": "niedrig",
+     "tr": {
+      "en": "low",
+      "es": "bajo"
+     },
+     "ex": "Der Preis ist heute niedrig.",
+     "xt": {
+      "en": "The price is low today.",
+      "es": "El precio es bajo hoy."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-19-b1",
+   "date": "2026-12-19",
+   "lv": "B1",
+   "pal": "tomo",
+   "src": [
+    {
+     "n": "AFP / Yahoo Finanzen",
+     "u": "https://de.finance.yahoo.com/nachrichten/bundesrat-beschlie%C3%9Ft-stromsteuersenkung-zuckersteuer-131238221.html"
+    },
+    {
+     "n": "Bundeskanzler.de",
+     "u": "https://www.bundeskanzler.de/bk-de/aktuelles/stromsteuer-spritpreisdeckel-2461514"
+    }
+   ],
+   "title": {
+    "de": "Stromsteuer sinkt: Was sich für Haushalte ändert",
+    "en": "Electricity tax falls: what changes for households",
+    "es": "Baja el impuesto a la electricidad: lo que cambia para los hogares"
+   },
+   "s": [
+    {
+     "de": "Im kommenden Jahr sollen private Haushalte in Deutschland weniger für ihren Strom bezahlen.",
+     "tr": {
+      "en": "Next year private households in Germany are expected to pay less for their electricity.",
+      "es": "El próximo año los hogares en Alemania deberían pagar menos por la electricidad."
+     }
+    },
+    {
+     "de": "Nach dem Bundestag hat am Freitag auch der Bundesrat einer niedrigeren Stromsteuer zugestimmt.",
+     "tr": {
+      "en": "After the Bundestag, the Bundesrat also agreed to a lower electricity tax on Friday.",
+      "es": "Después del Bundestag, el viernes también el Bundesrat aceptó un impuesto más bajo sobre la electricidad."
+     }
+    },
+    {
+     "de": "Statt gut zwei Cent werden pro Kilowattstunde nur noch 0,1 Cent Steuer fällig.",
+     "tr": {
+      "en": "Instead of just over two cents, only 0.1 cents of tax will be due per kilowatt hour.",
+      "es": "En lugar de algo más de dos céntimos, solo se pagarán 0,1 céntimos de impuesto por kilovatio hora."
+     }
+    },
+    {
+     "de": "Wie viel man spart, hängt vom eigenen Verbrauch ab.",
+     "tr": {
+      "en": "How much you save depends on your own consumption.",
+      "es": "Cuánto se ahorra depende del consumo de cada uno."
+     },
+     "p": 1
+    },
+    {
+     "de": "Ein Single, der 1.500 Kilowattstunden im Jahr verbraucht, spart etwa 35 Euro.",
+     "tr": {
+      "en": "A single person who uses 1,500 kilowatt hours a year saves about 35 euros.",
+      "es": "Una persona sola que consume 1.500 kilovatios hora al año ahorra unos 35 euros."
+     }
+    },
+    {
+     "de": "Die Senkung gilt allerdings zunächst nur bis Ende 2027, weil die weitere Finanzierung noch offen ist.",
+     "tr": {
+      "en": "However, the cut initially applies only until the end of 2027, because further funding is still undecided.",
+      "es": "Sin embargo, la rebaja solo es válida por ahora hasta finales de 2027, porque la financiación posterior aún no está decidida."
+     }
+    },
+    {
+     "de": "Außerdem wird ab 2028 eine Abgabe auf Getränke eingeführt, denen Zucker zugesetzt wurde.",
+     "tr": {
+      "en": "In addition, from 2028 a levy will be introduced on drinks with added sugar.",
+      "es": "Además, a partir de 2028 se introducirá una tasa sobre las bebidas con azúcar añadido."
+     },
+     "p": 1
+    },
+    {
+     "de": "Je mehr Zucker ein Getränk enthält, desto höher ist der Betrag pro Liter.",
+     "tr": {
+      "en": "The more sugar a drink contains, the higher the amount per litre.",
+      "es": "Cuanto más azúcar contiene una bebida, mayor es el importe por litro."
+     }
+    },
+    {
+     "de": "Obst- und Gemüsesäfte ohne zusätzlichen Zucker sind davon nicht betroffen.",
+     "tr": {
+      "en": "Fruit and vegetable juices without added sugar are not affected.",
+      "es": "Los zumos de fruta y verdura sin azúcar añadido no se ven afectados."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Was ist am Freitag passiert?",
+     "tr": {
+      "en": "What happened on Friday?",
+      "es": "¿Qué pasó el viernes?"
+     },
+     "o": [
+      {
+       "de": "Die Stromsteuer wurde erhöht.",
+       "tr": {
+        "en": "The electricity tax was raised.",
+        "es": "Se subió el impuesto a la electricidad."
+       }
+      },
+      {
+       "de": "Der Bundestag hat das Gesetz gestoppt.",
+       "tr": {
+        "en": "The Bundestag stopped the law.",
+        "es": "El Bundestag detuvo la ley."
+       }
+      },
+      {
+       "de": "Der Bundesrat hat der Senkung zugestimmt.",
+       "tr": {
+        "en": "The Bundesrat agreed to the cut.",
+        "es": "El Bundesrat aceptó la rebaja."
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wovon hängt ab, wie viel man spart?",
+     "tr": {
+      "en": "What does the amount you save depend on?",
+      "es": "¿De qué depende cuánto se ahorra?"
+     },
+     "o": [
+      {
+       "de": "vom eigenen Verbrauch",
+       "tr": {
+        "en": "on your own consumption",
+        "es": "del consumo propio"
+       }
+      },
+      {
+       "de": "vom Alter der Wohnung",
+       "tr": {
+        "en": "on the age of the flat",
+        "es": "de la antigüedad de la vivienda"
+       }
+      },
+      {
+       "de": "vom Wohnort",
+       "tr": {
+        "en": "on where you live",
+        "es": "del lugar de residencia"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Warum gilt die Senkung zunächst nur bis Ende 2027?",
+     "tr": {
+      "en": "Why does the cut initially apply only until the end of 2027?",
+      "es": "¿Por qué la rebaja solo es válida por ahora hasta finales de 2027?"
+     },
+     "o": [
+      {
+       "de": "Der Strom wird dann kostenlos.",
+       "tr": {
+        "en": "Electricity will then be free.",
+        "es": "La electricidad será entonces gratis."
+       }
+      },
+      {
+       "de": "Die weitere Finanzierung ist noch offen.",
+       "tr": {
+        "en": "Further funding is still undecided.",
+        "es": "La financiación posterior aún no está decidida."
+       }
+      },
+      {
+       "de": "Die Haushalte wollen das so.",
+       "tr": {
+        "en": "Households want it that way.",
+        "es": "Los hogares lo quieren así."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Welches Getränk ist von der neuen Abgabe nicht betroffen?",
+     "tr": {
+      "en": "Which drink is not affected by the new levy?",
+      "es": "¿Qué bebida no se ve afectada por la nueva tasa?"
+     },
+     "o": [
+      {
+       "de": "Limonade mit viel Zucker",
+       "tr": {
+        "en": "lemonade with a lot of sugar",
+        "es": "limonada con mucho azúcar"
+       }
+      },
+      {
+       "de": "Gemüsesaft ohne zusätzlichen Zucker",
+       "tr": {
+        "en": "vegetable juice without added sugar",
+        "es": "zumo de verdura sin azúcar añadido"
+       }
+      },
+      {
+       "de": "stark gesüßter Eistee",
+       "tr": {
+        "en": "heavily sweetened iced tea",
+        "es": "té helado muy azucarado"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Verbrauch",
+     "tr": {
+      "en": "consumption",
+      "es": "el consumo"
+     },
+     "ex": "Unser Verbrauch ist im Winter höher.",
+     "xt": {
+      "en": "Our consumption is higher in winter.",
+      "es": "Nuestro consumo es mayor en invierno."
+     }
+    },
+    {
+     "w": "abhängen von (+ Dativ)",
+     "tr": {
+      "en": "to depend on",
+      "es": "depender de"
+     },
+     "ex": "Der Preis hängt von der Größe ab.",
+     "xt": {
+      "en": "The price depends on the size.",
+      "es": "El precio depende del tamaño."
+     }
+    },
+    {
+     "w": "zustimmen (+ Dativ)",
+     "tr": {
+      "en": "to agree to",
+      "es": "aceptar, estar de acuerdo con"
+     },
+     "ex": "Die Chefin stimmt dem Vorschlag zu.",
+     "xt": {
+      "en": "The boss agrees to the proposal.",
+      "es": "La jefa acepta la propuesta."
+     }
+    },
+    {
+     "w": "die Senkung",
+     "tr": {
+      "en": "cut, reduction",
+      "es": "la rebaja, la reducción"
+     },
+     "ex": "Die Senkung der Preise freut die Kunden.",
+     "xt": {
+      "en": "The price cut pleases the customers.",
+      "es": "La rebaja de los precios alegra a los clientes."
+     }
+    }
+   ]
+  },
   {
    "id": "n-2026-12-18-a1",
    "date": "2026-12-18",
