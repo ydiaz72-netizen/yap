@@ -1,6 +1,793 @@
 {
- "v": "2026-12-19",
+ "v": "2026-12-20",
  "stories": [
+  {
+   "id": "n-2026-12-20-a1",
+   "date": "2026-12-20",
+   "lv": "A1",
+   "pal": "fina",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/video/heute-nachrichten/sisi-mueseum-speyer-ausstellung-video-100.html"
+    },
+    {
+     "n": "Historisches Museum der Pfalz Speyer",
+     "u": "https://museum.speyer.de/ausstellungen/sisi"
+    }
+   ],
+   "title": {
+    "de": "Die echte Sisi im Museum",
+    "en": "The real Sisi at the museum",
+    "es": "La verdadera Sisi en el museo"
+   },
+   "s": [
+    {
+     "de": "Am Sonntag beginnt in Speyer eine neue Ausstellung.",
+     "tr": {
+      "en": "A new exhibition starts in Speyer on Sunday.",
+      "es": "El domingo empieza en Espira una nueva exposición."
+     }
+    },
+    {
+     "de": "Speyer ist eine alte Stadt in Deutschland.",
+     "tr": {
+      "en": "Speyer is an old town in Germany.",
+      "es": "Espira es una ciudad antigua de Alemania."
+     }
+    },
+    {
+     "de": "Das Thema ist die Kaiserin Sisi.",
+     "tr": {
+      "en": "The topic is Empress Sisi.",
+      "es": "El tema es la emperatriz Sisi."
+     }
+    },
+    {
+     "de": "Viele Menschen kennen Sisi aus alten Filmen.",
+     "tr": {
+      "en": "Many people know Sisi from old films.",
+      "es": "Muchas personas conocen a Sisi por películas antiguas."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Filme laufen oft an Weihnachten im Fernsehen.",
+     "tr": {
+      "en": "The films are often on TV at Christmas.",
+      "es": "Las películas se ven a menudo en la tele en Navidad."
+     }
+    },
+    {
+     "de": "Das Museum zeigt jetzt die echte Sisi.",
+     "tr": {
+      "en": "The museum is now showing the real Sisi.",
+      "es": "El museo muestra ahora a la verdadera Sisi."
+     }
+    },
+    {
+     "de": "Dort sieht man Kleider, Schuhe und viele Bilder.",
+     "tr": {
+      "en": "You can see dresses, shoes and many pictures there.",
+      "es": "Allí se ven vestidos, zapatos y muchos cuadros."
+     },
+     "p": 1
+    },
+    {
+     "de": "Man kann Sisi dort sogar anrufen!",
+     "tr": {
+      "en": "You can even phone Sisi there!",
+      "es": "¡Allí incluso se puede llamar por teléfono a Sisi!"
+     }
+    },
+    {
+     "de": "Die Ausstellung geht bis Juni.",
+     "tr": {
+      "en": "The exhibition runs until June.",
+      "es": "La exposición dura hasta junio."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wo ist die Ausstellung?",
+     "tr": {
+      "en": "Where is the exhibition?",
+      "es": "¿Dónde está la exposición?"
+     },
+     "o": [
+      {
+       "de": "in Wien",
+       "tr": {
+        "en": "in Vienna",
+        "es": "en Viena"
+       }
+      },
+      {
+       "de": "in Speyer",
+       "tr": {
+        "en": "in Speyer",
+        "es": "en Espira"
+       }
+      },
+      {
+       "de": "in Berlin",
+       "tr": {
+        "en": "in Berlin",
+        "es": "en Berlín"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wer ist Sisi?",
+     "tr": {
+      "en": "Who is Sisi?",
+      "es": "¿Quién es Sisi?"
+     },
+     "o": [
+      {
+       "de": "eine Kaiserin",
+       "tr": {
+        "en": "an empress",
+        "es": "una emperatriz"
+       }
+      },
+      {
+       "de": "eine Lehrerin",
+       "tr": {
+        "en": "a teacher",
+        "es": "una profesora"
+       }
+      },
+      {
+       "de": "eine Köchin",
+       "tr": {
+        "en": "a cook",
+        "es": "una cocinera"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wann laufen die Filme oft im Fernsehen?",
+     "tr": {
+      "en": "When are the films often on TV?",
+      "es": "¿Cuándo se ven a menudo las películas en la tele?"
+     },
+     "o": [
+      {
+       "de": "im Sommer",
+       "tr": {
+        "en": "in summer",
+        "es": "en verano"
+       }
+      },
+      {
+       "de": "an Ostern",
+       "tr": {
+        "en": "at Easter",
+        "es": "en Semana Santa"
+       }
+      },
+      {
+       "de": "an Weihnachten",
+       "tr": {
+        "en": "at Christmas",
+        "es": "en Navidad"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was sieht man im Museum?",
+     "tr": {
+      "en": "What can you see in the museum?",
+      "es": "¿Qué se ve en el museo?"
+     },
+     "o": [
+      {
+       "de": "Autos und Züge",
+       "tr": {
+        "en": "cars and trains",
+        "es": "coches y trenes"
+       }
+      },
+      {
+       "de": "Kleider und Schuhe",
+       "tr": {
+        "en": "dresses and shoes",
+        "es": "vestidos y zapatos"
+       }
+      },
+      {
+       "de": "Tiere und Blumen",
+       "tr": {
+        "en": "animals and flowers",
+        "es": "animales y flores"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Ausstellung",
+     "tr": {
+      "en": "exhibition",
+      "es": "la exposición"
+     },
+     "ex": "Die Ausstellung ist sehr interessant.",
+     "xt": {
+      "en": "The exhibition is very interesting.",
+      "es": "La exposición es muy interesante."
+     }
+    },
+    {
+     "w": "die Kaiserin",
+     "tr": {
+      "en": "empress",
+      "es": "la emperatriz"
+     },
+     "ex": "Die Kaiserin trägt ein langes Kleid.",
+     "xt": {
+      "en": "The empress is wearing a long dress.",
+      "es": "La emperatriz lleva un vestido largo."
+     }
+    },
+    {
+     "w": "anrufen",
+     "tr": {
+      "en": "to phone, to call",
+      "es": "llamar por teléfono"
+     },
+     "ex": "Ich rufe heute meine Oma an.",
+     "xt": {
+      "en": "I am phoning my grandma today.",
+      "es": "Hoy llamo a mi abuela."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-20-a2",
+   "date": "2026-12-20",
+   "lv": "A2",
+   "pal": "rosa",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/video/heute-nachrichten/sisi-mueseum-speyer-ausstellung-video-100.html"
+    },
+    {
+     "n": "Historisches Museum der Pfalz Speyer",
+     "u": "https://museum.speyer.de/ausstellungen/sisi"
+    }
+   ],
+   "title": {
+    "de": "Wer war Sisi wirklich?",
+    "en": "Who was Sisi really?",
+    "es": "¿Quién era Sisi en realidad?"
+   },
+   "s": [
+    {
+     "de": "In einem Museum in Speyer beginnt am Sonntag eine Ausstellung über Kaiserin Sisi.",
+     "tr": {
+      "en": "An exhibition about Empress Sisi starts at a museum in Speyer on Sunday.",
+      "es": "En un museo de Espira empieza el domingo una exposición sobre la emperatriz Sisi."
+     }
+    },
+    {
+     "de": "Eigentlich hieß sie Elisabeth und war Kaiserin von Österreich.",
+     "tr": {
+      "en": "Her real name was Elisabeth and she was Empress of Austria.",
+      "es": "En realidad se llamaba Isabel y era emperatriz de Austria."
+     }
+    },
+    {
+     "de": "Viele Leute kennen sie nur aus den Filmen, die oft an Weihnachten laufen.",
+     "tr": {
+      "en": "Many people only know her from the films that are often shown at Christmas.",
+      "es": "Mucha gente solo la conoce por las películas que suelen verse en Navidad."
+     }
+    },
+    {
+     "de": "Das Museum möchte aber die echte Elisabeth zeigen.",
+     "tr": {
+      "en": "But the museum wants to show the real Elisabeth.",
+      "es": "Pero el museo quiere mostrar a la verdadera Isabel."
+     },
+     "p": 1
+    },
+    {
+     "de": "Dafür hat es rund 200 Objekte aus vier Ländern nach Speyer geholt.",
+     "tr": {
+      "en": "To do this, it has brought around 200 objects from four countries to Speyer.",
+      "es": "Para ello ha llevado a Espira unos 200 objetos de cuatro países."
+     }
+    },
+    {
+     "de": "Man sieht zum Beispiel Kleider, Schuhe, Fotos und Möbel.",
+     "tr": {
+      "en": "You can see dresses, shoes, photos and furniture, for example.",
+      "es": "Se ven, por ejemplo, vestidos, zapatos, fotos y muebles."
+     }
+    },
+    {
+     "de": "Mit einem besonderen Telefon kann man die Kaiserin sogar anrufen.",
+     "tr": {
+      "en": "With a special telephone you can even call the empress.",
+      "es": "Con un teléfono especial incluso se puede llamar a la emperatriz."
+     }
+    },
+    {
+     "de": "Erwachsene bezahlen von Dienstag bis Freitag 17 Euro und am Wochenende 19 Euro.",
+     "tr": {
+      "en": "Adults pay 17 euros from Tuesday to Friday and 19 euros at the weekend.",
+      "es": "Los adultos pagan 17 euros de martes a viernes y 19 euros el fin de semana."
+     },
+     "p": 1
+    },
+    {
+     "de": "Für Kinder ab sechs Jahren ist der Eintritt billiger.",
+     "tr": {
+      "en": "Admission is cheaper for children aged six and over.",
+      "es": "Para los niños a partir de seis años la entrada es más barata."
+     }
+    },
+    {
+     "de": "Die Ausstellung endet am 20. Juni 2027.",
+     "tr": {
+      "en": "The exhibition ends on 20 June 2027.",
+      "es": "La exposición termina el 20 de junio de 2027."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wie hieß Sisi eigentlich?",
+     "tr": {
+      "en": "What was Sisi's real name?",
+      "es": "¿Cómo se llamaba Sisi en realidad?"
+     },
+     "o": [
+      {
+       "de": "Maria",
+       "tr": {
+        "en": "Maria",
+        "es": "María"
+       }
+      },
+      {
+       "de": "Sophie",
+       "tr": {
+        "en": "Sophie",
+        "es": "Sofía"
+       }
+      },
+      {
+       "de": "Elisabeth",
+       "tr": {
+        "en": "Elisabeth",
+        "es": "Isabel"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Woher kennen viele Leute Sisi?",
+     "tr": {
+      "en": "How do many people know Sisi?",
+      "es": "¿De qué conoce mucha gente a Sisi?"
+     },
+     "o": [
+      {
+       "de": "aus Filmen",
+       "tr": {
+        "en": "from films",
+        "es": "por las películas"
+       }
+      },
+      {
+       "de": "aus der Schule",
+       "tr": {
+        "en": "from school",
+        "es": "por la escuela"
+       }
+      },
+      {
+       "de": "aus der Zeitung",
+       "tr": {
+        "en": "from the newspaper",
+        "es": "por el periódico"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie viele Objekte zeigt das Museum?",
+     "tr": {
+      "en": "How many objects does the museum show?",
+      "es": "¿Cuántos objetos muestra el museo?"
+     },
+     "o": [
+      {
+       "de": "rund 20",
+       "tr": {
+        "en": "around 20",
+        "es": "unos 20"
+       }
+      },
+      {
+       "de": "rund 200",
+       "tr": {
+        "en": "around 200",
+        "es": "unos 200"
+       }
+      },
+      {
+       "de": "rund 2.000",
+       "tr": {
+        "en": "around 2,000",
+        "es": "unos 2.000"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie viel bezahlt ein Erwachsener am Samstag?",
+     "tr": {
+      "en": "How much does an adult pay on Saturday?",
+      "es": "¿Cuánto paga un adulto el sábado?"
+     },
+     "o": [
+      {
+       "de": "6 Euro",
+       "tr": {
+        "en": "6 euros",
+        "es": "6 euros"
+       }
+      },
+      {
+       "de": "17 Euro",
+       "tr": {
+        "en": "17 euros",
+        "es": "17 euros"
+       }
+      },
+      {
+       "de": "19 Euro",
+       "tr": {
+        "en": "19 euros",
+        "es": "19 euros"
+       }
+      }
+     ],
+     "ok": 2
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Eintritt",
+     "tr": {
+      "en": "admission",
+      "es": "la entrada"
+     },
+     "ex": "Der Eintritt kostet zehn Euro.",
+     "xt": {
+      "en": "Admission costs ten euros.",
+      "es": "La entrada cuesta diez euros."
+     }
+    },
+    {
+     "w": "die Möbel (Plural)",
+     "tr": {
+      "en": "furniture",
+      "es": "los muebles"
+     },
+     "ex": "Die Möbel in der Wohnung sind neu.",
+     "xt": {
+      "en": "The furniture in the flat is new.",
+      "es": "Los muebles del piso son nuevos."
+     }
+    },
+    {
+     "w": "echt",
+     "tr": {
+      "en": "real, genuine",
+      "es": "verdadero, auténtico"
+     },
+     "ex": "Ist das ein echtes Bild von Picasso?",
+     "xt": {
+      "en": "Is that a real Picasso?",
+      "es": "¿Es un cuadro auténtico de Picasso?"
+     }
+    },
+    {
+     "w": "der Erwachsene",
+     "tr": {
+      "en": "adult",
+      "es": "el adulto"
+     },
+     "ex": "Der Film ist nur für Erwachsene.",
+     "xt": {
+      "en": "The film is only for adults.",
+      "es": "La película es solo para adultos."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-20-b1",
+   "date": "2026-12-20",
+   "lv": "B1",
+   "pal": "bruno",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/video/heute-nachrichten/sisi-mueseum-speyer-ausstellung-video-100.html"
+    },
+    {
+     "n": "Historisches Museum der Pfalz Speyer",
+     "u": "https://museum.speyer.de/ausstellungen/sisi"
+    }
+   ],
+   "title": {
+    "de": "Jenseits der Filme: Speyer zeigt die echte Sisi",
+    "en": "Beyond the films: Speyer shows the real Sisi",
+    "es": "Más allá de las películas: Espira muestra a la verdadera Sisi"
+   },
+   "s": [
+    {
+     "de": "Kaum ein Weihnachtsfest vergeht im deutschen Fernsehen ohne die berühmten Filme über Kaiserin Sisi.",
+     "tr": {
+      "en": "Hardly a Christmas goes by on German TV without the famous films about Empress Sisi.",
+      "es": "Casi no hay Navidad en la televisión alemana sin las famosas películas sobre la emperatriz Sisi."
+     }
+    },
+    {
+     "de": "Wer wissen möchte, wie die echte Elisabeth von Österreich war, kann jetzt nach Speyer fahren.",
+     "tr": {
+      "en": "Anyone who wants to know what the real Elisabeth of Austria was like can now travel to Speyer.",
+      "es": "Quien quiera saber cómo era la verdadera Isabel de Austria puede viajar ahora a Espira."
+     }
+    },
+    {
+     "de": "Dort öffnet am Sonntag im Historischen Museum der Pfalz eine große Ausstellung über sie.",
+     "tr": {
+      "en": "A large exhibition about her opens there on Sunday at the Historical Museum of the Palatinate.",
+      "es": "Allí se abre el domingo una gran exposición sobre ella en el Museo Histórico del Palatinado."
+     }
+    },
+    {
+     "de": "Gezeigt werden rund 200 Objekte, die aus Deutschland, Österreich, Ungarn und der Schweiz stammen.",
+     "tr": {
+      "en": "Around 200 objects from Germany, Austria, Hungary and Switzerland are on display.",
+      "es": "Se muestran unos 200 objetos que proceden de Alemania, Austria, Hungría y Suiza."
+     },
+     "p": 1
+    },
+    {
+     "de": "Darunter sind Gemälde, Möbel und Kleider, von denen einige allerdings nachgemacht wurden.",
+     "tr": {
+      "en": "They include paintings, furniture and dresses, although some of the dresses are reproductions.",
+      "es": "Entre ellos hay cuadros, muebles y vestidos, aunque algunos de estos son reproducciones."
+     }
+    },
+    {
+     "de": "Animierte Figuren, zum Beispiel ihre Mutter und ihre Friseurin, begleiten die Gäste durch die Räume.",
+     "tr": {
+      "en": "Animated figures, for example her mother and her hairdresser, accompany visitors through the rooms.",
+      "es": "Figuras animadas, por ejemplo su madre y su peluquera, acompañan a los visitantes por las salas."
+     }
+    },
+    {
+     "de": "Außerdem erfährt man, dass die Kaiserin weite Reisen machte und Gedichte schrieb.",
+     "tr": {
+      "en": "You also learn that the empress went on long journeys and wrote poems.",
+      "es": "Además, uno descubre que la emperatriz hacía largos viajes y escribía poemas."
+     }
+    },
+    {
+     "de": "Die Ausstellung läuft bis zum 20. Juni 2027, und Erwachsene zahlen je nach Wochentag 17 oder 19 Euro.",
+     "tr": {
+      "en": "The exhibition runs until 20 June 2027, and adults pay 17 or 19 euros depending on the day of the week.",
+      "es": "La exposición dura hasta el 20 de junio de 2027 y los adultos pagan 17 o 19 euros según el día de la semana."
+     },
+     "p": 1
+    },
+    {
+     "de": "Auch an Heiligabend ist das Museum geöffnet, allerdings nur von 10 bis 14 Uhr.",
+     "tr": {
+      "en": "The museum is also open on Christmas Eve, but only from 10 a.m. to 2 p.m.",
+      "es": "El museo también abre en Nochebuena, pero solo de 10 a 14 horas."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Für wen ist die Ausstellung besonders interessant?",
+     "tr": {
+      "en": "Who is the exhibition especially interesting for?",
+      "es": "¿Para quién es especialmente interesante la exposición?"
+     },
+     "o": [
+      {
+       "de": "für Menschen, die die echte Elisabeth kennenlernen wollen",
+       "tr": {
+        "en": "for people who want to get to know the real Elisabeth",
+        "es": "para quienes quieren conocer a la verdadera Isabel"
+       }
+      },
+      {
+       "de": "für Menschen, die einen Film drehen wollen",
+       "tr": {
+        "en": "for people who want to make a film",
+        "es": "para quienes quieren rodar una película"
+       }
+      },
+      {
+       "de": "für Menschen, die alte Möbel kaufen wollen",
+       "tr": {
+        "en": "for people who want to buy old furniture",
+        "es": "para quienes quieren comprar muebles antiguos"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Woher kommen die Objekte?",
+     "tr": {
+      "en": "Where do the objects come from?",
+      "es": "¿De dónde proceden los objetos?"
+     },
+     "o": [
+      {
+       "de": "nur aus Speyer",
+       "tr": {
+        "en": "only from Speyer",
+        "es": "solo de Espira"
+       }
+      },
+      {
+       "de": "aus Frankreich und Italien",
+       "tr": {
+        "en": "from France and Italy",
+        "es": "de Francia e Italia"
+       }
+      },
+      {
+       "de": "aus vier europäischen Ländern",
+       "tr": {
+        "en": "from four European countries",
+        "es": "de cuatro países europeos"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was erfährt man über die Kaiserin?",
+     "tr": {
+      "en": "What do you learn about the empress?",
+      "es": "¿Qué se descubre sobre la emperatriz?"
+     },
+     "o": [
+      {
+       "de": "Sie arbeitete als Friseurin.",
+       "tr": {
+        "en": "She worked as a hairdresser.",
+        "es": "Trabajaba de peluquera."
+       }
+      },
+      {
+       "de": "Sie schrieb Gedichte.",
+       "tr": {
+        "en": "She wrote poems.",
+        "es": "Escribía poemas."
+       }
+      },
+      {
+       "de": "Sie malte alle Gemälde selbst.",
+       "tr": {
+        "en": "She painted all the pictures herself.",
+        "es": "Pintó ella misma todos los cuadros."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was gilt an Heiligabend?",
+     "tr": {
+      "en": "What applies on Christmas Eve?",
+      "es": "¿Qué pasa en Nochebuena?"
+     },
+     "o": [
+      {
+       "de": "Das Museum schließt schon um 14 Uhr.",
+       "tr": {
+        "en": "The museum closes as early as 2 p.m.",
+        "es": "El museo cierra ya a las 14 horas."
+       }
+      },
+      {
+       "de": "Das Museum bleibt den ganzen Tag zu.",
+       "tr": {
+        "en": "The museum stays closed all day.",
+        "es": "El museo permanece cerrado todo el día."
+       }
+      },
+      {
+       "de": "Der Eintritt ist kostenlos.",
+       "tr": {
+        "en": "Admission is free.",
+        "es": "La entrada es gratuita."
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "das Gemälde",
+     "tr": {
+      "en": "painting",
+      "es": "el cuadro, la pintura"
+     },
+     "ex": "Das Gemälde hängt im ersten Stock.",
+     "xt": {
+      "en": "The painting hangs on the first floor.",
+      "es": "El cuadro está colgado en el primer piso."
+     }
+    },
+    {
+     "w": "stammen aus (+ Dativ)",
+     "tr": {
+      "en": "to come from, to originate from",
+      "es": "proceder de"
+     },
+     "ex": "Dieses Rezept stammt aus Ungarn.",
+     "xt": {
+      "en": "This recipe comes from Hungary.",
+      "es": "Esta receta procede de Hungría."
+     }
+    },
+    {
+     "w": "begleiten (+ Akkusativ)",
+     "tr": {
+      "en": "to accompany",
+      "es": "acompañar"
+     },
+     "ex": "Meine Schwester begleitet mich zum Bahnhof.",
+     "xt": {
+      "en": "My sister is accompanying me to the station.",
+      "es": "Mi hermana me acompaña a la estación."
+     }
+    },
+    {
+     "w": "allerdings",
+     "tr": {
+      "en": "however, though",
+      "es": "sin embargo, aunque"
+     },
+     "ex": "Das Zimmer ist schön, allerdings sehr klein.",
+     "xt": {
+      "en": "The room is nice, though very small.",
+      "es": "La habitación es bonita, aunque muy pequeña."
+     }
+    }
+   ]
+  },
   {
    "id": "n-2026-12-19-a1",
    "date": "2026-12-19",
