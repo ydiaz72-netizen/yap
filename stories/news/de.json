@@ -1,6 +1,779 @@
 {
- "v": "2026-12-20",
+ "v": "2026-12-21",
  "stories": [
+  {
+   "id": "n-2026-12-21-a1",
+   "date": "2026-12-21",
+   "lv": "A1",
+   "pal": "ola",
+   "src": [
+    {
+     "n": "t-online (dpa)",
+     "u": "https://www.t-online.de/nachrichten/panorama/wetter/id_101585428/wetterdienst-weisse-weihnachten-eher-graugruene-aussichten.html"
+    }
+   ],
+   "title": {
+    "de": "Weihnachten ohne Schnee",
+    "en": "Christmas without snow",
+    "es": "Navidad sin nieve"
+   },
+   "s": [
+    {
+     "de": "Bald ist Weihnachten in Deutschland.",
+     "tr": {
+      "en": "Soon it's Christmas in Germany.",
+      "es": "Pronto es Navidad en Alemania."
+     }
+    },
+    {
+     "de": "Viele Menschen wünschen sich Schnee.",
+     "tr": {
+      "en": "Many people wish for snow.",
+      "es": "Muchas personas desean nieve."
+     }
+    },
+    {
+     "de": "Aber der Wetterdienst sagt: Es gibt kaum Schnee.",
+     "tr": {
+      "en": "But the weather service says: there will hardly be any snow.",
+      "es": "Pero el servicio meteorológico dice: casi no habrá nieve."
+     }
+    },
+    {
+     "de": "Bis Weihnachten ist der Himmel oft grau.",
+     "tr": {
+      "en": "Until Christmas the sky is often grey.",
+      "es": "Hasta Navidad el cielo está a menudo gris."
+     },
+     "p": 1
+    },
+    {
+     "de": "Manchmal regnet es ein bisschen.",
+     "tr": {
+      "en": "Sometimes it rains a little.",
+      "es": "A veces llueve un poco."
+     }
+    },
+    {
+     "de": "Richtig kalt wird es nicht.",
+     "tr": {
+      "en": "It won't get really cold.",
+      "es": "No va a hacer mucho frío."
+     }
+    },
+    {
+     "de": "An Weihnachten ist es meistens trocken.",
+     "tr": {
+      "en": "At Christmas it is mostly dry.",
+      "es": "En Navidad hará mayormente tiempo seco."
+     },
+     "p": 1
+    },
+    {
+     "de": "In der Nacht gibt es Frost.",
+     "tr": {
+      "en": "At night there is frost.",
+      "es": "Por la noche hay helada."
+     }
+    },
+    {
+     "de": "Schnee liegt nur oben in den Bergen.",
+     "tr": {
+      "en": "There is snow only high up in the mountains.",
+      "es": "Solo hay nieve arriba en las montañas."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Was wünschen sich viele Menschen?",
+     "tr": {
+      "en": "What do many people wish for?",
+      "es": "¿Qué desean muchas personas?"
+     },
+     "o": [
+      {
+       "de": "Regen",
+       "tr": {
+        "en": "rain",
+        "es": "lluvia"
+       }
+      },
+      {
+       "de": "Schnee",
+       "tr": {
+        "en": "snow",
+        "es": "nieve"
+       }
+      },
+      {
+       "de": "Sonne",
+       "tr": {
+        "en": "sun",
+        "es": "sol"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie ist der Himmel bis Weihnachten oft?",
+     "tr": {
+      "en": "What is the sky often like until Christmas?",
+      "es": "¿Cómo está el cielo a menudo hasta Navidad?"
+     },
+     "o": [
+      {
+       "de": "grau",
+       "tr": {
+        "en": "grey",
+        "es": "gris"
+       }
+      },
+      {
+       "de": "blau",
+       "tr": {
+        "en": "blue",
+        "es": "azul"
+       }
+      },
+      {
+       "de": "rot",
+       "tr": {
+        "en": "red",
+        "es": "rojo"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie ist das Wetter an Weihnachten meistens?",
+     "tr": {
+      "en": "What is the weather mostly like at Christmas?",
+      "es": "¿Cómo es el tiempo en Navidad mayormente?"
+     },
+     "o": [
+      {
+       "de": "nass",
+       "tr": {
+        "en": "wet",
+        "es": "húmedo"
+       }
+      },
+      {
+       "de": "heiß",
+       "tr": {
+        "en": "hot",
+        "es": "caluroso"
+       }
+      },
+      {
+       "de": "trocken",
+       "tr": {
+        "en": "dry",
+        "es": "seco"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wo liegt Schnee?",
+     "tr": {
+      "en": "Where is there snow?",
+      "es": "¿Dónde hay nieve?"
+     },
+     "o": [
+      {
+       "de": "am Meer",
+       "tr": {
+        "en": "by the sea",
+        "es": "junto al mar"
+       }
+      },
+      {
+       "de": "in den Bergen",
+       "tr": {
+        "en": "in the mountains",
+        "es": "en las montañas"
+       }
+      },
+      {
+       "de": "in der Stadt",
+       "tr": {
+        "en": "in the city",
+        "es": "en la ciudad"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Schnee",
+     "tr": {
+      "en": "snow",
+      "es": "la nieve"
+     },
+     "ex": "Im Winter gibt es oft Schnee.",
+     "xt": {
+      "en": "There is often snow in winter.",
+      "es": "En invierno hay nieve a menudo."
+     }
+    },
+    {
+     "w": "der Wetterdienst",
+     "tr": {
+      "en": "weather service",
+      "es": "el servicio meteorológico"
+     },
+     "ex": "Der Wetterdienst sagt: Morgen regnet es.",
+     "xt": {
+      "en": "The weather service says: it will rain tomorrow.",
+      "es": "El servicio meteorológico dice: mañana llueve."
+     }
+    },
+    {
+     "w": "trocken",
+     "tr": {
+      "en": "dry",
+      "es": "seco"
+     },
+     "ex": "Heute ist es trocken und kalt.",
+     "xt": {
+      "en": "Today it is dry and cold.",
+      "es": "Hoy hace un tiempo seco y frío."
+     }
+    },
+    {
+     "w": "der Frost",
+     "tr": {
+      "en": "frost",
+      "es": "la helada"
+     },
+     "ex": "In der Nacht gibt es Frost.",
+     "xt": {
+      "en": "At night there is frost.",
+      "es": "Por la noche hay helada."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-21-a2",
+   "date": "2026-12-21",
+   "lv": "A2",
+   "pal": "tomo",
+   "src": [
+    {
+     "n": "t-online (dpa)",
+     "u": "https://www.t-online.de/nachrichten/panorama/wetter/id_101585428/wetterdienst-weisse-weihnachten-eher-graugruene-aussichten.html"
+    }
+   ],
+   "title": {
+    "de": "Grüne statt weiße Weihnachten",
+    "en": "A green Christmas instead of a white one",
+    "es": "Navidad verde en lugar de blanca"
+   },
+   "s": [
+    {
+     "de": "Viele Menschen in Deutschland hoffen auf weiße Weihnachten.",
+     "tr": {
+      "en": "Many people in Germany are hoping for a white Christmas.",
+      "es": "Muchas personas en Alemania esperan una Navidad blanca."
+     }
+    },
+    {
+     "de": "Doch der Deutsche Wetterdienst hat schlechte Nachrichten für Schneefans.",
+     "tr": {
+      "en": "But the German Weather Service has bad news for snow fans.",
+      "es": "Pero el Servicio Meteorológico Alemán tiene malas noticias para los fans de la nieve."
+     }
+    },
+    {
+     "de": "In den meisten Regionen wird es keinen Schnee geben.",
+     "tr": {
+      "en": "In most regions there will be no snow.",
+      "es": "En la mayoría de las regiones no habrá nieve."
+     }
+    },
+    {
+     "de": "Bis zu den Feiertagen kommen Wolken und etwas Regen vom Atlantik.",
+     "tr": {
+      "en": "Until the holidays, clouds and some rain come from the Atlantic.",
+      "es": "Hasta los días festivos llegan nubes y algo de lluvia del Atlántico."
+     },
+     "p": 1
+    },
+    {
+     "de": "Es wird aber nicht sehr viel regnen.",
+     "tr": {
+      "en": "But it won't rain very much.",
+      "es": "Pero no va a llover mucho."
+     }
+    },
+    {
+     "de": "Anfang der Woche wird es etwas kühler, aber nicht richtig kalt.",
+     "tr": {
+      "en": "At the start of the week it gets a bit cooler, but not really cold.",
+      "es": "A principios de semana refresca un poco, pero no hace mucho frío."
+     }
+    },
+    {
+     "de": "An den Feiertagen soll es meistens trocken bleiben.",
+     "tr": {
+      "en": "Over the holidays it should mostly stay dry.",
+      "es": "En los días festivos debería seguir mayormente seco."
+     },
+     "p": 1
+    },
+    {
+     "de": "In vielen Orten gibt es nachts Frost.",
+     "tr": {
+      "en": "In many places there is frost at night.",
+      "es": "En muchos lugares hay helada por la noche."
+     }
+    },
+    {
+     "de": "Nur in den Alpen und auf hohen Bergen bleibt vielleicht Schnee liegen.",
+     "tr": {
+      "en": "Only in the Alps and on high mountains may snow stay on the ground.",
+      "es": "Solo en los Alpes y en las montañas altas quizá se quede la nieve."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Worauf hoffen viele Menschen?",
+     "tr": {
+      "en": "What are many people hoping for?",
+      "es": "¿Qué esperan muchas personas?"
+     },
+     "o": [
+      {
+       "de": "auf Sonne",
+       "tr": {
+        "en": "for sun",
+        "es": "sol"
+       }
+      },
+      {
+       "de": "auf Regen",
+       "tr": {
+        "en": "for rain",
+        "es": "lluvia"
+       }
+      },
+      {
+       "de": "auf weiße Weihnachten",
+       "tr": {
+        "en": "for a white Christmas",
+        "es": "una Navidad blanca"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Woher kommen Wolken und Regen?",
+     "tr": {
+      "en": "Where do the clouds and rain come from?",
+      "es": "¿De dónde vienen las nubes y la lluvia?"
+     },
+     "o": [
+      {
+       "de": "vom Atlantik",
+       "tr": {
+        "en": "from the Atlantic",
+        "es": "del Atlántico"
+       }
+      },
+      {
+       "de": "aus den Alpen",
+       "tr": {
+        "en": "from the Alps",
+        "es": "de los Alpes"
+       }
+      },
+      {
+       "de": "aus Afrika",
+       "tr": {
+        "en": "from Africa",
+        "es": "de África"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie wird das Wetter an den Feiertagen meistens?",
+     "tr": {
+      "en": "What will the weather mostly be like over the holidays?",
+      "es": "¿Cómo será el tiempo mayormente en los días festivos?"
+     },
+     "o": [
+      {
+       "de": "stürmisch",
+       "tr": {
+        "en": "stormy",
+        "es": "tormentoso"
+       }
+      },
+      {
+       "de": "trocken",
+       "tr": {
+        "en": "dry",
+        "es": "seco"
+       }
+      },
+      {
+       "de": "sehr heiß",
+       "tr": {
+        "en": "very hot",
+        "es": "muy caluroso"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wo bleibt vielleicht Schnee liegen?",
+     "tr": {
+      "en": "Where might snow stay on the ground?",
+      "es": "¿Dónde quizá se quede la nieve?"
+     },
+     "o": [
+      {
+       "de": "in den Alpen",
+       "tr": {
+        "en": "in the Alps",
+        "es": "en los Alpes"
+       }
+      },
+      {
+       "de": "in Berlin",
+       "tr": {
+        "en": "in Berlin",
+        "es": "en Berlín"
+       }
+      },
+      {
+       "de": "am Meer",
+       "tr": {
+        "en": "by the sea",
+        "es": "junto al mar"
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Feiertage",
+     "tr": {
+      "en": "the holidays",
+      "es": "los días festivos"
+     },
+     "ex": "An den Feiertagen besuchen wir die Familie.",
+     "xt": {
+      "en": "Over the holidays we visit the family.",
+      "es": "En los días festivos visitamos a la familia."
+     }
+    },
+    {
+     "w": "kühl",
+     "tr": {
+      "en": "cool",
+      "es": "fresco"
+     },
+     "ex": "Am Abend wird es kühl.",
+     "xt": {
+      "en": "In the evening it gets cool.",
+      "es": "Por la tarde refresca."
+     }
+    },
+    {
+     "w": "hoffen auf",
+     "tr": {
+      "en": "to hope for",
+      "es": "esperar"
+     },
+     "ex": "Die Kinder hoffen auf Schnee.",
+     "xt": {
+      "en": "The children are hoping for snow.",
+      "es": "Los niños esperan que nieve."
+     }
+    },
+    {
+     "w": "liegen bleiben",
+     "tr": {
+      "en": "to stay on the ground (snow)",
+      "es": "quedarse (la nieve)"
+     },
+     "ex": "Der Schnee bleibt heute nicht liegen.",
+     "xt": {
+      "en": "The snow isn't staying on the ground today.",
+      "es": "Hoy la nieve no se queda."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-21-b1",
+   "date": "2026-12-21",
+   "lv": "B1",
+   "pal": "rosa",
+   "src": [
+    {
+     "n": "t-online (dpa)",
+     "u": "https://www.t-online.de/nachrichten/panorama/wetter/id_101585428/wetterdienst-weisse-weihnachten-eher-graugruene-aussichten.html"
+    }
+   ],
+   "title": {
+    "de": "Weiße Weihnachten? Für die meisten wird es eher grau-grün",
+    "en": "A white Christmas? For most people it will be more grey-green",
+    "es": "¿Navidad blanca? Para la mayoría será más bien gris y verde"
+   },
+   "s": [
+    {
+     "de": "Kurz vor dem Fest dämpft der Deutsche Wetterdienst (DWD) die Hoffnung auf weiße Weihnachten.",
+     "tr": {
+      "en": "Shortly before the holiday, the German Weather Service (DWD) is dampening hopes of a white Christmas.",
+      "es": "Poco antes de las fiestas, el Servicio Meteorológico Alemán (DWD) reduce las esperanzas de una Navidad blanca."
+     }
+    },
+    {
+     "de": "Im Flachland und in mittleren Höhenlagen ist Schnee zu den Feiertagen praktisch ausgeschlossen.",
+     "tr": {
+      "en": "In the lowlands and at medium altitudes, snow over the holidays is practically ruled out.",
+      "es": "En las llanuras y a altitudes medias, la nieve en los días festivos está prácticamente descartada."
+     }
+    },
+    {
+     "de": "Bis Weihnachten ziehen immer wieder Tiefs vom Atlantik heran und bringen viele Wolken und etwas Regen.",
+     "tr": {
+      "en": "Until Christmas, low-pressure systems keep moving in from the Atlantic, bringing lots of clouds and some rain.",
+      "es": "Hasta Navidad, borrascas del Atlántico llegan una y otra vez y traen muchas nubes y algo de lluvia."
+     },
+     "p": 1
+    },
+    {
+     "de": "Große Regenmengen erwartet der Wetterdienst allerdings nicht.",
+     "tr": {
+      "en": "However, the weather service does not expect large amounts of rain.",
+      "es": "Sin embargo, el servicio meteorológico no espera grandes cantidades de lluvia."
+     }
+    },
+    {
+     "de": "Zu Beginn der Woche gehen die Temperaturen leicht zurück, echte Winterkälte bleibt jedoch weit entfernt.",
+     "tr": {
+      "en": "At the start of the week temperatures drop slightly, but real winter cold remains far off.",
+      "es": "A principios de semana las temperaturas bajan un poco, pero el frío invernal de verdad sigue lejos."
+     }
+    },
+    {
+     "de": "Für die Feiertage rechnen die Meteorologen mit einem Hochdruckgebiet und überwiegend trockenem Wetter.",
+     "tr": {
+      "en": "For the holidays, meteorologists expect a high-pressure area and mostly dry weather.",
+      "es": "Para los días festivos, los meteorólogos cuentan con un anticiclón y un tiempo mayormente seco."
+     },
+     "p": 1
+    },
+    {
+     "de": "Nachts ist dann vielerorts mit Frost zu rechnen.",
+     "tr": {
+      "en": "At night, frost can then be expected in many places.",
+      "es": "Por la noche se espera entonces helada en muchos lugares."
+     }
+    },
+    {
+     "de": "Eine Chance auf eine Schneedecke haben nur die Alpen und die höchsten Lagen der Mittelgebirge.",
+     "tr": {
+      "en": "Only the Alps and the highest parts of the low mountain ranges have a chance of snow cover.",
+      "es": "Solo los Alpes y las zonas más altas de las montañas medias tienen posibilidades de una capa de nieve."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Was sagt der DWD über Schnee im Flachland?",
+     "tr": {
+      "en": "What does the DWD say about snow in the lowlands?",
+      "es": "¿Qué dice el DWD sobre la nieve en las llanuras?"
+     },
+     "o": [
+      {
+       "de": "Er ist sehr wahrscheinlich.",
+       "tr": {
+        "en": "It is very likely.",
+        "es": "Es muy probable."
+       }
+      },
+      {
+       "de": "Er ist praktisch ausgeschlossen.",
+       "tr": {
+        "en": "It is practically ruled out.",
+        "es": "Está prácticamente descartada."
+       }
+      },
+      {
+       "de": "Er kommt erst im Januar.",
+       "tr": {
+        "en": "It won't come until January.",
+        "es": "No llegará hasta enero."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was bringen die Tiefs vom Atlantik?",
+     "tr": {
+      "en": "What do the lows from the Atlantic bring?",
+      "es": "¿Qué traen las borrascas del Atlántico?"
+     },
+     "o": [
+      {
+       "de": "Wolken und etwas Regen",
+       "tr": {
+        "en": "clouds and some rain",
+        "es": "nubes y algo de lluvia"
+       }
+      },
+      {
+       "de": "Sturm und Hagel",
+       "tr": {
+        "en": "storms and hail",
+        "es": "tormentas y granizo"
+       }
+      },
+      {
+       "de": "Sonne und Hitze",
+       "tr": {
+        "en": "sun and heat",
+        "es": "sol y calor"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie wird das Wetter an den Feiertagen voraussichtlich?",
+     "tr": {
+      "en": "What is the weather expected to be like over the holidays?",
+      "es": "¿Cómo se prevé el tiempo en los días festivos?"
+     },
+     "o": [
+      {
+       "de": "stürmisch und nass",
+       "tr": {
+        "en": "stormy and wet",
+        "es": "tormentoso y húmedo"
+       }
+      },
+      {
+       "de": "sehr warm",
+       "tr": {
+        "en": "very warm",
+        "es": "muy cálido"
+       }
+      },
+      {
+       "de": "überwiegend trocken",
+       "tr": {
+        "en": "mostly dry",
+        "es": "mayormente seco"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wo gibt es eine Chance auf Schnee?",
+     "tr": {
+      "en": "Where is there a chance of snow?",
+      "es": "¿Dónde hay posibilidades de nieve?"
+     },
+     "o": [
+      {
+       "de": "an der Nordsee",
+       "tr": {
+        "en": "on the North Sea",
+        "es": "en el mar del Norte"
+       }
+      },
+      {
+       "de": "in den Alpen und auf den höchsten Bergen",
+       "tr": {
+        "en": "in the Alps and on the highest mountains",
+        "es": "en los Alpes y en las montañas más altas"
+       }
+      },
+      {
+       "de": "in den Großstädten",
+       "tr": {
+        "en": "in the big cities",
+        "es": "en las grandes ciudades"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "das Hochdruckgebiet",
+     "tr": {
+      "en": "high-pressure area",
+      "es": "el anticiclón"
+     },
+     "ex": "Ein Hochdruckgebiet bringt oft ruhiges Wetter.",
+     "xt": {
+      "en": "A high-pressure area often brings calm weather.",
+      "es": "Un anticiclón trae a menudo tiempo tranquilo."
+     }
+    },
+    {
+     "w": "das Flachland",
+     "tr": {
+      "en": "lowlands",
+      "es": "la llanura"
+     },
+     "ex": "Im Flachland schneit es selten.",
+     "xt": {
+      "en": "It rarely snows in the lowlands.",
+      "es": "En la llanura nieva pocas veces."
+     }
+    },
+    {
+     "w": "ausgeschlossen",
+     "tr": {
+      "en": "ruled out",
+      "es": "descartado"
+     },
+     "ex": "Eine Verspätung ist nicht ausgeschlossen.",
+     "xt": {
+      "en": "A delay is not ruled out.",
+      "es": "No está descartado un retraso."
+     }
+    },
+    {
+     "w": "die Hoffnung dämpfen",
+     "tr": {
+      "en": "to dampen hopes",
+      "es": "reducir las esperanzas"
+     },
+     "ex": "Der Regen dämpft die Hoffnung auf ein Picknick.",
+     "xt": {
+      "en": "The rain dampens hopes of a picnic.",
+      "es": "La lluvia reduce las esperanzas de un pícnic."
+     }
+    }
+   ]
+  },
   {
    "id": "n-2026-12-20-a1",
    "date": "2026-12-20",
