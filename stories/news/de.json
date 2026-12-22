@@ -1,6 +1,812 @@
 {
- "v": "2026-12-21",
+ "v": "2026-12-22",
  "stories": [
+  {
+   "id": "n-2026-12-22-a1",
+   "date": "2026-12-22",
+   "lv": "A1",
+   "pal": "zuzu",
+   "title": {
+    "de": "Sternschnuppen am Abend",
+    "en": "Shooting stars in the evening",
+    "es": "Estrellas fugaces por la noche"
+   },
+   "s": [
+    {
+     "de": "Heute Abend gibt es Sternschnuppen am Himmel.",
+     "tr": {
+      "en": "Tonight there are shooting stars in the sky.",
+      "es": "Esta noche hay estrellas fugaces en el cielo."
+     }
+    },
+    {
+     "de": "Sie heißen Ursiden.",
+     "tr": {
+      "en": "They are called the Ursids.",
+      "es": "Se llaman las Úrsidas."
+     }
+    },
+    {
+     "de": "Der beste Moment ist um 23 Uhr.",
+     "tr": {
+      "en": "The best moment is at 11 pm.",
+      "es": "El mejor momento es a las 23 horas."
+     }
+    },
+    {
+     "de": "Man sieht aber nur wenige Sternschnuppen.",
+     "tr": {
+      "en": "But you only see a few shooting stars.",
+      "es": "Pero solo se ven pocas estrellas fugaces."
+     },
+     "p": 1
+    },
+    {
+     "de": "Vielleicht sind es fünf in einer Stunde.",
+     "tr": {
+      "en": "Maybe there are five in one hour.",
+      "es": "Quizás son cinco en una hora."
+     }
+    },
+    {
+     "de": "Der Mond ist sehr hell.",
+     "tr": {
+      "en": "The moon is very bright.",
+      "es": "La luna está muy brillante."
+     }
+    },
+    {
+     "de": "Am 24. Dezember ist Vollmond.",
+     "tr": {
+      "en": "On 24 December there is a full moon.",
+      "es": "El 24 de diciembre hay luna llena."
+     }
+    },
+    {
+     "de": "Geh an einen dunklen Ort.",
+     "tr": {
+      "en": "Go to a dark place.",
+      "es": "Ve a un lugar oscuro."
+     },
+     "p": 1
+    },
+    {
+     "de": "Zieh eine warme Jacke an.",
+     "tr": {
+      "en": "Put on a warm jacket.",
+      "es": "Ponte una chaqueta de abrigo."
+     }
+    },
+    {
+     "de": "Und schau nicht auf dein Handy!",
+     "tr": {
+      "en": "And don't look at your phone!",
+      "es": "¡Y no mires tu móvil!"
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Was gibt es heute Abend am Himmel?",
+     "tr": {
+      "en": "What is in the sky tonight?",
+      "es": "¿Qué hay esta noche en el cielo?"
+     },
+     "o": [
+      {
+       "de": "einen Regenbogen",
+       "tr": {
+        "en": "a rainbow",
+        "es": "un arcoíris"
+       }
+      },
+      {
+       "de": "Sternschnuppen",
+       "tr": {
+        "en": "shooting stars",
+        "es": "estrellas fugaces"
+       }
+      },
+      {
+       "de": "ein Feuerwerk",
+       "tr": {
+        "en": "fireworks",
+        "es": "fuegos artificiales"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wann ist der beste Moment?",
+     "tr": {
+      "en": "When is the best moment?",
+      "es": "¿Cuándo es el mejor momento?"
+     },
+     "o": [
+      {
+       "de": "um 23 Uhr",
+       "tr": {
+        "en": "at 11 pm",
+        "es": "a las 23 horas"
+       }
+      },
+      {
+       "de": "um 8 Uhr",
+       "tr": {
+        "en": "at 8 am",
+        "es": "a las 8 horas"
+       }
+      },
+      {
+       "de": "um 12 Uhr",
+       "tr": {
+        "en": "at 12 noon",
+        "es": "a las 12 horas"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie ist der Mond?",
+     "tr": {
+      "en": "What is the moon like?",
+      "es": "¿Cómo está la luna?"
+     },
+     "o": [
+      {
+       "de": "sehr dunkel",
+       "tr": {
+        "en": "very dark",
+        "es": "muy oscura"
+       }
+      },
+      {
+       "de": "sehr klein",
+       "tr": {
+        "en": "very small",
+        "es": "muy pequeña"
+       }
+      },
+      {
+       "de": "sehr hell",
+       "tr": {
+        "en": "very bright",
+        "es": "muy brillante"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wohin soll man gehen?",
+     "tr": {
+      "en": "Where should you go?",
+      "es": "¿Adónde hay que ir?"
+     },
+     "o": [
+      {
+       "de": "in die Stadt",
+       "tr": {
+        "en": "into the city",
+        "es": "a la ciudad"
+       }
+      },
+      {
+       "de": "an einen dunklen Ort",
+       "tr": {
+        "en": "to a dark place",
+        "es": "a un lugar oscuro"
+       }
+      },
+      {
+       "de": "ins Kino",
+       "tr": {
+        "en": "to the cinema",
+        "es": "al cine"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Sternschnuppe",
+     "tr": {
+      "en": "shooting star",
+      "es": "la estrella fugaz"
+     },
+     "ex": "Ich sehe eine Sternschnuppe!",
+     "xt": {
+      "en": "I see a shooting star!",
+      "es": "¡Veo una estrella fugaz!"
+     }
+    },
+    {
+     "w": "hell",
+     "tr": {
+      "en": "bright",
+      "es": "brillante, claro"
+     },
+     "ex": "Die Lampe ist sehr hell.",
+     "xt": {
+      "en": "The lamp is very bright.",
+      "es": "La lámpara es muy brillante."
+     }
+    },
+    {
+     "w": "dunkel",
+     "tr": {
+      "en": "dark",
+      "es": "oscuro"
+     },
+     "ex": "Im Winter ist es früh dunkel.",
+     "xt": {
+      "en": "In winter it gets dark early.",
+      "es": "En invierno oscurece temprano."
+     }
+    },
+    {
+     "w": "der Vollmond",
+     "tr": {
+      "en": "full moon",
+      "es": "la luna llena"
+     },
+     "ex": "Heute ist Vollmond.",
+     "xt": {
+      "en": "Today there is a full moon.",
+      "es": "Hoy hay luna llena."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "Planetarium Hamburg",
+     "u": "https://www.planetarium-hamburg.de/de/aktuelles/details/sternenhimmel-2612"
+    },
+    {
+     "n": "echo24",
+     "u": "https://www.echo24.de/welt/ursiden-2026-sternschnuppen-hoehepunkt-im-dezember-beobachten-zr-94648114.html"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-22-a2",
+   "date": "2026-12-22",
+   "lv": "A2",
+   "pal": "zuzu",
+   "title": {
+    "de": "Die letzten Sternschnuppen des Jahres",
+    "en": "The last shooting stars of the year",
+    "es": "Las últimas estrellas fugaces del año"
+   },
+   "s": [
+    {
+     "de": "Heute Nacht haben die Ursiden ihren Höhepunkt.",
+     "tr": {
+      "en": "Tonight the Ursids reach their peak.",
+      "es": "Esta noche las Úrsidas llegan a su punto máximo."
+     }
+    },
+    {
+     "de": "Das ist der letzte Sternschnuppen-Regen in diesem Jahr.",
+     "tr": {
+      "en": "That is the last meteor shower this year.",
+      "es": "Es la última lluvia de estrellas de este año."
+     }
+    },
+    {
+     "de": "Am meisten kann man gegen 23 Uhr sehen.",
+     "tr": {
+      "en": "You can see the most around 11 pm.",
+      "es": "Se pueden ver más hacia las 23 horas."
+     }
+    },
+    {
+     "de": "Die Sternschnuppen kommen scheinbar aus dem Sternbild Kleiner Bär.",
+     "tr": {
+      "en": "The shooting stars seem to come from the constellation Little Bear.",
+      "es": "Las estrellas fugaces parecen venir de la constelación de la Osa Menor."
+     },
+     "p": 1
+    },
+    {
+     "de": "In Deutschland sieht man aber nur etwa fünf pro Stunde.",
+     "tr": {
+      "en": "But in Germany you only see about five per hour.",
+      "es": "Pero en Alemania solo se ven unas cinco por hora."
+     }
+    },
+    {
+     "de": "Außerdem stört der helle Mond, denn am 24. Dezember ist Vollmond.",
+     "tr": {
+      "en": "The bright moon also gets in the way, because there is a full moon on 24 December.",
+      "es": "Además, la luna brillante molesta, porque el 24 de diciembre hay luna llena."
+     }
+    },
+    {
+     "de": "Experten empfehlen einen dunklen Ort ohne Lampen.",
+     "tr": {
+      "en": "Experts recommend a dark place without lamps.",
+      "es": "Los expertos recomiendan un lugar oscuro sin lámparas."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Augen brauchen etwa 20 Minuten, bis sie sich an die Dunkelheit gewöhnen.",
+     "tr": {
+      "en": "The eyes need about 20 minutes to get used to the dark.",
+      "es": "Los ojos necesitan unos 20 minutos para acostumbrarse a la oscuridad."
+     }
+    },
+    {
+     "de": "Warme Kleidung und ein heißer Tee helfen auch.",
+     "tr": {
+      "en": "Warm clothes and a hot tea help too.",
+      "es": "La ropa de abrigo y un té caliente también ayudan."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wann haben die Ursiden ihren Höhepunkt?",
+     "tr": {
+      "en": "When do the Ursids reach their peak?",
+      "es": "¿Cuándo llegan las Úrsidas a su punto máximo?"
+     },
+     "o": [
+      {
+       "de": "morgen früh",
+       "tr": {
+        "en": "tomorrow morning",
+        "es": "mañana por la mañana"
+       }
+      },
+      {
+       "de": "heute Nacht",
+       "tr": {
+        "en": "tonight",
+        "es": "esta noche"
+       }
+      },
+      {
+       "de": "am 24. Dezember",
+       "tr": {
+        "en": "on 24 December",
+        "es": "el 24 de diciembre"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie viele Sternschnuppen sieht man in Deutschland pro Stunde?",
+     "tr": {
+      "en": "How many shooting stars can you see per hour in Germany?",
+      "es": "¿Cuántas estrellas fugaces se ven por hora en Alemania?"
+     },
+     "o": [
+      {
+       "de": "etwa fünf",
+       "tr": {
+        "en": "about five",
+        "es": "unas cinco"
+       }
+      },
+      {
+       "de": "etwa fünfzig",
+       "tr": {
+        "en": "about fifty",
+        "es": "unas cincuenta"
+       }
+      },
+      {
+       "de": "etwa hundert",
+       "tr": {
+        "en": "about a hundred",
+        "es": "unas cien"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was stört beim Beobachten?",
+     "tr": {
+      "en": "What gets in the way when watching?",
+      "es": "¿Qué molesta al observar?"
+     },
+     "o": [
+      {
+       "de": "der Regen",
+       "tr": {
+        "en": "the rain",
+        "es": "la lluvia"
+       }
+      },
+      {
+       "de": "der Lärm in der Stadt",
+       "tr": {
+        "en": "the noise in the city",
+        "es": "el ruido de la ciudad"
+       }
+      },
+      {
+       "de": "der helle Mond",
+       "tr": {
+        "en": "the bright moon",
+        "es": "la luna brillante"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie lange brauchen die Augen für die Dunkelheit?",
+     "tr": {
+      "en": "How long do the eyes need for the dark?",
+      "es": "¿Cuánto tiempo necesitan los ojos para la oscuridad?"
+     },
+     "o": [
+      {
+       "de": "zwei Minuten",
+       "tr": {
+        "en": "two minutes",
+        "es": "dos minutos"
+       }
+      },
+      {
+       "de": "etwa 20 Minuten",
+       "tr": {
+        "en": "about 20 minutes",
+        "es": "unos 20 minutos"
+       }
+      },
+      {
+       "de": "zwei Stunden",
+       "tr": {
+        "en": "two hours",
+        "es": "dos horas"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Höhepunkt",
+     "tr": {
+      "en": "peak, high point",
+      "es": "el punto culminante"
+     },
+     "ex": "Das Konzert war der Höhepunkt des Abends.",
+     "xt": {
+      "en": "The concert was the high point of the evening.",
+      "es": "El concierto fue el punto culminante de la noche."
+     }
+    },
+    {
+     "w": "das Sternbild",
+     "tr": {
+      "en": "constellation",
+      "es": "la constelación"
+     },
+     "ex": "Der Orion ist ein bekanntes Sternbild.",
+     "xt": {
+      "en": "Orion is a well-known constellation.",
+      "es": "Orión es una constelación conocida."
+     }
+    },
+    {
+     "w": "stören",
+     "tr": {
+      "en": "to disturb, to get in the way",
+      "es": "molestar"
+     },
+     "ex": "Das Licht stört mich beim Schlafen.",
+     "xt": {
+      "en": "The light disturbs me when I sleep.",
+      "es": "La luz me molesta al dormir."
+     }
+    },
+    {
+     "w": "sich gewöhnen an",
+     "tr": {
+      "en": "to get used to",
+      "es": "acostumbrarse a"
+     },
+     "ex": "Ich gewöhne mich langsam an den Winter.",
+     "xt": {
+      "en": "I am slowly getting used to winter.",
+      "es": "Me estoy acostumbrando poco a poco al invierno."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "Planetarium Hamburg",
+     "u": "https://www.planetarium-hamburg.de/de/aktuelles/details/sternenhimmel-2612"
+    },
+    {
+     "n": "echo24",
+     "u": "https://www.echo24.de/welt/ursiden-2026-sternschnuppen-hoehepunkt-im-dezember-beobachten-zr-94648114.html"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-22-b1",
+   "date": "2026-12-22",
+   "lv": "B1",
+   "pal": "zuzu",
+   "title": {
+    "de": "Ursiden: Sternschnuppen kurz vor Weihnachten",
+    "en": "Ursids: shooting stars just before Christmas",
+    "es": "Úrsidas: estrellas fugaces justo antes de Navidad"
+   },
+   "s": [
+    {
+     "de": "Am Dienstagabend, dem 22. Dezember, erreicht der Meteorstrom der Ursiden seinen Höhepunkt.",
+     "tr": {
+      "en": "On Tuesday evening, 22 December, the Ursid meteor shower reaches its peak.",
+      "es": "El martes por la noche, 22 de diciembre, la lluvia de meteoros de las Úrsidas alcanza su punto máximo."
+     }
+    },
+    {
+     "de": "Laut der Internationalen Meteor-Organisation liegt das Maximum gegen 23 Uhr.",
+     "tr": {
+      "en": "According to the International Meteor Organization, the maximum is around 11 pm.",
+      "es": "Según la Organización Internacional de Meteoros, el máximo es hacia las 23 horas."
+     }
+    },
+    {
+     "de": "Sichtbar sind die Ursiden schon seit dem 17. Dezember und noch bis zum 26. Dezember.",
+     "tr": {
+      "en": "The Ursids have been visible since 17 December and will be until 26 December.",
+      "es": "Las Úrsidas son visibles desde el 17 de diciembre y lo serán hasta el 26 de diciembre."
+     }
+    },
+    {
+     "de": "Die Sternschnuppen scheinen aus dem Sternbild Kleiner Bär zu kommen, zu dem auch der Polarstern gehört.",
+     "tr": {
+      "en": "The shooting stars seem to come from the constellation Little Bear, which the North Star also belongs to.",
+      "es": "Las estrellas fugaces parecen venir de la constelación de la Osa Menor, a la que también pertenece la Estrella Polar."
+     },
+     "p": 1
+    },
+    {
+     "de": "Selbst unter guten Bedingungen sieht man in Deutschland meist nur fünf bis zehn pro Stunde.",
+     "tr": {
+      "en": "Even in good conditions you usually only see five to ten per hour in Germany.",
+      "es": "Incluso en buenas condiciones, en Alemania normalmente solo se ven de cinco a diez por hora."
+     }
+    },
+    {
+     "de": "Dieses Jahr kommt ein Problem hinzu: Der Mond ist fast voll und macht den Himmel hell.",
+     "tr": {
+      "en": "This year there is an extra problem: the moon is almost full and makes the sky bright.",
+      "es": "Este año hay un problema más: la luna está casi llena y hace que el cielo esté claro."
+     }
+    },
+    {
+     "de": "Am 24. Dezember steht dann ein besonders großer Vollmond am Himmel, ein sogenannter Supermond.",
+     "tr": {
+      "en": "On 24 December an especially large full moon will be in the sky, a so-called supermoon.",
+      "es": "El 24 de diciembre habrá en el cielo una luna llena especialmente grande, una llamada superluna."
+     }
+    },
+    {
+     "de": "Wer trotzdem schauen möchte, sollte einen dunklen Ort ohne Straßenlampen suchen.",
+     "tr": {
+      "en": "Anyone who still wants to watch should look for a dark place without street lights.",
+      "es": "Quien quiera mirar de todos modos debería buscar un lugar oscuro sin farolas."
+     },
+     "p": 1
+    },
+    {
+     "de": "Am besten stellt man sich so hin, dass ein Haus oder Baum den Mond verdeckt.",
+     "tr": {
+      "en": "It is best to stand so that a house or tree hides the moon.",
+      "es": "Lo mejor es colocarse de modo que una casa o un árbol tape la luna."
+     }
+    },
+    {
+     "de": "Außerdem brauchen die Augen etwa 20 Minuten, um sich an die Dunkelheit zu gewöhnen.",
+     "tr": {
+      "en": "Also, the eyes need about 20 minutes to get used to the dark.",
+      "es": "Además, los ojos necesitan unos 20 minutos para acostumbrarse a la oscuridad."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wann erreichen die Ursiden ihren Höhepunkt?",
+     "tr": {
+      "en": "When do the Ursids reach their peak?",
+      "es": "¿Cuándo alcanzan las Úrsidas su punto máximo?"
+     },
+     "o": [
+      {
+       "de": "am 17. Dezember am Morgen",
+       "tr": {
+        "en": "on the morning of 17 December",
+        "es": "el 17 de diciembre por la mañana"
+       }
+      },
+      {
+       "de": "am 26. Dezember um Mitternacht",
+       "tr": {
+        "en": "on 26 December at midnight",
+        "es": "el 26 de diciembre a medianoche"
+       }
+      },
+      {
+       "de": "am Dienstagabend gegen 23 Uhr",
+       "tr": {
+        "en": "on Tuesday evening around 11 pm",
+        "es": "el martes por la noche hacia las 23 horas"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Aus welchem Sternbild scheinen die Sternschnuppen zu kommen?",
+     "tr": {
+      "en": "Which constellation do the shooting stars seem to come from?",
+      "es": "¿De qué constelación parecen venir las estrellas fugaces?"
+     },
+     "o": [
+      {
+       "de": "aus dem Kleinen Bären",
+       "tr": {
+        "en": "from the Little Bear",
+        "es": "de la Osa Menor"
+       }
+      },
+      {
+       "de": "aus dem Orion",
+       "tr": {
+        "en": "from Orion",
+        "es": "de Orión"
+       }
+      },
+      {
+       "de": "aus dem Großen Hund",
+       "tr": {
+        "en": "from the Great Dog",
+        "es": "del Can Mayor"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Welches Problem gibt es dieses Jahr?",
+     "tr": {
+      "en": "What problem is there this year?",
+      "es": "¿Qué problema hay este año?"
+     },
+     "o": [
+      {
+       "de": "Die Ursiden sind schon vorbei.",
+       "tr": {
+        "en": "The Ursids are already over.",
+        "es": "Las Úrsidas ya han pasado."
+       }
+      },
+      {
+       "de": "Der Mond ist fast voll.",
+       "tr": {
+        "en": "The moon is almost full.",
+        "es": "La luna está casi llena."
+       }
+      },
+      {
+       "de": "Es gibt keine Sterne.",
+       "tr": {
+        "en": "There are no stars.",
+        "es": "No hay estrellas."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie lange brauchen die Augen, um sich an die Dunkelheit zu gewöhnen?",
+     "tr": {
+      "en": "How long do the eyes need to get used to the dark?",
+      "es": "¿Cuánto tiempo necesitan los ojos para acostumbrarse a la oscuridad?"
+     },
+     "o": [
+      {
+       "de": "etwa fünf Minuten",
+       "tr": {
+        "en": "about five minutes",
+        "es": "unos cinco minutos"
+       }
+      },
+      {
+       "de": "etwa eine Stunde",
+       "tr": {
+        "en": "about an hour",
+        "es": "alrededor de una hora"
+       }
+      },
+      {
+       "de": "etwa 20 Minuten",
+       "tr": {
+        "en": "about 20 minutes",
+        "es": "unos 20 minutos"
+       }
+      }
+     ],
+     "ok": 2
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Meteorstrom",
+     "tr": {
+      "en": "meteor shower",
+      "es": "la lluvia de meteoros"
+     },
+     "ex": "Im August gibt es einen bekannten Meteorstrom.",
+     "xt": {
+      "en": "There is a well-known meteor shower in August.",
+      "es": "En agosto hay una lluvia de meteoros conocida."
+     }
+    },
+    {
+     "w": "die Bedingung",
+     "tr": {
+      "en": "condition",
+      "es": "la condición"
+     },
+     "ex": "Bei guten Bedingungen sieht man viele Sterne.",
+     "xt": {
+      "en": "In good conditions you can see many stars.",
+      "es": "En buenas condiciones se ven muchas estrellas."
+     }
+    },
+    {
+     "w": "verdecken",
+     "tr": {
+      "en": "to cover, to hide",
+      "es": "tapar, ocultar"
+     },
+     "ex": "Eine Wolke verdeckt die Sonne.",
+     "xt": {
+      "en": "A cloud is covering the sun.",
+      "es": "Una nube tapa el sol."
+     }
+    },
+    {
+     "w": "trotzdem",
+     "tr": {
+      "en": "nevertheless, still",
+      "es": "aun así"
+     },
+     "ex": "Es ist kalt, trotzdem gehe ich spazieren.",
+     "xt": {
+      "en": "It is cold, but I am still going for a walk.",
+      "es": "Hace frío; aun así, salgo a pasear."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "Planetarium Hamburg",
+     "u": "https://www.planetarium-hamburg.de/de/aktuelles/details/sternenhimmel-2612"
+    },
+    {
+     "n": "echo24",
+     "u": "https://www.echo24.de/welt/ursiden-2026-sternschnuppen-hoehepunkt-im-dezember-beobachten-zr-94648114.html"
+    }
+   ]
+  },
   {
    "id": "n-2026-12-21-a1",
    "date": "2026-12-21",
