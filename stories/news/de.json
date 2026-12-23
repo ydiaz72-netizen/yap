@@ -1,6 +1,810 @@
 {
- "v": "2026-12-22",
+ "v": "2026-12-23",
  "stories": [
+  {
+   "id": "n-2026-12-23-a1",
+   "date": "2026-12-23",
+   "lv": "A1",
+   "pal": "rosa",
+   "title": {
+    "de": "Ein Sender sagt Tschüss",
+    "en": "A TV channel says goodbye",
+    "es": "Un canal se despide"
+   },
+   "s": [
+    {
+     "de": "Heute ist der letzte Tag von tagesschau24.",
+     "tr": {
+      "en": "Today is the last day of tagesschau24.",
+      "es": "Hoy es el último día de tagesschau24."
+     }
+    },
+    {
+     "de": "Das ist ein Fernsehsender mit Nachrichten.",
+     "tr": {
+      "en": "It is a TV channel with news.",
+      "es": "Es un canal de televisión con noticias."
+     }
+    },
+    {
+     "de": "Kurz vor Mitternacht ist Schluss.",
+     "tr": {
+      "en": "Shortly before midnight it is over.",
+      "es": "Poco antes de la medianoche se acaba."
+     }
+    },
+    {
+     "de": "Der Sender ist fast 30 Jahre alt.",
+     "tr": {
+      "en": "The channel is almost 30 years old.",
+      "es": "El canal tiene casi 30 años."
+     },
+     "p": 1
+    },
+    {
+     "de": "ARD und ZDF sollen weniger Sender haben.",
+     "tr": {
+      "en": "ARD and ZDF are supposed to have fewer channels.",
+      "es": "ARD y ZDF deben tener menos canales."
+     }
+    },
+    {
+     "de": "Das ist eine neue Regel.",
+     "tr": {
+      "en": "That is a new rule.",
+      "es": "Es una nueva regla."
+     }
+    },
+    {
+     "de": "Auch ONE und ARD alpha enden bald.",
+     "tr": {
+      "en": "ONE and ARD alpha are also ending soon.",
+      "es": "ONE y ARD alpha también terminan pronto."
+     }
+    },
+    {
+     "de": "Die Tagesschau gibt es aber weiter.",
+     "tr": {
+      "en": "But the Tagesschau news show continues.",
+      "es": "Pero el noticiero Tagesschau sigue existiendo."
+     },
+     "p": 1
+    },
+    {
+     "de": "Du siehst sie im Ersten und in der App.",
+     "tr": {
+      "en": "You can watch it on Das Erste and in the app.",
+      "es": "Lo puedes ver en Das Erste y en la app."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wann ist der letzte Tag von tagesschau24?",
+     "tr": {
+      "en": "When is the last day of tagesschau24?",
+      "es": "¿Cuándo es el último día de tagesschau24?"
+     },
+     "o": [
+      {
+       "de": "am 31. Dezember",
+       "tr": {
+        "en": "on 31 December",
+        "es": "el 31 de diciembre"
+       }
+      },
+      {
+       "de": "heute",
+       "tr": {
+        "en": "today",
+        "es": "hoy"
+       }
+      },
+      {
+       "de": "morgen",
+       "tr": {
+        "en": "tomorrow",
+        "es": "mañana"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie alt ist der Sender?",
+     "tr": {
+      "en": "How old is the channel?",
+      "es": "¿Cuántos años tiene el canal?"
+     },
+     "o": [
+      {
+       "de": "fast 30 Jahre",
+       "tr": {
+        "en": "almost 30 years",
+        "es": "casi 30 años"
+       }
+      },
+      {
+       "de": "fast 10 Jahre",
+       "tr": {
+        "en": "almost 10 years",
+        "es": "casi 10 años"
+       }
+      },
+      {
+       "de": "fast 50 Jahre",
+       "tr": {
+        "en": "almost 50 years",
+        "es": "casi 50 años"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Welche Sender enden auch bald?",
+     "tr": {
+      "en": "Which channels are also ending soon?",
+      "es": "¿Qué canales terminan también pronto?"
+     },
+     "o": [
+      {
+       "de": "ZDF und Das Erste",
+       "tr": {
+        "en": "ZDF and Das Erste",
+        "es": "ZDF y Das Erste"
+       }
+      },
+      {
+       "de": "phoenix und KiKA",
+       "tr": {
+        "en": "phoenix and KiKA",
+        "es": "phoenix y KiKA"
+       }
+      },
+      {
+       "de": "ONE und ARD alpha",
+       "tr": {
+        "en": "ONE and ARD alpha",
+        "es": "ONE y ARD alpha"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wo siehst du die Tagesschau weiter?",
+     "tr": {
+      "en": "Where can you still watch the Tagesschau?",
+      "es": "¿Dónde puedes seguir viendo la Tagesschau?"
+     },
+     "o": [
+      {
+       "de": "nur im Radio",
+       "tr": {
+        "en": "only on the radio",
+        "es": "solo en la radio"
+       }
+      },
+      {
+       "de": "im Ersten und in der App",
+       "tr": {
+        "en": "on Das Erste and in the app",
+        "es": "en Das Erste y en la app"
+       }
+      },
+      {
+       "de": "gar nicht mehr",
+       "tr": {
+        "en": "not at all any more",
+        "es": "ya en ningún sitio"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Sender",
+     "tr": {
+      "en": "channel, station",
+      "es": "el canal, la emisora"
+     },
+     "ex": "Mein Lieblingssender zeigt viele Filme.",
+     "xt": {
+      "en": "My favourite channel shows lots of films.",
+      "es": "Mi canal favorito pone muchas películas."
+     }
+    },
+    {
+     "w": "die Nachrichten",
+     "tr": {
+      "en": "the news",
+      "es": "las noticias"
+     },
+     "ex": "Ich sehe jeden Abend die Nachrichten.",
+     "xt": {
+      "en": "I watch the news every evening.",
+      "es": "Veo las noticias todas las noches."
+     }
+    },
+    {
+     "w": "der Schluss",
+     "tr": {
+      "en": "the end",
+      "es": "el final"
+     },
+     "ex": "Um zehn Uhr ist Schluss.",
+     "xt": {
+      "en": "At ten o'clock it's over.",
+      "es": "A las diez se acaba."
+     }
+    },
+    {
+     "w": "die Regel",
+     "tr": {
+      "en": "the rule",
+      "es": "la regla"
+     },
+     "ex": "Das ist eine wichtige Regel.",
+     "xt": {
+      "en": "That is an important rule.",
+      "es": "Es una regla importante."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "fernsehserien.de",
+     "u": "https://www.fernsehserien.de/news/noch-vor-weihnachten-an-diesem-tag-stellt-tagesschau24-den-sendebetrieb-ein"
+    },
+    {
+     "n": "netzwelt",
+     "u": "https://www.netzwelt.de/news/262405-nur-noch-mittwoch-tagesschau24-abgeschaltetso-empfangt-nachrichten.html"
+    },
+    {
+     "n": "TECHBOOK",
+     "u": "https://www.techbook.de/streaming/programm/ard-zdf-sender-eingestellt-2026"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-23-a2",
+   "date": "2026-12-23",
+   "lv": "A2",
+   "pal": "rosa",
+   "title": {
+    "de": "Letzter Sendetag für tagesschau24",
+    "en": "Last day on air for tagesschau24",
+    "es": "Último día de emisión de tagesschau24"
+   },
+   "s": [
+    {
+     "de": "Der Nachrichtensender tagesschau24 sendet heute zum letzten Mal.",
+     "tr": {
+      "en": "The news channel tagesschau24 is broadcasting today for the last time.",
+      "es": "El canal de noticias tagesschau24 emite hoy por última vez."
+     }
+    },
+    {
+     "de": "Am späten Abend laufen noch einmal die Tagesthemen und kurze Nachrichten.",
+     "tr": {
+      "en": "Late in the evening, the Tagesthemen and short news are shown one more time.",
+      "es": "A última hora de la noche se emiten una vez más los Tagesthemen y noticias breves."
+     }
+    },
+    {
+     "de": "Danach ist Schluss, eine Abschiedssendung gibt es nicht.",
+     "tr": {
+      "en": "After that it's over; there is no farewell show.",
+      "es": "Después se acaba; no hay programa de despedida."
+     }
+    },
+    {
+     "de": "Der Sender hat 1997 unter dem Namen EinsExtra begonnen.",
+     "tr": {
+      "en": "The channel started in 1997 under the name EinsExtra.",
+      "es": "El canal empezó en 1997 con el nombre EinsExtra."
+     },
+     "p": 1
+    },
+    {
+     "de": "Er muss schließen, weil es eine neue Regel für ARD und ZDF gibt.",
+     "tr": {
+      "en": "It has to close because there is a new rule for ARD and ZDF.",
+      "es": "Tiene que cerrar porque hay una nueva regla para ARD y ZDF."
+     }
+    },
+    {
+     "de": "Die Sender sollen weniger Fernsehkanäle haben und mehr zusammenarbeiten.",
+     "tr": {
+      "en": "The broadcasters are supposed to have fewer TV channels and work together more.",
+      "es": "Las cadenas deben tener menos canales de televisión y colaborar más."
+     }
+    },
+    {
+     "de": "Auch ONE und ARD alpha hören am 31. Dezember auf.",
+     "tr": {
+      "en": "ONE and ARD alpha also stop on 31 December.",
+      "es": "ONE y ARD alpha también terminan el 31 de diciembre."
+     }
+    },
+    {
+     "de": "Wer Nachrichten sehen möchte, hat trotzdem viele Möglichkeiten.",
+     "tr": {
+      "en": "Anyone who wants to watch the news still has many options.",
+      "es": "Quien quiera ver noticias sigue teniendo muchas opciones."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Tagesschau gibt es weiter im Ersten, online und in der App.",
+     "tr": {
+      "en": "The Tagesschau continues on Das Erste, online and in the app.",
+      "es": "La Tagesschau sigue en Das Erste, en internet y en la app."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Seit wann gibt es den Sender?",
+     "tr": {
+      "en": "Since when has the channel existed?",
+      "es": "¿Desde cuándo existe el canal?"
+     },
+     "o": [
+      {
+       "de": "seit 2007",
+       "tr": {
+        "en": "since 2007",
+        "es": "desde 2007"
+       }
+      },
+      {
+       "de": "seit 1987",
+       "tr": {
+        "en": "since 1987",
+        "es": "desde 1987"
+       }
+      },
+      {
+       "de": "seit 1997",
+       "tr": {
+        "en": "since 1997",
+        "es": "desde 1997"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie hieß der Sender am Anfang?",
+     "tr": {
+      "en": "What was the channel called at the start?",
+      "es": "¿Cómo se llamaba el canal al principio?"
+     },
+     "o": [
+      {
+       "de": "EinsExtra",
+       "tr": {
+        "en": "EinsExtra",
+        "es": "EinsExtra"
+       }
+      },
+      {
+       "de": "EinsPlus",
+       "tr": {
+        "en": "EinsPlus",
+        "es": "EinsPlus"
+       }
+      },
+      {
+       "de": "Tagesthemen",
+       "tr": {
+        "en": "Tagesthemen",
+        "es": "Tagesthemen"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Warum schließt der Sender?",
+     "tr": {
+      "en": "Why is the channel closing?",
+      "es": "¿Por qué cierra el canal?"
+     },
+     "o": [
+      {
+       "de": "Niemand schaut ihn mehr.",
+       "tr": {
+        "en": "Nobody watches it any more.",
+        "es": "Ya nadie lo ve."
+       }
+      },
+      {
+       "de": "Es gibt eine neue Regel für ARD und ZDF.",
+       "tr": {
+        "en": "There is a new rule for ARD and ZDF.",
+        "es": "Hay una nueva regla para ARD y ZDF."
+       }
+      },
+      {
+       "de": "Das Studio ist kaputt.",
+       "tr": {
+        "en": "The studio is broken.",
+        "es": "El estudio está roto."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Gibt es eine Abschiedssendung?",
+     "tr": {
+      "en": "Is there a farewell show?",
+      "es": "¿Hay un programa de despedida?"
+     },
+     "o": [
+      {
+       "de": "Ja, am Abend.",
+       "tr": {
+        "en": "Yes, in the evening.",
+        "es": "Sí, por la noche."
+       }
+      },
+      {
+       "de": "Ja, am 31. Dezember.",
+       "tr": {
+        "en": "Yes, on 31 December.",
+        "es": "Sí, el 31 de diciembre."
+       }
+      },
+      {
+       "de": "Nein.",
+       "tr": {
+        "en": "No.",
+        "es": "No."
+       }
+      }
+     ],
+     "ok": 2
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Nachrichtensender",
+     "tr": {
+      "en": "news channel",
+      "es": "el canal de noticias"
+     },
+     "ex": "Im Hotel läuft ein Nachrichtensender.",
+     "xt": {
+      "en": "A news channel is on in the hotel.",
+      "es": "En el hotel está puesto un canal de noticias."
+     }
+    },
+    {
+     "w": "zum letzten Mal",
+     "tr": {
+      "en": "for the last time",
+      "es": "por última vez"
+     },
+     "ex": "Wir sehen uns heute zum letzten Mal vor den Ferien.",
+     "xt": {
+      "en": "We are seeing each other today for the last time before the holidays.",
+      "es": "Hoy nos vemos por última vez antes de las vacaciones."
+     }
+    },
+    {
+     "w": "zusammenarbeiten",
+     "tr": {
+      "en": "to work together",
+      "es": "colaborar"
+     },
+     "ex": "Die zwei Firmen wollen zusammenarbeiten.",
+     "xt": {
+      "en": "The two companies want to work together.",
+      "es": "Las dos empresas quieren colaborar."
+     }
+    },
+    {
+     "w": "die Möglichkeit",
+     "tr": {
+      "en": "option, possibility",
+      "es": "la posibilidad, la opción"
+     },
+     "ex": "Es gibt viele Möglichkeiten, Deutsch zu lernen.",
+     "xt": {
+      "en": "There are many ways to learn German.",
+      "es": "Hay muchas posibilidades de aprender alemán."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "fernsehserien.de",
+     "u": "https://www.fernsehserien.de/news/noch-vor-weihnachten-an-diesem-tag-stellt-tagesschau24-den-sendebetrieb-ein"
+    },
+    {
+     "n": "netzwelt",
+     "u": "https://www.netzwelt.de/news/262405-nur-noch-mittwoch-tagesschau24-abgeschaltetso-empfangt-nachrichten.html"
+    },
+    {
+     "n": "TECHBOOK",
+     "u": "https://www.techbook.de/streaming/programm/ard-zdf-sender-eingestellt-2026"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-23-b1",
+   "date": "2026-12-23",
+   "lv": "B1",
+   "pal": "rosa",
+   "title": {
+    "de": "Abschied vor Weihnachten: tagesschau24 stellt den Sendebetrieb ein",
+    "en": "Goodbye before Christmas: tagesschau24 goes off the air",
+    "es": "Despedida antes de Navidad: tagesschau24 deja de emitir"
+   },
+   "s": [
+    {
+     "de": "Der ARD-Nachrichtensender tagesschau24 stellt heute, am 23. Dezember, seinen Sendebetrieb ein.",
+     "tr": {
+      "en": "The ARD news channel tagesschau24 goes off the air today, 23 December.",
+      "es": "El canal de noticias de ARD tagesschau24 deja de emitir hoy, 23 de diciembre."
+     }
+    },
+    {
+     "de": "Ursprünglich war der 31. Dezember als letzter Tag geplant, doch die ARD hat den Termin vorgezogen.",
+     "tr": {
+      "en": "Originally 31 December was planned as the last day, but ARD brought the date forward.",
+      "es": "Originalmente el 31 de diciembre estaba previsto como último día, pero ARD adelantó la fecha."
+     }
+    },
+    {
+     "de": "Nach den Tagesthemen und einer kurzen Nachrichtensendung ist kurz vor Mitternacht endgültig Schluss.",
+     "tr": {
+      "en": "After the Tagesthemen and a short news bulletin, it ends for good shortly before midnight.",
+      "es": "Tras los Tagesthemen y un breve boletín de noticias, se acaba definitivamente poco antes de la medianoche."
+     }
+    },
+    {
+     "de": "Grund ist der Reformstaatsvertrag, der seit Dezember 2025 für die öffentlich-rechtlichen Sender gilt.",
+     "tr": {
+      "en": "The reason is the reform treaty that has applied to the public broadcasters since December 2025.",
+      "es": "El motivo es el tratado de reforma que rige para las cadenas públicas desde diciembre de 2025."
+     },
+     "p": 1
+    },
+    {
+     "de": "Er verlangt, dass ARD und ZDF weniger lineare Kanäle betreiben und mehr Angebote gemeinsam machen.",
+     "tr": {
+      "en": "It requires ARD and ZDF to run fewer linear channels and to produce more content together.",
+      "es": "Exige que ARD y ZDF operen menos canales lineales y hagan más contenidos en común."
+     }
+    },
+    {
+     "de": "Deshalb enden zum Jahreswechsel auch ONE und ARD alpha, während ZDFinfo und ZDFneo gemeinsame Sender werden.",
+     "tr": {
+      "en": "That is why ONE and ARD alpha also end at the turn of the year, while ZDFinfo and ZDFneo become joint channels.",
+      "es": "Por eso ONE y ARD alpha también terminan con el cambio de año, mientras que ZDFinfo y ZDFneo pasan a ser canales conjuntos."
+     }
+    },
+    {
+     "de": "tagesschau24 war fast 30 Jahre auf Sendung und startete 1997 unter dem Namen EinsExtra.",
+     "tr": {
+      "en": "tagesschau24 was on air for almost 30 years and started in 1997 under the name EinsExtra.",
+      "es": "tagesschau24 estuvo en antena casi 30 años y empezó en 1997 con el nombre EinsExtra."
+     },
+     "p": 1
+    },
+    {
+     "de": "Einen direkten Nachfolger im Fernsehen gibt es nicht, aber die Nachrichten bleiben online und in der App verfügbar.",
+     "tr": {
+      "en": "There is no direct successor on TV, but the news remains available online and in the app.",
+      "es": "No hay un sucesor directo en la televisión, pero las noticias siguen disponibles en internet y en la app."
+     }
+    },
+    {
+     "de": "Für 2027 plant die ARD außerdem feste Live-Sendungen im Internet, zum Beispiel morgens, mittags und abends.",
+     "tr": {
+      "en": "For 2027, ARD is also planning regular live shows online, for example in the morning, at midday and in the evening.",
+      "es": "Para 2027, ARD planea además programas en directo fijos en internet, por ejemplo por la mañana, al mediodía y por la noche."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Welcher Tag war ursprünglich als letzter Sendetag geplant?",
+     "tr": {
+      "en": "Which day was originally planned as the last day on air?",
+      "es": "¿Qué día estaba previsto originalmente como último día de emisión?"
+     },
+     "o": [
+      {
+       "de": "der 24. Dezember",
+       "tr": {
+        "en": "24 December",
+        "es": "el 24 de diciembre"
+       }
+      },
+      {
+       "de": "der 31. Dezember",
+       "tr": {
+        "en": "31 December",
+        "es": "el 31 de diciembre"
+       }
+      },
+      {
+       "de": "der 1. Januar",
+       "tr": {
+        "en": "1 January",
+        "es": "el 1 de enero"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was verlangt der Reformstaatsvertrag?",
+     "tr": {
+      "en": "What does the reform treaty require?",
+      "es": "¿Qué exige el tratado de reforma?"
+     },
+     "o": [
+      {
+       "de": "mehr Werbung im Fernsehen",
+       "tr": {
+        "en": "more advertising on TV",
+        "es": "más publicidad en la televisión"
+       }
+      },
+      {
+       "de": "längere Nachrichtensendungen",
+       "tr": {
+        "en": "longer news programmes",
+        "es": "programas de noticias más largos"
+       }
+      },
+      {
+       "de": "weniger lineare Kanäle und mehr Zusammenarbeit",
+       "tr": {
+        "en": "fewer linear channels and more cooperation",
+        "es": "menos canales lineales y más colaboración"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was wird aus ZDFinfo und ZDFneo?",
+     "tr": {
+      "en": "What will happen to ZDFinfo and ZDFneo?",
+      "es": "¿Qué pasará con ZDFinfo y ZDFneo?"
+     },
+     "o": [
+      {
+       "de": "Sie werden gemeinsame Sender von ARD und ZDF.",
+       "tr": {
+        "en": "They become joint channels of ARD and ZDF.",
+        "es": "Pasan a ser canales conjuntos de ARD y ZDF."
+       }
+      },
+      {
+       "de": "Sie werden ebenfalls eingestellt.",
+       "tr": {
+        "en": "They are shut down as well.",
+        "es": "También se cierran."
+       }
+      },
+      {
+       "de": "Sie zeigen nur noch Nachrichten.",
+       "tr": {
+        "en": "They only show news from now on.",
+        "es": "Solo emitirán noticias."
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wo kann man die Nachrichten der Tagesschau weiterhin sehen?",
+     "tr": {
+      "en": "Where can you still watch the Tagesschau news?",
+      "es": "¿Dónde se pueden seguir viendo las noticias de la Tagesschau?"
+     },
+     "o": [
+      {
+       "de": "nur noch im Radio",
+       "tr": {
+        "en": "only on the radio",
+        "es": "solo en la radio"
+       }
+      },
+      {
+       "de": "online und in der App",
+       "tr": {
+        "en": "online and in the app",
+        "es": "en internet y en la app"
+       }
+      },
+      {
+       "de": "nur noch bei privaten Sendern",
+       "tr": {
+        "en": "only on private channels",
+        "es": "solo en canales privados"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "den Sendebetrieb einstellen",
+     "tr": {
+      "en": "to go off the air",
+      "es": "dejar de emitir"
+     },
+     "ex": "Der kleine Radiosender stellt im Januar den Sendebetrieb ein.",
+     "xt": {
+      "en": "The small radio station goes off the air in January.",
+      "es": "La pequeña emisora de radio deja de emitir en enero."
+     }
+    },
+    {
+     "w": "einen Termin vorziehen",
+     "tr": {
+      "en": "to bring a date forward",
+      "es": "adelantar una fecha"
+     },
+     "ex": "Wir haben das Treffen um eine Woche vorgezogen.",
+     "xt": {
+      "en": "We brought the meeting forward by a week.",
+      "es": "Adelantamos la reunión una semana."
+     }
+    },
+    {
+     "w": "der Nachfolger",
+     "tr": {
+      "en": "successor",
+      "es": "el sucesor"
+     },
+     "ex": "Das neue Handy ist der Nachfolger des alten Modells.",
+     "xt": {
+      "en": "The new phone is the successor of the old model.",
+      "es": "El nuevo móvil es el sucesor del modelo antiguo."
+     }
+    },
+    {
+     "w": "verfügbar",
+     "tr": {
+      "en": "available",
+      "es": "disponible"
+     },
+     "ex": "Die Serie ist ab Freitag in der Mediathek verfügbar.",
+     "xt": {
+      "en": "The series is available in the media library from Friday.",
+      "es": "La serie está disponible en la mediateca a partir del viernes."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "fernsehserien.de",
+     "u": "https://www.fernsehserien.de/news/noch-vor-weihnachten-an-diesem-tag-stellt-tagesschau24-den-sendebetrieb-ein"
+    },
+    {
+     "n": "netzwelt",
+     "u": "https://www.netzwelt.de/news/262405-nur-noch-mittwoch-tagesschau24-abgeschaltetso-empfangt-nachrichten.html"
+    },
+    {
+     "n": "TECHBOOK",
+     "u": "https://www.techbook.de/streaming/programm/ard-zdf-sender-eingestellt-2026"
+    }
+   ]
+  },
   {
    "id": "n-2026-12-22-a1",
    "date": "2026-12-22",
