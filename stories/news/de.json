@@ -1,6 +1,798 @@
 {
- "v": "2026-12-23",
+ "v": "2026-12-24",
  "stories": [
+  {
+   "id": "n-2026-12-24-a1",
+   "date": "2026-12-24",
+   "lv": "A1",
+   "pal": "pia",
+   "title": {
+    "de": "Blut spenden zu Weihnachten",
+    "en": "Donating blood at Christmas",
+    "es": "Donar sangre en Navidad"
+   },
+   "s": [
+    {
+     "de": "Das Rote Kreuz braucht im Winter mehr Blut.",
+     "tr": {
+      "en": "The Red Cross needs more blood in winter.",
+      "es": "La Cruz Roja necesita más sangre en invierno."
+     }
+    },
+    {
+     "de": "Viele Menschen sind jetzt erkältet.",
+     "tr": {
+      "en": "Many people have a cold right now.",
+      "es": "Mucha gente está resfriada ahora."
+     }
+    },
+    {
+     "de": "Mit einer Erkältung darf man kein Blut spenden.",
+     "tr": {
+      "en": "You must not donate blood when you have a cold.",
+      "es": "Con un resfriado no se puede donar sangre."
+     }
+    },
+    {
+     "de": "Zu Weihnachten machen viele Leute Urlaub.",
+     "tr": {
+      "en": "At Christmas many people go on holiday.",
+      "es": "En Navidad mucha gente se va de vacaciones."
+     },
+     "p": 1
+    },
+    {
+     "de": "Dann gehen sie nicht zur Blutspende.",
+     "tr": {
+      "en": "Then they do not go to donate blood.",
+      "es": "Entonces no van a donar sangre."
+     }
+    },
+    {
+     "de": "Blut ist aber nur 42 Tage gut.",
+     "tr": {
+      "en": "But blood only stays good for 42 days.",
+      "es": "Pero la sangre solo dura 42 días."
+     }
+    },
+    {
+     "de": "Kranke Menschen brauchen das Blut jeden Tag.",
+     "tr": {
+      "en": "Sick people need the blood every day.",
+      "es": "Las personas enfermas necesitan la sangre todos los días."
+     },
+     "p": 1
+    },
+    {
+     "de": "Auch Ärzte im Krankenhaus brauchen es für Operationen.",
+     "tr": {
+      "en": "Doctors in hospitals also need it for operations.",
+      "es": "Los médicos del hospital también la necesitan para operaciones."
+     }
+    },
+    {
+     "de": "Eine Blutspende ist wie ein Geschenk.",
+     "tr": {
+      "en": "A blood donation is like a gift.",
+      "es": "Una donación de sangre es como un regalo."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wann braucht das Rote Kreuz mehr Blut?",
+     "tr": {
+      "en": "When does the Red Cross need more blood?",
+      "es": "¿Cuándo necesita la Cruz Roja más sangre?"
+     },
+     "o": [
+      {
+       "de": "Im Sommer",
+       "tr": {
+        "en": "In summer",
+        "es": "En verano"
+       }
+      },
+      {
+       "de": "Im Winter",
+       "tr": {
+        "en": "In winter",
+        "es": "En invierno"
+       }
+      },
+      {
+       "de": "Im Frühling",
+       "tr": {
+        "en": "In spring",
+        "es": "En primavera"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wer darf kein Blut spenden?",
+     "tr": {
+      "en": "Who must not donate blood?",
+      "es": "¿Quién no puede donar sangre?"
+     },
+     "o": [
+      {
+       "de": "Menschen mit einer Erkältung",
+       "tr": {
+        "en": "People with a cold",
+        "es": "Personas con un resfriado"
+       }
+      },
+      {
+       "de": "Menschen mit einem Auto",
+       "tr": {
+        "en": "People with a car",
+        "es": "Personas con un coche"
+       }
+      },
+      {
+       "de": "Menschen mit einem Hund",
+       "tr": {
+        "en": "People with a dog",
+        "es": "Personas con un perro"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie lange ist Blut gut?",
+     "tr": {
+      "en": "How long does blood stay good?",
+      "es": "¿Cuánto tiempo dura la sangre?"
+     },
+     "o": [
+      {
+       "de": "12 Tage",
+       "tr": {
+        "en": "12 days",
+        "es": "12 días"
+       }
+      },
+      {
+       "de": "24 Tage",
+       "tr": {
+        "en": "24 days",
+        "es": "24 días"
+       }
+      },
+      {
+       "de": "42 Tage",
+       "tr": {
+        "en": "42 days",
+        "es": "42 días"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wer braucht das Blut?",
+     "tr": {
+      "en": "Who needs the blood?",
+      "es": "¿Quién necesita la sangre?"
+     },
+     "o": [
+      {
+       "de": "Tiere im Zoo",
+       "tr": {
+        "en": "Animals in the zoo",
+        "es": "Los animales del zoo"
+       }
+      },
+      {
+       "de": "Kranke Menschen",
+       "tr": {
+        "en": "Sick people",
+        "es": "Las personas enfermas"
+       }
+      },
+      {
+       "de": "Kinder in der Schule",
+       "tr": {
+        "en": "Children at school",
+        "es": "Los niños en la escuela"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "das Blut",
+     "tr": {
+      "en": "blood",
+      "es": "la sangre"
+     },
+     "ex": "Das Blut ist rot.",
+     "xt": {
+      "en": "Blood is red.",
+      "es": "La sangre es roja."
+     }
+    },
+    {
+     "w": "die Erkältung",
+     "tr": {
+      "en": "cold (illness)",
+      "es": "el resfriado"
+     },
+     "ex": "Ich habe eine Erkältung.",
+     "xt": {
+      "en": "I have a cold.",
+      "es": "Tengo un resfriado."
+     }
+    },
+    {
+     "w": "das Krankenhaus",
+     "tr": {
+      "en": "hospital",
+      "es": "el hospital"
+     },
+     "ex": "Das Krankenhaus ist in der Stadt.",
+     "xt": {
+      "en": "The hospital is in the town.",
+      "es": "El hospital está en la ciudad."
+     }
+    },
+    {
+     "w": "spenden",
+     "tr": {
+      "en": "to donate",
+      "es": "donar"
+     },
+     "ex": "Wir spenden Geld für die Schule.",
+     "xt": {
+      "en": "We donate money for the school.",
+      "es": "Donamos dinero para la escuela."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "evangelisch.de (epd)",
+     "u": "https://www.evangelisch.de/inhalte/262281/23-12-2026/drk-ruft-zu-blutspenden-um-die-feiertage-auf"
+    },
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/newsticker/schlagzeilen-100.html"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-24-a2",
+   "date": "2026-12-24",
+   "lv": "A2",
+   "pal": "pia",
+   "title": {
+    "de": "Das Rote Kreuz bittet um Blutspenden",
+    "en": "The Red Cross asks for blood donations",
+    "es": "La Cruz Roja pide donaciones de sangre"
+   },
+   "s": [
+    {
+     "de": "Das Deutsche Rote Kreuz hat vor den Feiertagen um Blutspenden gebeten.",
+     "tr": {
+      "en": "The German Red Cross asked for blood donations before the holidays.",
+      "es": "La Cruz Roja Alemana ha pedido donaciones de sangre antes de las fiestas."
+     }
+    },
+    {
+     "de": "Im Winter gibt es oft zu wenig Blut in Deutschland.",
+     "tr": {
+      "en": "In winter there is often too little blood in Germany.",
+      "es": "En invierno a menudo hay muy poca sangre en Alemania."
+     }
+    },
+    {
+     "de": "Viele Menschen sind erkältet und dürfen dann nicht spenden.",
+     "tr": {
+      "en": "Many people have a cold and are then not allowed to donate.",
+      "es": "Mucha gente está resfriada y entonces no puede donar."
+     }
+    },
+    {
+     "de": "Über Weihnachten fahren außerdem viele Leute in den Urlaub.",
+     "tr": {
+      "en": "Also, many people go on holiday over Christmas.",
+      "es": "Además, en Navidad mucha gente se va de vacaciones."
+     },
+     "p": 1
+    },
+    {
+     "de": "Deshalb kommen weniger Menschen zur Blutspende.",
+     "tr": {
+      "en": "That is why fewer people come to donate blood.",
+      "es": "Por eso viene menos gente a donar sangre."
+     }
+    },
+    {
+     "de": "Blut kann man nur 42 Tage lang lagern.",
+     "tr": {
+      "en": "Blood can only be stored for 42 days.",
+      "es": "La sangre solo se puede almacenar durante 42 días."
+     }
+    },
+    {
+     "de": "In Deutschland braucht man an jedem Werktag etwa 15.000 Blutspenden.",
+     "tr": {
+      "en": "Germany needs about 15,000 blood donations every working day.",
+      "es": "En Alemania se necesitan unas 15.000 donaciones de sangre cada día laborable."
+     },
+     "p": 1
+    },
+    {
+     "de": "Das Blut hilft zum Beispiel Menschen mit Krebs oder nach einem Unfall.",
+     "tr": {
+      "en": "The blood helps, for example, people with cancer or after an accident.",
+      "es": "La sangre ayuda, por ejemplo, a personas con cáncer o después de un accidente."
+     }
+    },
+    {
+     "de": "Ohne genug Blut müssen Krankenhäuser manchmal Operationen verschieben.",
+     "tr": {
+      "en": "Without enough blood, hospitals sometimes have to postpone operations.",
+      "es": "Sin suficiente sangre, los hospitales a veces tienen que aplazar operaciones."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Warum gibt es im Winter oft zu wenig Blut?",
+     "tr": {
+      "en": "Why is there often too little blood in winter?",
+      "es": "¿Por qué a menudo hay poca sangre en invierno?"
+     },
+     "o": [
+      {
+       "de": "Weil die Krankenhäuser geschlossen sind",
+       "tr": {
+        "en": "Because the hospitals are closed",
+        "es": "Porque los hospitales están cerrados"
+       }
+      },
+      {
+       "de": "Weil Blut im Winter teurer ist",
+       "tr": {
+        "en": "Because blood is more expensive in winter",
+        "es": "Porque la sangre es más cara en invierno"
+       }
+      },
+      {
+       "de": "Weil viele Menschen erkältet sind",
+       "tr": {
+        "en": "Because many people have a cold",
+        "es": "Porque mucha gente está resfriada"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie lange kann man Blut lagern?",
+     "tr": {
+      "en": "How long can blood be stored?",
+      "es": "¿Cuánto tiempo se puede almacenar la sangre?"
+     },
+     "o": [
+      {
+       "de": "42 Tage",
+       "tr": {
+        "en": "42 days",
+        "es": "42 días"
+       }
+      },
+      {
+       "de": "ein Jahr",
+       "tr": {
+        "en": "one year",
+        "es": "un año"
+       }
+      },
+      {
+       "de": "eine Woche",
+       "tr": {
+        "en": "one week",
+        "es": "una semana"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie viele Blutspenden braucht man an jedem Werktag?",
+     "tr": {
+      "en": "How many blood donations are needed every working day?",
+      "es": "¿Cuántas donaciones de sangre se necesitan cada día laborable?"
+     },
+     "o": [
+      {
+       "de": "etwa 1.500",
+       "tr": {
+        "en": "about 1,500",
+        "es": "unas 1.500"
+       }
+      },
+      {
+       "de": "etwa 15.000",
+       "tr": {
+        "en": "about 15,000",
+        "es": "unas 15.000"
+       }
+      },
+      {
+       "de": "etwa 150.000",
+       "tr": {
+        "en": "about 150,000",
+        "es": "unas 150.000"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was passiert manchmal ohne genug Blut?",
+     "tr": {
+      "en": "What sometimes happens without enough blood?",
+      "es": "¿Qué pasa a veces sin suficiente sangre?"
+     },
+     "o": [
+      {
+       "de": "Die Schulen schließen.",
+       "tr": {
+        "en": "The schools close.",
+        "es": "Las escuelas cierran."
+       }
+      },
+      {
+       "de": "Die Züge fahren nicht.",
+       "tr": {
+        "en": "The trains do not run.",
+        "es": "Los trenes no circulan."
+       }
+      },
+      {
+       "de": "Krankenhäuser verschieben Operationen.",
+       "tr": {
+        "en": "Hospitals postpone operations.",
+        "es": "Los hospitales aplazan operaciones."
+       }
+      }
+     ],
+     "ok": 2
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Feiertage",
+     "tr": {
+      "en": "the holidays",
+      "es": "los días festivos"
+     },
+     "ex": "Über die Feiertage besuche ich meine Familie.",
+     "xt": {
+      "en": "Over the holidays I visit my family.",
+      "es": "En los días festivos visito a mi familia."
+     }
+    },
+    {
+     "w": "lagern",
+     "tr": {
+      "en": "to store",
+      "es": "almacenar"
+     },
+     "ex": "Wir lagern die Äpfel im Keller.",
+     "xt": {
+      "en": "We store the apples in the cellar.",
+      "es": "Almacenamos las manzanas en el sótano."
+     }
+    },
+    {
+     "w": "der Werktag",
+     "tr": {
+      "en": "working day",
+      "es": "el día laborable"
+     },
+     "ex": "Der Bus fährt an jedem Werktag um acht Uhr.",
+     "xt": {
+      "en": "The bus leaves at eight o'clock every working day.",
+      "es": "El autobús sale a las ocho cada día laborable."
+     }
+    },
+    {
+     "w": "verschieben",
+     "tr": {
+      "en": "to postpone",
+      "es": "aplazar"
+     },
+     "ex": "Wir müssen das Treffen auf Montag verschieben.",
+     "xt": {
+      "en": "We have to postpone the meeting to Monday.",
+      "es": "Tenemos que aplazar la reunión al lunes."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "evangelisch.de (epd)",
+     "u": "https://www.evangelisch.de/inhalte/262281/23-12-2026/drk-ruft-zu-blutspenden-um-die-feiertage-auf"
+    },
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/newsticker/schlagzeilen-100.html"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-24-b1",
+   "date": "2026-12-24",
+   "lv": "B1",
+   "pal": "pia",
+   "title": {
+    "de": "Weniger Spender im Winter: Rotes Kreuz ruft zur Blutspende auf",
+    "en": "Fewer donors in winter: Red Cross calls for blood donations",
+    "es": "Menos donantes en invierno: la Cruz Roja pide donar sangre"
+   },
+   "s": [
+    {
+     "de": "Kurz vor Weihnachten hat das Deutsche Rote Kreuz (DRK) die Menschen in Deutschland zum Blutspenden aufgerufen.",
+     "tr": {
+      "en": "Shortly before Christmas, the German Red Cross (DRK) called on people in Germany to donate blood.",
+      "es": "Poco antes de Navidad, la Cruz Roja Alemana (DRK) hizo un llamamiento a la población de Alemania para donar sangre."
+     }
+    },
+    {
+     "de": "Ein Sprecher der DRK-Blutspendedienste erklärte, dass die Vorräte in der kalten Jahreszeit oft knapp werden.",
+     "tr": {
+      "en": "A spokesman for the DRK blood donation services explained that supplies often run low in the cold season.",
+      "es": "Un portavoz de los servicios de donación de sangre de la DRK explicó que las reservas suelen escasear en la estación fría."
+     }
+    },
+    {
+     "de": "Der Grund dafür ist kein höherer Bedarf: Es kommen einfach weniger Menschen zum Spenden.",
+     "tr": {
+      "en": "The reason is not a higher demand: simply fewer people come to donate.",
+      "es": "La razón no es una mayor demanda: simplemente viene menos gente a donar."
+     }
+    },
+    {
+     "de": "Wer erkältet ist, darf nicht spenden, deshalb werden viele Termine kurzfristig abgesagt.",
+     "tr": {
+      "en": "Anyone with a cold may not donate, so many appointments are cancelled at short notice.",
+      "es": "Quien está resfriado no puede donar, por eso muchas citas se cancelan a última hora."
+     },
+     "p": 1
+    },
+    {
+     "de": "Außerdem verreisen viele Menschen über die Feiertage und haben dann keine Zeit für eine Spende.",
+     "tr": {
+      "en": "In addition, many people travel over the holidays and then have no time to donate.",
+      "es": "Además, mucha gente viaja durante las fiestas y entonces no tiene tiempo para donar."
+     }
+    },
+    {
+     "de": "Weil Blutkonserven höchstens 42 Tage haltbar sind, braucht man ständig neue Spenden.",
+     "tr": {
+      "en": "Because stored blood keeps for 42 days at most, new donations are needed all the time.",
+      "es": "Como la sangre almacenada dura como máximo 42 días, se necesitan nuevas donaciones constantemente."
+     }
+    },
+    {
+     "de": "Laut DRK werden an jedem Werktag durchschnittlich rund 15.000 Vollblutspenden benötigt.",
+     "tr": {
+      "en": "According to the DRK, around 15,000 whole-blood donations are needed on average every working day.",
+      "es": "Según la DRK, se necesitan de media unas 15.000 donaciones de sangre total cada día laborable."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Zahl der Spender ist gesunken: 2011 waren es etwa fünf Millionen, 2025 nur noch rund 3,18 Millionen.",
+     "tr": {
+      "en": "The number of donors has fallen: in 2011 there were about five million, in 2025 only around 3.18 million.",
+      "es": "El número de donantes ha bajado: en 2011 eran unos cinco millones, en 2025 solo unos 3,18 millones."
+     }
+    },
+    {
+     "de": "Das Blut brauchen vor allem Krebspatienten und Menschen nach Operationen oder Unfällen.",
+     "tr": {
+      "en": "The blood is needed above all by cancer patients and people after operations or accidents.",
+      "es": "La sangre la necesitan sobre todo los pacientes con cáncer y las personas tras operaciones o accidentes."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Warum werden die Blutvorräte im Winter oft knapp?",
+     "tr": {
+      "en": "Why do blood supplies often run low in winter?",
+      "es": "¿Por qué suelen escasear las reservas de sangre en invierno?"
+     },
+     "o": [
+      {
+       "de": "Weil Kranke im Winter mehr Blut brauchen",
+       "tr": {
+        "en": "Because sick people need more blood in winter",
+        "es": "Porque los enfermos necesitan más sangre en invierno"
+       }
+      },
+      {
+       "de": "Weil weniger Menschen spenden",
+       "tr": {
+        "en": "Because fewer people donate",
+        "es": "Porque dona menos gente"
+       }
+      },
+      {
+       "de": "Weil die Spendestellen im Winter mehr Geld kosten",
+       "tr": {
+        "en": "Because donation centres cost more money in winter",
+        "es": "Porque los centros de donación cuestan más dinero en invierno"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Warum werden viele Termine kurzfristig abgesagt?",
+     "tr": {
+      "en": "Why are many appointments cancelled at short notice?",
+      "es": "¿Por qué se cancelan muchas citas a última hora?"
+     },
+     "o": [
+      {
+       "de": "Weil viele Spender erkältet sind",
+       "tr": {
+        "en": "Because many donors have a cold",
+        "es": "Porque muchos donantes están resfriados"
+       }
+      },
+      {
+       "de": "Weil es zu viel Schnee gibt",
+       "tr": {
+        "en": "Because there is too much snow",
+        "es": "Porque hay demasiada nieve"
+       }
+      },
+      {
+       "de": "Weil das DRK zu wenig Personal hat",
+       "tr": {
+        "en": "Because the DRK has too few staff",
+        "es": "Porque la DRK tiene muy poco personal"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie hat sich die Zahl der Spender seit 2011 entwickelt?",
+     "tr": {
+      "en": "How has the number of donors changed since 2011?",
+      "es": "¿Cómo ha cambiado el número de donantes desde 2011?"
+     },
+     "o": [
+      {
+       "de": "Sie ist gestiegen.",
+       "tr": {
+        "en": "It has risen.",
+        "es": "Ha subido."
+       }
+      },
+      {
+       "de": "Sie ist gleich geblieben.",
+       "tr": {
+        "en": "It has stayed the same.",
+        "es": "Se ha mantenido igual."
+       }
+      },
+      {
+       "de": "Sie ist gesunken.",
+       "tr": {
+        "en": "It has fallen.",
+        "es": "Ha bajado."
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie lange sind Blutkonserven höchstens haltbar?",
+     "tr": {
+      "en": "How long does stored blood keep at most?",
+      "es": "¿Cuánto dura como máximo la sangre almacenada?"
+     },
+     "o": [
+      {
+       "de": "24 Tage",
+       "tr": {
+        "en": "24 days",
+        "es": "24 días"
+       }
+      },
+      {
+       "de": "42 Tage",
+       "tr": {
+        "en": "42 days",
+        "es": "42 días"
+       }
+      },
+      {
+       "de": "ein Jahr",
+       "tr": {
+        "en": "one year",
+        "es": "un año"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "zu etwas aufrufen",
+     "tr": {
+      "en": "to call for something",
+      "es": "hacer un llamamiento a algo"
+     },
+     "ex": "Die Stadt ruft zum Energiesparen auf.",
+     "xt": {
+      "en": "The city is calling on people to save energy.",
+      "es": "La ciudad hace un llamamiento a ahorrar energía."
+     }
+    },
+    {
+     "w": "knapp",
+     "tr": {
+      "en": "scarce, running low",
+      "es": "escaso"
+     },
+     "ex": "Vor dem Feiertag wird das Brot im Laden knapp.",
+     "xt": {
+      "en": "Before the holiday, bread runs low in the shop.",
+      "es": "Antes del festivo, el pan escasea en la tienda."
+     }
+    },
+    {
+     "w": "haltbar",
+     "tr": {
+      "en": "keeps, lasts (food etc.)",
+      "es": "que se conserva, duradero"
+     },
+     "ex": "Frische Milch ist nur ein paar Tage haltbar.",
+     "xt": {
+      "en": "Fresh milk only keeps for a few days.",
+      "es": "La leche fresca solo se conserva unos pocos días."
+     }
+    },
+    {
+     "w": "kurzfristig",
+     "tr": {
+      "en": "at short notice",
+      "es": "a última hora"
+     },
+     "ex": "Der Kurs wurde kurzfristig abgesagt.",
+     "xt": {
+      "en": "The course was cancelled at short notice.",
+      "es": "El curso se canceló a última hora."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "evangelisch.de (epd)",
+     "u": "https://www.evangelisch.de/inhalte/262281/23-12-2026/drk-ruft-zu-blutspenden-um-die-feiertage-auf"
+    },
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/newsticker/schlagzeilen-100.html"
+    }
+   ]
+  },
   {
    "id": "n-2026-12-23-a1",
    "date": "2026-12-23",
