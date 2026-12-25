@@ -1,6 +1,793 @@
 {
- "v": "2026-12-24",
+ "v": "2026-12-25",
  "stories": [
+  {
+   "id": "n-2026-12-25-a1",
+   "date": "2026-12-25",
+   "lv": "A1",
+   "pal": "rosa",
+   "src": [
+    {
+     "n": "Volksstimme (dpa)",
+     "u": "https://www.volksstimme.de/panorama/einsam-an-heiligabend-initiativen-schaffen-begegnungen-4378767"
+    },
+    {
+     "n": "hessenschau",
+     "u": "https://www.hessenschau.de/freizeit/einsam-an-weihnachten-hier-feiern-sie-in-hessen-gemeinsam-v1,weihnachten-gemeinsam-100.html"
+    }
+   ],
+   "title": {
+    "de": "Zusammen statt allein",
+    "en": "Together instead of alone",
+    "es": "Juntos en lugar de solos"
+   },
+   "s": [
+    {
+     "de": "Weihnachten ist ein Fest für die Familie.",
+     "tr": {
+      "en": "Christmas is a celebration for the family.",
+      "es": "La Navidad es una fiesta para la familia."
+     }
+    },
+    {
+     "de": "Aber viele Menschen sind an Heiligabend allein.",
+     "tr": {
+      "en": "But many people are alone on Christmas Eve.",
+      "es": "Pero muchas personas están solas en Nochebuena."
+     }
+    },
+    {
+     "de": "In Sachsen gibt es Hilfe gegen das Alleinsein.",
+     "tr": {
+      "en": "In Saxony there is help against being alone.",
+      "es": "En Sajonia hay ayuda contra la soledad."
+     },
+     "p": 1
+    },
+    {
+     "de": "In Chemnitz gibt es einen Abend für alle.",
+     "tr": {
+      "en": "In Chemnitz there is an evening for everyone.",
+      "es": "En Chemnitz hay una velada para todos."
+     }
+    },
+    {
+     "de": "Die Menschen essen zusammen und spielen Spiele.",
+     "tr": {
+      "en": "The people eat together and play games.",
+      "es": "La gente come junta y juega."
+     }
+    },
+    {
+     "de": "In Dresden gehen Singles zusammen spazieren und trinken Kaffee.",
+     "tr": {
+      "en": "In Dresden, singles go for a walk together and drink coffee.",
+      "es": "En Dresde, personas solteras pasean juntas y toman café."
+     }
+    },
+    {
+     "de": "Auch Restaurants machen mit.",
+     "tr": {
+      "en": "Restaurants take part too.",
+      "es": "También participan restaurantes."
+     },
+     "p": 1
+    },
+    {
+     "de": "Dort sitzen fremde Menschen an einem Tisch.",
+     "tr": {
+      "en": "There, strangers sit at one table.",
+      "es": "Allí, personas desconocidas se sientan en una mesa."
+     }
+    },
+    {
+     "de": "So lernen sie neue Leute kennen.",
+     "tr": {
+      "en": "That way they get to know new people.",
+      "es": "Así conocen a gente nueva."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wer ist an Heiligabend oft allein?",
+     "tr": {
+      "en": "Who is often alone on Christmas Eve?",
+      "es": "¿Quién está a menudo solo en Nochebuena?"
+     },
+     "o": [
+      {
+       "de": "nur Kinder",
+       "tr": {
+        "en": "only children",
+        "es": "solo niños"
+       }
+      },
+      {
+       "de": "niemand",
+       "tr": {
+        "en": "nobody",
+        "es": "nadie"
+       }
+      },
+      {
+       "de": "viele Menschen",
+       "tr": {
+        "en": "many people",
+        "es": "muchas personas"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wo gibt es einen Abend für alle?",
+     "tr": {
+      "en": "Where is there an evening for everyone?",
+      "es": "¿Dónde hay una velada para todos?"
+     },
+     "o": [
+      {
+       "de": "in Chemnitz",
+       "tr": {
+        "en": "in Chemnitz",
+        "es": "en Chemnitz"
+       }
+      },
+      {
+       "de": "in Berlin",
+       "tr": {
+        "en": "in Berlin",
+        "es": "en Berlín"
+       }
+      },
+      {
+       "de": "in Hamburg",
+       "tr": {
+        "en": "in Hamburg",
+        "es": "en Hamburgo"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was machen die Singles in Dresden?",
+     "tr": {
+      "en": "What do the singles in Dresden do?",
+      "es": "¿Qué hacen las personas solteras en Dresde?"
+     },
+     "o": [
+      {
+       "de": "Sie gehen ins Kino.",
+       "tr": {
+        "en": "They go to the cinema.",
+        "es": "Van al cine."
+       }
+      },
+      {
+       "de": "Sie gehen spazieren und trinken Kaffee.",
+       "tr": {
+        "en": "They go for a walk and drink coffee.",
+        "es": "Pasean y toman café."
+       }
+      },
+      {
+       "de": "Sie fahren Ski.",
+       "tr": {
+        "en": "They go skiing.",
+        "es": "Esquían."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wer sitzt im Restaurant an einem Tisch?",
+     "tr": {
+      "en": "Who sits at one table in the restaurant?",
+      "es": "¿Quién se sienta en una mesa en el restaurante?"
+     },
+     "o": [
+      {
+       "de": "nur Familien",
+       "tr": {
+        "en": "only families",
+        "es": "solo familias"
+       }
+      },
+      {
+       "de": "fremde Menschen",
+       "tr": {
+        "en": "strangers",
+        "es": "personas desconocidas"
+       }
+      },
+      {
+       "de": "nur Kellner",
+       "tr": {
+        "en": "only waiters",
+        "es": "solo camareros"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "allein",
+     "tr": {
+      "en": "alone",
+      "es": "solo"
+     },
+     "ex": "Mein Opa ist oft allein.",
+     "xt": {
+      "en": "My grandpa is often alone.",
+      "es": "Mi abuelo está solo a menudo."
+     }
+    },
+    {
+     "w": "zusammen",
+     "tr": {
+      "en": "together",
+      "es": "juntos"
+     },
+     "ex": "Wir essen heute zusammen.",
+     "xt": {
+      "en": "We are eating together today.",
+      "es": "Hoy comemos juntos."
+     }
+    },
+    {
+     "w": "kennenlernen",
+     "tr": {
+      "en": "to get to know, to meet",
+      "es": "conocer"
+     },
+     "ex": "Ich lerne gern neue Leute kennen.",
+     "xt": {
+      "en": "I like getting to know new people.",
+      "es": "Me gusta conocer a gente nueva."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-25-a2",
+   "date": "2026-12-25",
+   "lv": "A2",
+   "pal": "rosa",
+   "src": [
+    {
+     "n": "Volksstimme (dpa)",
+     "u": "https://www.volksstimme.de/panorama/einsam-an-heiligabend-initiativen-schaffen-begegnungen-4378767"
+    },
+    {
+     "n": "hessenschau",
+     "u": "https://www.hessenschau.de/freizeit/einsam-an-weihnachten-hier-feiern-sie-in-hessen-gemeinsam-v1,weihnachten-gemeinsam-100.html"
+    }
+   ],
+   "title": {
+    "de": "Heiligabend: Gemeinsam statt einsam",
+    "en": "Christmas Eve: together instead of lonely",
+    "es": "Nochebuena: juntos en lugar de solos"
+   },
+   "s": [
+    {
+     "de": "Für viele Menschen ist Weihnachten ein Fest mit der Familie.",
+     "tr": {
+      "en": "For many people, Christmas is a celebration with the family.",
+      "es": "Para muchas personas, la Navidad es una fiesta con la familia."
+     }
+    },
+    {
+     "de": "Aber nicht alle haben Familie oder Freunde in der Nähe.",
+     "tr": {
+      "en": "But not everyone has family or friends nearby.",
+      "es": "Pero no todos tienen familia o amigos cerca."
+     }
+    },
+    {
+     "de": "Deshalb gab es in Sachsen besondere Angebote für Heiligabend.",
+     "tr": {
+      "en": "That's why there were special events in Saxony for Christmas Eve.",
+      "es": "Por eso en Sajonia hubo propuestas especiales para Nochebuena."
+     }
+    },
+    {
+     "de": "In Chemnitz hat eine Frau einen gemütlichen Abend für alle organisiert.",
+     "tr": {
+      "en": "In Chemnitz, a woman organised a cosy evening for everyone.",
+      "es": "En Chemnitz, una mujer organizó una velada acogedora para todos."
+     },
+     "p": 1
+    },
+    {
+     "de": "Es gab einen Weihnachtsbaum, Spiele und ein warmes Essen.",
+     "tr": {
+      "en": "There was a Christmas tree, games and a hot meal.",
+      "es": "Hubo un árbol de Navidad, juegos y una comida caliente."
+     }
+    },
+    {
+     "de": "Bei Bautzen hat ein Verein ältere Menschen zum Mittagessen eingeladen.",
+     "tr": {
+      "en": "Near Bautzen, a club invited older people to lunch.",
+      "es": "Cerca de Bautzen, una asociación invitó a personas mayores a almorzar."
+     }
+    },
+    {
+     "de": "In Restaurants in Sachsen gibt es außerdem sogenannte Mischtische.",
+     "tr": {
+      "en": "Restaurants in Saxony also have so-called 'mixed tables'.",
+      "es": "Además, en restaurantes de Sajonia hay las llamadas 'mesas mixtas'."
+     },
+     "p": 1
+    },
+    {
+     "de": "Dort essen Menschen zusammen, die sich vorher nicht kennen.",
+     "tr": {
+      "en": "There, people who don't know each other beforehand eat together.",
+      "es": "Allí comen juntas personas que no se conocen de antes."
+     }
+    },
+    {
+     "de": "Man kann einen Platz auch für Silvester buchen.",
+     "tr": {
+      "en": "You can also book a seat for New Year's Eve.",
+      "es": "También se puede reservar un sitio para Nochevieja."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Warum gab es die besonderen Angebote?",
+     "tr": {
+      "en": "Why were there special events?",
+      "es": "¿Por qué hubo propuestas especiales?"
+     },
+     "o": [
+      {
+       "de": "Weil es viel Schnee gab.",
+       "tr": {
+        "en": "Because there was a lot of snow.",
+        "es": "Porque había mucha nieve."
+       }
+      },
+      {
+       "de": "Weil nicht alle Familie oder Freunde in der Nähe haben.",
+       "tr": {
+        "en": "Because not everyone has family or friends nearby.",
+        "es": "Porque no todos tienen familia o amigos cerca."
+       }
+      },
+      {
+       "de": "Weil die Restaurants geschlossen waren.",
+       "tr": {
+        "en": "Because the restaurants were closed.",
+        "es": "Porque los restaurantes estaban cerrados."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was gab es beim Abend in Chemnitz?",
+     "tr": {
+      "en": "What was there at the evening in Chemnitz?",
+      "es": "¿Qué hubo en la velada de Chemnitz?"
+     },
+     "o": [
+      {
+       "de": "einen Film und Popcorn",
+       "tr": {
+        "en": "a film and popcorn",
+        "es": "una película y palomitas"
+       }
+      },
+      {
+       "de": "ein großes Konzert",
+       "tr": {
+        "en": "a big concert",
+        "es": "un gran concierto"
+       }
+      },
+      {
+       "de": "einen Baum, Spiele und Essen",
+       "tr": {
+        "en": "a tree, games and food",
+        "es": "un árbol, juegos y comida"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wen hat der Verein bei Bautzen eingeladen?",
+     "tr": {
+      "en": "Whom did the club near Bautzen invite?",
+      "es": "¿A quién invitó la asociación cerca de Bautzen?"
+     },
+     "o": [
+      {
+       "de": "ältere Menschen",
+       "tr": {
+        "en": "older people",
+        "es": "personas mayores"
+       }
+      },
+      {
+       "de": "Schulkinder",
+       "tr": {
+        "en": "schoolchildren",
+        "es": "escolares"
+       }
+      },
+      {
+       "de": "Touristen",
+       "tr": {
+        "en": "tourists",
+        "es": "turistas"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was ist ein Mischtisch?",
+     "tr": {
+      "en": "What is a 'mixed table'?",
+      "es": "¿Qué es una 'mesa mixta'?"
+     },
+     "o": [
+      {
+       "de": "ein Tisch nur für Familien",
+       "tr": {
+        "en": "a table only for families",
+        "es": "una mesa solo para familias"
+       }
+      },
+      {
+       "de": "ein Tisch für Menschen, die sich nicht kennen",
+       "tr": {
+        "en": "a table for people who don't know each other",
+        "es": "una mesa para personas que no se conocen"
+       }
+      },
+      {
+       "de": "ein Tisch zum Kochen",
+       "tr": {
+        "en": "a table for cooking",
+        "es": "una mesa para cocinar"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "einsam",
+     "tr": {
+      "en": "lonely",
+      "es": "solo, solitario"
+     },
+     "ex": "Im Winter fühlen sich manche Menschen einsam.",
+     "xt": {
+      "en": "In winter some people feel lonely.",
+      "es": "En invierno algunas personas se sienten solas."
+     }
+    },
+    {
+     "w": "einladen",
+     "tr": {
+      "en": "to invite",
+      "es": "invitar"
+     },
+     "ex": "Ich lade meine Nachbarin zum Kaffee ein.",
+     "xt": {
+      "en": "I'm inviting my neighbour for coffee.",
+      "es": "Invito a mi vecina a un café."
+     }
+    },
+    {
+     "w": "buchen",
+     "tr": {
+      "en": "to book",
+      "es": "reservar"
+     },
+     "ex": "Wir buchen einen Tisch für vier Personen.",
+     "xt": {
+      "en": "We're booking a table for four people.",
+      "es": "Reservamos una mesa para cuatro personas."
+     }
+    },
+    {
+     "w": "das Angebot",
+     "tr": {
+      "en": "offer, event on offer",
+      "es": "la oferta, la propuesta"
+     },
+     "ex": "Die Stadt hat ein neues Angebot für Senioren.",
+     "xt": {
+      "en": "The city has a new offer for senior citizens.",
+      "es": "La ciudad tiene una nueva propuesta para personas mayores."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-25-b1",
+   "date": "2026-12-25",
+   "lv": "B1",
+   "pal": "rosa",
+   "src": [
+    {
+     "n": "Volksstimme (dpa)",
+     "u": "https://www.volksstimme.de/panorama/einsam-an-heiligabend-initiativen-schaffen-begegnungen-4378767"
+    },
+    {
+     "n": "hessenschau",
+     "u": "https://www.hessenschau.de/freizeit/einsam-an-weihnachten-hier-feiern-sie-in-hessen-gemeinsam-v1,weihnachten-gemeinsam-100.html"
+    }
+   ],
+   "title": {
+    "de": "Gemeinsam feiern: Initiativen gegen Einsamkeit an Weihnachten",
+    "en": "Celebrating together: initiatives against loneliness at Christmas",
+    "es": "Celebrar juntos: iniciativas contra la soledad en Navidad"
+   },
+   "s": [
+    {
+     "de": "Weihnachten gilt als Fest der Familie, doch viele Menschen verbringen die Feiertage allein.",
+     "tr": {
+      "en": "Christmas is seen as a family celebration, but many people spend the holidays alone.",
+      "es": "La Navidad se considera una fiesta familiar, pero muchas personas pasan las fiestas solas."
+     }
+    },
+    {
+     "de": "Gerade an Heiligabend kann sich Einsamkeit deshalb besonders stark anfühlen.",
+     "tr": {
+      "en": "That's why loneliness can feel especially strong on Christmas Eve in particular.",
+      "es": "Por eso, sobre todo en Nochebuena, la soledad puede sentirse con especial fuerza."
+     }
+    },
+    {
+     "de": "In Sachsen haben mehrere Initiativen darauf reagiert und Begegnungen organisiert.",
+     "tr": {
+      "en": "In Saxony, several initiatives have responded to this and organised get-togethers.",
+      "es": "En Sajonia, varias iniciativas han respondido a esto y han organizado encuentros."
+     }
+    },
+    {
+     "de": "In Chemnitz wurde eine Halle für einen Abend in ein gemütliches Wohnzimmer verwandelt.",
+     "tr": {
+      "en": "In Chemnitz, a hall was turned into a cosy living room for one evening.",
+      "es": "En Chemnitz, una nave se transformó en un acogedor salón por una noche."
+     },
+     "p": 1
+    },
+    {
+     "de": "Dort gab es einen echten Weihnachtsbaum, Brettspiele und Braten mit Klößen.",
+     "tr": {
+      "en": "There was a real Christmas tree, board games and roast with dumplings.",
+      "es": "Hubo un árbol de Navidad de verdad, juegos de mesa y asado con albóndigas de patata."
+     }
+    },
+    {
+     "de": "In Dresden trafen sich Singles zwischen Anfang 30 und über 70 zu Spaziergang, Kaffee und Abendessen.",
+     "tr": {
+      "en": "In Dresden, singles aged from their early 30s to over 70 met for a walk, coffee and dinner.",
+      "es": "En Dresde, personas solteras de entre treinta y pocos y más de 70 años se reunieron para pasear, tomar café y cenar."
+     }
+    },
+    {
+     "de": "Auch die Gastronomie beteiligt sich: Etwa 20 Restaurants in Sachsen bieten sogenannte Mischtische an.",
+     "tr": {
+      "en": "The restaurant sector is taking part too: about 20 restaurants in Saxony offer so-called 'mixed tables'.",
+      "es": "La hostelería también participa: unos 20 restaurantes de Sajonia ofrecen las llamadas 'mesas mixtas'."
+     },
+     "p": 1
+    },
+    {
+     "de": "An diesen Tischen sitzen Menschen zusammen, die sich vorher nicht kannten.",
+     "tr": {
+      "en": "At these tables, people sit together who didn't know each other before.",
+      "es": "En estas mesas se sientan juntas personas que antes no se conocían."
+     }
+    },
+    {
+     "de": "Der Hotel- und Gaststättenverband möchte das Angebot weiter ausbauen.",
+     "tr": {
+      "en": "The hotel and restaurant association wants to expand the offer further.",
+      "es": "La asociación de hoteles y restaurantes quiere ampliar aún más la propuesta."
+     }
+    },
+    {
+     "de": "Ähnliche Treffen gibt es über die Feiertage auch in vielen anderen Regionen, zum Beispiel in Hessen.",
+     "tr": {
+      "en": "There are similar get-togethers over the holidays in many other regions too, for example in Hesse.",
+      "es": "Durante las fiestas también hay encuentros parecidos en muchas otras regiones, por ejemplo en Hesse."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Warum kann Heiligabend für manche Menschen schwierig sein?",
+     "tr": {
+      "en": "Why can Christmas Eve be difficult for some people?",
+      "es": "¿Por qué la Nochebuena puede ser difícil para algunas personas?"
+     },
+     "o": [
+      {
+       "de": "Weil die Geschäfte geschlossen sind.",
+       "tr": {
+        "en": "Because the shops are closed.",
+        "es": "Porque las tiendas están cerradas."
+       }
+      },
+      {
+       "de": "Weil sie die Feiertage allein verbringen.",
+       "tr": {
+        "en": "Because they spend the holidays alone.",
+        "es": "Porque pasan las fiestas solas."
+       }
+      },
+      {
+       "de": "Weil es zu viel Essen gibt.",
+       "tr": {
+        "en": "Because there is too much food.",
+        "es": "Porque hay demasiada comida."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was wurde in Chemnitz in ein Wohnzimmer verwandelt?",
+     "tr": {
+      "en": "What was turned into a living room in Chemnitz?",
+      "es": "¿Qué se transformó en un salón en Chemnitz?"
+     },
+     "o": [
+      {
+       "de": "eine Halle",
+       "tr": {
+        "en": "a hall",
+        "es": "una nave"
+       }
+      },
+      {
+       "de": "eine Kirche",
+       "tr": {
+        "en": "a church",
+        "es": "una iglesia"
+       }
+      },
+      {
+       "de": "ein Bahnhof",
+       "tr": {
+        "en": "a train station",
+        "es": "una estación de tren"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie alt waren die Singles in Dresden?",
+     "tr": {
+      "en": "How old were the singles in Dresden?",
+      "es": "¿Qué edad tenían las personas solteras en Dresde?"
+     },
+     "o": [
+      {
+       "de": "unter 20 Jahre",
+       "tr": {
+        "en": "under 20",
+        "es": "menos de 20 años"
+       }
+      },
+      {
+       "de": "alle über 70",
+       "tr": {
+        "en": "all over 70",
+        "es": "todas mayores de 70"
+       }
+      },
+      {
+       "de": "zwischen Anfang 30 und über 70",
+       "tr": {
+        "en": "between their early 30s and over 70",
+        "es": "entre treinta y pocos y más de 70"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie viele Restaurants in Sachsen bieten Mischtische an?",
+     "tr": {
+      "en": "How many restaurants in Saxony offer 'mixed tables'?",
+      "es": "¿Cuántos restaurantes de Sajonia ofrecen 'mesas mixtas'?"
+     },
+     "o": [
+      {
+       "de": "etwa 5",
+       "tr": {
+        "en": "about 5",
+        "es": "unos 5"
+       }
+      },
+      {
+       "de": "etwa 20",
+       "tr": {
+        "en": "about 20",
+        "es": "unos 20"
+       }
+      },
+      {
+       "de": "etwa 200",
+       "tr": {
+        "en": "about 200",
+        "es": "unos 200"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Einsamkeit",
+     "tr": {
+      "en": "loneliness",
+      "es": "la soledad"
+     },
+     "ex": "Viele ältere Menschen leiden unter Einsamkeit.",
+     "xt": {
+      "en": "Many older people suffer from loneliness.",
+      "es": "Muchas personas mayores sufren de soledad."
+     }
+    },
+    {
+     "w": "die Begegnung",
+     "tr": {
+      "en": "encounter, get-together",
+      "es": "el encuentro"
+     },
+     "ex": "Das Fest war eine schöne Begegnung zwischen Jung und Alt.",
+     "xt": {
+      "en": "The party was a lovely get-together of young and old.",
+      "es": "La fiesta fue un bonito encuentro entre jóvenes y mayores."
+     }
+    },
+    {
+     "w": "verwandeln",
+     "tr": {
+      "en": "to transform, to turn into",
+      "es": "transformar"
+     },
+     "ex": "Wir haben den Keller in einen Partyraum verwandelt.",
+     "xt": {
+      "en": "We turned the basement into a party room.",
+      "es": "Transformamos el sótano en una sala de fiestas."
+     }
+    },
+    {
+     "w": "sich beteiligen",
+     "tr": {
+      "en": "to take part",
+      "es": "participar"
+     },
+     "ex": "Viele Nachbarn beteiligen sich an dem Fest.",
+     "xt": {
+      "en": "Many neighbours are taking part in the party.",
+      "es": "Muchos vecinos participan en la fiesta."
+     }
+    }
+   ]
+  },
   {
    "id": "n-2026-12-24-a1",
    "date": "2026-12-24",
