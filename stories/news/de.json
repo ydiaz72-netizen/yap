@@ -1,6 +1,793 @@
 {
- "v": "2026-12-25",
+ "v": "2026-12-26",
  "stories": [
+  {
+   "id": "n-2026-12-26-a1",
+   "date": "2026-12-26",
+   "lv": "A1",
+   "pal": "bruno",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/politik/deutschland/crowdfunding-huettenwerk-koenigsbronn-krise-100.html"
+    },
+    {
+     "n": "Schwäbische Zeitung (dpa)",
+     "u": "https://www.schwaebische.de/regional/baden-wuerttemberg/traditionsfirma-setzt-auf-crowdfunding-als-letzte-hoffnung-5007769"
+    }
+   ],
+   "title": {
+    "de": "Eine sehr alte Firma braucht Hilfe",
+    "en": "A very old company needs help",
+    "es": "Una empresa muy antigua necesita ayuda"
+   },
+   "s": [
+    {
+     "de": "In Königsbronn gibt es eine sehr alte Firma.",
+     "tr": {
+      "en": "In Königsbronn there is a very old company.",
+      "es": "En Königsbronn hay una empresa muy antigua."
+     }
+    },
+    {
+     "de": "Der Ort liegt in Baden-Württemberg.",
+     "tr": {
+      "en": "The town is in Baden-Württemberg.",
+      "es": "El pueblo está en Baden-Wurtemberg."
+     }
+    },
+    {
+     "de": "Die Firma ist über 600 Jahre alt.",
+     "tr": {
+      "en": "The company is over 600 years old.",
+      "es": "La empresa tiene más de 600 años."
+     }
+    },
+    {
+     "de": "Etwa 100 Menschen arbeiten dort.",
+     "tr": {
+      "en": "About 100 people work there.",
+      "es": "Allí trabajan unas 100 personas."
+     },
+     "p": 1
+    },
+    {
+     "de": "Sie machen große Walzen für Papiermaschinen.",
+     "tr": {
+      "en": "They make big rollers for paper machines.",
+      "es": "Fabrican grandes rodillos para máquinas de papel."
+     }
+    },
+    {
+     "de": "Aber die Firma hat jetzt wenige Aufträge.",
+     "tr": {
+      "en": "But the company has few orders now.",
+      "es": "Pero ahora la empresa tiene pocos pedidos."
+     }
+    },
+    {
+     "de": "Die Firma braucht Geld.",
+     "tr": {
+      "en": "The company needs money.",
+      "es": "La empresa necesita dinero."
+     },
+     "p": 1
+    },
+    {
+     "de": "Menschen können der Firma Geld leihen.",
+     "tr": {
+      "en": "People can lend the company money.",
+      "es": "La gente puede prestarle dinero a la empresa."
+     }
+    },
+    {
+     "de": "Nach zwei Wochen hat die Firma fast 200.000 Euro.",
+     "tr": {
+      "en": "After two weeks the company has almost 200,000 euros.",
+      "es": "Después de dos semanas, la empresa tiene casi 200.000 euros."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wie alt ist die Firma?",
+     "tr": {
+      "en": "How old is the company?",
+      "es": "¿Cuántos años tiene la empresa?"
+     },
+     "o": [
+      {
+       "de": "100 Jahre",
+       "tr": {
+        "en": "100 years",
+        "es": "100 años"
+       }
+      },
+      {
+       "de": "über 600 Jahre",
+       "tr": {
+        "en": "over 600 years",
+        "es": "más de 600 años"
+       }
+      },
+      {
+       "de": "20 Jahre",
+       "tr": {
+        "en": "20 years",
+        "es": "20 años"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was macht die Firma?",
+     "tr": {
+      "en": "What does the company make?",
+      "es": "¿Qué fabrica la empresa?"
+     },
+     "o": [
+      {
+       "de": "Autos",
+       "tr": {
+        "en": "cars",
+        "es": "coches"
+       }
+      },
+      {
+       "de": "Brot",
+       "tr": {
+        "en": "bread",
+        "es": "pan"
+       }
+      },
+      {
+       "de": "Walzen für Papiermaschinen",
+       "tr": {
+        "en": "rollers for paper machines",
+        "es": "rodillos para máquinas de papel"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie viele Menschen arbeiten dort?",
+     "tr": {
+      "en": "How many people work there?",
+      "es": "¿Cuántas personas trabajan allí?"
+     },
+     "o": [
+      {
+       "de": "etwa 100",
+       "tr": {
+        "en": "about 100",
+        "es": "unas 100"
+       }
+      },
+      {
+       "de": "etwa 1.000",
+       "tr": {
+        "en": "about 1,000",
+        "es": "unas 1.000"
+       }
+      },
+      {
+       "de": "etwa 10",
+       "tr": {
+        "en": "about 10",
+        "es": "unas 10"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was braucht die Firma?",
+     "tr": {
+      "en": "What does the company need?",
+      "es": "¿Qué necesita la empresa?"
+     },
+     "o": [
+      {
+       "de": "neue Häuser",
+       "tr": {
+        "en": "new houses",
+        "es": "casas nuevas"
+       }
+      },
+      {
+       "de": "Geld",
+       "tr": {
+        "en": "money",
+        "es": "dinero"
+       }
+      },
+      {
+       "de": "mehr Papier",
+       "tr": {
+        "en": "more paper",
+        "es": "más papel"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Firma",
+     "tr": {
+      "en": "company",
+      "es": "la empresa"
+     },
+     "ex": "Meine Firma ist in Berlin.",
+     "xt": {
+      "en": "My company is in Berlin.",
+      "es": "Mi empresa está en Berlín."
+     }
+    },
+    {
+     "w": "leihen",
+     "tr": {
+      "en": "to lend",
+      "es": "prestar"
+     },
+     "ex": "Kannst du mir zehn Euro leihen?",
+     "xt": {
+      "en": "Can you lend me ten euros?",
+      "es": "¿Me puedes prestar diez euros?"
+     }
+    },
+    {
+     "w": "der Auftrag",
+     "tr": {
+      "en": "order",
+      "es": "el pedido"
+     },
+     "ex": "Die Firma bekommt einen neuen Auftrag.",
+     "xt": {
+      "en": "The company gets a new order.",
+      "es": "La empresa recibe un pedido nuevo."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-26-a2",
+   "date": "2026-12-26",
+   "lv": "A2",
+   "pal": "bruno",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/politik/deutschland/crowdfunding-huettenwerk-koenigsbronn-krise-100.html"
+    },
+    {
+     "n": "Schwäbische Zeitung (dpa)",
+     "u": "https://www.schwaebische.de/regional/baden-wuerttemberg/traditionsfirma-setzt-auf-crowdfunding-als-letzte-hoffnung-5007769"
+    }
+   ],
+   "title": {
+    "de": "Eine 661 Jahre alte Firma sucht Geld",
+    "en": "A 661-year-old company is looking for money",
+    "es": "Una empresa de 661 años busca dinero"
+   },
+   "s": [
+    {
+     "de": "Die Hüttenwerke Königsbronn sind eine der ältesten Firmen in Deutschland.",
+     "tr": {
+      "en": "The Hüttenwerke Königsbronn are one of the oldest companies in Germany.",
+      "es": "Las Hüttenwerke Königsbronn son una de las empresas más antiguas de Alemania."
+     }
+    },
+    {
+     "de": "Die Firma wurde im Jahr 1365 gegründet.",
+     "tr": {
+      "en": "The company was founded in 1365.",
+      "es": "La empresa se fundó en 1365."
+     }
+    },
+    {
+     "de": "Heute arbeiten dort etwa 100 Menschen auf der Schwäbischen Alb.",
+     "tr": {
+      "en": "Today about 100 people work there on the Swabian Alb.",
+      "es": "Hoy trabajan allí unas 100 personas, en el Jura de Suabia."
+     }
+    },
+    {
+     "de": "Die Firma stellt große Walzen für Maschinen her, die Papier machen.",
+     "tr": {
+      "en": "The company makes big rollers for machines that make paper.",
+      "es": "La empresa fabrica grandes rodillos para máquinas que hacen papel."
+     },
+     "p": 1
+    },
+    {
+     "de": "Seit zwei Jahren bekommt sie aber zu wenige Aufträge.",
+     "tr": {
+      "en": "But for two years it has been getting too few orders.",
+      "es": "Pero desde hace dos años recibe muy pocos pedidos."
+     }
+    },
+    {
+     "de": "Einen normalen Kredit von der Bank kann sie nicht bekommen.",
+     "tr": {
+      "en": "It can't get a normal loan from the bank.",
+      "es": "No puede conseguir un préstamo normal del banco."
+     }
+    },
+    {
+     "de": "Jetzt können Menschen der Firma Geld leihen und bekommen dafür Zinsen.",
+     "tr": {
+      "en": "Now people can lend the company money and get interest for it.",
+      "es": "Ahora la gente puede prestar dinero a la empresa y recibe intereses a cambio."
+     },
+     "p": 1
+    },
+    {
+     "de": "Das Ziel sind 1.365.000 Euro, wie das Gründungsjahr 1365.",
+     "tr": {
+      "en": "The goal is 1,365,000 euros, like the founding year 1365.",
+      "es": "El objetivo son 1.365.000 euros, como el año de fundación, 1365."
+     }
+    },
+    {
+     "de": "In den ersten zwei Wochen sind fast 200.000 Euro zusammengekommen.",
+     "tr": {
+      "en": "In the first two weeks, almost 200,000 euros came in.",
+      "es": "En las dos primeras semanas se reunieron casi 200.000 euros."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wann wurde die Firma gegründet?",
+     "tr": {
+      "en": "When was the company founded?",
+      "es": "¿Cuándo se fundó la empresa?"
+     },
+     "o": [
+      {
+       "de": "1965",
+       "tr": {
+        "en": "1965",
+        "es": "1965"
+       }
+      },
+      {
+       "de": "1365",
+       "tr": {
+        "en": "1365",
+        "es": "1365"
+       }
+      },
+      {
+       "de": "1865",
+       "tr": {
+        "en": "1865",
+        "es": "1865"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was ist das Problem der Firma?",
+     "tr": {
+      "en": "What is the company's problem?",
+      "es": "¿Cuál es el problema de la empresa?"
+     },
+     "o": [
+      {
+       "de": "Sie bekommt zu wenige Aufträge.",
+       "tr": {
+        "en": "It gets too few orders.",
+        "es": "Recibe muy pocos pedidos."
+       }
+      },
+      {
+       "de": "Sie hat keine Mitarbeiter.",
+       "tr": {
+        "en": "It has no employees.",
+        "es": "No tiene empleados."
+       }
+      },
+      {
+       "de": "Sie macht zu viel Papier.",
+       "tr": {
+        "en": "It makes too much paper.",
+        "es": "Hace demasiado papel."
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Warum ist das Ziel 1.365.000 Euro?",
+     "tr": {
+      "en": "Why is the goal 1,365,000 euros?",
+      "es": "¿Por qué el objetivo es 1.365.000 euros?"
+     },
+     "o": [
+      {
+       "de": "Die Bank will es so.",
+       "tr": {
+        "en": "The bank wants it that way.",
+        "es": "El banco lo quiere así."
+       }
+      },
+      {
+       "de": "So viele Menschen wohnen in Königsbronn.",
+       "tr": {
+        "en": "That many people live in Königsbronn.",
+        "es": "En Königsbronn vive esa cantidad de personas."
+       }
+      },
+      {
+       "de": "Die Zahl passt zum Gründungsjahr.",
+       "tr": {
+        "en": "The number matches the founding year.",
+        "es": "La cifra coincide con el año de fundación."
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was bekommen die Menschen für ihr Geld?",
+     "tr": {
+      "en": "What do people get for their money?",
+      "es": "¿Qué recibe la gente por su dinero?"
+     },
+     "o": [
+      {
+       "de": "eine Walze",
+       "tr": {
+        "en": "a roller",
+        "es": "un rodillo"
+       }
+      },
+      {
+       "de": "Zinsen",
+       "tr": {
+        "en": "interest",
+        "es": "intereses"
+       }
+      },
+      {
+       "de": "ein Buch",
+       "tr": {
+        "en": "a book",
+        "es": "un libro"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "gründen",
+     "tr": {
+      "en": "to found",
+      "es": "fundar"
+     },
+     "ex": "Meine Oma hat 1970 eine Bäckerei gegründet.",
+     "xt": {
+      "en": "My grandma founded a bakery in 1970.",
+      "es": "Mi abuela fundó una panadería en 1970."
+     }
+    },
+    {
+     "w": "der Kredit",
+     "tr": {
+      "en": "loan",
+      "es": "el préstamo"
+     },
+     "ex": "Wir brauchen einen Kredit für die Wohnung.",
+     "xt": {
+      "en": "We need a loan for the flat.",
+      "es": "Necesitamos un préstamo para el piso."
+     }
+    },
+    {
+     "w": "die Zinsen",
+     "tr": {
+      "en": "interest",
+      "es": "los intereses"
+     },
+     "ex": "Die Bank zahlt kaum Zinsen.",
+     "xt": {
+      "en": "The bank pays hardly any interest.",
+      "es": "El banco apenas paga intereses."
+     }
+    },
+    {
+     "w": "herstellen",
+     "tr": {
+      "en": "to produce, make",
+      "es": "fabricar"
+     },
+     "ex": "Die Firma stellt Möbel her.",
+     "xt": {
+      "en": "The company makes furniture.",
+      "es": "La empresa fabrica muebles."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-26-b1",
+   "date": "2026-12-26",
+   "lv": "B1",
+   "pal": "bruno",
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/politik/deutschland/crowdfunding-huettenwerk-koenigsbronn-krise-100.html"
+    },
+    {
+     "n": "Schwäbische Zeitung (dpa)",
+     "u": "https://www.schwaebische.de/regional/baden-wuerttemberg/traditionsfirma-setzt-auf-crowdfunding-als-letzte-hoffnung-5007769"
+    }
+   ],
+   "title": {
+    "de": "Crowdfunding gegen die Krise: Eine 661 Jahre alte Firma bittet um Hilfe",
+    "en": "Crowdfunding against the crisis: a 661-year-old company asks for help",
+    "es": "Crowdfunding contra la crisis: una empresa de 661 años pide ayuda"
+   },
+   "s": [
+    {
+     "de": "Die Hüttenwerke Königsbronn auf der Schwäbischen Alb gehören zu den ältesten Industrieunternehmen Deutschlands.",
+     "tr": {
+      "en": "The Hüttenwerke Königsbronn on the Swabian Alb are among Germany's oldest industrial companies.",
+      "es": "Las Hüttenwerke Königsbronn, en el Jura de Suabia, están entre las empresas industriales más antiguas de Alemania."
+     }
+    },
+    {
+     "de": "Die Firma wurde 1365 gegründet und gießt heute mit etwa 100 Beschäftigten Eisen.",
+     "tr": {
+      "en": "The company was founded in 1365 and today casts iron with about 100 employees.",
+      "es": "La empresa se fundó en 1365 y hoy funde hierro con unos 100 empleados."
+     }
+    },
+    {
+     "de": "Bekannt ist sie vor allem für riesige Walzen, die in Papiermaschinen eingebaut werden.",
+     "tr": {
+      "en": "It is known above all for huge rollers that are built into paper machines.",
+      "es": "Es conocida sobre todo por sus enormes rodillos, que se instalan en máquinas de papel."
+     }
+    },
+    {
+     "de": "Doch seit zwei Jahren stagniert der Weltmarkt, und die Aufträge decken die Kosten nicht mehr.",
+     "tr": {
+      "en": "But the world market has been stagnating for two years, and the orders no longer cover the costs.",
+      "es": "Pero desde hace dos años el mercado mundial está estancado y los pedidos ya no cubren los costes."
+     },
+     "p": 1
+    },
+    {
+     "de": "Ein normaler Bankkredit ist kaum möglich, weil die Gebäude gemietet und die Maschinen geleast sind.",
+     "tr": {
+      "en": "A normal bank loan is hardly possible because the buildings are rented and the machines are leased.",
+      "es": "Un préstamo bancario normal casi no es posible, porque los edificios son de alquiler y las máquinas están en leasing."
+     }
+    },
+    {
+     "de": "Deshalb bietet die Firma eine Anleihe für Privatleute an.",
+     "tr": {
+      "en": "That's why the company is offering a bond for private individuals.",
+      "es": "Por eso la empresa ofrece un bono para particulares."
+     },
+     "p": 1
+    },
+    {
+     "de": "Wer 1.000 Euro investiert, soll fünf Jahre lang acht Prozent Zinsen pro Jahr bekommen.",
+     "tr": {
+      "en": "Anyone who invests 1,000 euros is supposed to get eight percent interest a year for five years.",
+      "es": "Quien invierta 1.000 euros recibirá un ocho por ciento de intereses al año durante cinco años."
+     }
+    },
+    {
+     "de": "Insgesamt sucht das Unternehmen 1,365 Millionen Euro, eine Anspielung auf das Gründungsjahr.",
+     "tr": {
+      "en": "In total the company is looking for 1.365 million euros, a nod to its founding year.",
+      "es": "En total, la empresa busca 1,365 millones de euros, un guiño a su año de fundación."
+     }
+    },
+    {
+     "de": "In den ersten zwei Wochen kamen knapp 200.000 Euro zusammen, auch von Mitarbeitern.",
+     "tr": {
+      "en": "In the first two weeks just under 200,000 euros came in, also from employees.",
+      "es": "En las dos primeras semanas se reunieron casi 200.000 euros, también de empleados."
+     }
+    },
+    {
+     "de": "Das Geld ist allerdings nicht abgesichert: Geht die Firma pleite, können Anleger es verlieren.",
+     "tr": {
+      "en": "However, the money is not protected: if the company goes bankrupt, investors can lose it.",
+      "es": "Sin embargo, el dinero no está asegurado: si la empresa quiebra, los inversores pueden perderlo."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wofür ist die Firma vor allem bekannt?",
+     "tr": {
+      "en": "What is the company known for above all?",
+      "es": "¿Por qué es conocida sobre todo la empresa?"
+     },
+     "o": [
+      {
+       "de": "für Walzen in Papiermaschinen",
+       "tr": {
+        "en": "for rollers in paper machines",
+        "es": "por rodillos para máquinas de papel"
+       }
+      },
+      {
+       "de": "für Fahrräder",
+       "tr": {
+        "en": "for bicycles",
+        "es": "por bicicletas"
+       }
+      },
+      {
+       "de": "für Glas",
+       "tr": {
+        "en": "for glass",
+        "es": "por vidrio"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Warum bekommt die Firma kaum einen normalen Bankkredit?",
+     "tr": {
+      "en": "Why can the company hardly get a normal bank loan?",
+      "es": "¿Por qué la empresa casi no puede conseguir un préstamo bancario normal?"
+     },
+     "o": [
+      {
+       "de": "Sie ist zu jung.",
+       "tr": {
+        "en": "It is too young.",
+        "es": "Es demasiado joven."
+       }
+      },
+      {
+       "de": "Die Gebäude sind gemietet und die Maschinen geleast.",
+       "tr": {
+        "en": "The buildings are rented and the machines leased.",
+        "es": "Los edificios son de alquiler y las máquinas están en leasing."
+       }
+      },
+      {
+       "de": "Sie hat zu viele Aufträge.",
+       "tr": {
+        "en": "It has too many orders.",
+        "es": "Tiene demasiados pedidos."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie viel Zinsen sollen Anleger pro Jahr bekommen?",
+     "tr": {
+      "en": "How much interest are investors supposed to get per year?",
+      "es": "¿Cuántos intereses deben recibir los inversores al año?"
+     },
+     "o": [
+      {
+       "de": "zwei Prozent",
+       "tr": {
+        "en": "two percent",
+        "es": "un dos por ciento"
+       }
+      },
+      {
+       "de": "fünf Prozent",
+       "tr": {
+        "en": "five percent",
+        "es": "un cinco por ciento"
+       }
+      },
+      {
+       "de": "acht Prozent",
+       "tr": {
+        "en": "eight percent",
+        "es": "un ocho por ciento"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Welches Risiko gibt es für Anleger?",
+     "tr": {
+      "en": "What risk is there for investors?",
+      "es": "¿Qué riesgo hay para los inversores?"
+     },
+     "o": [
+      {
+       "de": "Sie können ihr Geld verlieren.",
+       "tr": {
+        "en": "They can lose their money.",
+        "es": "Pueden perder su dinero."
+       }
+      },
+      {
+       "de": "Sie müssen in der Firma arbeiten.",
+       "tr": {
+        "en": "They have to work at the company.",
+        "es": "Tienen que trabajar en la empresa."
+       }
+      },
+      {
+       "de": "Sie müssen nach Königsbronn ziehen.",
+       "tr": {
+        "en": "They have to move to Königsbronn.",
+        "es": "Tienen que mudarse a Königsbronn."
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Anleihe",
+     "tr": {
+      "en": "bond",
+      "es": "el bono"
+     },
+     "ex": "Die Stadt gibt eine neue Anleihe heraus.",
+     "xt": {
+      "en": "The city is issuing a new bond.",
+      "es": "La ciudad emite un nuevo bono."
+     }
+    },
+    {
+     "w": "stagnieren",
+     "tr": {
+      "en": "to stagnate",
+      "es": "estancarse"
+     },
+     "ex": "Die Preise stagnieren seit Monaten.",
+     "xt": {
+      "en": "Prices have been stagnating for months.",
+      "es": "Los precios llevan meses estancados."
+     }
+    },
+    {
+     "w": "abgesichert",
+     "tr": {
+      "en": "protected, secured",
+      "es": "asegurado, protegido"
+     },
+     "ex": "Mein Geld auf dem Sparkonto ist abgesichert.",
+     "xt": {
+      "en": "My money in the savings account is protected.",
+      "es": "Mi dinero en la cuenta de ahorro está asegurado."
+     }
+    },
+    {
+     "w": "pleitegehen",
+     "tr": {
+      "en": "to go bankrupt",
+      "es": "quebrar"
+     },
+     "ex": "Das kleine Café ist leider pleitegegangen.",
+     "xt": {
+      "en": "Sadly, the little café went bankrupt.",
+      "es": "Por desgracia, la pequeña cafetería quebró."
+     }
+    }
+   ]
+  },
   {
    "id": "n-2026-12-25-a1",
    "date": "2026-12-25",
