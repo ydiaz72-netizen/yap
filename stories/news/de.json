@@ -1,6 +1,805 @@
 {
- "v": "2026-12-26",
+ "v": "2026-12-27",
  "stories": [
+  {
+   "id": "n-2026-12-27-a1",
+   "date": "2026-12-27",
+   "lv": "A1",
+   "pal": "tomo",
+   "src": [
+    {
+     "n": "ADAC",
+     "u": "https://www.adac.de/news/reise-weihnachten-stauprognose-2026/"
+    },
+    {
+     "n": "teltarif.de",
+     "u": "https://www.teltarif.de/adac-stauprognose-rueckreiseverkehr-autobahn-weihnachtswochenende/news/106839.html"
+    }
+   ],
+   "title": {
+    "de": "Viele Autos auf der Autobahn",
+    "en": "Lots of cars on the motorway",
+    "es": "Muchos coches en la autopista"
+   },
+   "s": [
+    {
+     "de": "Heute ist Sonntag, der 27. Dezember.",
+     "tr": {
+      "en": "Today is Sunday, 27 December.",
+      "es": "Hoy es domingo, 27 de diciembre."
+     }
+    },
+    {
+     "de": "Weihnachten ist jetzt vorbei.",
+     "tr": {
+      "en": "Christmas is over now.",
+      "es": "La Navidad ya ha terminado."
+     }
+    },
+    {
+     "de": "Viele Menschen fahren heute nach Hause.",
+     "tr": {
+      "en": "Many people are driving home today.",
+      "es": "Mucha gente vuelve hoy a casa."
+     }
+    },
+    {
+     "de": "Der ADAC erwartet heute viel Verkehr auf den Autobahnen.",
+     "tr": {
+      "en": "The ADAC expects a lot of traffic on the motorways today.",
+      "es": "El ADAC espera hoy mucho tráfico en las autopistas."
+     },
+     "p": 1
+    },
+    {
+     "de": "Es kann viele Staus geben.",
+     "tr": {
+      "en": "There can be many traffic jams.",
+      "es": "Puede haber muchos atascos."
+     }
+    },
+    {
+     "de": "Vom Vormittag bis etwa 18 Uhr ist es besonders voll.",
+     "tr": {
+      "en": "From late morning until about 6 pm it is especially busy.",
+      "es": "Desde media mañana hasta las 18 horas aproximadamente hay especialmente mucho tráfico."
+     }
+    },
+    {
+     "de": "Früh am Morgen ist es ruhiger.",
+     "tr": {
+      "en": "Early in the morning it is quieter.",
+      "es": "Temprano por la mañana hay más tranquilidad."
+     },
+     "p": 1
+    },
+    {
+     "de": "Im Winter braucht das Auto Winterreifen.",
+     "tr": {
+      "en": "In winter the car needs winter tyres.",
+      "es": "En invierno el coche necesita neumáticos de invierno."
+     }
+    },
+    {
+     "de": "Nehmen Sie auch Wasser, Essen und eine Decke mit.",
+     "tr": {
+      "en": "Also take water, food and a blanket with you.",
+      "es": "Lleve también agua, comida y una manta."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Welcher Tag ist heute?",
+     "tr": {
+      "en": "What day is it today?",
+      "es": "¿Qué día es hoy?"
+     },
+     "o": [
+      {
+       "de": "Sonntag",
+       "tr": {
+        "en": "Sunday",
+        "es": "domingo"
+       }
+      },
+      {
+       "de": "Montag",
+       "tr": {
+        "en": "Monday",
+        "es": "lunes"
+       }
+      },
+      {
+       "de": "Freitag",
+       "tr": {
+        "en": "Friday",
+        "es": "viernes"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was erwartet der ADAC heute?",
+     "tr": {
+      "en": "What does the ADAC expect today?",
+      "es": "¿Qué espera hoy el ADAC?"
+     },
+     "o": [
+      {
+       "de": "Viel Schnee",
+       "tr": {
+        "en": "A lot of snow",
+        "es": "Mucha nieve"
+       }
+      },
+      {
+       "de": "Viel Verkehr",
+       "tr": {
+        "en": "A lot of traffic",
+        "es": "Mucho tráfico"
+       }
+      },
+      {
+       "de": "Viel Sonne",
+       "tr": {
+        "en": "A lot of sun",
+        "es": "Mucho sol"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Bis wann ist es besonders voll?",
+     "tr": {
+      "en": "Until when is it especially busy?",
+      "es": "¿Hasta cuándo hay especialmente mucho tráfico?"
+     },
+     "o": [
+      {
+       "de": "Bis etwa 10 Uhr",
+       "tr": {
+        "en": "Until about 10 am",
+        "es": "Hasta las 10 aproximadamente"
+       }
+      },
+      {
+       "de": "Bis etwa 14 Uhr",
+       "tr": {
+        "en": "Until about 2 pm",
+        "es": "Hasta las 14 aproximadamente"
+       }
+      },
+      {
+       "de": "Bis etwa 18 Uhr",
+       "tr": {
+        "en": "Until about 6 pm",
+        "es": "Hasta las 18 aproximadamente"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was braucht das Auto im Winter?",
+     "tr": {
+      "en": "What does the car need in winter?",
+      "es": "¿Qué necesita el coche en invierno?"
+     },
+     "o": [
+      {
+       "de": "Ein Radio",
+       "tr": {
+        "en": "A radio",
+        "es": "Una radio"
+       }
+      },
+      {
+       "de": "Winterreifen",
+       "tr": {
+        "en": "Winter tyres",
+        "es": "Neumáticos de invierno"
+       }
+      },
+      {
+       "de": "Neue Sitze",
+       "tr": {
+        "en": "New seats",
+        "es": "Asientos nuevos"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Stau",
+     "tr": {
+      "en": "traffic jam",
+      "es": "el atasco"
+     },
+     "ex": "Wir stehen im Stau.",
+     "xt": {
+      "en": "We are stuck in a traffic jam.",
+      "es": "Estamos en un atasco."
+     }
+    },
+    {
+     "w": "die Autobahn",
+     "tr": {
+      "en": "motorway",
+      "es": "la autopista"
+     },
+     "ex": "Die Autobahn ist heute voll.",
+     "xt": {
+      "en": "The motorway is full today.",
+      "es": "La autopista está llena hoy."
+     }
+    },
+    {
+     "w": "der Verkehr",
+     "tr": {
+      "en": "traffic",
+      "es": "el tráfico"
+     },
+     "ex": "Am Morgen ist wenig Verkehr.",
+     "xt": {
+      "en": "In the morning there is little traffic.",
+      "es": "Por la mañana hay poco tráfico."
+     }
+    },
+    {
+     "w": "die Decke",
+     "tr": {
+      "en": "blanket",
+      "es": "la manta"
+     },
+     "ex": "Die Decke ist warm.",
+     "xt": {
+      "en": "The blanket is warm.",
+      "es": "La manta es calentita."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-27-a2",
+   "date": "2026-12-27",
+   "lv": "A2",
+   "pal": "tomo",
+   "src": [
+    {
+     "n": "ADAC",
+     "u": "https://www.adac.de/news/reise-weihnachten-stauprognose-2026/"
+    },
+    {
+     "n": "teltarif.de",
+     "u": "https://www.teltarif.de/adac-stauprognose-rueckreiseverkehr-autobahn-weihnachtswochenende/news/106839.html"
+    }
+   ],
+   "title": {
+    "de": "Nach Weihnachten: Viel Verkehr auf den Straßen",
+    "en": "After Christmas: lots of traffic on the roads",
+    "es": "Después de Navidad: mucho tráfico en las carreteras"
+   },
+   "s": [
+    {
+     "de": "Nach Weihnachten fahren viele Menschen wieder nach Hause.",
+     "tr": {
+      "en": "After Christmas many people travel back home.",
+      "es": "Después de Navidad mucha gente vuelve a casa."
+     }
+    },
+    {
+     "de": "Deshalb ist auf den Straßen in Deutschland heute viel los.",
+     "tr": {
+      "en": "That is why the roads in Germany are very busy today.",
+      "es": "Por eso hoy hay mucho movimiento en las carreteras de Alemania."
+     }
+    },
+    {
+     "de": "Der Automobilclub ADAC erwartet an diesem Sonntag viele Staus.",
+     "tr": {
+      "en": "The automobile club ADAC expects many traffic jams this Sunday.",
+      "es": "El club automovilístico ADAC espera muchos atascos este domingo."
+     }
+    },
+    {
+     "de": "Schon für Samstag hat der ADAC mehr Verkehr erwartet, vor allem zu den Skigebieten.",
+     "tr": {
+      "en": "The ADAC already expected more traffic on Saturday, especially towards the ski areas.",
+      "es": "Ya para el sábado el ADAC esperaba más tráfico, sobre todo hacia las estaciones de esquí."
+     },
+     "p": 1
+    },
+    {
+     "de": "Heute kann es vom späten Vormittag bis etwa 18 Uhr Staus geben.",
+     "tr": {
+      "en": "Today there may be jams from late morning until about 6 pm.",
+      "es": "Hoy puede haber atascos desde media mañana hasta las 18 horas aproximadamente."
+     }
+    },
+    {
+     "de": "Große Lastwagen dürfen heute bis 22 Uhr nicht fahren.",
+     "tr": {
+      "en": "Large lorries are not allowed to drive until 10 pm today.",
+      "es": "Hoy los camiones grandes no pueden circular hasta las 22 horas."
+     }
+    },
+    {
+     "de": "Wer kann, fährt am besten früh am Morgen oder am Abend los.",
+     "tr": {
+      "en": "If you can, it is best to set off early in the morning or in the evening.",
+      "es": "Quien pueda, mejor que salga temprano por la mañana o por la tarde-noche."
+     },
+     "p": 1
+    },
+    {
+     "de": "Wichtig sind auch Winterreifen, denn Schnee und Eis machen die Straßen glatt.",
+     "tr": {
+      "en": "Winter tyres are important too, because snow and ice make the roads slippery.",
+      "es": "También son importantes los neumáticos de invierno, porque la nieve y el hielo hacen resbaladizas las carreteras."
+     }
+    },
+    {
+     "de": "Die nächste große Reisewelle erwartet man am 2. und 3. Januar.",
+     "tr": {
+      "en": "The next big wave of travel is expected on 2 and 3 January.",
+      "es": "La próxima gran ola de viajes se espera el 2 y el 3 de enero."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Warum ist heute so viel Verkehr?",
+     "tr": {
+      "en": "Why is there so much traffic today?",
+      "es": "¿Por qué hay tanto tráfico hoy?"
+     },
+     "o": [
+      {
+       "de": "Weil ein Fußballspiel ist",
+       "tr": {
+        "en": "Because there is a football match",
+        "es": "Porque hay un partido de fútbol"
+       }
+      },
+      {
+       "de": "Weil die Schule beginnt",
+       "tr": {
+        "en": "Because school starts",
+        "es": "Porque empieza el colegio"
+       }
+      },
+      {
+       "de": "Weil viele Menschen nach Weihnachten nach Hause fahren",
+       "tr": {
+        "en": "Because many people are going home after Christmas",
+        "es": "Porque mucha gente vuelve a casa después de Navidad"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wohin wollten am Samstag besonders viele Menschen fahren?",
+     "tr": {
+      "en": "Where did especially many people want to go on Saturday?",
+      "es": "¿Adónde querían ir especialmente muchas personas el sábado?"
+     },
+     "o": [
+      {
+       "de": "In die Skigebiete",
+       "tr": {
+        "en": "To the ski areas",
+        "es": "A las estaciones de esquí"
+       }
+      },
+      {
+       "de": "In die Großstädte",
+       "tr": {
+        "en": "To the big cities",
+        "es": "A las grandes ciudades"
+       }
+      },
+      {
+       "de": "Zum Flughafen",
+       "tr": {
+        "en": "To the airport",
+        "es": "Al aeropuerto"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wer darf heute bis 22 Uhr nicht fahren?",
+     "tr": {
+      "en": "Who is not allowed to drive until 10 pm today?",
+      "es": "¿Quién no puede circular hoy hasta las 22 horas?"
+     },
+     "o": [
+      {
+       "de": "Busse",
+       "tr": {
+        "en": "Buses",
+        "es": "Los autobuses"
+       }
+      },
+      {
+       "de": "Große Lastwagen",
+       "tr": {
+        "en": "Large lorries",
+        "es": "Los camiones grandes"
+       }
+      },
+      {
+       "de": "Taxis",
+       "tr": {
+        "en": "Taxis",
+        "es": "Los taxis"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wann kommt die nächste große Reisewelle?",
+     "tr": {
+      "en": "When is the next big wave of travel coming?",
+      "es": "¿Cuándo llega la próxima gran ola de viajes?"
+     },
+     "o": [
+      {
+       "de": "An Silvester",
+       "tr": {
+        "en": "On New Year's Eve",
+        "es": "En Nochevieja"
+       }
+      },
+      {
+       "de": "Am 2. und 3. Januar",
+       "tr": {
+        "en": "On 2 and 3 January",
+        "es": "El 2 y el 3 de enero"
+       }
+      },
+      {
+       "de": "Im Februar",
+       "tr": {
+        "en": "In February",
+        "es": "En febrero"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Reisewelle",
+     "tr": {
+      "en": "wave of travel",
+      "es": "la ola de viajes"
+     },
+     "ex": "Im Sommer gibt es eine große Reisewelle.",
+     "xt": {
+      "en": "In summer there is a big wave of travel.",
+      "es": "En verano hay una gran ola de viajes."
+     }
+    },
+    {
+     "w": "der Lastwagen",
+     "tr": {
+      "en": "lorry, truck",
+      "es": "el camión"
+     },
+     "ex": "Der Lastwagen bringt Obst in die Stadt.",
+     "xt": {
+      "en": "The lorry brings fruit to the city.",
+      "es": "El camión lleva fruta a la ciudad."
+     }
+    },
+    {
+     "w": "glatt",
+     "tr": {
+      "en": "slippery",
+      "es": "resbaladizo"
+     },
+     "ex": "Pass auf, die Straße ist glatt!",
+     "xt": {
+      "en": "Be careful, the road is slippery!",
+      "es": "¡Cuidado, la carretera está resbaladiza!"
+     }
+    },
+    {
+     "w": "losfahren",
+     "tr": {
+      "en": "to set off",
+      "es": "salir (en coche)"
+     },
+     "ex": "Wir fahren um sieben Uhr los.",
+     "xt": {
+      "en": "We set off at seven o'clock.",
+      "es": "Salimos a las siete."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-27-b1",
+   "date": "2026-12-27",
+   "lv": "B1",
+   "pal": "tomo",
+   "src": [
+    {
+     "n": "ADAC",
+     "u": "https://www.adac.de/news/reise-weihnachten-stauprognose-2026/"
+    },
+    {
+     "n": "teltarif.de",
+     "u": "https://www.teltarif.de/adac-stauprognose-rueckreiseverkehr-autobahn-weihnachtswochenende/news/106839.html"
+    }
+   ],
+   "title": {
+    "de": "Rückreisewelle nach Weihnachten: Der ADAC erwartet viele Staus",
+    "en": "Return wave after Christmas: the ADAC expects many traffic jams",
+    "es": "Ola de regreso después de Navidad: el ADAC espera muchos atascos"
+   },
+   "s": [
+    {
+     "de": "Am Sonntag nach Weihnachten machen sich besonders viele Menschen in Deutschland auf den Heimweg.",
+     "tr": {
+      "en": "On the Sunday after Christmas, especially many people in Germany head home.",
+      "es": "El domingo después de Navidad, muchísimas personas en Alemania emprenden el camino de vuelta a casa."
+     }
+    },
+    {
+     "de": "Der ADAC rechnet deshalb mit zahlreichen Staus, vor allem vom späten Vormittag bis etwa 18 Uhr.",
+     "tr": {
+      "en": "The ADAC therefore expects numerous jams, mainly from late morning until about 6 pm.",
+      "es": "Por eso el ADAC cuenta con numerosos atascos, sobre todo desde media mañana hasta las 18 horas aproximadamente."
+     }
+    },
+    {
+     "de": "Betroffen sind viele große Autobahnen, zum Beispiel die A1, die A3, die A7 und die A8.",
+     "tr": {
+      "en": "Many major motorways are affected, for example the A1, A3, A7 and A8.",
+      "es": "Están afectadas muchas autopistas importantes, por ejemplo la A1, la A3, la A7 y la A8."
+     }
+    },
+    {
+     "de": "Hinzu kommen Urlauber, die in die Skigebiete der Alpen fahren oder von dort zurückkehren.",
+     "tr": {
+      "en": "On top of that there are holidaymakers driving to the Alpine ski areas or coming back from them.",
+      "es": "A ello se suman los turistas que van a las estaciones de esquí de los Alpes o vuelven de allí."
+     },
+     "p": 1
+    },
+    {
+     "de": "Auch an Grenzübergängen nach Österreich kann es wegen Kontrollen längere Wartezeiten geben.",
+     "tr": {
+      "en": "At border crossings to Austria there may also be longer waits because of checks.",
+      "es": "También en los pasos fronterizos con Austria puede haber esperas más largas debido a los controles."
+     }
+    },
+    {
+     "de": "Für Lastwagen über 7,5 Tonnen gilt am Sonntag bis 22 Uhr ein Fahrverbot.",
+     "tr": {
+      "en": "Lorries over 7.5 tonnes are banned from driving on Sunday until 10 pm.",
+      "es": "Los camiones de más de 7,5 toneladas tienen prohibido circular el domingo hasta las 22 horas."
+     }
+    },
+    {
+     "de": "Der Automobilclub empfiehlt, sich vor der Abfahrt über die aktuelle Verkehrslage zu informieren.",
+     "tr": {
+      "en": "The automobile club recommends checking the current traffic situation before setting off.",
+      "es": "El club automovilístico recomienda informarse sobre la situación actual del tráfico antes de salir."
+     },
+     "p": 1
+    },
+    {
+     "de": "Wer flexibel ist, sollte möglichst früh am Morgen oder erst am Abend starten.",
+     "tr": {
+      "en": "Anyone who is flexible should start as early in the morning as possible or not until the evening.",
+      "es": "Quien sea flexible debería salir lo más temprano posible por la mañana o no hasta la noche."
+     }
+    },
+    {
+     "de": "Bei Schnee und Glätte sind Winterreifen, warme Kleidung und etwas Proviant im Auto sinnvoll.",
+     "tr": {
+      "en": "In snow and icy conditions, winter tyres, warm clothes and some food for the journey in the car make sense.",
+      "es": "Con nieve y hielo conviene llevar neumáticos de invierno, ropa de abrigo y algo de provisiones en el coche."
+     }
+    },
+    {
+     "de": "Die nächste Reisewelle wird am 2. und 3. Januar erwartet, wenn in mehreren Bundesländern die Ferien enden.",
+     "tr": {
+      "en": "The next wave of travel is expected on 2 and 3 January, when the holidays end in several federal states.",
+      "es": "La próxima ola de viajes se espera el 2 y el 3 de enero, cuando terminan las vacaciones en varios estados federados."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wann rechnet der ADAC am Sonntag mit den meisten Staus?",
+     "tr": {
+      "en": "When does the ADAC expect the most jams on Sunday?",
+      "es": "¿Cuándo espera el ADAC la mayoría de los atascos el domingo?"
+     },
+     "o": [
+      {
+       "de": "Früh am Morgen",
+       "tr": {
+        "en": "Early in the morning",
+        "es": "Temprano por la mañana"
+       }
+      },
+      {
+       "de": "Vom späten Vormittag bis etwa 18 Uhr",
+       "tr": {
+        "en": "From late morning until about 6 pm",
+        "es": "Desde media mañana hasta las 18 horas aproximadamente"
+       }
+      },
+      {
+       "de": "In der Nacht",
+       "tr": {
+        "en": "At night",
+        "es": "Por la noche"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Warum kann es an den Grenzen nach Österreich länger dauern?",
+     "tr": {
+      "en": "Why can it take longer at the borders to Austria?",
+      "es": "¿Por qué puede tardar más en las fronteras con Austria?"
+     },
+     "o": [
+      {
+       "de": "Wegen Kontrollen",
+       "tr": {
+        "en": "Because of checks",
+        "es": "Por los controles"
+       }
+      },
+      {
+       "de": "Wegen eines Streiks",
+       "tr": {
+        "en": "Because of a strike",
+        "es": "Por una huelga"
+       }
+      },
+      {
+       "de": "Wegen neuer Mautstationen",
+       "tr": {
+        "en": "Because of new toll stations",
+        "es": "Por nuevos peajes"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was empfiehlt der ADAC vor der Abfahrt?",
+     "tr": {
+      "en": "What does the ADAC recommend before setting off?",
+      "es": "¿Qué recomienda el ADAC antes de salir?"
+     },
+     "o": [
+      {
+       "de": "Ein Hotel zu buchen",
+       "tr": {
+        "en": "To book a hotel",
+        "es": "Reservar un hotel"
+       }
+      },
+      {
+       "de": "Das Auto zu waschen",
+       "tr": {
+        "en": "To wash the car",
+        "es": "Lavar el coche"
+       }
+      },
+      {
+       "de": "Sich über die Verkehrslage zu informieren",
+       "tr": {
+        "en": "To check the traffic situation",
+        "es": "Informarse sobre la situación del tráfico"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Warum kommt am 2. und 3. Januar eine neue Reisewelle?",
+     "tr": {
+      "en": "Why is there a new wave of travel on 2 and 3 January?",
+      "es": "¿Por qué hay una nueva ola de viajes el 2 y el 3 de enero?"
+     },
+     "o": [
+      {
+       "de": "Weil die Bahn dann streikt",
+       "tr": {
+        "en": "Because the railway is on strike then",
+        "es": "Porque entonces hay huelga de trenes"
+       }
+      },
+      {
+       "de": "Weil in mehreren Bundesländern die Ferien enden",
+       "tr": {
+        "en": "Because the holidays end in several federal states",
+        "es": "Porque terminan las vacaciones en varios estados federados"
+       }
+      },
+      {
+       "de": "Weil dann ein großes Fest beginnt",
+       "tr": {
+        "en": "Because a big festival starts then",
+        "es": "Porque entonces empieza una gran fiesta"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Heimweg",
+     "tr": {
+      "en": "the way home",
+      "es": "el camino a casa"
+     },
+     "ex": "Auf dem Heimweg kaufe ich noch Brot.",
+     "xt": {
+      "en": "On the way home I'll buy some bread.",
+      "es": "De camino a casa todavía compro pan."
+     }
+    },
+    {
+     "w": "das Fahrverbot",
+     "tr": {
+      "en": "driving ban",
+      "es": "la prohibición de circular"
+     },
+     "ex": "Am Sonntag gilt für Lastwagen ein Fahrverbot.",
+     "xt": {
+      "en": "On Sundays there is a driving ban for lorries.",
+      "es": "Los domingos los camiones tienen prohibido circular."
+     }
+    },
+    {
+     "w": "die Verkehrslage",
+     "tr": {
+      "en": "traffic situation",
+      "es": "la situación del tráfico"
+     },
+     "ex": "Im Radio hören wir die aktuelle Verkehrslage.",
+     "xt": {
+      "en": "On the radio we hear the current traffic situation.",
+      "es": "En la radio escuchamos la situación actual del tráfico."
+     }
+    },
+    {
+     "w": "der Proviant",
+     "tr": {
+      "en": "food for the journey",
+      "es": "las provisiones"
+     },
+     "ex": "Für die lange Fahrt packen wir Proviant ein.",
+     "xt": {
+      "en": "We pack food for the long drive.",
+      "es": "Para el largo viaje llevamos provisiones."
+     }
+    }
+   ]
+  },
   {
    "id": "n-2026-12-26-a1",
    "date": "2026-12-26",
