@@ -1,6 +1,781 @@
 {
- "v": "2026-12-27",
+ "v": "2026-12-28",
  "stories": [
+  {
+   "id": "n-2026-12-28-a1",
+   "date": "2026-12-28",
+   "lv": "A1",
+   "pal": "lula",
+   "src": [
+    {
+     "n": "La Libre (AFP)",
+     "u": "https://www.lalibre.be/international/europe/2026/12/27/lancienne-demeure-du-general-de-gaulle-classee-monument-historique-apres-des-mois-de-desaccords-6SN33RE23NGG3HMQYQUQII6VHA/"
+    }
+   ],
+   "title": {
+    "de": "Ein berühmtes Haus in Frankreich",
+    "en": "A famous house in France",
+    "es": "Una casa famosa en Francia"
+   },
+   "s": [
+    {
+     "de": "Charles de Gaulle war ein Präsident von Frankreich.",
+     "tr": {
+      "en": "Charles de Gaulle was a president of France.",
+      "es": "Charles de Gaulle fue un presidente de Francia."
+     }
+    },
+    {
+     "de": "Sein Haus steht in einem kleinen Dorf.",
+     "tr": {
+      "en": "His house is in a small village.",
+      "es": "Su casa está en un pueblo pequeño."
+     }
+    },
+    {
+     "de": "Das Dorf heißt Colombey-les-Deux-Églises.",
+     "tr": {
+      "en": "The village is called Colombey-les-Deux-Églises.",
+      "es": "El pueblo se llama Colombey-les-Deux-Églises."
+     }
+    },
+    {
+     "de": "Jetzt ist das Haus ein Denkmal.",
+     "tr": {
+      "en": "Now the house is a monument.",
+      "es": "Ahora la casa es un monumento."
+     },
+     "p": 1
+    },
+    {
+     "de": "Das sagt die Kulturministerin von Frankreich.",
+     "tr": {
+      "en": "The French culture minister says so.",
+      "es": "Lo dice la ministra de Cultura de Francia."
+     }
+    },
+    {
+     "de": "Auch der Park gehört dazu.",
+     "tr": {
+      "en": "The park is part of it too.",
+      "es": "El parque también forma parte."
+     }
+    },
+    {
+     "de": "Das Haus gehört drei Enkeln von de Gaulle.",
+     "tr": {
+      "en": "The house belongs to three grandsons of de Gaulle.",
+      "es": "La casa pertenece a tres nietos de De Gaulle."
+     },
+     "p": 1
+    },
+    {
+     "de": "Es bleibt in der Familie.",
+     "tr": {
+      "en": "It stays in the family.",
+      "es": "Se queda en la familia."
+     }
+    },
+    {
+     "de": "Jedes Jahr besuchen viele Menschen das Haus.",
+     "tr": {
+      "en": "Every year many people visit the house.",
+      "es": "Cada año mucha gente visita la casa."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wo steht das Haus?",
+     "tr": {
+      "en": "Where is the house?",
+      "es": "¿Dónde está la casa?"
+     },
+     "o": [
+      {
+       "de": "In Paris",
+       "tr": {
+        "en": "In Paris",
+        "es": "En París"
+       }
+      },
+      {
+       "de": "In einem kleinen Dorf",
+       "tr": {
+        "en": "In a small village",
+        "es": "En un pueblo pequeño"
+       }
+      },
+      {
+       "de": "In Berlin",
+       "tr": {
+        "en": "In Berlin",
+        "es": "En Berlín"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was ist das Haus jetzt?",
+     "tr": {
+      "en": "What is the house now?",
+      "es": "¿Qué es la casa ahora?"
+     },
+     "o": [
+      {
+       "de": "Ein Hotel",
+       "tr": {
+        "en": "A hotel",
+        "es": "Un hotel"
+       }
+      },
+      {
+       "de": "Eine Schule",
+       "tr": {
+        "en": "A school",
+        "es": "Una escuela"
+       }
+      },
+      {
+       "de": "Ein Denkmal",
+       "tr": {
+        "en": "A monument",
+        "es": "Un monumento"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wem gehört das Haus?",
+     "tr": {
+      "en": "Who does the house belong to?",
+      "es": "¿A quién pertenece la casa?"
+     },
+     "o": [
+      {
+       "de": "Drei Enkeln von de Gaulle",
+       "tr": {
+        "en": "Three grandsons of de Gaulle",
+        "es": "A tres nietos de De Gaulle"
+       }
+      },
+      {
+       "de": "Der Stadt Paris",
+       "tr": {
+        "en": "The city of Paris",
+        "es": "A la ciudad de París"
+       }
+      },
+      {
+       "de": "Einer Firma",
+       "tr": {
+        "en": "A company",
+        "es": "A una empresa"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was gehört auch dazu?",
+     "tr": {
+      "en": "What is also part of it?",
+      "es": "¿Qué forma parte también?"
+     },
+     "o": [
+      {
+       "de": "Ein Bahnhof",
+       "tr": {
+        "en": "A train station",
+        "es": "Una estación de tren"
+       }
+      },
+      {
+       "de": "Der Park",
+       "tr": {
+        "en": "The park",
+        "es": "El parque"
+       }
+      },
+      {
+       "de": "Ein See",
+       "tr": {
+        "en": "A lake",
+        "es": "Un lago"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "das Denkmal",
+     "tr": {
+      "en": "monument",
+      "es": "el monumento"
+     },
+     "ex": "Das Denkmal ist sehr alt.",
+     "xt": {
+      "en": "The monument is very old.",
+      "es": "El monumento es muy antiguo."
+     }
+    },
+    {
+     "w": "das Dorf",
+     "tr": {
+      "en": "village",
+      "es": "el pueblo"
+     },
+     "ex": "Mein Dorf ist klein.",
+     "xt": {
+      "en": "My village is small.",
+      "es": "Mi pueblo es pequeño."
+     }
+    },
+    {
+     "w": "der Enkel",
+     "tr": {
+      "en": "grandson",
+      "es": "el nieto"
+     },
+     "ex": "Der Enkel besucht seine Oma.",
+     "xt": {
+      "en": "The grandson visits his grandma.",
+      "es": "El nieto visita a su abuela."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-28-a2",
+   "date": "2026-12-28",
+   "lv": "A2",
+   "pal": "lula",
+   "src": [
+    {
+     "n": "La Libre (AFP)",
+     "u": "https://www.lalibre.be/international/europe/2026/12/27/lancienne-demeure-du-general-de-gaulle-classee-monument-historique-apres-des-mois-de-desaccords-6SN33RE23NGG3HMQYQUQII6VHA/"
+    }
+   ],
+   "title": {
+    "de": "Das Haus von Charles de Gaulle ist jetzt ein Denkmal",
+    "en": "Charles de Gaulle's house is now a monument",
+    "es": "La casa de Charles de Gaulle ya es un monumento"
+   },
+   "s": [
+    {
+     "de": "Charles de Gaulle war ein berühmter Präsident von Frankreich.",
+     "tr": {
+      "en": "Charles de Gaulle was a famous president of France.",
+      "es": "Charles de Gaulle fue un famoso presidente de Francia."
+     }
+    },
+    {
+     "de": "Er hat lange in einem Haus mit dem Namen La Boisserie gewohnt.",
+     "tr": {
+      "en": "He lived for a long time in a house called La Boisserie.",
+      "es": "Vivió mucho tiempo en una casa llamada La Boisserie."
+     }
+    },
+    {
+     "de": "Das Haus steht in einem Dorf im Nordosten von Frankreich.",
+     "tr": {
+      "en": "The house is in a village in the north-east of France.",
+      "es": "La casa está en un pueblo del noreste de Francia."
+     }
+    },
+    {
+     "de": "Am Sonntag hat das Kulturministerium eine Entscheidung bekannt gegeben.",
+     "tr": {
+      "en": "On Sunday the Ministry of Culture announced a decision.",
+      "es": "El domingo el Ministerio de Cultura anunció una decisión."
+     },
+     "p": 1
+    },
+    {
+     "de": "Das Haus ist jetzt ein offizielles Denkmal.",
+     "tr": {
+      "en": "The house is now an official monument.",
+      "es": "La casa es ahora un monumento oficial."
+     }
+    },
+    {
+     "de": "Auch der Park und die Mauern stehen nun unter Schutz.",
+     "tr": {
+      "en": "The park and the walls are now protected too.",
+      "es": "El parque y los muros también están ahora protegidos."
+     }
+    },
+    {
+     "de": "Das Haus gehört weiter den drei Enkeln von de Gaulle.",
+     "tr": {
+      "en": "The house still belongs to de Gaulle's three grandsons.",
+      "es": "La casa sigue perteneciendo a los tres nietos de De Gaulle."
+     },
+     "p": 1
+    },
+    {
+     "de": "Es ist für Besucher geöffnet.",
+     "tr": {
+      "en": "It is open to visitors.",
+      "es": "Está abierta a los visitantes."
+     }
+    },
+    {
+     "de": "Jedes Jahr kommen etwa 35.000 bis 40.000 Menschen dorthin.",
+     "tr": {
+      "en": "Every year about 35,000 to 40,000 people go there.",
+      "es": "Cada año van allí unas 35.000 a 40.000 personas."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wann hat das Ministerium die Entscheidung bekannt gegeben?",
+     "tr": {
+      "en": "When did the ministry announce the decision?",
+      "es": "¿Cuándo anunció el ministerio la decisión?"
+     },
+     "o": [
+      {
+       "de": "Am Sonntag",
+       "tr": {
+        "en": "On Sunday",
+        "es": "El domingo"
+       }
+      },
+      {
+       "de": "Am Montag",
+       "tr": {
+        "en": "On Monday",
+        "es": "El lunes"
+       }
+      },
+      {
+       "de": "Im Sommer",
+       "tr": {
+        "en": "In the summer",
+        "es": "En verano"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was steht jetzt auch unter Schutz?",
+     "tr": {
+      "en": "What else is now protected?",
+      "es": "¿Qué más está ahora protegido?"
+     },
+     "o": [
+      {
+       "de": "Ein Bahnhof",
+       "tr": {
+        "en": "A train station",
+        "es": "Una estación de tren"
+       }
+      },
+      {
+       "de": "Ein Restaurant",
+       "tr": {
+        "en": "A restaurant",
+        "es": "Un restaurante"
+       }
+      },
+      {
+       "de": "Der Park und die Mauern",
+       "tr": {
+        "en": "The park and the walls",
+        "es": "El parque y los muros"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wem gehört das Haus?",
+     "tr": {
+      "en": "Who does the house belong to?",
+      "es": "¿A quién pertenece la casa?"
+     },
+     "o": [
+      {
+       "de": "Dem Staat",
+       "tr": {
+        "en": "The state",
+        "es": "Al Estado"
+       }
+      },
+      {
+       "de": "Den drei Enkeln von de Gaulle",
+       "tr": {
+        "en": "De Gaulle's three grandsons",
+        "es": "A los tres nietos de De Gaulle"
+       }
+      },
+      {
+       "de": "Einer Bank",
+       "tr": {
+        "en": "A bank",
+        "es": "A un banco"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie viele Menschen besuchen das Haus pro Jahr?",
+     "tr": {
+      "en": "How many people visit the house per year?",
+      "es": "¿Cuántas personas visitan la casa al año?"
+     },
+     "o": [
+      {
+       "de": "Etwa 3.500",
+       "tr": {
+        "en": "About 3,500",
+        "es": "Unas 3.500"
+       }
+      },
+      {
+       "de": "Etwa 350.000",
+       "tr": {
+        "en": "About 350,000",
+        "es": "Unas 350.000"
+       }
+      },
+      {
+       "de": "Etwa 35.000 bis 40.000",
+       "tr": {
+        "en": "About 35,000 to 40,000",
+        "es": "Unas 35.000 a 40.000"
+       }
+      }
+     ],
+     "ok": 2
+    }
+   ],
+   "kw": [
+    {
+     "w": "unter Schutz stehen",
+     "tr": {
+      "en": "to be protected",
+      "es": "estar protegido"
+     },
+     "ex": "Der alte Baum steht unter Schutz.",
+     "xt": {
+      "en": "The old tree is protected.",
+      "es": "El árbol viejo está protegido."
+     }
+    },
+    {
+     "w": "die Entscheidung",
+     "tr": {
+      "en": "decision",
+      "es": "la decisión"
+     },
+     "ex": "Das ist eine gute Entscheidung.",
+     "xt": {
+      "en": "That is a good decision.",
+      "es": "Es una buena decisión."
+     }
+    },
+    {
+     "w": "der Besucher",
+     "tr": {
+      "en": "visitor",
+      "es": "el visitante"
+     },
+     "ex": "Das Museum hat viele Besucher.",
+     "xt": {
+      "en": "The museum has many visitors.",
+      "es": "El museo tiene muchos visitantes."
+     }
+    },
+    {
+     "w": "geöffnet",
+     "tr": {
+      "en": "open",
+      "es": "abierto"
+     },
+     "ex": "Der Laden ist heute geöffnet.",
+     "xt": {
+      "en": "The shop is open today.",
+      "es": "La tienda está abierta hoy."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-28-b1",
+   "date": "2026-12-28",
+   "lv": "B1",
+   "pal": "lula",
+   "src": [
+    {
+     "n": "La Libre (AFP)",
+     "u": "https://www.lalibre.be/international/europe/2026/12/27/lancienne-demeure-du-general-de-gaulle-classee-monument-historique-apres-des-mois-de-desaccords-6SN33RE23NGG3HMQYQUQII6VHA/"
+    }
+   ],
+   "title": {
+    "de": "Frankreich stellt das Haus von Charles de Gaulle unter Denkmalschutz",
+    "en": "France makes Charles de Gaulle's house a protected monument",
+    "es": "Francia declara monumento protegido la casa de Charles de Gaulle"
+   },
+   "s": [
+    {
+     "de": "Das frühere Wohnhaus von Charles de Gaulle ist jetzt offiziell ein historisches Denkmal.",
+     "tr": {
+      "en": "Charles de Gaulle's former home is now officially a historic monument.",
+      "es": "La antigua casa de Charles de Gaulle es ahora oficialmente un monumento histórico."
+     }
+    },
+    {
+     "de": "Das hat die französische Kulturministerin Catherine Pégard am Sonntag mitgeteilt.",
+     "tr": {
+      "en": "The French culture minister Catherine Pégard announced this on Sunday.",
+      "es": "Así lo comunicó el domingo la ministra francesa de Cultura, Catherine Pégard."
+     }
+    },
+    {
+     "de": "Das Haus heißt La Boisserie und liegt in Colombey-les-Deux-Églises im Nordosten Frankreichs.",
+     "tr": {
+      "en": "The house is called La Boisserie and is in Colombey-les-Deux-Églises in north-eastern France.",
+      "es": "La casa se llama La Boisserie y está en Colombey-les-Deux-Églises, en el noreste de Francia."
+     }
+    },
+    {
+     "de": "De Gaulle und seine Frau Yvonne haben das Anwesen im Jahr 1934 gekauft.",
+     "tr": {
+      "en": "De Gaulle and his wife Yvonne bought the estate in 1934.",
+      "es": "De Gaulle y su esposa Yvonne compraron la finca en 1934."
+     },
+     "p": 1
+    },
+    {
+     "de": "Der frühere Präsident hat dort bis zu seinem Lebensende gewohnt.",
+     "tr": {
+      "en": "The former president lived there until the end of his life.",
+      "es": "El expresidente vivió allí hasta el final de su vida."
+     }
+    },
+    {
+     "de": "Viele Räume im Erdgeschoss sehen noch genauso aus wie damals.",
+     "tr": {
+      "en": "Many rooms on the ground floor still look exactly as they did back then.",
+      "es": "Muchas habitaciones de la planta baja siguen igual que entonces."
+     }
+    },
+    {
+     "de": "Neben dem Haus stehen auch der Park, die Wiese und die Mauern unter Schutz.",
+     "tr": {
+      "en": "Besides the house, the park, the meadow and the walls are also protected.",
+      "es": "Además de la casa, también están protegidos el parque, el prado y los muros."
+     },
+     "p": 1
+    },
+    {
+     "de": "Das Anwesen bleibt im Besitz der drei Enkel des Generals.",
+     "tr": {
+      "en": "The estate stays in the possession of the general's three grandsons.",
+      "es": "La finca sigue en manos de los tres nietos del general."
+     }
+    },
+    {
+     "de": "Durch den Denkmalschutz kann der Staat nun Geld für Reparaturen geben.",
+     "tr": {
+      "en": "Thanks to the protection, the state can now give money for repairs.",
+      "es": "Gracias a la protección, el Estado puede ahora dar dinero para reparaciones."
+     }
+    },
+    {
+     "de": "Jedes Jahr besuchen zwischen 35.000 und 40.000 Menschen das Haus.",
+     "tr": {
+      "en": "Every year between 35,000 and 40,000 people visit the house.",
+      "es": "Cada año entre 35.000 y 40.000 personas visitan la casa."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wer hat die Entscheidung mitgeteilt?",
+     "tr": {
+      "en": "Who announced the decision?",
+      "es": "¿Quién comunicó la decisión?"
+     },
+     "o": [
+      {
+       "de": "Der Bürgermeister des Dorfes",
+       "tr": {
+        "en": "The village mayor",
+        "es": "El alcalde del pueblo"
+       }
+      },
+      {
+       "de": "Die französische Kulturministerin",
+       "tr": {
+        "en": "The French culture minister",
+        "es": "La ministra francesa de Cultura"
+       }
+      },
+      {
+       "de": "Ein Enkel des Generals",
+       "tr": {
+        "en": "A grandson of the general",
+        "es": "Un nieto del general"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wann haben de Gaulle und seine Frau das Anwesen gekauft?",
+     "tr": {
+      "en": "When did de Gaulle and his wife buy the estate?",
+      "es": "¿Cuándo compraron De Gaulle y su esposa la finca?"
+     },
+     "o": [
+      {
+       "de": "1934",
+       "tr": {
+        "en": "1934",
+        "es": "En 1934"
+       }
+      },
+      {
+       "de": "1959",
+       "tr": {
+        "en": "1959",
+        "es": "En 1959"
+       }
+      },
+      {
+       "de": "1970",
+       "tr": {
+        "en": "1970",
+        "es": "En 1970"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was ist ein Vorteil des Denkmalschutzes?",
+     "tr": {
+      "en": "What is one advantage of the protection?",
+      "es": "¿Qué ventaja tiene la protección?"
+     },
+     "o": [
+      {
+       "de": "Der Eintritt wird kostenlos.",
+       "tr": {
+        "en": "Entry becomes free.",
+        "es": "La entrada pasa a ser gratuita."
+       }
+      },
+      {
+       "de": "Das Haus wird verkauft.",
+       "tr": {
+        "en": "The house is sold.",
+        "es": "La casa se vende."
+       }
+      },
+      {
+       "de": "Der Staat kann Geld für Reparaturen geben.",
+       "tr": {
+        "en": "The state can give money for repairs.",
+        "es": "El Estado puede dar dinero para reparaciones."
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie sehen viele Räume im Erdgeschoss aus?",
+     "tr": {
+      "en": "What do many ground-floor rooms look like?",
+      "es": "¿Cómo son muchas habitaciones de la planta baja?"
+     },
+     "o": [
+      {
+       "de": "Ganz modern",
+       "tr": {
+        "en": "Very modern",
+        "es": "Muy modernas"
+       }
+      },
+      {
+       "de": "Wie zu de Gaulles Zeit",
+       "tr": {
+        "en": "As in de Gaulle's time",
+        "es": "Como en la época de De Gaulle"
+       }
+      },
+      {
+       "de": "Sie sind leer.",
+       "tr": {
+        "en": "They are empty.",
+        "es": "Están vacías."
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Denkmalschutz",
+     "tr": {
+      "en": "heritage protection",
+      "es": "la protección del patrimonio"
+     },
+     "ex": "Die alte Kirche steht unter Denkmalschutz.",
+     "xt": {
+      "en": "The old church is a protected monument.",
+      "es": "La iglesia antigua está protegida como patrimonio."
+     }
+    },
+    {
+     "w": "das Anwesen",
+     "tr": {
+      "en": "estate, property",
+      "es": "la finca"
+     },
+     "ex": "Das Anwesen hat einen großen Garten.",
+     "xt": {
+      "en": "The estate has a large garden.",
+      "es": "La finca tiene un gran jardín."
+     }
+    },
+    {
+     "w": "im Besitz von",
+     "tr": {
+      "en": "owned by",
+      "es": "en posesión de"
+     },
+     "ex": "Das Bild ist seit 100 Jahren im Besitz der Familie.",
+     "xt": {
+      "en": "The painting has been owned by the family for 100 years.",
+      "es": "El cuadro pertenece a la familia desde hace 100 años."
+     }
+    },
+    {
+     "w": "mitteilen",
+     "tr": {
+      "en": "to announce, to inform",
+      "es": "comunicar"
+     },
+     "ex": "Die Firma teilt die Zahlen morgen mit.",
+     "xt": {
+      "en": "The company will announce the figures tomorrow.",
+      "es": "La empresa comunicará las cifras mañana."
+     }
+    }
+   ]
+  },
   {
    "id": "n-2026-12-27-a1",
    "date": "2026-12-27",
