@@ -1,6 +1,804 @@
 {
- "v": "2026-12-28",
+ "v": "2026-12-29",
  "stories": [
+  {
+   "id": "n-2026-12-29-a1",
+   "date": "2026-12-29",
+   "lv": "A1",
+   "pal": "otto",
+   "title": {
+    "de": "Neues Jahr, neue Preise",
+    "en": "New year, new prices",
+    "es": "Año nuevo, precios nuevos"
+   },
+   "s": [
+    {
+     "de": "Am 1. Januar beginnt das neue Jahr.",
+     "tr": {
+      "en": "The new year begins on 1 January.",
+      "es": "El 1 de enero empieza el año nuevo."
+     }
+    },
+    {
+     "de": "In Deutschland ändern sich dann einige Dinge.",
+     "tr": {
+      "en": "Some things change in Germany then.",
+      "es": "Entonces cambian algunas cosas en Alemania."
+     }
+    },
+    {
+     "de": "Die Bundesregierung informiert darüber im Internet.",
+     "tr": {
+      "en": "The federal government gives information about it online.",
+      "es": "El Gobierno federal informa sobre ello en internet."
+     }
+    },
+    {
+     "de": "Viele Menschen bekommen mehr Geld für ihre Arbeit.",
+     "tr": {
+      "en": "Many people get more money for their work.",
+      "es": "Mucha gente recibe más dinero por su trabajo."
+     },
+     "p": 1
+    },
+    {
+     "de": "Der Mindestlohn ist jetzt 13,90 Euro pro Stunde.",
+     "tr": {
+      "en": "The minimum wage is now 13.90 euros per hour.",
+      "es": "El salario mínimo es ahora de 13,90 euros por hora."
+     }
+    },
+    {
+     "de": "Ab Januar ist er 14,60 Euro pro Stunde.",
+     "tr": {
+      "en": "From January it is 14.60 euros per hour.",
+      "es": "A partir de enero es de 14,60 euros por hora."
+     }
+    },
+    {
+     "de": "Das Deutschlandticket wird aber teurer.",
+     "tr": {
+      "en": "But the Deutschlandticket gets more expensive.",
+      "es": "Pero el Deutschlandticket se vuelve más caro."
+     },
+     "p": 1
+    },
+    {
+     "de": "Mit dem Ticket kann man Bus und Bahn fahren.",
+     "tr": {
+      "en": "With the ticket you can travel by bus and train.",
+      "es": "Con el billete se puede viajar en autobús y en tren."
+     }
+    },
+    {
+     "de": "Es kostet jetzt 63 Euro im Monat.",
+     "tr": {
+      "en": "It now costs 63 euros a month.",
+      "es": "Ahora cuesta 63 euros al mes."
+     }
+    },
+    {
+     "de": "Ab Januar kostet es 66,80 Euro.",
+     "tr": {
+      "en": "From January it costs 66.80 euros.",
+      "es": "A partir de enero cuesta 66,80 euros."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wann ändern sich die Dinge?",
+     "tr": {
+      "en": "When do things change?",
+      "es": "¿Cuándo cambian las cosas?"
+     },
+     "o": [
+      {
+       "de": "Am 1. Januar",
+       "tr": {
+        "en": "On 1 January",
+        "es": "El 1 de enero"
+       }
+      },
+      {
+       "de": "Am 1. März",
+       "tr": {
+        "en": "On 1 March",
+        "es": "El 1 de marzo"
+       }
+      },
+      {
+       "de": "Am 1. Juli",
+       "tr": {
+        "en": "On 1 July",
+        "es": "El 1 de julio"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie hoch ist der Mindestlohn ab Januar?",
+     "tr": {
+      "en": "How high is the minimum wage from January?",
+      "es": "¿De cuánto es el salario mínimo a partir de enero?"
+     },
+     "o": [
+      {
+       "de": "13,90 Euro pro Stunde",
+       "tr": {
+        "en": "13.90 euros per hour",
+        "es": "13,90 euros por hora"
+       }
+      },
+      {
+       "de": "63 Euro pro Stunde",
+       "tr": {
+        "en": "63 euros per hour",
+        "es": "63 euros por hora"
+       }
+      },
+      {
+       "de": "14,60 Euro pro Stunde",
+       "tr": {
+        "en": "14.60 euros per hour",
+        "es": "14,60 euros por hora"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was wird teurer?",
+     "tr": {
+      "en": "What gets more expensive?",
+      "es": "¿Qué se vuelve más caro?"
+     },
+     "o": [
+      {
+       "de": "Das Brot",
+       "tr": {
+        "en": "Bread",
+        "es": "El pan"
+       }
+      },
+      {
+       "de": "Das Deutschlandticket",
+       "tr": {
+        "en": "The Deutschlandticket",
+        "es": "El Deutschlandticket"
+       }
+      },
+      {
+       "de": "Das Internet",
+       "tr": {
+        "en": "The internet",
+        "es": "Internet"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was kostet das Ticket ab Januar?",
+     "tr": {
+      "en": "What does the ticket cost from January?",
+      "es": "¿Cuánto cuesta el billete a partir de enero?"
+     },
+     "o": [
+      {
+       "de": "63 Euro",
+       "tr": {
+        "en": "63 euros",
+        "es": "63 euros"
+       }
+      },
+      {
+       "de": "66,80 Euro",
+       "tr": {
+        "en": "66.80 euros",
+        "es": "66,80 euros"
+       }
+      },
+      {
+       "de": "70 Euro",
+       "tr": {
+        "en": "70 euros",
+        "es": "70 euros"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Mindestlohn",
+     "tr": {
+      "en": "minimum wage",
+      "es": "el salario mínimo"
+     },
+     "ex": "Der Mindestlohn steigt im Januar.",
+     "xt": {
+      "en": "The minimum wage goes up in January.",
+      "es": "El salario mínimo sube en enero."
+     }
+    },
+    {
+     "w": "die Stunde",
+     "tr": {
+      "en": "hour",
+      "es": "la hora"
+     },
+     "ex": "Ich arbeite acht Stunden am Tag.",
+     "xt": {
+      "en": "I work eight hours a day.",
+      "es": "Trabajo ocho horas al día."
+     }
+    },
+    {
+     "w": "teurer",
+     "tr": {
+      "en": "more expensive",
+      "es": "más caro"
+     },
+     "ex": "Der Kaffee ist heute teurer.",
+     "xt": {
+      "en": "The coffee is more expensive today.",
+      "es": "El café está más caro hoy."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "Bundesregierung",
+     "u": "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604"
+    },
+    {
+     "n": "Biallo",
+     "u": "https://www.biallo.de/verbraucherschutz/news/das-aendert-sich-ab-januar-2027-alle-geld-neuerungen-im-ueberblick/"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-29-a2",
+   "date": "2026-12-29",
+   "lv": "A2",
+   "pal": "otto",
+   "title": {
+    "de": "Neues Jahr: Der Mindestlohn steigt, das Deutschlandticket wird teurer",
+    "en": "New year: the minimum wage rises, the Deutschlandticket gets more expensive",
+    "es": "Año nuevo: sube el salario mínimo y el Deutschlandticket se encarece"
+   },
+   "s": [
+    {
+     "de": "Zum Jahreswechsel gibt es in Deutschland wieder einige neue Regeln.",
+     "tr": {
+      "en": "At the turn of the year there are again some new rules in Germany.",
+      "es": "Con el cambio de año vuelve a haber algunas reglas nuevas en Alemania."
+     }
+    },
+    {
+     "de": "Die Bundesregierung hat am Montag einen Überblick veröffentlicht.",
+     "tr": {
+      "en": "The federal government published an overview on Monday.",
+      "es": "El Gobierno federal publicó un resumen el lunes."
+     }
+    },
+    {
+     "de": "Zwei Änderungen betreffen besonders viele Menschen im Alltag.",
+     "tr": {
+      "en": "Two changes affect a particularly large number of people in everyday life.",
+      "es": "Dos cambios afectan a muchísimas personas en su día a día."
+     }
+    },
+    {
+     "de": "Die erste Änderung betrifft den Mindestlohn.",
+     "tr": {
+      "en": "The first change concerns the minimum wage.",
+      "es": "El primer cambio afecta al salario mínimo."
+     },
+     "p": 1
+    },
+    {
+     "de": "Er steigt am 1. Januar von 13,90 Euro auf 14,60 Euro pro Stunde.",
+     "tr": {
+      "en": "On 1 January it rises from 13.90 euros to 14.60 euros per hour.",
+      "es": "El 1 de enero sube de 13,90 a 14,60 euros por hora."
+     }
+    },
+    {
+     "de": "Das sind 70 Cent mehr, also ein Plus von etwa fünf Prozent.",
+     "tr": {
+      "en": "That is 70 cents more, so an increase of about five percent.",
+      "es": "Son 70 céntimos más, es decir, una subida de un cinco por ciento aproximadamente."
+     }
+    },
+    {
+     "de": "Auch bei Minijobs darf man dann mehr verdienen: bis zu 633 Euro im Monat.",
+     "tr": {
+      "en": "In mini-jobs you can then earn more too: up to 633 euros a month.",
+      "es": "En los minijobs también se podrá ganar más: hasta 633 euros al mes."
+     }
+    },
+    {
+     "de": "Die zweite Änderung betrifft das Deutschlandticket für Bus und Bahn.",
+     "tr": {
+      "en": "The second change concerns the Deutschlandticket for bus and train.",
+      "es": "El segundo cambio afecta al Deutschlandticket para autobús y tren."
+     },
+     "p": 1
+    },
+    {
+     "de": "Bisher hat das Ticket 63 Euro im Monat gekostet.",
+     "tr": {
+      "en": "Until now the ticket cost 63 euros a month.",
+      "es": "Hasta ahora el billete costaba 63 euros al mes."
+     }
+    },
+    {
+     "de": "Ab Januar kostet es 66,80 Euro, also 3,80 Euro mehr.",
+     "tr": {
+      "en": "From January it costs 66.80 euros, so 3.80 euros more.",
+      "es": "A partir de enero cuesta 66,80 euros, es decir, 3,80 euros más."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wer hat den Überblick veröffentlicht?",
+     "tr": {
+      "en": "Who published the overview?",
+      "es": "¿Quién publicó el resumen?"
+     },
+     "o": [
+      {
+       "de": "Die Deutsche Bahn",
+       "tr": {
+        "en": "Deutsche Bahn",
+        "es": "La Deutsche Bahn"
+       }
+      },
+      {
+       "de": "Die Bundesregierung",
+       "tr": {
+        "en": "The federal government",
+        "es": "El Gobierno federal"
+       }
+      },
+      {
+       "de": "Ein Radiosender",
+       "tr": {
+        "en": "A radio station",
+        "es": "Una emisora de radio"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Um wie viel steigt der Mindestlohn?",
+     "tr": {
+      "en": "By how much does the minimum wage rise?",
+      "es": "¿Cuánto sube el salario mínimo?"
+     },
+     "o": [
+      {
+       "de": "Um 70 Cent pro Stunde",
+       "tr": {
+        "en": "By 70 cents per hour",
+        "es": "70 céntimos por hora"
+       }
+      },
+      {
+       "de": "Um 3,80 Euro pro Stunde",
+       "tr": {
+        "en": "By 3.80 euros per hour",
+        "es": "3,80 euros por hora"
+       }
+      },
+      {
+       "de": "Um 10 Euro pro Stunde",
+       "tr": {
+        "en": "By 10 euros per hour",
+        "es": "10 euros por hora"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie viel darf man bei einem Minijob ab Januar verdienen?",
+     "tr": {
+      "en": "How much can you earn in a mini-job from January?",
+      "es": "¿Cuánto se puede ganar en un minijob a partir de enero?"
+     },
+     "o": [
+      {
+       "de": "Bis zu 500 Euro",
+       "tr": {
+        "en": "Up to 500 euros",
+        "es": "Hasta 500 euros"
+       }
+      },
+      {
+       "de": "Bis zu 603 Euro",
+       "tr": {
+        "en": "Up to 603 euros",
+        "es": "Hasta 603 euros"
+       }
+      },
+      {
+       "de": "Bis zu 633 Euro",
+       "tr": {
+        "en": "Up to 633 euros",
+        "es": "Hasta 633 euros"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie viel kostet das Deutschlandticket ab Januar?",
+     "tr": {
+      "en": "How much does the Deutschlandticket cost from January?",
+      "es": "¿Cuánto cuesta el Deutschlandticket a partir de enero?"
+     },
+     "o": [
+      {
+       "de": "63 Euro",
+       "tr": {
+        "en": "63 euros",
+        "es": "63 euros"
+       }
+      },
+      {
+       "de": "66,80 Euro",
+       "tr": {
+        "en": "66.80 euros",
+        "es": "66,80 euros"
+       }
+      },
+      {
+       "de": "70,60 Euro",
+       "tr": {
+        "en": "70.60 euros",
+        "es": "70,60 euros"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Änderung",
+     "tr": {
+      "en": "change",
+      "es": "el cambio"
+     },
+     "ex": "Es gibt eine Änderung im Fahrplan.",
+     "xt": {
+      "en": "There is a change in the timetable.",
+      "es": "Hay un cambio en el horario."
+     }
+    },
+    {
+     "w": "steigen",
+     "tr": {
+      "en": "to rise",
+      "es": "subir"
+     },
+     "ex": "Die Preise steigen jedes Jahr.",
+     "xt": {
+      "en": "Prices rise every year.",
+      "es": "Los precios suben cada año."
+     }
+    },
+    {
+     "w": "verdienen",
+     "tr": {
+      "en": "to earn",
+      "es": "ganar"
+     },
+     "ex": "Sie verdient 2.000 Euro im Monat.",
+     "xt": {
+      "en": "She earns 2,000 euros a month.",
+      "es": "Ella gana 2.000 euros al mes."
+     }
+    },
+    {
+     "w": "der Überblick",
+     "tr": {
+      "en": "overview",
+      "es": "el resumen"
+     },
+     "ex": "Die Liste gibt einen guten Überblick.",
+     "xt": {
+      "en": "The list gives a good overview.",
+      "es": "La lista da un buen resumen."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "Bundesregierung",
+     "u": "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604"
+    },
+    {
+     "n": "Biallo",
+     "u": "https://www.biallo.de/verbraucherschutz/news/das-aendert-sich-ab-januar-2027-alle-geld-neuerungen-im-ueberblick/"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-29-b1",
+   "date": "2026-12-29",
+   "lv": "B1",
+   "pal": "otto",
+   "title": {
+    "de": "Neue Regeln zum Jahreswechsel: Mindestlohn steigt, Deutschlandticket wird teurer",
+    "en": "New rules for the new year: minimum wage rises, Deutschlandticket gets more expensive",
+    "es": "Nuevas reglas con el cambio de año: sube el salario mínimo y se encarece el Deutschlandticket"
+   },
+   "s": [
+    {
+     "de": "Wie jedes Jahr treten in Deutschland zum 1. Januar zahlreiche neue Gesetze und Regeln in Kraft.",
+     "tr": {
+      "en": "As every year, numerous new laws and rules come into force in Germany on 1 January.",
+      "es": "Como cada año, el 1 de enero entran en vigor en Alemania numerosas leyes y reglas nuevas."
+     }
+    },
+    {
+     "de": "Die Bundesregierung hat am Montag eine Übersicht veröffentlicht, in der die wichtigsten Änderungen erklärt werden.",
+     "tr": {
+      "en": "On Monday the federal government published an overview that explains the most important changes.",
+      "es": "El lunes el Gobierno federal publicó un resumen en el que se explican los cambios más importantes."
+     }
+    },
+    {
+     "de": "Für viele Menschen sind vor allem zwei Neuerungen im Alltag spürbar.",
+     "tr": {
+      "en": "For many people, two changes in particular are noticeable in everyday life.",
+      "es": "Para muchas personas, sobre todo dos novedades se notan en el día a día."
+     }
+    },
+    {
+     "de": "Der gesetzliche Mindestlohn steigt von 13,90 Euro auf 14,60 Euro brutto pro Stunde.",
+     "tr": {
+      "en": "The statutory minimum wage rises from 13.90 euros to 14.60 euros gross per hour.",
+      "es": "El salario mínimo legal sube de 13,90 a 14,60 euros brutos por hora."
+     },
+     "p": 1
+    },
+    {
+     "de": "Bei 160 Arbeitsstunden im Monat sind das laut dem Finanzportal Biallo rund 112 Euro brutto mehr.",
+     "tr": {
+      "en": "With 160 working hours a month, that is about 112 euros more gross, according to the finance portal Biallo.",
+      "es": "Con 160 horas de trabajo al mes, según el portal financiero Biallo, son unos 112 euros brutos más."
+     }
+    },
+    {
+     "de": "Gleichzeitig steigt die Verdienstgrenze für Minijobs von 603 auf 633 Euro im Monat.",
+     "tr": {
+      "en": "At the same time, the earnings limit for mini-jobs rises from 603 to 633 euros a month.",
+      "es": "Al mismo tiempo, el límite de ingresos de los minijobs sube de 603 a 633 euros al mes."
+     }
+    },
+    {
+     "de": "Wer mit Bus und Bahn fährt, muss dagegen künftig mehr bezahlen.",
+     "tr": {
+      "en": "People who travel by bus and train, on the other hand, will have to pay more in future.",
+      "es": "En cambio, quien viaja en autobús y tren tendrá que pagar más a partir de ahora."
+     },
+     "p": 1
+    },
+    {
+     "de": "Das Deutschlandticket, mit dem man im Nah- und Regionalverkehr in ganz Deutschland fahren kann, kostet 66,80 Euro im Monat.",
+     "tr": {
+      "en": "The Deutschlandticket, which lets you use local and regional transport all over Germany, costs 66.80 euros a month.",
+      "es": "El Deutschlandticket, con el que se puede viajar en el transporte local y regional de toda Alemania, cuesta 66,80 euros al mes."
+     }
+    },
+    {
+     "de": "Bisher lag der Preis bei 63 Euro, das sind also 3,80 Euro mehr pro Monat.",
+     "tr": {
+      "en": "Until now the price was 63 euros, so that is 3.80 euros more per month.",
+      "es": "Hasta ahora el precio era de 63 euros, así que son 3,80 euros más al mes."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Was hat die Bundesregierung am Montag veröffentlicht?",
+     "tr": {
+      "en": "What did the federal government publish on Monday?",
+      "es": "¿Qué publicó el Gobierno federal el lunes?"
+     },
+     "o": [
+      {
+       "de": "Eine Übersicht über neue Regeln",
+       "tr": {
+        "en": "An overview of new rules",
+        "es": "Un resumen de las nuevas reglas"
+       }
+      },
+      {
+       "de": "Einen neuen Fahrplan",
+       "tr": {
+        "en": "A new timetable",
+        "es": "Un nuevo horario"
+       }
+      },
+      {
+       "de": "Eine Wettervorhersage",
+       "tr": {
+        "en": "A weather forecast",
+        "es": "Una previsión del tiempo"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie viel mehr bringt der neue Mindestlohn bei 160 Stunden im Monat ungefähr?",
+     "tr": {
+      "en": "Roughly how much more does the new minimum wage bring with 160 hours a month?",
+      "es": "¿Cuánto más aporta aproximadamente el nuevo salario mínimo con 160 horas al mes?"
+     },
+     "o": [
+      {
+       "de": "70 Euro brutto",
+       "tr": {
+        "en": "70 euros gross",
+        "es": "70 euros brutos"
+       }
+      },
+      {
+       "de": "112 Euro brutto",
+       "tr": {
+        "en": "112 euros gross",
+        "es": "112 euros brutos"
+       }
+      },
+      {
+       "de": "633 Euro brutto",
+       "tr": {
+        "en": "633 euros gross",
+        "es": "633 euros brutos"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie hoch ist die neue Verdienstgrenze für Minijobs?",
+     "tr": {
+      "en": "How high is the new earnings limit for mini-jobs?",
+      "es": "¿De cuánto es el nuevo límite de ingresos de los minijobs?"
+     },
+     "o": [
+      {
+       "de": "603 Euro im Monat",
+       "tr": {
+        "en": "603 euros a month",
+        "es": "603 euros al mes"
+       }
+      },
+      {
+       "de": "612 Euro im Monat",
+       "tr": {
+        "en": "612 euros a month",
+        "es": "612 euros al mes"
+       }
+      },
+      {
+       "de": "633 Euro im Monat",
+       "tr": {
+        "en": "633 euros a month",
+        "es": "633 euros al mes"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Um wie viel wird das Deutschlandticket pro Monat teurer?",
+     "tr": {
+      "en": "By how much does the Deutschlandticket get more expensive per month?",
+      "es": "¿Cuánto se encarece el Deutschlandticket al mes?"
+     },
+     "o": [
+      {
+       "de": "Um 3,80 Euro",
+       "tr": {
+        "en": "By 3.80 euros",
+        "es": "3,80 euros"
+       }
+      },
+      {
+       "de": "Um 6,80 Euro",
+       "tr": {
+        "en": "By 6.80 euros",
+        "es": "6,80 euros"
+       }
+      },
+      {
+       "de": "Um 1,50 Euro",
+       "tr": {
+        "en": "By 1.50 euros",
+        "es": "1,50 euros"
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "in Kraft treten",
+     "tr": {
+      "en": "to come into force",
+      "es": "entrar en vigor"
+     },
+     "ex": "Das neue Gesetz tritt im Januar in Kraft.",
+     "xt": {
+      "en": "The new law comes into force in January.",
+      "es": "La nueva ley entra en vigor en enero."
+     }
+    },
+    {
+     "w": "brutto",
+     "tr": {
+      "en": "gross",
+      "es": "bruto"
+     },
+     "ex": "Sie verdient 3.000 Euro brutto im Monat.",
+     "xt": {
+      "en": "She earns 3,000 euros gross a month.",
+      "es": "Ella gana 3.000 euros brutos al mes."
+     }
+    },
+    {
+     "w": "die Verdienstgrenze",
+     "tr": {
+      "en": "earnings limit",
+      "es": "el límite de ingresos"
+     },
+     "ex": "Bei einem Minijob gibt es eine Verdienstgrenze.",
+     "xt": {
+      "en": "There is an earnings limit for a mini-job.",
+      "es": "En un minijob hay un límite de ingresos."
+     }
+    },
+    {
+     "w": "spürbar",
+     "tr": {
+      "en": "noticeable",
+      "es": "notable"
+     },
+     "ex": "Die Änderung ist im Alltag deutlich spürbar.",
+     "xt": {
+      "en": "The change is clearly noticeable in everyday life.",
+      "es": "El cambio se nota claramente en el día a día."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "Bundesregierung",
+     "u": "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604"
+    },
+    {
+     "n": "Biallo",
+     "u": "https://www.biallo.de/verbraucherschutz/news/das-aendert-sich-ab-januar-2027-alle-geld-neuerungen-im-ueberblick/"
+    },
+    {
+     "n": "Sonntagsblatt",
+     "u": "https://www.sonntagsblatt.de/artikel/gesellschaft/neue-gesetze-2027-was-sich-deutschland-alles-aendert"
+    }
+   ]
+  },
   {
    "id": "n-2026-12-28-a1",
    "date": "2026-12-28",
