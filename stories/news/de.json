@@ -1,6 +1,807 @@
 {
- "v": "2026-12-29",
+ "v": "2026-12-30",
  "stories": [
+  {
+   "id": "n-2026-12-30-a1",
+   "date": "2026-12-30",
+   "lv": "A1",
+   "pal": "kiko",
+   "title": {
+    "de": "Skispringen in Oberstdorf",
+    "en": "Ski jumping in Oberstdorf",
+    "es": "Saltos de esquí en Oberstdorf"
+   },
+   "s": [
+    {
+     "de": "In Oberstdorf beginnt eine große Tournee im Skispringen.",
+     "tr": {
+      "en": "A big ski-jumping tournament begins in Oberstdorf.",
+      "es": "En Oberstdorf empieza un gran torneo de saltos de esquí."
+     }
+    },
+    {
+     "de": "Oberstdorf ist ein Ort in Bayern.",
+     "tr": {
+      "en": "Oberstdorf is a town in Bavaria.",
+      "es": "Oberstdorf es un pueblo de Baviera."
+     }
+    },
+    {
+     "de": "Am Dienstag sind 25.000 Menschen an der Schanze.",
+     "tr": {
+      "en": "On Tuesday 25,000 people are at the ski jump.",
+      "es": "El martes hay 25.000 personas en el trampolín."
+     }
+    },
+    {
+     "de": "Der Sieger kommt aus Norwegen.",
+     "tr": {
+      "en": "The winner comes from Norway.",
+      "es": "El ganador es de Noruega."
+     },
+     "p": 1
+    },
+    {
+     "de": "Er heißt Marius Lindvik.",
+     "tr": {
+      "en": "His name is Marius Lindvik.",
+      "es": "Se llama Marius Lindvik."
+     }
+    },
+    {
+     "de": "Er springt 137 Meter und 135 Meter weit.",
+     "tr": {
+      "en": "He jumps 137 metres and 135 metres.",
+      "es": "Salta 137 metros y 135 metros."
+     }
+    },
+    {
+     "de": "Platz zwei geht nach Slowenien, Platz drei nach Österreich.",
+     "tr": {
+      "en": "Second place goes to Slovenia, third place to Austria.",
+      "es": "El segundo puesto es para Eslovenia y el tercero para Austria."
+     }
+    },
+    {
+     "de": "Die deutschen Springer sind nicht gut.",
+     "tr": {
+      "en": "The German jumpers are not good.",
+      "es": "Los saltadores alemanes no lo hacen bien."
+     },
+     "p": 1
+    },
+    {
+     "de": "Der beste Deutsche ist Karl Geiger auf Platz 16.",
+     "tr": {
+      "en": "The best German is Karl Geiger in 16th place.",
+      "es": "El mejor alemán es Karl Geiger, en el puesto 16."
+     }
+    },
+    {
+     "de": "Am 31. Dezember geht es in Garmisch-Partenkirchen weiter.",
+     "tr": {
+      "en": "On 31 December it continues in Garmisch-Partenkirchen.",
+      "es": "El 31 de diciembre sigue en Garmisch-Partenkirchen."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wo beginnt die Tournee?",
+     "tr": {
+      "en": "Where does the tournament begin?",
+      "es": "¿Dónde empieza el torneo?"
+     },
+     "o": [
+      {
+       "de": "In Berlin",
+       "tr": {
+        "en": "In Berlin",
+        "es": "En Berlín"
+       }
+      },
+      {
+       "de": "In Oberstdorf",
+       "tr": {
+        "en": "In Oberstdorf",
+        "es": "En Oberstdorf"
+       }
+      },
+      {
+       "de": "In Wien",
+       "tr": {
+        "en": "In Vienna",
+        "es": "En Viena"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Woher kommt der Sieger?",
+     "tr": {
+      "en": "Where does the winner come from?",
+      "es": "¿De dónde es el ganador?"
+     },
+     "o": [
+      {
+       "de": "Aus Norwegen",
+       "tr": {
+        "en": "From Norway",
+        "es": "De Noruega"
+       }
+      },
+      {
+       "de": "Aus Österreich",
+       "tr": {
+        "en": "From Austria",
+        "es": "De Austria"
+       }
+      },
+      {
+       "de": "Aus Deutschland",
+       "tr": {
+        "en": "From Germany",
+        "es": "De Alemania"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie viele Menschen sind an der Schanze?",
+     "tr": {
+      "en": "How many people are at the ski jump?",
+      "es": "¿Cuántas personas hay en el trampolín?"
+     },
+     "o": [
+      {
+       "de": "2.500",
+       "tr": {
+        "en": "2,500",
+        "es": "2.500"
+       }
+      },
+      {
+       "de": "25.000",
+       "tr": {
+        "en": "25,000",
+        "es": "25.000"
+       }
+      },
+      {
+       "de": "250.000",
+       "tr": {
+        "en": "250,000",
+        "es": "250.000"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Auf welchem Platz ist Karl Geiger?",
+     "tr": {
+      "en": "What place is Karl Geiger in?",
+      "es": "¿En qué puesto queda Karl Geiger?"
+     },
+     "o": [
+      {
+       "de": "Auf Platz 3",
+       "tr": {
+        "en": "In 3rd place",
+        "es": "En el puesto 3"
+       }
+      },
+      {
+       "de": "Auf Platz 1",
+       "tr": {
+        "en": "In 1st place",
+        "es": "En el puesto 1"
+       }
+      },
+      {
+       "de": "Auf Platz 16",
+       "tr": {
+        "en": "In 16th place",
+        "es": "En el puesto 16"
+       }
+      }
+     ],
+     "ok": 2
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Sieger",
+     "tr": {
+      "en": "the winner",
+      "es": "el ganador"
+     },
+     "ex": "Der Sieger bekommt einen Pokal.",
+     "xt": {
+      "en": "The winner gets a trophy.",
+      "es": "El ganador recibe una copa."
+     }
+    },
+    {
+     "w": "die Schanze",
+     "tr": {
+      "en": "the ski jump",
+      "es": "el trampolín (de saltos)"
+     },
+     "ex": "Die Schanze in Oberstdorf ist sehr groß.",
+     "xt": {
+      "en": "The ski jump in Oberstdorf is very big.",
+      "es": "El trampolín de Oberstdorf es muy grande."
+     }
+    },
+    {
+     "w": "springen",
+     "tr": {
+      "en": "to jump",
+      "es": "saltar"
+     },
+     "ex": "Die Kinder springen in den Schnee.",
+     "xt": {
+      "en": "The children jump into the snow.",
+      "es": "Los niños saltan a la nieve."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/sport/wintersport/skispringen-vierschanzentournee-maenner-oberstdorf-100.html"
+    },
+    {
+     "n": "Sportschau",
+     "u": "https://www.sportschau.de/wintersport/skispringen/vierschanzentournee-oberstdorf-maenner-bericht-karl-geiger-philipp-raimund-marius-lindvik,vierschanzentournee-weltcup-oberstdorf-auftakt-philipp-raimund-karl-geiger-100.html"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-30-a2",
+   "date": "2026-12-30",
+   "lv": "A2",
+   "pal": "kiko",
+   "title": {
+    "de": "Die Vierschanzentournee hat begonnen",
+    "en": "The Four Hills Tournament has begun",
+    "es": "Ha empezado el Torneo de los Cuatro Trampolines"
+   },
+   "s": [
+    {
+     "de": "Am Dienstag hat in Oberstdorf die Vierschanzentournee begonnen.",
+     "tr": {
+      "en": "On Tuesday the Four Hills Tournament began in Oberstdorf.",
+      "es": "El martes empezó en Oberstdorf el Torneo de los Cuatro Trampolines."
+     }
+    },
+    {
+     "de": "Das ist ein berühmter Wettbewerb im Skispringen mit vier Stationen.",
+     "tr": {
+      "en": "It is a famous ski-jumping competition with four stops.",
+      "es": "Es una famosa competición de saltos de esquí con cuatro etapas."
+     }
+    },
+    {
+     "de": "Sie findet in diesem Winter schon zum 75. Mal statt.",
+     "tr": {
+      "en": "This winter it is taking place for the 75th time.",
+      "es": "Este invierno se celebra ya por 75.ª vez."
+     }
+    },
+    {
+     "de": "Rund 25.000 Zuschauer haben an der Schanze zugeschaut.",
+     "tr": {
+      "en": "Around 25,000 spectators watched at the ski jump.",
+      "es": "Unos 25.000 espectadores lo vieron en el trampolín."
+     }
+    },
+    {
+     "de": "Gewonnen hat der Norweger Marius Lindvik mit Sprüngen auf 137 und 135 Meter.",
+     "tr": {
+      "en": "The Norwegian Marius Lindvik won with jumps of 137 and 135 metres.",
+      "es": "Ganó el noruego Marius Lindvik con saltos de 137 y 135 metros."
+     },
+     "p": 1
+    },
+    {
+     "de": "Zweiter wurde Domen Prevc aus Slowenien, Dritter Stephan Embacher aus Österreich.",
+     "tr": {
+      "en": "Domen Prevc from Slovenia came second, Stephan Embacher from Austria third.",
+      "es": "Segundo fue Domen Prevc, de Eslovenia, y tercero Stephan Embacher, de Austria."
+     }
+    },
+    {
+     "de": "Für die deutschen Springer war der Tag eine große Enttäuschung.",
+     "tr": {
+      "en": "For the German jumpers the day was a big disappointment.",
+      "es": "Para los saltadores alemanes el día fue una gran decepción."
+     },
+     "p": 1
+    },
+    {
+     "de": "Nur drei von ihnen haben den zweiten Durchgang erreicht.",
+     "tr": {
+      "en": "Only three of them reached the second round.",
+      "es": "Solo tres de ellos llegaron a la segunda ronda."
+     }
+    },
+    {
+     "de": "Der Beste war Karl Geiger auf dem 16. Platz.",
+     "tr": {
+      "en": "The best was Karl Geiger in 16th place.",
+      "es": "El mejor fue Karl Geiger, en el puesto 16."
+     }
+    },
+    {
+     "de": "Am 31. Dezember geht die Tournee in Garmisch-Partenkirchen weiter.",
+     "tr": {
+      "en": "On 31 December the tournament continues in Garmisch-Partenkirchen.",
+      "es": "El 31 de diciembre el torneo continúa en Garmisch-Partenkirchen."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Zum wievielten Mal findet die Tournee statt?",
+     "tr": {
+      "en": "For which time is the tournament taking place?",
+      "es": "¿Por qué vez se celebra el torneo?"
+     },
+     "o": [
+      {
+       "de": "Zum 15. Mal",
+       "tr": {
+        "en": "For the 15th time",
+        "es": "Por 15.ª vez"
+       }
+      },
+      {
+       "de": "Zum 50. Mal",
+       "tr": {
+        "en": "For the 50th time",
+        "es": "Por 50.ª vez"
+       }
+      },
+      {
+       "de": "Zum 75. Mal",
+       "tr": {
+        "en": "For the 75th time",
+        "es": "Por 75.ª vez"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wer hat das erste Springen gewonnen?",
+     "tr": {
+      "en": "Who won the first competition?",
+      "es": "¿Quién ganó la primera prueba?"
+     },
+     "o": [
+      {
+       "de": "Marius Lindvik",
+       "tr": {
+        "en": "Marius Lindvik",
+        "es": "Marius Lindvik"
+       }
+      },
+      {
+       "de": "Karl Geiger",
+       "tr": {
+        "en": "Karl Geiger",
+        "es": "Karl Geiger"
+       }
+      },
+      {
+       "de": "Domen Prevc",
+       "tr": {
+        "en": "Domen Prevc",
+        "es": "Domen Prevc"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie viele deutsche Springer waren im zweiten Durchgang?",
+     "tr": {
+      "en": "How many German jumpers were in the second round?",
+      "es": "¿Cuántos saltadores alemanes llegaron a la segunda ronda?"
+     },
+     "o": [
+      {
+       "de": "Einer",
+       "tr": {
+        "en": "One",
+        "es": "Uno"
+       }
+      },
+      {
+       "de": "Drei",
+       "tr": {
+        "en": "Three",
+        "es": "Tres"
+       }
+      },
+      {
+       "de": "Fünf",
+       "tr": {
+        "en": "Five",
+        "es": "Cinco"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wo geht die Tournee am 31. Dezember weiter?",
+     "tr": {
+      "en": "Where does the tournament continue on 31 December?",
+      "es": "¿Dónde sigue el torneo el 31 de diciembre?"
+     },
+     "o": [
+      {
+       "de": "In München",
+       "tr": {
+        "en": "In Munich",
+        "es": "En Múnich"
+       }
+      },
+      {
+       "de": "In Garmisch-Partenkirchen",
+       "tr": {
+        "en": "In Garmisch-Partenkirchen",
+        "es": "En Garmisch-Partenkirchen"
+       }
+      },
+      {
+       "de": "In Oslo",
+       "tr": {
+        "en": "In Oslo",
+        "es": "En Oslo"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Wettbewerb",
+     "tr": {
+      "en": "the competition",
+      "es": "la competición"
+     },
+     "ex": "Meine Schwester macht bei einem Wettbewerb mit.",
+     "xt": {
+      "en": "My sister is taking part in a competition.",
+      "es": "Mi hermana participa en una competición."
+     }
+    },
+    {
+     "w": "der Zuschauer",
+     "tr": {
+      "en": "the spectator",
+      "es": "el espectador"
+     },
+     "ex": "Die Zuschauer klatschen laut.",
+     "xt": {
+      "en": "The spectators clap loudly.",
+      "es": "Los espectadores aplauden fuerte."
+     }
+    },
+    {
+     "w": "die Enttäuschung",
+     "tr": {
+      "en": "the disappointment",
+      "es": "la decepción"
+     },
+     "ex": "Das schlechte Wetter war eine Enttäuschung.",
+     "xt": {
+      "en": "The bad weather was a disappointment.",
+      "es": "El mal tiempo fue una decepción."
+     }
+    },
+    {
+     "w": "der Durchgang",
+     "tr": {
+      "en": "the round",
+      "es": "la ronda"
+     },
+     "ex": "Im ersten Durchgang springt sie 120 Meter.",
+     "xt": {
+      "en": "In the first round she jumps 120 metres.",
+      "es": "En la primera ronda salta 120 metros."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/sport/wintersport/skispringen-vierschanzentournee-maenner-oberstdorf-100.html"
+    },
+    {
+     "n": "Sportschau",
+     "u": "https://www.sportschau.de/wintersport/skispringen/vierschanzentournee-oberstdorf-maenner-bericht-karl-geiger-philipp-raimund-marius-lindvik,vierschanzentournee-weltcup-oberstdorf-auftakt-philipp-raimund-karl-geiger-100.html"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-30-b1",
+   "date": "2026-12-30",
+   "lv": "B1",
+   "pal": "kiko",
+   "title": {
+    "de": "Auftakt der Vierschanzentournee: Lindvik gewinnt in Oberstdorf",
+    "en": "Four Hills Tournament opener: Lindvik wins in Oberstdorf",
+    "es": "Arranca el Torneo de los Cuatro Trampolines: Lindvik gana en Oberstdorf"
+   },
+   "s": [
+    {
+     "de": "Mit dem Springen in Oberstdorf hat am Dienstag die 75. Vierschanzentournee begonnen.",
+     "tr": {
+      "en": "With the competition in Oberstdorf, the 75th Four Hills Tournament began on Tuesday.",
+      "es": "Con la prueba de Oberstdorf comenzó el martes el 75.º Torneo de los Cuatro Trampolines."
+     }
+    },
+    {
+     "de": "Bei dem traditionsreichen Wettbewerb springen die Athleten auf vier Schanzen in Deutschland und Österreich.",
+     "tr": {
+      "en": "In this traditional competition the athletes jump on four ski jumps in Germany and Austria.",
+      "es": "En esta competición con mucha tradición, los atletas saltan en cuatro trampolines de Alemania y Austria."
+     }
+    },
+    {
+     "de": "Rund 25.000 Zuschauer verfolgten den Auftakt im Allgäu direkt an der Schanze.",
+     "tr": {
+      "en": "Around 25,000 spectators followed the opener in the Allgäu right at the ski jump.",
+      "es": "Unos 25.000 espectadores siguieron el arranque en el Allgäu, junto al trampolín."
+     }
+    },
+    {
+     "de": "Der Norweger Marius Lindvik dominierte das Springen mit Weiten von 137 und 135 Metern.",
+     "tr": {
+      "en": "The Norwegian Marius Lindvik dominated the competition with distances of 137 and 135 metres.",
+      "es": "El noruego Marius Lindvik dominó la prueba con saltos de 137 y 135 metros."
+     },
+     "p": 1
+    },
+    {
+     "de": "Auf den Plätzen zwei und drei landeten Domen Prevc aus Slowenien und der Österreicher Stephan Embacher.",
+     "tr": {
+      "en": "Domen Prevc from Slovenia and the Austrian Stephan Embacher finished in second and third place.",
+      "es": "En el segundo y tercer puesto quedaron Domen Prevc, de Eslovenia, y el austriaco Stephan Embacher."
+     }
+    },
+    {
+     "de": "Für Lindvik ist das ein guter Start, denn am Ende zählen alle vier Springen zusammen.",
+     "tr": {
+      "en": "For Lindvik it is a good start, because in the end all four competitions count together.",
+      "es": "Para Lindvik es un buen comienzo, porque al final cuentan las cuatro pruebas juntas."
+     }
+    },
+    {
+     "de": "Die deutschen Skispringer hatten dagegen mit dem Kampf um die vorderen Plätze nichts zu tun.",
+     "tr": {
+      "en": "The German ski jumpers, on the other hand, had nothing to do with the fight for the top places.",
+      "es": "Los saltadores alemanes, en cambio, no tuvieron nada que ver con la lucha por los primeros puestos."
+     },
+     "p": 1
+    },
+    {
+     "de": "Nur drei von ihnen schafften es in den zweiten Durchgang der 30 besten Springer.",
+     "tr": {
+      "en": "Only three of them made it into the second round of the 30 best jumpers.",
+      "es": "Solo tres de ellos llegaron a la segunda ronda de los 30 mejores saltadores."
+     }
+    },
+    {
+     "de": "Bester Deutscher wurde Karl Geiger, der am Ende auf dem 16. Platz lag.",
+     "tr": {
+      "en": "The best German was Karl Geiger, who finished in 16th place.",
+      "es": "El mejor alemán fue Karl Geiger, que terminó en el puesto 16."
+     }
+    },
+    {
+     "de": "Schon am 31. Dezember geht es in Garmisch-Partenkirchen mit der Qualifikation weiter.",
+     "tr": {
+      "en": "Already on 31 December it continues in Garmisch-Partenkirchen with the qualification.",
+      "es": "Ya el 31 de diciembre sigue en Garmisch-Partenkirchen con la clasificación."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wo finden die Springen der Tournee statt?",
+     "tr": {
+      "en": "Where do the tournament's competitions take place?",
+      "es": "¿Dónde se celebran las pruebas del torneo?"
+     },
+     "o": [
+      {
+       "de": "In Deutschland und Österreich",
+       "tr": {
+        "en": "In Germany and Austria",
+        "es": "En Alemania y Austria"
+       }
+      },
+      {
+       "de": "In Norwegen und Slowenien",
+       "tr": {
+        "en": "In Norway and Slovenia",
+        "es": "En Noruega y Eslovenia"
+       }
+      },
+      {
+       "de": "Nur in Bayern",
+       "tr": {
+        "en": "Only in Bavaria",
+        "es": "Solo en Baviera"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie weit sprang Lindvik in Oberstdorf?",
+     "tr": {
+      "en": "How far did Lindvik jump in Oberstdorf?",
+      "es": "¿Cuánto saltó Lindvik en Oberstdorf?"
+     },
+     "o": [
+      {
+       "de": "125 und 130 Meter",
+       "tr": {
+        "en": "125 and 130 metres",
+        "es": "125 y 130 metros"
+       }
+      },
+      {
+       "de": "137 und 135 Meter",
+       "tr": {
+        "en": "137 and 135 metres",
+        "es": "137 y 135 metros"
+       }
+      },
+      {
+       "de": "140 und 145 Meter",
+       "tr": {
+        "en": "140 and 145 metres",
+        "es": "140 y 145 metros"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Was stimmt für die deutschen Springer?",
+     "tr": {
+      "en": "What is true for the German jumpers?",
+      "es": "¿Qué es cierto sobre los saltadores alemanes?"
+     },
+     "o": [
+      {
+       "de": "Einer stand auf dem Podest.",
+       "tr": {
+        "en": "One of them was on the podium.",
+        "es": "Uno de ellos subió al podio."
+       }
+      },
+      {
+       "de": "Alle erreichten den zweiten Durchgang.",
+       "tr": {
+        "en": "All of them reached the second round.",
+        "es": "Todos llegaron a la segunda ronda."
+       }
+      },
+      {
+       "de": "Sie kämpften nicht um die vorderen Plätze.",
+       "tr": {
+        "en": "They did not fight for the top places.",
+        "es": "No lucharon por los primeros puestos."
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was passiert am 31. Dezember?",
+     "tr": {
+      "en": "What happens on 31 December?",
+      "es": "¿Qué pasa el 31 de diciembre?"
+     },
+     "o": [
+      {
+       "de": "Die Qualifikation in Garmisch-Partenkirchen",
+       "tr": {
+        "en": "The qualification in Garmisch-Partenkirchen",
+        "es": "La clasificación en Garmisch-Partenkirchen"
+       }
+      },
+      {
+       "de": "Das letzte Springen der Tournee",
+       "tr": {
+        "en": "The last competition of the tournament",
+        "es": "La última prueba del torneo"
+       }
+      },
+      {
+       "de": "Ein zweites Springen in Oberstdorf",
+       "tr": {
+        "en": "A second competition in Oberstdorf",
+        "es": "Una segunda prueba en Oberstdorf"
+       }
+      }
+     ],
+     "ok": 0
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Auftakt",
+     "tr": {
+      "en": "the opener, the start",
+      "es": "el arranque, el inicio"
+     },
+     "ex": "Der Auftakt des Festivals war ein großes Konzert.",
+     "xt": {
+      "en": "The festival's opener was a big concert.",
+      "es": "El arranque del festival fue un gran concierto."
+     }
+    },
+    {
+     "w": "verfolgen",
+     "tr": {
+      "en": "to follow, to watch",
+      "es": "seguir (un evento)"
+     },
+     "ex": "Viele Menschen verfolgen das Spiel im Fernsehen.",
+     "xt": {
+      "en": "Many people follow the match on TV.",
+      "es": "Mucha gente sigue el partido por televisión."
+     }
+    },
+    {
+     "w": "die Weite",
+     "tr": {
+      "en": "the distance",
+      "es": "la distancia"
+     },
+     "ex": "Ihre beste Weite lag bei 130 Metern.",
+     "xt": {
+      "en": "Her best distance was 130 metres.",
+      "es": "Su mejor distancia fue de 130 metros."
+     }
+    },
+    {
+     "w": "die Qualifikation",
+     "tr": {
+      "en": "the qualification",
+      "es": "la clasificación"
+     },
+     "ex": "Ohne Qualifikation darf man im Wettkampf nicht starten.",
+     "xt": {
+      "en": "Without qualifying you may not start in the competition.",
+      "es": "Sin clasificarse no se puede participar en la competición."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/sport/wintersport/skispringen-vierschanzentournee-maenner-oberstdorf-100.html"
+    },
+    {
+     "n": "Sportschau",
+     "u": "https://www.sportschau.de/wintersport/skispringen/vierschanzentournee-oberstdorf-maenner-bericht-karl-geiger-philipp-raimund-marius-lindvik,vierschanzentournee-weltcup-oberstdorf-auftakt-philipp-raimund-karl-geiger-100.html"
+    }
+   ]
+  },
   {
    "id": "n-2026-12-29-a1",
    "date": "2026-12-29",
