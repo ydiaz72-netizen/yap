@@ -1,6 +1,795 @@
 {
- "v": "2026-12-30",
+ "v": "2026-12-31",
  "stories": [
+  {
+   "id": "n-2026-12-31-a1",
+   "date": "2026-12-31",
+   "lv": "A1",
+   "pal": "fina",
+   "title": {
+    "de": "Regen und Schnee an Silvester",
+    "en": "Rain and snow on New Year's Eve",
+    "es": "Lluvia y nieve en Nochevieja"
+   },
+   "s": [
+    {
+     "de": "Heute ist Silvester, der letzte Tag im Jahr.",
+     "tr": {
+      "en": "Today is New Year's Eve, the last day of the year.",
+      "es": "Hoy es Nochevieja, el último día del año."
+     }
+    },
+    {
+     "de": "Das Wetter in Deutschland ist oft nass und windig.",
+     "tr": {
+      "en": "The weather in Germany is often wet and windy.",
+      "es": "El tiempo en Alemania es a menudo húmedo y ventoso."
+     }
+    },
+    {
+     "de": "Am Tag sind es 6 bis 10 Grad.",
+     "tr": {
+      "en": "During the day it is 6 to 10 degrees.",
+      "es": "Durante el día hace entre 6 y 10 grados."
+     }
+    },
+    {
+     "de": "In den Bergen schneit es.",
+     "tr": {
+      "en": "It is snowing in the mountains.",
+      "es": "En las montañas nieva."
+     },
+     "p": 1
+    },
+    {
+     "de": "Im Osten bleibt es oft trocken.",
+     "tr": {
+      "en": "In the east it often stays dry.",
+      "es": "En el este a menudo no llueve."
+     }
+    },
+    {
+     "de": "In der Nacht wird es kalt.",
+     "tr": {
+      "en": "At night it gets cold.",
+      "es": "Por la noche hace frío."
+     }
+    },
+    {
+     "de": "Die Straßen können glatt sein.",
+     "tr": {
+      "en": "The roads can be slippery.",
+      "es": "Las carreteras pueden estar resbaladizas."
+     }
+    },
+    {
+     "de": "Am Freitag kommt ein Sturm.",
+     "tr": {
+      "en": "On Friday a storm is coming.",
+      "es": "El viernes llega una tormenta."
+     },
+     "p": 1
+    },
+    {
+     "de": "In den hohen Bergen gibt es viel neuen Schnee.",
+     "tr": {
+      "en": "In the high mountains there is a lot of new snow.",
+      "es": "En las montañas altas hay mucha nieve nueva."
+     }
+    },
+    {
+     "de": "Bitte fahren Sie vorsichtig!",
+     "tr": {
+      "en": "Please drive carefully!",
+      "es": "¡Por favor, conduzca con cuidado!"
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Welcher Tag ist heute?",
+     "tr": {
+      "en": "What day is it today?",
+      "es": "¿Qué día es hoy?"
+     },
+     "o": [
+      {
+       "de": "Neujahr",
+       "tr": {
+        "en": "New Year's Day",
+        "es": "Año Nuevo"
+       }
+      },
+      {
+       "de": "Silvester",
+       "tr": {
+        "en": "New Year's Eve",
+        "es": "Nochevieja"
+       }
+      },
+      {
+       "de": "Weihnachten",
+       "tr": {
+        "en": "Christmas",
+        "es": "Navidad"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wo schneit es?",
+     "tr": {
+      "en": "Where is it snowing?",
+      "es": "¿Dónde nieva?"
+     },
+     "o": [
+      {
+       "de": "In den Bergen",
+       "tr": {
+        "en": "In the mountains",
+        "es": "En las montañas"
+       }
+      },
+      {
+       "de": "Am Meer",
+       "tr": {
+        "en": "At the sea",
+        "es": "En el mar"
+       }
+      },
+      {
+       "de": "In Berlin",
+       "tr": {
+        "en": "In Berlin",
+        "es": "En Berlín"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wo bleibt es oft trocken?",
+     "tr": {
+      "en": "Where does it often stay dry?",
+      "es": "¿Dónde a menudo no llueve?"
+     },
+     "o": [
+      {
+       "de": "Im Westen",
+       "tr": {
+        "en": "In the west",
+        "es": "En el oeste"
+       }
+      },
+      {
+       "de": "Im Norden",
+       "tr": {
+        "en": "In the north",
+        "es": "En el norte"
+       }
+      },
+      {
+       "de": "Im Osten",
+       "tr": {
+        "en": "In the east",
+        "es": "En el este"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wann kommt ein Sturm?",
+     "tr": {
+      "en": "When is a storm coming?",
+      "es": "¿Cuándo llega una tormenta?"
+     },
+     "o": [
+      {
+       "de": "Am Montag",
+       "tr": {
+        "en": "On Monday",
+        "es": "El lunes"
+       }
+      },
+      {
+       "de": "Am Freitag",
+       "tr": {
+        "en": "On Friday",
+        "es": "El viernes"
+       }
+      },
+      {
+       "de": "Am Sonntag",
+       "tr": {
+        "en": "On Sunday",
+        "es": "El domingo"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "schneien",
+     "tr": {
+      "en": "to snow",
+      "es": "nevar"
+     },
+     "ex": "Heute schneit es in Berlin.",
+     "xt": {
+      "en": "It is snowing in Berlin today.",
+      "es": "Hoy nieva en Berlín."
+     }
+    },
+    {
+     "w": "glatt",
+     "tr": {
+      "en": "slippery",
+      "es": "resbaladizo"
+     },
+     "ex": "Im Winter ist die Straße oft glatt.",
+     "xt": {
+      "en": "In winter the road is often slippery.",
+      "es": "En invierno la carretera suele estar resbaladiza."
+     }
+    },
+    {
+     "w": "der Sturm",
+     "tr": {
+      "en": "the storm",
+      "es": "la tormenta"
+     },
+     "ex": "Der Sturm ist sehr stark.",
+     "xt": {
+      "en": "The storm is very strong.",
+      "es": "La tormenta es muy fuerte."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "dpa (AD HOC NEWS)",
+     "u": "https://www.ad-hoc-news.de/unterhaltung/kultur/sturmtief-bringt-bis-zu-20-zentimeter-neuschnee-ins-bergland/70711366"
+    },
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/panorama/wetter-deutschland-bis-silvester-100.html"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-31-a2",
+   "date": "2026-12-31",
+   "lv": "A2",
+   "pal": "fina",
+   "title": {
+    "de": "Nasses Wetter zum Jahreswechsel",
+    "en": "Wet weather at the turn of the year",
+    "es": "Tiempo húmedo para el cambio de año"
+   },
+   "s": [
+    {
+     "de": "An Silvester wird das Wetter in Deutschland nass und windig.",
+     "tr": {
+      "en": "On New Year's Eve the weather in Germany will be wet and windy.",
+      "es": "En Nochevieja el tiempo en Alemania será húmedo y ventoso."
+     }
+    },
+    {
+     "de": "Der Deutsche Wetterdienst sagt viele Schauer voraus.",
+     "tr": {
+      "en": "The German Weather Service is forecasting lots of showers.",
+      "es": "El Servicio Meteorológico Alemán pronostica muchos chubascos."
+     }
+    },
+    {
+     "de": "Tagsüber sind es 6 bis 10 Grad, in den Bergen nur etwa 4.",
+     "tr": {
+      "en": "During the day it is 6 to 10 degrees, in the mountains only about 4.",
+      "es": "Durante el día hace entre 6 y 10 grados, en las montañas solo unos 4."
+     }
+    },
+    {
+     "de": "Oberhalb von 400 bis 600 Metern fällt Schnee statt Regen.",
+     "tr": {
+      "en": "Above 400 to 600 metres, snow falls instead of rain.",
+      "es": "Por encima de 400 a 600 metros cae nieve en vez de lluvia."
+     },
+     "p": 1
+    },
+    {
+     "de": "Im Osten hat man die besten Chancen auf trockenes Wetter.",
+     "tr": {
+      "en": "The east has the best chance of dry weather.",
+      "es": "En el este hay más posibilidades de tiempo seco."
+     }
+    },
+    {
+     "de": "In der Silvesternacht sinken die Temperaturen auf plus 4 bis minus 2 Grad.",
+     "tr": {
+      "en": "On New Year's Eve night temperatures drop to between plus 4 and minus 2 degrees.",
+      "es": "En la noche de Fin de Año las temperaturas bajan a entre 4 y menos 2 grados."
+     }
+    },
+    {
+     "de": "Deshalb können Straßen und Wege glatt werden.",
+     "tr": {
+      "en": "That is why roads and paths can become slippery.",
+      "es": "Por eso las carreteras y los caminos pueden ponerse resbaladizos."
+     }
+    },
+    {
+     "de": "Am Neujahrstag zieht ein Sturmtief von Westen nach Osten.",
+     "tr": {
+      "en": "On New Year's Day a storm low moves from west to east.",
+      "es": "El día de Año Nuevo una borrasca se mueve de oeste a este."
+     },
+     "p": 1
+    },
+    {
+     "de": "In den hohen Lagen fallen dann 10 bis 20 Zentimeter Neuschnee.",
+     "tr": {
+      "en": "In high areas 10 to 20 centimetres of new snow will then fall.",
+      "es": "En las zonas altas caerán entonces de 10 a 20 centímetros de nieve nueva."
+     }
+    },
+    {
+     "de": "Wer nach der Party mit dem Auto fährt, sollte vorsichtig sein.",
+     "tr": {
+      "en": "Anyone driving after the party should be careful.",
+      "es": "Quien conduzca después de la fiesta debe tener cuidado."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wie viel Grad sind es an Silvester tagsüber?",
+     "tr": {
+      "en": "How many degrees is it during the day on New Year's Eve?",
+      "es": "¿Cuántos grados hace durante el día en Nochevieja?"
+     },
+     "o": [
+      {
+       "de": "0 bis 2 Grad",
+       "tr": {
+        "en": "0 to 2 degrees",
+        "es": "De 0 a 2 grados"
+       }
+      },
+      {
+       "de": "6 bis 10 Grad",
+       "tr": {
+        "en": "6 to 10 degrees",
+        "es": "De 6 a 10 grados"
+       }
+      },
+      {
+       "de": "15 bis 20 Grad",
+       "tr": {
+        "en": "15 to 20 degrees",
+        "es": "De 15 a 20 grados"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wo fällt Schnee statt Regen?",
+     "tr": {
+      "en": "Where does snow fall instead of rain?",
+      "es": "¿Dónde cae nieve en vez de lluvia?"
+     },
+     "o": [
+      {
+       "de": "Oberhalb von 400 bis 600 Metern",
+       "tr": {
+        "en": "Above 400 to 600 metres",
+        "es": "Por encima de 400 a 600 metros"
+       }
+      },
+      {
+       "de": "Nur an der Nordsee",
+       "tr": {
+        "en": "Only on the North Sea",
+        "es": "Solo en el mar del Norte"
+       }
+      },
+      {
+       "de": "In allen Städten",
+       "tr": {
+        "en": "In all cities",
+        "es": "En todas las ciudades"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was kann in der Silvesternacht passieren?",
+     "tr": {
+      "en": "What can happen on New Year's Eve night?",
+      "es": "¿Qué puede pasar en la noche de Fin de Año?"
+     },
+     "o": [
+      {
+       "de": "Es wird sehr heiß.",
+       "tr": {
+        "en": "It gets very hot.",
+        "es": "Hace mucho calor."
+       }
+      },
+      {
+       "de": "Es gibt gar keinen Wind.",
+       "tr": {
+        "en": "There is no wind at all.",
+        "es": "No hay nada de viento."
+       }
+      },
+      {
+       "de": "Straßen können glatt werden.",
+       "tr": {
+        "en": "Roads can become slippery.",
+        "es": "Las carreteras pueden ponerse resbaladizas."
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie viel Neuschnee fällt am Neujahrstag in den hohen Lagen?",
+     "tr": {
+      "en": "How much new snow falls in high areas on New Year's Day?",
+      "es": "¿Cuánta nieve nueva cae en las zonas altas el día de Año Nuevo?"
+     },
+     "o": [
+      {
+       "de": "Gar keiner",
+       "tr": {
+        "en": "None at all",
+        "es": "Nada"
+       }
+      },
+      {
+       "de": "10 bis 20 Zentimeter",
+       "tr": {
+        "en": "10 to 20 centimetres",
+        "es": "De 10 a 20 centímetros"
+       }
+      },
+      {
+       "de": "Ein Meter",
+       "tr": {
+        "en": "One metre",
+        "es": "Un metro"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Schauer",
+     "tr": {
+      "en": "the shower (of rain)",
+      "es": "el chubasco"
+     },
+     "ex": "Nach dem Schauer scheint wieder die Sonne.",
+     "xt": {
+      "en": "After the shower the sun shines again.",
+      "es": "Después del chubasco vuelve a salir el sol."
+     }
+    },
+    {
+     "w": "das Sturmtief",
+     "tr": {
+      "en": "the storm low",
+      "es": "la borrasca"
+     },
+     "ex": "Ein Sturmtief bringt viel Wind und Regen.",
+     "xt": {
+      "en": "A storm low brings a lot of wind and rain.",
+      "es": "Una borrasca trae mucho viento y lluvia."
+     }
+    },
+    {
+     "w": "vorsichtig",
+     "tr": {
+      "en": "careful",
+      "es": "con cuidado"
+     },
+     "ex": "Bei Glätte muss man vorsichtig fahren.",
+     "xt": {
+      "en": "When it is slippery you have to drive carefully.",
+      "es": "Cuando hay hielo hay que conducir con cuidado."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "dpa (AD HOC NEWS)",
+     "u": "https://www.ad-hoc-news.de/unterhaltung/kultur/sturmtief-bringt-bis-zu-20-zentimeter-neuschnee-ins-bergland/70711366"
+    },
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/panorama/wetter-deutschland-bis-silvester-100.html"
+    }
+   ]
+  },
+  {
+   "id": "n-2026-12-31-b1",
+   "date": "2026-12-31",
+   "lv": "B1",
+   "pal": "fina",
+   "title": {
+    "de": "Schauer, Schnee und ein Sturmtief: das Wetter zum Jahreswechsel",
+    "en": "Showers, snow and a storm low: the weather at the turn of the year",
+    "es": "Chubascos, nieve y una borrasca: el tiempo en el cambio de año"
+   },
+   "s": [
+    {
+     "de": "Wer an Silvester draußen feiern möchte, sollte sich auf wechselhaftes und windiges Wetter einstellen.",
+     "tr": {
+      "en": "Anyone who wants to celebrate outdoors on New Year's Eve should be prepared for changeable, windy weather.",
+      "es": "Quien quiera celebrar al aire libre en Nochevieja debe prepararse para un tiempo variable y ventoso."
+     }
+    },
+    {
+     "de": "Nach Angaben des Deutschen Wetterdienstes gibt es tagsüber in vielen Regionen Schauer.",
+     "tr": {
+      "en": "According to the German Weather Service, there will be showers in many regions during the day.",
+      "es": "Según el Servicio Meteorológico Alemán, durante el día habrá chubascos en muchas regiones."
+     }
+    },
+    {
+     "de": "Mit 6 bis 10 Grad bleibt es für Ende Dezember mild, in den Hochlagen werden nur etwa 4 Grad erreicht.",
+     "tr": {
+      "en": "At 6 to 10 degrees it stays mild for late December; high areas only reach about 4 degrees.",
+      "es": "Con 6 a 10 grados sigue siendo suave para finales de diciembre; en las zonas altas solo se alcanzan unos 4 grados."
+     }
+    },
+    {
+     "de": "Oberhalb von etwa 400 bis 600 Metern gehen die Schauer in Schnee über, und im Bergland sind stürmische Böen möglich.",
+     "tr": {
+      "en": "Above about 400 to 600 metres the showers turn to snow, and stormy gusts are possible in the uplands.",
+      "es": "Por encima de unos 400 a 600 metros los chubascos se convierten en nieve, y en las zonas de montaña son posibles rachas de tormenta."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die besten Chancen auf trockenes Wetter hat der Osten des Landes.",
+     "tr": {
+      "en": "The east of the country has the best chance of dry weather.",
+      "es": "El este del país tiene más posibilidades de tiempo seco."
+     }
+    },
+    {
+     "de": "In der Nacht kühlt es auf plus vier bis minus zwei Grad ab, sodass es örtlich glatt werden kann.",
+     "tr": {
+      "en": "At night it cools to between plus four and minus two degrees, so it can get slippery in places.",
+      "es": "Por la noche baja a entre cuatro y menos dos grados, por lo que puede haber hielo en algunos lugares."
+     }
+    },
+    {
+     "de": "Am Neujahrstag erreicht am Nachmittag ein Sturmtief den Westen und zieht bis Samstagmorgen nach Osten weiter.",
+     "tr": {
+      "en": "On New Year's Day a storm low reaches the west in the afternoon and moves on eastwards by Saturday morning.",
+      "es": "El día de Año Nuevo una borrasca llega al oeste por la tarde y sigue hacia el este hasta el sábado por la mañana."
+     },
+     "p": 1
+    },
+    {
+     "de": "In den Hochlagen können dann 10 bis 20 Zentimeter Neuschnee fallen.",
+     "tr": {
+      "en": "In high areas 10 to 20 centimetres of new snow may then fall.",
+      "es": "En las zonas altas pueden caer entonces de 10 a 20 centímetros de nieve nueva."
+     }
+    },
+    {
+     "de": "Im Norden kann der Schnee zeitweise bis ins Flachland reichen und eine dünne, nasse Schneedecke bilden.",
+     "tr": {
+      "en": "In the north the snow may at times reach the lowlands and form a thin, wet layer of snow.",
+      "es": "En el norte la nieve puede llegar a veces hasta las zonas bajas y formar una capa fina y húmeda."
+     }
+    },
+    {
+     "de": "Wer in diesen Tagen mit dem Auto unterwegs ist, sollte die aktuellen Warnungen des Wetterdienstes beachten.",
+     "tr": {
+      "en": "Anyone travelling by car in these days should pay attention to the weather service's current warnings.",
+      "es": "Quien viaje en coche estos días debe tener en cuenta los avisos actuales del servicio meteorológico."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wie wird das Wetter an Silvester tagsüber?",
+     "tr": {
+      "en": "What will the weather be like during the day on New Year's Eve?",
+      "es": "¿Cómo será el tiempo durante el día en Nochevieja?"
+     },
+     "o": [
+      {
+       "de": "Sonnig und sehr kalt",
+       "tr": {
+        "en": "Sunny and very cold",
+        "es": "Soleado y muy frío"
+       }
+      },
+      {
+       "de": "Wechselhaft, windig und eher mild",
+       "tr": {
+        "en": "Changeable, windy and fairly mild",
+        "es": "Variable, ventoso y más bien suave"
+       }
+      },
+      {
+       "de": "Heiß und trocken",
+       "tr": {
+        "en": "Hot and dry",
+        "es": "Caluroso y seco"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Welche Region hat die besten Chancen auf trockenes Wetter?",
+     "tr": {
+      "en": "Which region has the best chance of dry weather?",
+      "es": "¿Qué región tiene más posibilidades de tiempo seco?"
+     },
+     "o": [
+      {
+       "de": "Der Osten",
+       "tr": {
+        "en": "The east",
+        "es": "El este"
+       }
+      },
+      {
+       "de": "Der Westen",
+       "tr": {
+        "en": "The west",
+        "es": "El oeste"
+       }
+      },
+      {
+       "de": "Der Süden",
+       "tr": {
+        "en": "The south",
+        "es": "El sur"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was passiert am Neujahrstag?",
+     "tr": {
+      "en": "What happens on New Year's Day?",
+      "es": "¿Qué pasa el día de Año Nuevo?"
+     },
+     "o": [
+      {
+       "de": "Es wird frühlingshaft warm.",
+       "tr": {
+        "en": "It gets as warm as spring.",
+        "es": "Hace un calor primaveral."
+       }
+      },
+      {
+       "de": "Der Wind hört ganz auf.",
+       "tr": {
+        "en": "The wind stops completely.",
+        "es": "El viento para por completo."
+       }
+      },
+      {
+       "de": "Ein Sturmtief zieht von Westen nach Osten.",
+       "tr": {
+        "en": "A storm low moves from west to east.",
+        "es": "Una borrasca se mueve de oeste a este."
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie viel Neuschnee ist in den Hochlagen möglich?",
+     "tr": {
+      "en": "How much new snow is possible in high areas?",
+      "es": "¿Cuánta nieve nueva es posible en las zonas altas?"
+     },
+     "o": [
+      {
+       "de": "1 bis 2 Zentimeter",
+       "tr": {
+        "en": "1 to 2 centimetres",
+        "es": "De 1 a 2 centímetros"
+       }
+      },
+      {
+       "de": "10 bis 20 Zentimeter",
+       "tr": {
+        "en": "10 to 20 centimetres",
+        "es": "De 10 a 20 centímetros"
+       }
+      },
+      {
+       "de": "Über einen Meter",
+       "tr": {
+        "en": "Over a metre",
+        "es": "Más de un metro"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "wechselhaft",
+     "tr": {
+      "en": "changeable",
+      "es": "variable"
+     },
+     "ex": "Im April ist das Wetter oft wechselhaft.",
+     "xt": {
+      "en": "In April the weather is often changeable.",
+      "es": "En abril el tiempo suele ser variable."
+     }
+    },
+    {
+     "w": "sich einstellen auf",
+     "tr": {
+      "en": "to prepare for, to expect",
+      "es": "prepararse para"
+     },
+     "ex": "Wir stellen uns auf einen langen Winter ein.",
+     "xt": {
+      "en": "We are preparing for a long winter.",
+      "es": "Nos preparamos para un invierno largo."
+     }
+    },
+    {
+     "w": "die Böe",
+     "tr": {
+      "en": "the gust (of wind)",
+      "es": "la ráfaga"
+     },
+     "ex": "Eine starke Böe hat mir den Hut weggeweht.",
+     "xt": {
+      "en": "A strong gust blew my hat away.",
+      "es": "Una ráfaga fuerte se me llevó el sombrero."
+     }
+    },
+    {
+     "w": "die Hochlage",
+     "tr": {
+      "en": "the high-altitude area",
+      "es": "la zona alta"
+     },
+     "ex": "In den Hochlagen liegt schon Schnee.",
+     "xt": {
+      "en": "There is already snow in the high areas.",
+      "es": "En las zonas altas ya hay nieve."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "dpa (AD HOC NEWS)",
+     "u": "https://www.ad-hoc-news.de/unterhaltung/kultur/sturmtief-bringt-bis-zu-20-zentimeter-neuschnee-ins-bergland/70711366"
+    },
+    {
+     "n": "ZDFheute",
+     "u": "https://www.zdfheute.de/panorama/wetter-deutschland-bis-silvester-100.html"
+    }
+   ]
+  },
   {
    "id": "n-2026-12-30-a1",
    "date": "2026-12-30",
