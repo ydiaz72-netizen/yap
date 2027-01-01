@@ -1,6 +1,798 @@
 {
- "v": "2026-12-31",
+ "v": "2027-01-01",
  "stories": [
+  {
+   "id": "n-2027-01-01-a1",
+   "date": "2027-01-01",
+   "lv": "A1",
+   "pal": "ola",
+   "title": {
+    "de": "Zwei neue Kulturhauptstädte",
+    "en": "Two new capitals of culture",
+    "es": "Dos nuevas capitales de la cultura"
+   },
+   "s": [
+    {
+     "de": "2027 hat Europa zwei neue Kulturhauptstädte.",
+     "tr": {
+      "en": "In 2027 Europe has two new capitals of culture.",
+      "es": "En 2027 Europa tiene dos nuevas capitales de la cultura."
+     }
+    },
+    {
+     "de": "Sie heißen Liepāja und Évora.",
+     "tr": {
+      "en": "They are called Liepāja and Évora.",
+      "es": "Se llaman Liepāja y Évora."
+     }
+    },
+    {
+     "de": "Liepāja liegt in Lettland, am Meer.",
+     "tr": {
+      "en": "Liepāja is in Latvia, by the sea.",
+      "es": "Liepāja está en Letonia, junto al mar."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Stadt hat etwa 70.000 Einwohner.",
+     "tr": {
+      "en": "The town has about 70,000 inhabitants.",
+      "es": "La ciudad tiene unos 70.000 habitantes."
+     }
+    },
+    {
+     "de": "Ende Januar gibt es dort ein großes Fest.",
+     "tr": {
+      "en": "At the end of January there is a big festival there.",
+      "es": "A finales de enero hay allí una gran fiesta."
+     }
+    },
+    {
+     "de": "Évora liegt in Portugal.",
+     "tr": {
+      "en": "Évora is in Portugal.",
+      "es": "Évora está en Portugal."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Stadt ist sehr alt und schön.",
+     "tr": {
+      "en": "The town is very old and beautiful.",
+      "es": "La ciudad es muy antigua y bonita."
+     }
+    },
+    {
+     "de": "Das Fest in Évora beginnt im Februar.",
+     "tr": {
+      "en": "The festival in Évora starts in February.",
+      "es": "La fiesta en Évora empieza en febrero."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wie viele Kulturhauptstädte hat Europa 2027?",
+     "tr": {
+      "en": "How many capitals of culture does Europe have in 2027?",
+      "es": "¿Cuántas capitales de la cultura tiene Europa en 2027?"
+     },
+     "o": [
+      {
+       "de": "eine",
+       "tr": {
+        "en": "one",
+        "es": "una"
+       }
+      },
+      {
+       "de": "zwei",
+       "tr": {
+        "en": "two",
+        "es": "dos"
+       }
+      },
+      {
+       "de": "drei",
+       "tr": {
+        "en": "three",
+        "es": "tres"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wo liegt Liepāja?",
+     "tr": {
+      "en": "Where is Liepāja?",
+      "es": "¿Dónde está Liepāja?"
+     },
+     "o": [
+      {
+       "de": "in Lettland",
+       "tr": {
+        "en": "in Latvia",
+        "es": "en Letonia"
+       }
+      },
+      {
+       "de": "in Portugal",
+       "tr": {
+        "en": "in Portugal",
+        "es": "en Portugal"
+       }
+      },
+      {
+       "de": "in Spanien",
+       "tr": {
+        "en": "in Spain",
+        "es": "en España"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wann beginnt das Fest in Évora?",
+     "tr": {
+      "en": "When does the festival in Évora start?",
+      "es": "¿Cuándo empieza la fiesta en Évora?"
+     },
+     "o": [
+      {
+       "de": "im Januar",
+       "tr": {
+        "en": "in January",
+        "es": "en enero"
+       }
+      },
+      {
+       "de": "im März",
+       "tr": {
+        "en": "in March",
+        "es": "en marzo"
+       }
+      },
+      {
+       "de": "im Februar",
+       "tr": {
+        "en": "in February",
+        "es": "en febrero"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wie viele Menschen leben in Liepāja?",
+     "tr": {
+      "en": "How many people live in Liepāja?",
+      "es": "¿Cuántas personas viven en Liepāja?"
+     },
+     "o": [
+      {
+       "de": "etwa 7.000",
+       "tr": {
+        "en": "about 7,000",
+        "es": "unas 7.000"
+       }
+      },
+      {
+       "de": "etwa 70.000",
+       "tr": {
+        "en": "about 70,000",
+        "es": "unas 70.000"
+       }
+      },
+      {
+       "de": "etwa 700.000",
+       "tr": {
+        "en": "about 700,000",
+        "es": "unas 700.000"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Stadt",
+     "tr": {
+      "en": "town, city",
+      "es": "la ciudad"
+     },
+     "ex": "Die Stadt ist sehr alt.",
+     "xt": {
+      "en": "The town is very old.",
+      "es": "La ciudad es muy antigua."
+     }
+    },
+    {
+     "w": "das Fest",
+     "tr": {
+      "en": "festival, party",
+      "es": "la fiesta"
+     },
+     "ex": "Im Sommer gibt es ein Fest.",
+     "xt": {
+      "en": "In summer there is a festival.",
+      "es": "En verano hay una fiesta."
+     }
+    },
+    {
+     "w": "das Meer",
+     "tr": {
+      "en": "sea",
+      "es": "el mar"
+     },
+     "ex": "Wir wohnen am Meer.",
+     "xt": {
+      "en": "We live by the sea.",
+      "es": "Vivimos junto al mar."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "Salzburger Nachrichten (APA/dpa)",
+     "u": "https://www.sn.at/kultur/allgemein/wald-und-wind-liepaja-und-evora-sind-kulturhauptstaedte-2027-art-687010"
+    },
+    {
+     "n": "Tagesspiegel (dpa)",
+     "u": "https://www.tagesspiegel.de/gesellschaft/dpa-lettland-was-bietet-liepaja-als-europaische-kulturhauptstadt-16147841.html"
+    },
+    {
+     "n": "O Digital",
+     "u": "https://odigital.sapo.pt/evora27-220-projetos-6375-sessoes-john-romao/"
+    }
+   ]
+  },
+  {
+   "id": "n-2027-01-01-a2",
+   "date": "2027-01-01",
+   "lv": "A2",
+   "pal": "ola",
+   "title": {
+    "de": "Liepāja und Évora: ein Jahr voller Kultur",
+    "en": "Liepāja and Évora: a year full of culture",
+    "es": "Liepāja y Évora: un año lleno de cultura"
+   },
+   "s": [
+    {
+     "de": "Im Jahr 2027 gibt es zwei Kulturhauptstädte Europas: Liepāja und Évora.",
+     "tr": {
+      "en": "In 2027 there are two European Capitals of Culture: Liepāja and Évora.",
+      "es": "En 2027 hay dos Capitales Europeas de la Cultura: Liepāja y Évora."
+     }
+    },
+    {
+     "de": "Die beiden Städte liegen fast 3.000 Kilometer voneinander entfernt.",
+     "tr": {
+      "en": "The two cities are almost 3,000 kilometres apart.",
+      "es": "Las dos ciudades están a casi 3.000 kilómetros de distancia."
+     }
+    },
+    {
+     "de": "Für das ganze Jahr planen sie viele Konzerte, Ausstellungen und Feste.",
+     "tr": {
+      "en": "They are planning lots of concerts, exhibitions and festivals for the whole year.",
+      "es": "Para todo el año planean muchos conciertos, exposiciones y fiestas."
+     }
+    },
+    {
+     "de": "Liepāja ist die drittgrößte Stadt in Lettland und liegt an der Ostsee.",
+     "tr": {
+      "en": "Liepāja is the third-largest city in Latvia and lies on the Baltic Sea.",
+      "es": "Liepāja es la tercera ciudad más grande de Letonia y está junto al mar Báltico."
+     },
+     "p": 1
+    },
+    {
+     "de": "Dort gibt es rund 500 Veranstaltungen.",
+     "tr": {
+      "en": "There are around 500 events there.",
+      "es": "Allí hay unos 500 eventos."
+     }
+    },
+    {
+     "de": "Die Eröffnung feiert die Stadt vom 22. bis 24. Januar.",
+     "tr": {
+      "en": "The city celebrates the opening from 22 to 24 January.",
+      "es": "La ciudad celebra la inauguración del 22 al 24 de enero."
+     }
+    },
+    {
+     "de": "Évora liegt in Portugal, etwa 120 Kilometer östlich von Lissabon.",
+     "tr": {
+      "en": "Évora is in Portugal, about 120 kilometres east of Lisbon.",
+      "es": "Évora está en Portugal, a unos 120 kilómetros al este de Lisboa."
+     },
+     "p": 1
+    },
+    {
+     "de": "Die Altstadt gehört seit 1986 zum Welterbe der UNESCO.",
+     "tr": {
+      "en": "The old town has been a UNESCO World Heritage Site since 1986.",
+      "es": "El casco antiguo es Patrimonio Mundial de la UNESCO desde 1986."
+     }
+    },
+    {
+     "de": "Am 6. Februar beginnt hier das Programm mit einem großen Fest.",
+     "tr": {
+      "en": "On 6 February the programme starts here with a big celebration.",
+      "es": "El 6 de febrero empieza aquí el programa con una gran fiesta."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wie weit sind die beiden Städte voneinander entfernt?",
+     "tr": {
+      "en": "How far apart are the two cities?",
+      "es": "¿A qué distancia están las dos ciudades?"
+     },
+     "o": [
+      {
+       "de": "etwa 300 Kilometer",
+       "tr": {
+        "en": "about 300 kilometres",
+        "es": "unos 300 kilómetros"
+       }
+      },
+      {
+       "de": "etwa 30 Kilometer",
+       "tr": {
+        "en": "about 30 kilometres",
+        "es": "unos 30 kilómetros"
+       }
+      },
+      {
+       "de": "fast 3.000 Kilometer",
+       "tr": {
+        "en": "almost 3,000 kilometres",
+        "es": "casi 3.000 kilómetros"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wo liegt Liepāja?",
+     "tr": {
+      "en": "Where is Liepāja?",
+      "es": "¿Dónde está Liepāja?"
+     },
+     "o": [
+      {
+       "de": "an der Nordsee",
+       "tr": {
+        "en": "on the North Sea",
+        "es": "junto al mar del Norte"
+       }
+      },
+      {
+       "de": "an der Ostsee",
+       "tr": {
+        "en": "on the Baltic Sea",
+        "es": "junto al mar Báltico"
+       }
+      },
+      {
+       "de": "am Mittelmeer",
+       "tr": {
+        "en": "on the Mediterranean",
+        "es": "junto al Mediterráneo"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Seit wann gehört die Altstadt von Évora zum Welterbe?",
+     "tr": {
+      "en": "Since when has Évora's old town been a World Heritage Site?",
+      "es": "¿Desde cuándo es el casco antiguo de Évora Patrimonio Mundial?"
+     },
+     "o": [
+      {
+       "de": "seit 1986",
+       "tr": {
+        "en": "since 1986",
+        "es": "desde 1986"
+       }
+      },
+      {
+       "de": "seit 2007",
+       "tr": {
+        "en": "since 2007",
+        "es": "desde 2007"
+       }
+      },
+      {
+       "de": "seit 2027",
+       "tr": {
+        "en": "since 2027",
+        "es": "desde 2027"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wann beginnt das Programm in Évora?",
+     "tr": {
+      "en": "When does the programme in Évora start?",
+      "es": "¿Cuándo empieza el programa en Évora?"
+     },
+     "o": [
+      {
+       "de": "am 22. Januar",
+       "tr": {
+        "en": "on 22 January",
+        "es": "el 22 de enero"
+       }
+      },
+      {
+       "de": "am 6. Februar",
+       "tr": {
+        "en": "on 6 February",
+        "es": "el 6 de febrero"
+       }
+      },
+      {
+       "de": "am 24. Dezember",
+       "tr": {
+        "en": "on 24 December",
+        "es": "el 24 de diciembre"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "die Veranstaltung",
+     "tr": {
+      "en": "event",
+      "es": "el evento"
+     },
+     "ex": "Die Veranstaltung beginnt um acht Uhr.",
+     "xt": {
+      "en": "The event starts at eight o'clock.",
+      "es": "El evento empieza a las ocho."
+     }
+    },
+    {
+     "w": "die Eröffnung",
+     "tr": {
+      "en": "opening",
+      "es": "la inauguración"
+     },
+     "ex": "Zur Eröffnung kommen viele Gäste.",
+     "xt": {
+      "en": "Many guests come to the opening.",
+      "es": "A la inauguración vienen muchos invitados."
+     }
+    },
+    {
+     "w": "die Altstadt",
+     "tr": {
+      "en": "old town",
+      "es": "el casco antiguo"
+     },
+     "ex": "Wir machen einen Spaziergang durch die Altstadt.",
+     "xt": {
+      "en": "We are taking a walk through the old town.",
+      "es": "Damos un paseo por el casco antiguo."
+     }
+    },
+    {
+     "w": "entfernt",
+     "tr": {
+      "en": "away, apart",
+      "es": "lejos, a distancia"
+     },
+     "ex": "Der Bahnhof ist nur fünf Minuten entfernt.",
+     "xt": {
+      "en": "The station is only five minutes away.",
+      "es": "La estación está a solo cinco minutos."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "Salzburger Nachrichten (APA/dpa)",
+     "u": "https://www.sn.at/kultur/allgemein/wald-und-wind-liepaja-und-evora-sind-kulturhauptstaedte-2027-art-687010"
+    },
+    {
+     "n": "Tagesspiegel (dpa)",
+     "u": "https://www.tagesspiegel.de/gesellschaft/dpa-lettland-was-bietet-liepaja-als-europaische-kulturhauptstadt-16147841.html"
+    },
+    {
+     "n": "O Digital",
+     "u": "https://odigital.sapo.pt/evora27-220-projetos-6375-sessoes-john-romao/"
+    }
+   ]
+  },
+  {
+   "id": "n-2027-01-01-b1",
+   "date": "2027-01-01",
+   "lv": "B1",
+   "pal": "ola",
+   "title": {
+    "de": "Kulturhauptstädte 2027: Liepāja und Évora",
+    "en": "Capitals of Culture 2027: Liepāja and Évora",
+    "es": "Capitales de la Cultura 2027: Liepāja y Évora"
+   },
+   "s": [
+    {
+     "de": "Im Jahr 2027 teilen sich zwei Städte den Titel „Kulturhauptstadt Europas“: Liepāja in Lettland und Évora in Portugal.",
+     "tr": {
+      "en": "In 2027 two cities share the title “European Capital of Culture”: Liepāja in Latvia and Évora in Portugal.",
+      "es": "En 2027 dos ciudades comparten el título de “Capital Europea de la Cultura”: Liepāja en Letonia y Évora en Portugal."
+     }
+    },
+    {
+     "de": "Zwischen den beiden Städten liegen fast 3.000 Kilometer Luftlinie.",
+     "tr": {
+      "en": "The two cities are almost 3,000 kilometres apart as the crow flies.",
+      "es": "Entre las dos ciudades hay casi 3.000 kilómetros en línea recta."
+     }
+    },
+    {
+     "de": "Der Titel wird seit 1985 jedes Jahr vergeben, und die erste Kulturhauptstadt war Athen.",
+     "tr": {
+      "en": "The title has been awarded every year since 1985, and the first capital of culture was Athens.",
+      "es": "El título se concede cada año desde 1985, y la primera capital de la cultura fue Atenas."
+     }
+    },
+    {
+     "de": "Liepāja, die drittgrößte Stadt Lettlands, hat knapp 70.000 Einwohner und liegt direkt an der Ostsee.",
+     "tr": {
+      "en": "Liepāja, Latvia's third-largest city, has almost 70,000 inhabitants and lies right on the Baltic Sea.",
+      "es": "Liepāja, la tercera ciudad más grande de Letonia, tiene casi 70.000 habitantes y está junto al mar Báltico."
+     },
+     "p": 1
+    },
+    {
+     "de": "Unter dem Motto „(un)rest“ sind dort und in der Region mehr als 500 Veranstaltungen geplant.",
+     "tr": {
+      "en": "Under the motto “(un)rest”, more than 500 events are planned there and in the region.",
+      "es": "Bajo el lema “(un)rest” hay más de 500 eventos previstos allí y en la región."
+     }
+    },
+    {
+     "de": "Die Stadt hofft auf rund 450.000 Besucher, und der Bürgermeister wünscht sich besonders Gäste aus Deutschland.",
+     "tr": {
+      "en": "The city hopes for around 450,000 visitors, and the mayor would especially like guests from Germany.",
+      "es": "La ciudad espera unos 450.000 visitantes, y el alcalde desea sobre todo invitados de Alemania."
+     }
+    },
+    {
+     "de": "Das offizielle Eröffnungswochenende findet vom 22. bis 24. Januar statt.",
+     "tr": {
+      "en": "The official opening weekend takes place from 22 to 24 January.",
+      "es": "El fin de semana oficial de inauguración es del 22 al 24 de enero."
+     }
+    },
+    {
+     "de": "Évora liegt etwa 120 Kilometer östlich von Lissabon, und seine Altstadt gehört seit 1986 zum UNESCO-Welterbe.",
+     "tr": {
+      "en": "Évora lies about 120 kilometres east of Lisbon, and its old town has been a UNESCO World Heritage Site since 1986.",
+      "es": "Évora está a unos 120 kilómetros al este de Lisboa, y su casco antiguo es Patrimonio Mundial de la UNESCO desde 1986."
+     },
+     "p": 1
+    },
+    {
+     "de": "Das Motto „Vagar“ steht für ein langsames und aufmerksames Leben.",
+     "tr": {
+      "en": "The motto “Vagar” stands for a slow and attentive way of life.",
+      "es": "El lema “Vagar” representa una vida lenta y atenta."
+     }
+    },
+    {
+     "de": "Nach der Eröffnung am 6. Februar folgen 220 Projekte mit Künstlern aus 40 Ländern.",
+     "tr": {
+      "en": "After the opening on 6 February come 220 projects with artists from 40 countries.",
+      "es": "Tras la inauguración del 6 de febrero siguen 220 proyectos con artistas de 40 países."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Seit wann wird der Titel jedes Jahr vergeben?",
+     "tr": {
+      "en": "Since when has the title been awarded every year?",
+      "es": "¿Desde cuándo se concede el título cada año?"
+     },
+     "o": [
+      {
+       "de": "seit 1986",
+       "tr": {
+        "en": "since 1986",
+        "es": "desde 1986"
+       }
+      },
+      {
+       "de": "seit 1985",
+       "tr": {
+        "en": "since 1985",
+        "es": "desde 1985"
+       }
+      },
+      {
+       "de": "seit 2003",
+       "tr": {
+        "en": "since 2003",
+        "es": "desde 2003"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wie viele Besucher erhofft sich Liepāja?",
+     "tr": {
+      "en": "How many visitors does Liepāja hope for?",
+      "es": "¿Cuántos visitantes espera Liepāja?"
+     },
+     "o": [
+      {
+       "de": "rund 45.000",
+       "tr": {
+        "en": "around 45,000",
+        "es": "unos 45.000"
+       }
+      },
+      {
+       "de": "rund 4,5 Millionen",
+       "tr": {
+        "en": "around 4.5 million",
+        "es": "unos 4,5 millones"
+       }
+      },
+      {
+       "de": "rund 450.000",
+       "tr": {
+        "en": "around 450,000",
+        "es": "unos 450.000"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Wofür steht das Motto „Vagar“?",
+     "tr": {
+      "en": "What does the motto “Vagar” stand for?",
+      "es": "¿Qué representa el lema “Vagar”?"
+     },
+     "o": [
+      {
+       "de": "für ein langsames und aufmerksames Leben",
+       "tr": {
+        "en": "a slow and attentive way of life",
+        "es": "una vida lenta y atenta"
+       }
+      },
+      {
+       "de": "für ein schnelles Leben in der Stadt",
+       "tr": {
+        "en": "a fast life in the city",
+        "es": "una vida rápida en la ciudad"
+       }
+      },
+      {
+       "de": "für Ruhe und Unruhe",
+       "tr": {
+        "en": "rest and unrest",
+        "es": "calma e inquietud"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Was wünscht sich der Bürgermeister von Liepāja?",
+     "tr": {
+      "en": "What would the mayor of Liepāja like?",
+      "es": "¿Qué desea el alcalde de Liepāja?"
+     },
+     "o": [
+      {
+       "de": "mehr Geld von der EU",
+       "tr": {
+        "en": "more money from the EU",
+        "es": "más dinero de la UE"
+       }
+      },
+      {
+       "de": "besonders Gäste aus Deutschland",
+       "tr": {
+        "en": "especially guests from Germany",
+        "es": "sobre todo invitados de Alemania"
+       }
+      },
+      {
+       "de": "ein neues Konzerthaus",
+       "tr": {
+        "en": "a new concert hall",
+        "es": "una nueva sala de conciertos"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "der Titel",
+     "tr": {
+      "en": "title",
+      "es": "el título"
+     },
+     "ex": "Die Mannschaft hat den Titel gewonnen.",
+     "xt": {
+      "en": "The team won the title.",
+      "es": "El equipo ganó el título."
+     }
+    },
+    {
+     "w": "vergeben",
+     "tr": {
+      "en": "to award",
+      "es": "conceder"
+     },
+     "ex": "Der Preis wird jedes Jahr an eine junge Autorin vergeben.",
+     "xt": {
+      "en": "The prize is awarded to a young author every year.",
+      "es": "El premio se concede cada año a una joven autora."
+     }
+    },
+    {
+     "w": "das Motto",
+     "tr": {
+      "en": "motto",
+      "es": "el lema"
+     },
+     "ex": "Das Motto des Festes heißt „Zusammen“.",
+     "xt": {
+      "en": "The festival's motto is “Together”.",
+      "es": "El lema de la fiesta es “Juntos”."
+     }
+    },
+    {
+     "w": "die Luftlinie",
+     "tr": {
+      "en": "straight-line distance",
+      "es": "la línea recta (distancia)"
+     },
+     "ex": "Bis zur Küste sind es 50 Kilometer Luftlinie.",
+     "xt": {
+      "en": "It is 50 kilometres to the coast as the crow flies.",
+      "es": "Hasta la costa hay 50 kilómetros en línea recta."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "Salzburger Nachrichten (APA/dpa)",
+     "u": "https://www.sn.at/kultur/allgemein/wald-und-wind-liepaja-und-evora-sind-kulturhauptstaedte-2027-art-687010"
+    },
+    {
+     "n": "Tagesspiegel (dpa)",
+     "u": "https://www.tagesspiegel.de/gesellschaft/dpa-lettland-was-bietet-liepaja-als-europaische-kulturhauptstadt-16147841.html"
+    },
+    {
+     "n": "O Digital",
+     "u": "https://odigital.sapo.pt/evora27-220-projetos-6375-sessoes-john-romao/"
+    }
+   ]
+  },
   {
    "id": "n-2026-12-31-a1",
    "date": "2026-12-31",
