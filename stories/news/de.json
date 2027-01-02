@@ -1,6 +1,812 @@
 {
- "v": "2027-01-01",
+ "v": "2027-01-02",
  "stories": [
+  {
+   "id": "n-2027-01-02-a1",
+   "date": "2027-01-02",
+   "lv": "A1",
+   "pal": "pia",
+   "title": {
+    "de": "Das Neujahrskonzert in Wien",
+    "en": "The New Year's Concert in Vienna",
+    "es": "El Concierto de Año Nuevo en Viena"
+   },
+   "s": [
+    {
+     "de": "Am 1. Januar gibt es in Wien ein großes Konzert.",
+     "tr": {
+      "en": "On 1 January there is a big concert in Vienna.",
+      "es": "El 1 de enero hay un gran concierto en Viena."
+     }
+    },
+    {
+     "de": "Es heißt Neujahrskonzert.",
+     "tr": {
+      "en": "It is called the New Year's Concert.",
+      "es": "Se llama Concierto de Año Nuevo."
+     }
+    },
+    {
+     "de": "Das Orchester heißt Wiener Philharmoniker.",
+     "tr": {
+      "en": "The orchestra is called the Vienna Philharmonic.",
+      "es": "La orquesta se llama Filarmónica de Viena."
+     }
+    },
+    {
+     "de": "Der Dirigent heißt Tugan Sokhiev.",
+     "tr": {
+      "en": "The conductor is called Tugan Sokhiev.",
+      "es": "El director se llama Tugan Sokhiev."
+     },
+     "p": 1
+    },
+    {
+     "de": "Er dirigiert das Konzert zum ersten Mal.",
+     "tr": {
+      "en": "He is conducting the concert for the first time.",
+      "es": "Dirige el concierto por primera vez."
+     }
+    },
+    {
+     "de": "Das Orchester spielt viel Musik von Josef und Johann Strauss.",
+     "tr": {
+      "en": "The orchestra plays a lot of music by Josef and Johann Strauss.",
+      "es": "La orquesta toca mucha música de Josef y Johann Strauss."
+     }
+    },
+    {
+     "de": "Josef Strauss wurde vor 200 Jahren geboren.",
+     "tr": {
+      "en": "Josef Strauss was born 200 years ago.",
+      "es": "Josef Strauss nació hace 200 años."
+     }
+    },
+    {
+     "de": "Menschen in über 150 Ländern sehen das Konzert.",
+     "tr": {
+      "en": "People in over 150 countries watch the concert.",
+      "es": "Personas en más de 150 países ven el concierto."
+     },
+     "p": 1
+    },
+    {
+     "de": "Im Fernsehen sieht man auch Ballett in einem Schwimmbad.",
+     "tr": {
+      "en": "On TV you can also see ballet in a swimming pool.",
+      "es": "En la televisión también se ve ballet en una piscina."
+     }
+    },
+    {
+     "de": "Am Ende spielt das Orchester den Radetzky-Marsch.",
+     "tr": {
+      "en": "At the end the orchestra plays the Radetzky March.",
+      "es": "Al final la orquesta toca la Marcha Radetzky."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wo ist das Konzert?",
+     "tr": {
+      "en": "Where is the concert?",
+      "es": "¿Dónde es el concierto?"
+     },
+     "o": [
+      {
+       "de": "in Berlin",
+       "tr": {
+        "en": "in Berlin",
+        "es": "en Berlín"
+       }
+      },
+      {
+       "de": "in Wien",
+       "tr": {
+        "en": "in Vienna",
+        "es": "en Viena"
+       }
+      },
+      {
+       "de": "in Lissabon",
+       "tr": {
+        "en": "in Lisbon",
+        "es": "en Lisboa"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wer ist Tugan Sokhiev?",
+     "tr": {
+      "en": "Who is Tugan Sokhiev?",
+      "es": "¿Quién es Tugan Sokhiev?"
+     },
+     "o": [
+      {
+       "de": "der Dirigent",
+       "tr": {
+        "en": "the conductor",
+        "es": "el director"
+       }
+      },
+      {
+       "de": "ein Tänzer",
+       "tr": {
+        "en": "a dancer",
+        "es": "un bailarín"
+       }
+      },
+      {
+       "de": "ein Schwimmer",
+       "tr": {
+        "en": "a swimmer",
+        "es": "un nadador"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "In wie vielen Ländern sehen Menschen das Konzert?",
+     "tr": {
+      "en": "In how many countries do people watch the concert?",
+      "es": "¿En cuántos países ve la gente el concierto?"
+     },
+     "o": [
+      {
+       "de": "in 15 Ländern",
+       "tr": {
+        "en": "in 15 countries",
+        "es": "en 15 países"
+       }
+      },
+      {
+       "de": "in 50 Ländern",
+       "tr": {
+        "en": "in 50 countries",
+        "es": "en 50 países"
+       }
+      },
+      {
+       "de": "in über 150 Ländern",
+       "tr": {
+        "en": "in over 150 countries",
+        "es": "en más de 150 países"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was spielt das Orchester am Ende?",
+     "tr": {
+      "en": "What does the orchestra play at the end?",
+      "es": "¿Qué toca la orquesta al final?"
+     },
+     "o": [
+      {
+       "de": "ein Weihnachtslied",
+       "tr": {
+        "en": "a Christmas song",
+        "es": "una canción de Navidad"
+       }
+      },
+      {
+       "de": "den Radetzky-Marsch",
+       "tr": {
+        "en": "the Radetzky March",
+        "es": "la Marcha Radetzky"
+       }
+      },
+      {
+       "de": "einen Tango",
+       "tr": {
+        "en": "a tango",
+        "es": "un tango"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "das Orchester",
+     "tr": {
+      "en": "orchestra",
+      "es": "la orquesta"
+     },
+     "ex": "Das Orchester spielt heute Abend.",
+     "xt": {
+      "en": "The orchestra is playing tonight.",
+      "es": "La orquesta toca esta noche."
+     }
+    },
+    {
+     "w": "der Dirigent",
+     "tr": {
+      "en": "conductor",
+      "es": "el director (de orquesta)"
+     },
+     "ex": "Der Dirigent steht vor dem Orchester.",
+     "xt": {
+      "en": "The conductor stands in front of the orchestra.",
+      "es": "El director está delante de la orquesta."
+     }
+    },
+    {
+     "w": "der Walzer",
+     "tr": {
+      "en": "waltz",
+      "es": "el vals"
+     },
+     "ex": "Wir tanzen einen Walzer.",
+     "xt": {
+      "en": "We dance a waltz.",
+      "es": "Bailamos un vals."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "ORF",
+     "u": "https://orf.at/stories/3452395/"
+    },
+    {
+     "n": "ORF (Presseinformation)",
+     "u": "https://der.orf.at/unternehmen/aktuell/neujahrskonzert244.html"
+    },
+    {
+     "n": "Wiener Philharmoniker",
+     "u": "https://www.wienerphilharmoniker.at/de/neujahrskonzert/neujahrskonzert2027"
+    }
+   ]
+  },
+  {
+   "id": "n-2027-01-02-a2",
+   "date": "2027-01-02",
+   "lv": "A2",
+   "pal": "pia",
+   "title": {
+    "de": "Neujahrskonzert in Wien: Walzer für Josef Strauss",
+    "en": "New Year's Concert in Vienna: waltzes for Josef Strauss",
+    "es": "Concierto de Año Nuevo en Viena: valses para Josef Strauss"
+   },
+   "s": [
+    {
+     "de": "Am Neujahrstag fand in Wien wieder das berühmte Neujahrskonzert statt.",
+     "tr": {
+      "en": "On New Year's Day the famous New Year's Concert took place in Vienna again.",
+      "es": "El día de Año Nuevo volvió a celebrarse en Viena el famoso Concierto de Año Nuevo."
+     }
+    },
+    {
+     "de": "Die Wiener Philharmoniker spielten im Goldenen Saal des Musikvereins.",
+     "tr": {
+      "en": "The Vienna Philharmonic played in the Golden Hall of the Musikverein.",
+      "es": "La Filarmónica de Viena tocó en la Sala Dorada del Musikverein."
+     }
+    },
+    {
+     "de": "Zum ersten Mal stand Tugan Sokhiev als Dirigent vor dem Orchester.",
+     "tr": {
+      "en": "For the first time Tugan Sokhiev stood in front of the orchestra as conductor.",
+      "es": "Por primera vez Tugan Sokhiev estuvo delante de la orquesta como director."
+     }
+    },
+    {
+     "de": "Im Mittelpunkt stand Josef Strauss: Er wurde vor 200 Jahren geboren.",
+     "tr": {
+      "en": "The focus was on Josef Strauss: he was born 200 years ago.",
+      "es": "El protagonista fue Josef Strauss: nació hace 200 años."
+     },
+     "p": 1
+    },
+    {
+     "de": "Viele Walzer und Polkas kamen von ihm oder von seinem Bruder Johann.",
+     "tr": {
+      "en": "Many waltzes and polkas were by him or by his brother Johann.",
+      "es": "Muchos valses y polcas eran de él o de su hermano Johann."
+     }
+    },
+    {
+     "de": "Vier Stücke waren bei diesem Konzert ganz neu.",
+     "tr": {
+      "en": "Four pieces were completely new at this concert.",
+      "es": "Cuatro piezas eran totalmente nuevas en este concierto."
+     }
+    },
+    {
+     "de": "Fernsehsender in mehr als 150 Ländern zeigten das Konzert.",
+     "tr": {
+      "en": "TV channels in more than 150 countries showed the concert.",
+      "es": "Cadenas de televisión en más de 150 países mostraron el concierto."
+     },
+     "p": 1
+    },
+    {
+     "de": "In einem Film tanzte das Staatsballett zusammen mit drei Synchronschwimmerinnen.",
+     "tr": {
+      "en": "In a film the State Ballet danced together with three synchronised swimmers.",
+      "es": "En una película el Ballet Estatal bailó junto con tres nadadoras de natación sincronizada."
+     }
+    },
+    {
+     "de": "Zum Schluss gab es wie immer den Donauwalzer und den Radetzky-Marsch.",
+     "tr": {
+      "en": "At the end, as always, there was the Blue Danube waltz and the Radetzky March.",
+      "es": "Al final, como siempre, sonaron el vals del Danubio Azul y la Marcha Radetzky."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wer dirigierte das Konzert?",
+     "tr": {
+      "en": "Who conducted the concert?",
+      "es": "¿Quién dirigió el concierto?"
+     },
+     "o": [
+      {
+       "de": "Josef Strauss",
+       "tr": {
+        "en": "Josef Strauss",
+        "es": "Josef Strauss"
+       }
+      },
+      {
+       "de": "Tugan Sokhiev",
+       "tr": {
+        "en": "Tugan Sokhiev",
+        "es": "Tugan Sokhiev"
+       }
+      },
+      {
+       "de": "Johann Strauss",
+       "tr": {
+        "en": "Johann Strauss",
+        "es": "Johann Strauss"
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Warum stand Josef Strauss im Mittelpunkt?",
+     "tr": {
+      "en": "Why was the focus on Josef Strauss?",
+      "es": "¿Por qué Josef Strauss fue el protagonista?"
+     },
+     "o": [
+      {
+       "de": "Er wurde vor 200 Jahren geboren.",
+       "tr": {
+        "en": "He was born 200 years ago.",
+        "es": "Nació hace 200 años."
+       }
+      },
+      {
+       "de": "Er war der Dirigent.",
+       "tr": {
+        "en": "He was the conductor.",
+        "es": "Era el director."
+       }
+      },
+      {
+       "de": "Er hat im Film getanzt.",
+       "tr": {
+        "en": "He danced in the film.",
+        "es": "Bailó en la película."
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Wie viele Stücke waren ganz neu?",
+     "tr": {
+      "en": "How many pieces were completely new?",
+      "es": "¿Cuántas piezas eran totalmente nuevas?"
+     },
+     "o": [
+      {
+       "de": "zwei",
+       "tr": {
+        "en": "two",
+        "es": "dos"
+       }
+      },
+      {
+       "de": "zehn",
+       "tr": {
+        "en": "ten",
+        "es": "diez"
+       }
+      },
+      {
+       "de": "vier",
+       "tr": {
+        "en": "four",
+        "es": "cuatro"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Mit wem tanzte das Staatsballett im Film?",
+     "tr": {
+      "en": "Who did the State Ballet dance with in the film?",
+      "es": "¿Con quién bailó el Ballet Estatal en la película?"
+     },
+     "o": [
+      {
+       "de": "mit dem Dirigenten",
+       "tr": {
+        "en": "with the conductor",
+        "es": "con el director"
+       }
+      },
+      {
+       "de": "mit drei Synchronschwimmerinnen",
+       "tr": {
+        "en": "with three synchronised swimmers",
+        "es": "con tres nadadoras de natación sincronizada"
+       }
+      },
+      {
+       "de": "mit einer Schulklasse",
+       "tr": {
+        "en": "with a school class",
+        "es": "con una clase escolar"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "im Mittelpunkt stehen",
+     "tr": {
+      "en": "to be the focus",
+      "es": "ser el centro de atención"
+     },
+     "ex": "Bei dem Fest steht die Musik im Mittelpunkt.",
+     "xt": {
+      "en": "At the festival, music is the focus.",
+      "es": "En la fiesta, la música es el centro de atención."
+     }
+    },
+    {
+     "w": "das Stück",
+     "tr": {
+      "en": "piece (of music)",
+      "es": "la pieza"
+     },
+     "ex": "Das Stück dauert nur drei Minuten.",
+     "xt": {
+      "en": "The piece lasts only three minutes.",
+      "es": "La pieza dura solo tres minutos."
+     }
+    },
+    {
+     "w": "zum Schluss",
+     "tr": {
+      "en": "at the end",
+      "es": "al final"
+     },
+     "ex": "Zum Schluss sagen alle Danke.",
+     "xt": {
+      "en": "At the end everyone says thank you.",
+      "es": "Al final todos dan las gracias."
+     }
+    },
+    {
+     "w": "der Fernsehsender",
+     "tr": {
+      "en": "TV channel",
+      "es": "la cadena de televisión"
+     },
+     "ex": "Der Fernsehsender zeigt am Abend einen Film.",
+     "xt": {
+      "en": "The TV channel shows a film in the evening.",
+      "es": "La cadena de televisión pone una película por la noche."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "ORF",
+     "u": "https://orf.at/stories/3452395/"
+    },
+    {
+     "n": "ORF (Presseinformation)",
+     "u": "https://der.orf.at/unternehmen/aktuell/neujahrskonzert244.html"
+    },
+    {
+     "n": "Wiener Philharmoniker",
+     "u": "https://www.wienerphilharmoniker.at/de/neujahrskonzert/neujahrskonzert2027"
+    }
+   ]
+  },
+  {
+   "id": "n-2027-01-02-b1",
+   "date": "2027-01-02",
+   "lv": "B1",
+   "pal": "pia",
+   "title": {
+    "de": "Neujahrskonzert 2027: Ein neuer Dirigent und 200 Jahre Josef Strauss",
+    "en": "New Year's Concert 2027: a new conductor and 200 years of Josef Strauss",
+    "es": "Concierto de Año Nuevo 2027: un nuevo director y 200 años de Josef Strauss"
+   },
+   "s": [
+    {
+     "de": "Mit dem traditionellen Neujahrskonzert haben die Wiener Philharmoniker am 1. Januar das Jahr 2027 begrüßt.",
+     "tr": {
+      "en": "With the traditional New Year's Concert, the Vienna Philharmonic welcomed the year 2027 on 1 January.",
+      "es": "Con el tradicional Concierto de Año Nuevo, la Filarmónica de Viena dio la bienvenida al año 2027 el 1 de enero."
+     }
+    },
+    {
+     "de": "Am Pult stand zum ersten Mal der Dirigent Tugan Sokhiev, der 1977 geboren wurde.",
+     "tr": {
+      "en": "On the podium for the first time was the conductor Tugan Sokhiev, who was born in 1977.",
+      "es": "En el podio estuvo por primera vez el director Tugan Sokhiev, nacido en 1977."
+     }
+    },
+    {
+     "de": "Gespielt wurde wie jedes Jahr im prachtvollen Goldenen Saal des Wiener Musikvereins.",
+     "tr": {
+      "en": "As every year, the concert was played in the magnificent Golden Hall of the Vienna Musikverein.",
+      "es": "Como cada año, se tocó en la espléndida Sala Dorada del Musikverein de Viena."
+     }
+    },
+    {
+     "de": "Das Programm war vor allem Josef Strauss gewidmet, dessen Geburtstag sich 2027 zum 200. Mal jährt.",
+     "tr": {
+      "en": "The programme was dedicated above all to Josef Strauss, whose 200th birthday falls in 2027.",
+      "es": "El programa estuvo dedicado sobre todo a Josef Strauss, que en 2027 cumple 200 años de su nacimiento."
+     },
+     "p": 1
+    },
+    {
+     "de": "Neben ihm und seinem berühmten Bruder Johann standen auch Werke anderer Komponisten auf dem Programm.",
+     "tr": {
+      "en": "Besides him and his famous brother Johann, works by other composers were also on the programme.",
+      "es": "Además de él y de su famoso hermano Johann, también hubo obras de otros compositores en el programa."
+     }
+    },
+    {
+     "de": "Bemerkenswert war ein Stück der französischen Komponistin Cécile Chaminade, eines von vier Werken, die hier Premiere hatten.",
+     "tr": {
+      "en": "Remarkable was a piece by the French composer Cécile Chaminade, one of four works that premiered here.",
+      "es": "Destacó una pieza de la compositora francesa Cécile Chaminade, una de las cuatro obras que se estrenaron aquí."
+     }
+    },
+    {
+     "de": "Das Konzert wurde in mehr als 150 Länder übertragen, in Österreich live vom ORF.",
+     "tr": {
+      "en": "The concert was broadcast to more than 150 countries, in Austria live by ORF.",
+      "es": "El concierto se retransmitió a más de 150 países, en Austria en directo por la ORF."
+     },
+     "p": 1
+    },
+    {
+     "de": "Für das Fernsehen entstanden zwei Ballettfilme; einer davon wurde im Amalienbad, einem alten Wiener Hallenbad, gedreht.",
+     "tr": {
+      "en": "Two ballet films were made for TV; one of them was shot in the Amalienbad, an old indoor pool in Vienna.",
+      "es": "Para la televisión se hicieron dos películas de ballet; una de ellas se rodó en el Amalienbad, una antigua piscina cubierta de Viena."
+     }
+    },
+    {
+     "de": "Dort traten Tänzerinnen und Tänzer erstmals gemeinsam mit Synchronschwimmerinnen auf.",
+     "tr": {
+      "en": "There, dancers performed together with synchronised swimmers for the first time.",
+      "es": "Allí, bailarinas y bailarines actuaron por primera vez junto con nadadoras de natación sincronizada."
+     }
+    },
+    {
+     "de": "Zum Abschluss erklangen, wie es Tradition ist, der Donauwalzer und der Radetzky-Marsch.",
+     "tr": {
+      "en": "To finish, as is tradition, the Blue Danube waltz and the Radetzky March were played.",
+      "es": "Para terminar, como es tradición, sonaron el vals del Danubio Azul y la Marcha Radetzky."
+     }
+    }
+   ],
+   "q": [
+    {
+     "de": "Wem war das Programm vor allem gewidmet?",
+     "tr": {
+      "en": "To whom was the programme mainly dedicated?",
+      "es": "¿A quién estuvo dedicado sobre todo el programa?"
+     },
+     "o": [
+      {
+       "de": "Johann Strauss",
+       "tr": {
+        "en": "Johann Strauss",
+        "es": "Johann Strauss"
+       }
+      },
+      {
+       "de": "Cécile Chaminade",
+       "tr": {
+        "en": "Cécile Chaminade",
+        "es": "Cécile Chaminade"
+       }
+      },
+      {
+       "de": "Josef Strauss",
+       "tr": {
+        "en": "Josef Strauss",
+        "es": "Josef Strauss"
+       }
+      }
+     ],
+     "ok": 2
+    },
+    {
+     "de": "Was war bei Tugan Sokhiev neu?",
+     "tr": {
+      "en": "What was new for Tugan Sokhiev?",
+      "es": "¿Qué fue nuevo para Tugan Sokhiev?"
+     },
+     "o": [
+      {
+       "de": "Er spielte Klavier.",
+       "tr": {
+        "en": "He played the piano.",
+        "es": "Tocó el piano."
+       }
+      },
+      {
+       "de": "Er dirigierte das Konzert zum ersten Mal.",
+       "tr": {
+        "en": "He conducted the concert for the first time.",
+        "es": "Dirigió el concierto por primera vez."
+       }
+      },
+      {
+       "de": "Er tanzte in einem Ballettfilm.",
+       "tr": {
+        "en": "He danced in a ballet film.",
+        "es": "Bailó en una película de ballet."
+       }
+      }
+     ],
+     "ok": 1
+    },
+    {
+     "de": "Wo wurde einer der Ballettfilme gedreht?",
+     "tr": {
+      "en": "Where was one of the ballet films shot?",
+      "es": "¿Dónde se rodó una de las películas de ballet?"
+     },
+     "o": [
+      {
+       "de": "in einem alten Hallenbad",
+       "tr": {
+        "en": "in an old indoor pool",
+        "es": "en una antigua piscina cubierta"
+       }
+      },
+      {
+       "de": "im Goldenen Saal",
+       "tr": {
+        "en": "in the Golden Hall",
+        "es": "en la Sala Dorada"
+       }
+      },
+      {
+       "de": "in einem Park in Paris",
+       "tr": {
+        "en": "in a park in Paris",
+        "es": "en un parque de París"
+       }
+      }
+     ],
+     "ok": 0
+    },
+    {
+     "de": "Welche Stücke erklangen zum Abschluss?",
+     "tr": {
+      "en": "Which pieces were played at the end?",
+      "es": "¿Qué piezas sonaron al final?"
+     },
+     "o": [
+      {
+       "de": "vier neue Werke",
+       "tr": {
+        "en": "four new works",
+        "es": "cuatro obras nuevas"
+       }
+      },
+      {
+       "de": "der Donauwalzer und der Radetzky-Marsch",
+       "tr": {
+        "en": "the Blue Danube waltz and the Radetzky March",
+        "es": "el vals del Danubio Azul y la Marcha Radetzky"
+       }
+      },
+      {
+       "de": "ein Stück von Chaminade",
+       "tr": {
+        "en": "a piece by Chaminade",
+        "es": "una pieza de Chaminade"
+       }
+      }
+     ],
+     "ok": 1
+    }
+   ],
+   "kw": [
+    {
+     "w": "jemandem gewidmet sein",
+     "tr": {
+      "en": "to be dedicated to someone",
+      "es": "estar dedicado a alguien"
+     },
+     "ex": "Die Ausstellung ist einer berühmten Malerin gewidmet.",
+     "xt": {
+      "en": "The exhibition is dedicated to a famous painter.",
+      "es": "La exposición está dedicada a una pintora famosa."
+     }
+    },
+    {
+     "w": "übertragen",
+     "tr": {
+      "en": "to broadcast",
+      "es": "retransmitir"
+     },
+     "ex": "Das Spiel wird live im Fernsehen übertragen.",
+     "xt": {
+      "en": "The match is broadcast live on TV.",
+      "es": "El partido se retransmite en directo por televisión."
+     }
+    },
+    {
+     "w": "erklingen",
+     "tr": {
+      "en": "to ring out, to be heard",
+      "es": "sonar"
+     },
+     "ex": "Um Mitternacht erklingen die Glocken der Kirche.",
+     "xt": {
+      "en": "At midnight the church bells ring out.",
+      "es": "A medianoche suenan las campanas de la iglesia."
+     }
+    },
+    {
+     "w": "die Komponistin",
+     "tr": {
+      "en": "(female) composer",
+      "es": "la compositora"
+     },
+     "ex": "Die Komponistin schreibt Musik für Filme.",
+     "xt": {
+      "en": "The composer writes music for films.",
+      "es": "La compositora escribe música para películas."
+     }
+    }
+   ],
+   "src": [
+    {
+     "n": "ORF",
+     "u": "https://orf.at/stories/3452395/"
+    },
+    {
+     "n": "ORF (Presseinformation)",
+     "u": "https://der.orf.at/unternehmen/aktuell/neujahrskonzert244.html"
+    },
+    {
+     "n": "Wiener Philharmoniker",
+     "u": "https://www.wienerphilharmoniker.at/de/neujahrskonzert/neujahrskonzert2027"
+    }
+   ]
+  },
   {
    "id": "n-2027-01-01-a1",
    "date": "2027-01-01",
